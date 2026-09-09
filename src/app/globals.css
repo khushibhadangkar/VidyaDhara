@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F8F9FB;
+  --foreground: #1A2233;
+  --card: #FFFFFF;
+  --card-foreground: #1A2233;
+  
+  /* Official iGOT Karmayogi Palette */
+  --igot-primary: #264092;       /* iGOT signature deep royal navy */
+  --igot-primary-dark: #1A2F6E;
+  --igot-primary-light: #EEF2FB;
+  --igot-orange: #F37023;        /* iGOT Karmayogi saffron/orange */
+  --igot-orange-dark: #D3540F;
+  --igot-orange-light: #FFF4EC;
+  --igot-amber: #FFA730;         /* Karmayogi gold/amber */
+  --igot-azure: #1D70B8;
+  --border-subtle: #E2E8F0;
+  --border-hairline: rgba(38, 64, 146, 0.08);
+  --muted-slate: #64748B;
+  --ink: #1A2233;
+  --ink-secondary: #475569;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --font-serif: var(--font-serif), "DM Serif Display", Georgia, serif;
+  --font-sans: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-canvas: #F8F9FB;
+  --color-ink: #1A2233;
+  --color-ink-muted: #64748B;
+  --color-igot-blue: #264092;
+  --color-igot-blue-dark: #1A2F6E;
+  --color-igot-blue-light: #EEF2FB;
+  --color-igot-orange: #F37023;
+  --color-igot-orange-dark: #D3540F;
+  --color-igot-orange-light: #FFF4EC;
+  --color-igot-amber: #FFA730;
+  --color-igot-azure: #1D70B8;
+  --color-beige-subtle: #F1F4F9;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* iGOT Apple-grade elevation shadows */
+.shadow-editorial {
+  box-shadow: 0 4px 20px -2px rgba(38, 64, 146, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.shadow-editorial-hover {
+  box-shadow: 0 12px 32px -4px rgba(38, 64, 146, 0.12), 0 4px 12px -2px rgba(243, 112, 35, 0.08);
+}
+
+.shadow-arch {
+  box-shadow: 0 20px 50px -10px rgba(38, 64, 146, 0.18), 0 8px 24px -6px rgba(243, 112, 35, 0.1);
+}
+
+/* Hairline borders */
+.border-hairline {
+  border: 1px solid rgba(38, 64, 146, 0.08);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(38, 64, 146, 0.18);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(243, 112, 35, 0.5);
+}
+
+/* Glassmorphic backdrop */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Official Indian Flag motif: Karmayogi Saffron + iGOT Blue */
+.tricolor-indicator {
+  display: flex;
+  gap: 4px;
+}
+
+.tricolor-indicator::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 3px;
+  background-color: #F37023;
+  border-radius: 2px;
+}
+
+.tricolor-indicator::after {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 3px;
+  background-color: #264092;
+  border-radius: 2px;
 }
