@@ -60,53 +60,69 @@ export default function VidyaDharaApp() {
         />
 
         {/* Dynamic Screen Rendering */}
-        <main className="flex-1 pb-16">
+        <main className="flex-1 pb-16 relative">
           {currentScreen === 'home' && (
-            <div className="space-y-6 max-w-[1536px] mx-auto">
-              {/* Hero Section */}
-              <HeroSection
-                onContinueJourney={() => setCurrentScreen('journey')}
-                onBrowseCourses={() => setCurrentScreen('courses')}
-              />
-
-              {/* Middle 3-Column Row */}
-              <div className="px-8 grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
-                {/* 1: Constellation Card (approx 4 cols) */}
-                <div className="md:col-span-4 flex flex-col">
-                  <ConstellationCard
-                    onViewDetails={() => setCurrentScreen('competencies')}
-                  />
-                </div>
-
-                {/* 2: Top Growth Areas (approx 4 cols) */}
-                <div className="md:col-span-4 flex flex-col">
-                  <GrowthAreasCard
-                    onExploreGrowthArea={() => setCurrentScreen('competencies')}
-                  />
-                </div>
-
-                {/* 3: Your Learning Path with Foliage Card (approx 4 cols) */}
-                <div className="md:col-span-4 flex flex-col">
-                  <LearningPathCard
-                    onContinueJourney={() => setCurrentScreen('journey')}
-                    onSelectStep={() => setCurrentScreen('journey')}
+            <div className="relative">
+              {/* Dashboard Background Image */}
+              <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 opacity-20 flex items-start justify-center">
+                <div className="relative w-full h-[1100px] max-w-[1536px]">
+                  <Image
+                    src="/assets/indiaimage.png"
+                    alt="India Dashboard Background"
+                    fill
+                    className="object-cover object-top mix-blend-multiply rounded-3xl"
+                    priority
                   />
                 </div>
               </div>
 
-              {/* Bottom Row */}
-              <div className="px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                {/* Recommended Courses */}
-                <div className="lg:col-span-8 xl:col-span-9">
-                  <RecommendedCourses
-                    onViewAll={() => setCurrentScreen('courses')}
-                    onSelectCourse={handleSelectCourse}
-                  />
+              {/* Dashboard Content */}
+              <div className="relative z-10 space-y-6 max-w-[1536px] mx-auto">
+                {/* Hero Section */}
+                <HeroSection
+                  onContinueJourney={() => setCurrentScreen('journey')}
+                  onBrowseCourses={() => setCurrentScreen('courses')}
+                />
+
+                {/* Middle 3-Column Row */}
+                <div className="px-8 grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+                  {/* 1: Constellation Card (approx 4 cols) */}
+                  <div className="md:col-span-4 flex flex-col">
+                    <ConstellationCard
+                      onViewDetails={() => setCurrentScreen('competencies')}
+                    />
+                  </div>
+
+                  {/* 2: Top Growth Areas (approx 4 cols) */}
+                  <div className="md:col-span-4 flex flex-col">
+                    <GrowthAreasCard
+                      onExploreGrowthArea={() => setCurrentScreen('competencies')}
+                    />
+                  </div>
+
+                  {/* 3: Your Learning Path with Foliage Card (approx 4 cols) */}
+                  <div className="md:col-span-4 flex flex-col">
+                    <LearningPathCard
+                      onContinueJourney={() => setCurrentScreen('journey')}
+                      onSelectStep={() => setCurrentScreen('journey')}
+                    />
+                  </div>
                 </div>
 
-                {/* Right Widget: Next Action */}
-                <div className="lg:col-span-4 xl:col-span-3">
-                  <NextActionCard onStartAssessment={() => setCurrentScreen('assessment')} />
+                {/* Bottom Row */}
+                <div className="px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                  {/* Recommended Courses */}
+                  <div className="lg:col-span-8 xl:col-span-9">
+                    <RecommendedCourses
+                      onViewAll={() => setCurrentScreen('courses')}
+                      onSelectCourse={handleSelectCourse}
+                    />
+                  </div>
+
+                  {/* Right Widget: Next Action */}
+                  <div className="lg:col-span-4 xl:col-span-3">
+                    <NextActionCard onStartAssessment={() => setCurrentScreen('assessment')} />
+                  </div>
                 </div>
               </div>
             </div>

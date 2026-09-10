@@ -152,16 +152,18 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
         </div>
       </div>
 
-      {/* Bottom Section: Slogan, iGOT Saffron + Navy + Green Accent & Watermark */}
+      {/* Bottom Section: India Image + Slogan + Accent */}
       <div className="px-6 pb-5 relative overflow-hidden">
-        {/* Government building illustration */}
-        <div className="relative w-full h-36 mb-3 rounded-xl overflow-hidden">
+        {/* India Image */}
+        <div className="relative w-full h-36 mb-4 rounded-xl overflow-hidden">
           <Image
-            src="/assets/india.png"
-            alt="Government of India"
+            src="/assets/indiaimage.png"
+            alt="India"
             fill
             className="object-cover object-center"
+            sizes="220px"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#FAF8F5]/60 to-transparent" />
         </div>
 
         {/* Editorial Slogan with Official Institutional Cues */}
@@ -183,6 +185,7 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
           <div className="w-6 h-[3px] rounded-full bg-[#264092]" />
           <div className="w-6 h-[3px] rounded-full bg-[#138808]" />
         </div>
+
 
         <div className="mt-2 pt-2 border-t border-[#E6DFD3] space-y-1">
           <div className="text-[9px] tracking-[0.16em] text-[#64748B] uppercase text-center font-semibold">
