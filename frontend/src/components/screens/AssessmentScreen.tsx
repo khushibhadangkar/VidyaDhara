@@ -14,6 +14,8 @@ interface AssessmentScreenProps {
   onSelectTab?: (tab: AssessmentTab) => void;
   onViewEvidence?: () => void;
   onExploreCourses?: (courseId?: string) => void;
+  onOpenAssistant?: (query?: string) => void;
+  onOpenDemoTour?: () => void;
 }
 
 export default function AssessmentScreen({
@@ -22,6 +24,8 @@ export default function AssessmentScreen({
   onSelectTab: externalOnSelectTab,
   onViewEvidence,
   onExploreCourses,
+  onOpenAssistant,
+  onOpenDemoTour,
 }: AssessmentScreenProps) {
   const {
     activeTab,
@@ -98,6 +102,7 @@ export default function AssessmentScreen({
         }}
         onViewEvidence={onViewEvidence}
         onExploreCourses={onExploreCourses}
+        onOpenDemoTour={onOpenDemoTour}
       />
     );
   }
@@ -122,6 +127,8 @@ export default function AssessmentScreen({
         onExit={handleRequestExit}
         onConfirmExit={handleConfirmExit}
         onCancelExit={handleCancelExit}
+        onAskAI={onOpenAssistant}
+        onOpenCourse={onExploreCourses}
       />
     );
   }
@@ -135,6 +142,7 @@ export default function AssessmentScreen({
       onRetake={() => handleStartAssessment(activeAssessment)}
       onViewEvidence={onViewEvidence}
       onExploreCourse={onExploreCourses}
+      onAskAI={onOpenAssistant}
     />
   );
 }

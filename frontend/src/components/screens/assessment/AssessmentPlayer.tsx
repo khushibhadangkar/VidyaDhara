@@ -1,10 +1,9 @@
-'use client';
-
-import React from 'react';
-import { ArrowLeft, Clock, Flag, ArrowRight, Sparkles, Languages, CheckCircle2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowLeft, Clock, Flag, ArrowRight, Sparkles, Languages, CheckCircle2, Lightbulb } from 'lucide-react';
 import { AssessmentItem, AssessmentQuestion } from '@/types';
 import { useLanguage } from '@/context/LanguageContext';
 import { MULTILINGUAL_QUESTIONS } from '@/data/mockData';
+import TeachMeWhyModal from './TeachMeWhyModal';
 
 interface AssessmentPlayerProps {
   activeAssessment: AssessmentItem;
@@ -24,6 +23,8 @@ interface AssessmentPlayerProps {
   onExit: () => void;
   onConfirmExit?: () => void;
   onCancelExit?: () => void;
+  onAskAI?: (query: string) => void;
+  onOpenCourse?: (courseId: string) => void;
 }
 
 export default function AssessmentPlayer({
@@ -44,8 +45,11 @@ export default function AssessmentPlayer({
   onExit,
   onConfirmExit,
   onCancelExit,
+  onAskAI,
+  onOpenCourse,
 }: AssessmentPlayerProps) {
   const { t } = useLanguage();
+  const [isTeachMeWhyOpen, setIsTeachMeWhyOpen] = useState(false);
   const currentQuestion = questions[currentIndex];
   const answeredCount = Object.keys(selectedAnswers).length;
   const isLastQuestion = currentIndex === questions.length - 1;
@@ -212,6 +216,30 @@ export default function AssessmentPlayer({
           })}
         </div>
 
+        {/* Teach Me Why & Question Learning Bar */}
+        <div className="pt-3 flex items-center justify-between gap-3 border-t border-[#F1F5F9]">
+          <div className="flex items-center gap-2">
+            <button
+              id="tour-teach-me-why-btn"
+              onClick={() => setIsTeachMeWhyOpen(true)}
+              className="px-3.5 py-1.5 rounded-xl bg-[#FFF4EC] hover:bg-[#FFE8D6] text-[#F37023] border border-[#F37023]/30 text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs hover:scale-105"
+              title="Understand mathematical formula, common misconceptions, and official guidelines"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#F37023]" />
+              <span>Teach Me Why (AI Explainer)</span>
+            </button>
+            <span className="hidden sm:inline text-[11px] text-[#64748B]">
+              Explore mathematical derivation & official MoSPI manual
+            </span>
+          </div>
+
+          {selectedAnswers[currentIndex] !== undefined && (
+            <span className="text-[11px] font-semibold text-[#0D6B3C] bg-[#EBF7ED] px-2.5 py-1 rounded-lg">
+              Option {String.fromCharCode(65 + selectedAnswers[currentIndex])} selected
+            </span>
+          )}
+        </div>
+
         {/* Pagination & Controls */}
         <div className="pt-4 border-t border-[#F1F5F9] flex items-center justify-between">
           <button
@@ -255,6 +283,16 @@ export default function AssessmentPlayer({
           </button>
         </div>
       </div>
+
+      {/* Teach Me Why Learning Modal */}
+      <TeachMeWhyModal
+        isOpen={isTeachMeWhyOpen}
+        onClose={() => setIsTeachMeWhyOpen(false)}
+        question={currentQuestion}
+        selectedOptionIndex={selectedAnswers[currentIndex]}
+        onAskAI={onAskAI}
+        onOpenCourse={onOpenCourse}
+      />
 
       {/* Exit Confirmation Guard Modal */}
       {isExitGuardOpen && (

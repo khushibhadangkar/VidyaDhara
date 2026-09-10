@@ -28,6 +28,7 @@ import {
 } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
 import Badge from '@/components/common/Badge';
+import TeachMeWhyModal from './TeachMeWhyModal';
 
 interface AssessmentResultsViewProps {
   result: AssessmentHistoryRecord;
@@ -37,6 +38,7 @@ interface AssessmentResultsViewProps {
   onRetake: () => void;
   onViewEvidence?: () => void;
   onExploreCourse?: (courseId: string) => void;
+  onAskAI?: (query: string) => void;
 }
 
 export default function AssessmentResultsView({
@@ -47,11 +49,16 @@ export default function AssessmentResultsView({
   onRetake,
   onViewEvidence,
   onExploreCourse,
+  onAskAI,
 }: AssessmentResultsViewProps) {
   const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<'gap-analysis' | 'explanations'>('gap-analysis');
   const [appliedCohorts, setAppliedCohorts] = useState<Record<string, boolean>>({});
   const [activeNotification, setActiveNotification] = useState<string | null>(null);
+  const [selectedTeachMeWhyQuestion, setSelectedTeachMeWhyQuestion] = useState<{
+    question: AssessmentQuestion;
+    userChoice?: number;
+  } | null>(null);
 
   const showFeedback = (msg: string) => {
     setActiveNotification(msg);
@@ -105,6 +112,7 @@ export default function AssessmentResultsView({
 
           {/* Reassess Action Button */}
           <button
+            id="tour-reassess-action"
             onClick={onRetake}
             className="px-5 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-all hover:scale-105"
           >
@@ -125,7 +133,10 @@ export default function AssessmentResultsView({
       </div>
 
       {/* Main Overall Score & Evaluation Banner */}
-      <div className="bg-white rounded-3xl border border-[#E6DFD3] p-7 shadow-editorial relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+      <div 
+        id="tour-score-card"
+        className="bg-white rounded-3xl border border-[#E6DFD3] p-7 shadow-editorial relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6"
+      >
         <div className="space-y-3 text-center md:text-left">
           <div className="flex items-center gap-2 justify-center md:justify-start">
             <Badge variant={isPassed ? 'green' : 'saffron'}>
@@ -342,7 +353,7 @@ export default function AssessmentResultsView({
           </div>
 
           {/* SECTION 4: CENTERPIECE - Weak Skills & Automated Skill-Gap Analysis */}
-          <div className="space-y-5">
+          <div id="tour-skill-gaps" className="space-y-5">
             <div className="border-b border-[#E6DFD3] pb-3">
               <div className="flex items-center gap-2">
                 <Target className="w-5 h-5 text-[#F37023]" />
@@ -397,7 +408,7 @@ export default function AssessmentResultsView({
                   </div>
 
                   {/* Connected Recommended Training: iGOT Modules & NSSTA TPAC */}
-                  <div className="space-y-3 pt-1">
+                  <div id="tour-recommended-courses-gap" className="space-y-3 pt-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#64748B] block">
                       Recommended Direct Training Pathways:
                     </span>
@@ -549,8 +560,8 @@ export default function AssessmentResultsView({
                   })}
                 </div>
 
-                {/* Pedagogical Rationale & Official Citation */}
-                <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3] space-y-2 text-xs">
+                {/* Pedagogical Rationale & Official Citation & Teach Me Why Action */}
+                <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3] space-y-3 text-xs">
                   {q.pedagogicalRationale && (
                     <div>
                       <span className="font-bold text-[#111827] block mb-0.5">
@@ -562,17 +573,39 @@ export default function AssessmentResultsView({
                     </div>
                   )}
 
-                  {q.officialCitation && (
-                    <div className="pt-2 border-t border-[#E6DFD3] flex items-center gap-1.5 text-[#264092] font-semibold text-[11px]">
-                      <BookOpen className="w-3.5 h-3.5 text-[#F37023]" />
-                      <span>Official Citation: {q.officialCitation}</span>
-                    </div>
-                  )}
+                  <div className="pt-2 border-t border-[#E6DFD3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    {q.officialCitation ? (
+                      <div className="flex items-center gap-1.5 text-[#264092] font-semibold text-[11px]">
+                        <BookOpen className="w-3.5 h-3.5 text-[#F37023] shrink-0" />
+                        <span>Official Citation: {q.officialCitation}</span>
+                      </div>
+                    ) : <div />}
+
+                    <button
+                      onClick={() => setSelectedTeachMeWhyQuestion({ question: q, userChoice: userAns })}
+                      className="px-3 py-1.5 rounded-xl bg-[#FFF4EC] hover:bg-[#FFE8D6] text-[#F37023] border border-[#F37023]/30 text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs shrink-0 self-start sm:self-auto"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Teach Me Why (AI Explainer)</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             );
           })}
         </div>
+      )}
+
+      {/* Teach Me Why Deep Explainer Modal */}
+      {selectedTeachMeWhyQuestion && (
+        <TeachMeWhyModal
+          isOpen={true}
+          onClose={() => setSelectedTeachMeWhyQuestion(null)}
+          question={selectedTeachMeWhyQuestion.question}
+          selectedOptionIndex={selectedTeachMeWhyQuestion.userChoice}
+          onAskAI={onAskAI}
+          onOpenCourse={onExploreCourse}
+        />
       )}
     </div>
   );

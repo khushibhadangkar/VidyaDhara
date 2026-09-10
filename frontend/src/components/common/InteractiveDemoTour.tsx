@@ -22,6 +22,7 @@ interface InteractiveDemoTourProps {
   onClose: () => void;
   onSelectScreen: (screen: NavScreen, tab?: AssessmentTab) => void;
   onOpenAssistant: (query?: string) => void;
+  tourMode?: 'general' | 'assessment';
 }
 
 export interface DemoStep {
@@ -37,17 +38,118 @@ export interface DemoStep {
   onAction?: () => void;
 }
 
+const GENERAL_TOUR_STEPS: DemoStep[] = [
+  {
+    stepNumber: 1,
+    screen: 'home',
+    targetSelector: '#tour-hero-overview',
+    title: 'Dashboard Overview',
+    description: 'View your overall proficiency score, national cadre rank, and active learning modules in one central place.',
+    narrationText: 'Welcome to VidyaDhara. This is your main dashboard where you can see your profile, overall score, national rank, and active courses.',
+    spotlightTarget: 'Dashboard Overview',
+    actionLabel: 'Explore Dashboard'
+  },
+  {
+    stepNumber: 2,
+    screen: 'home',
+    targetSelector: '#tour-competencies-matrix',
+    title: 'Competency Radar Matrix',
+    description: 'Interactive radar chart comparing your statistical skills against official target cadre benchmarks.',
+    narrationText: 'This radar chart shows your skill levels in statistics, survey design, data quality, and computing compared to target goals.',
+    spotlightTarget: 'Competency Matrix',
+    actionLabel: 'View Matrix'
+  },
+  {
+    stepNumber: 3,
+    screen: 'pdflab',
+    targetSelector: '#tour-ai-generator-card',
+    title: 'Statistical Document Lab',
+    description: 'Upload learning materials (PDF, Word, PPT) to auto-generate verified quizzes and training summaries.',
+    narrationText: 'Upload official statistical manuals or PDFs to automatically extract knowledge and generate practice questions.',
+    spotlightTarget: 'Document Lab',
+    actionLabel: 'Explore Lab'
+  },
+  {
+    stepNumber: 4,
+    screen: 'home',
+    targetSelector: '#tour-assistant-trigger',
+    title: 'VidyaDhara AI Assistant',
+    description: 'Ask questions anytime to get instant statistical guidance based on official MoSPI manuals.',
+    narrationText: 'Ask the AI assistant any question to get quick, clear answers based on official MoSPI manuals.',
+    spotlightTarget: 'AI Assistant',
+    onAction: () => {},
+    actionLabel: 'Ask AI Assistant'
+  }
+];
+
+const ASSESSMENT_TOUR_STEPS: DemoStep[] = [
+  {
+    stepNumber: 1,
+    screen: 'assessment',
+    tab: 'take-assessment',
+    targetSelector: '#tour-take-assessment',
+    title: '1. Take Adaptive Assessment',
+    description: 'Take adaptive tests with live auto-saving, zero-data-loss protection, and dynamic difficulty adjustment.',
+    narrationText: 'In the Assessment Center, officers take adaptive tests that dynamically adjust difficulty with live auto-saving and zero data loss.',
+    spotlightTarget: 'Adaptive Assessment',
+    actionLabel: 'Start Test'
+  },
+  {
+    stepNumber: 2,
+    screen: 'assessment',
+    tab: 'my-results',
+    targetSelector: '#tour-score-card',
+    title: '2. Scoring & Instant "Teach Me Why"',
+    description: 'Instant automated scoring paired with "Teach Me Why" deep-dives featuring formulas, misconceptions, and memory aids.',
+    narrationText: 'When tests are submitted, officers receive automated scores and can click Teach Me Why to see exact mathematical formulas and official citations.',
+    spotlightTarget: 'Scoring & Teach Me Why',
+    actionLabel: 'Explore Teach Me Why'
+  },
+  {
+    stepNumber: 3,
+    screen: 'assessment',
+    tab: 'my-results',
+    targetSelector: '#tour-skill-gaps',
+    title: '3. Precision Skill-Gap Diagnosis',
+    description: 'Automated gap analysis pinpoints exact sub-skill weaknesses against official target benchmarks.',
+    narrationText: 'VidyaDhara automatically analyzes your performance to diagnose exact skill gaps like variance estimation and small area estimation.',
+    spotlightTarget: 'Skill-Gap Diagnosis',
+    actionLabel: 'View Skill Gaps'
+  },
+  {
+    stepNumber: 4,
+    screen: 'assessment',
+    tab: 'my-results',
+    targetSelector: '#tour-recommended-courses-gap',
+    title: '4. AI-Recommended iGOT Courses',
+    description: 'Direct 1-click pathways to assigned iGOT Karmayogi modules mapped specifically to close identified gaps.',
+    narrationText: 'Targeted iGOT Karmayogi courses and TPAC training are recommended to directly address your specific weaknesses.',
+    spotlightTarget: 'iGOT Courses',
+    actionLabel: 'View Courses'
+  },
+  {
+    stepNumber: 5,
+    screen: 'assessment',
+    tab: 'progress',
+    targetSelector: '#tour-progress-timeline',
+    title: '5. Reassessment Closes the Gap',
+    description: 'Measure before vs after skill growth (+36% gain) through post-learning reassessments that close the competency loop.',
+    narrationText: 'After completing training, post-learning reassessments measure your score improvements and verify that the competency gap is closed.',
+    spotlightTarget: 'Closed-Loop Growth',
+    actionLabel: 'See Reassessment'
+  }
+];
+
 export default function InteractiveDemoTour({
   isOpen,
   onClose,
   onSelectScreen,
   onOpenAssistant,
+  tourMode = 'general',
 }: InteractiveDemoTourProps) {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
-
-  // Dynamic Camera Spotlight Box State
   const [boxRect, setBoxRect] = useState<{
     top: number;
     left: number;
@@ -62,82 +164,15 @@ export default function InteractiveDemoTour({
     found: false,
   });
 
-  const steps: DemoStep[] = [
-    {
-      stepNumber: 1,
-      screen: 'home',
-      targetSelector: '#tour-hero-overview',
-      title: 'Dashboard Overview',
-      description: 'View your overall proficiency score, national cadre rank, and active learning modules in one central place.',
-      narrationText: 'Welcome to VidyaDhara. This is your main dashboard where you can see your profile, overall score, national rank, and active courses.',
-      spotlightTarget: 'Dashboard Overview',
-      actionLabel: 'Explore Dashboard'
-    },
-    {
-      stepNumber: 2,
-      screen: 'home',
-      targetSelector: '#tour-competencies-matrix',
-      title: 'Competency Radar Matrix',
-      description: 'Interactive radar chart comparing your statistical skills against official target cadre benchmarks.',
-      narrationText: 'This radar chart shows your skill levels in statistics, survey design, data quality, and computing compared to target goals.',
-      spotlightTarget: 'Competency Matrix',
-      actionLabel: 'View Matrix'
-    },
-    {
-      stepNumber: 3,
-      screen: 'assessment',
-      tab: 'take-assessment',
-      targetSelector: '#tour-take-assessment',
-      title: 'Proctored Assessments',
-      description: 'Take proctored assessments with dynamic difficulty in English, Hindi, or Marathi.',
-      narrationText: 'In this section, you can take practice tests with adaptive difficulty, and switch between English, Hindi, or Marathi.',
-      spotlightTarget: 'Proctored Assessments',
-      actionLabel: 'Start Test'
-    },
-    {
-      stepNumber: 4,
-      screen: 'assessment',
-      tab: 'my-results',
-      targetSelector: '#tour-skill-gaps',
-      title: 'Skill-Gap Analysis',
-      description: 'Automated gap analysis showing weak skills with direct links to iGOT and TPAC training.',
-      narrationText: 'Here, VidyaDhara automatically finds your weak skills and suggests the best iGOT and TPAC courses to help you improve.',
-      spotlightTarget: 'Skill-Gap Analysis',
-      actionLabel: 'View Gaps'
-    },
-    {
-      stepNumber: 5,
-      screen: 'assessment',
-      tab: 'my-results',
-      targetSelector: '#tour-progress-timeline',
-      title: 'Progress & Reassessment',
-      description: 'Track your skill growth before and after training, and trigger reassessments anytime.',
-      narrationText: 'Track your progress before and after training, and click Reassess Now anytime to test yourself and update your score.',
-      spotlightTarget: 'Progress Timeline',
-      actionLabel: 'Reassess Now'
-    },
-    {
-      stepNumber: 6,
-      screen: 'pdflab',
-      targetSelector: '#tour-ai-generator-card',
-      title: 'AI Question Generator',
-      description: 'Upload learning materials (PDF, Word, PPT) to auto-generate quizzes with an admin review pipeline.',
-      narrationText: 'Upload your study files like PDFs or Word documents to automatically generate practice questions and quizzes.',
-      spotlightTarget: 'AI Question Generator',
-      actionLabel: 'Try Generator'
-    },
-    {
-      stepNumber: 7,
-      screen: 'home',
-      targetSelector: '#tour-assistant-trigger',
-      title: 'VidyaDhara AI Assistant',
-      description: 'Ask questions anytime to get instant statistical guidance based on official MoSPI manuals.',
-      narrationText: 'Ask the AI assistant any question to get quick, clear answers based on official MoSPI manuals.',
-      spotlightTarget: 'AI Assistant',
-      onAction: () => onOpenAssistant('Explain NSS stratified sampling methods'),
-      actionLabel: 'Ask AI Assistant'
+  const steps = tourMode === 'assessment' ? ASSESSMENT_TOUR_STEPS : GENERAL_TOUR_STEPS;
+
+  // Reset step index whenever tour opens or mode changes
+  useEffect(() => {
+    if (isOpen) {
+      setCurrentStepIndex(0);
+      setIsPlaying(true);
     }
-  ];
+  }, [isOpen, tourMode]);
 
   const currentStep = steps[currentStepIndex];
 
@@ -376,8 +411,12 @@ export default function InteractiveDemoTour({
         {/* Top Header Row */}
         <div className="flex items-center justify-between pt-0.5 border-b border-[#F1F5F9] pb-2">
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded-full bg-[#EEF2FB] text-[#264092] text-[10px] font-bold tracking-wider uppercase border border-[#264092]/15">
-              {currentStepIndex + 1} of {steps.length}
+            <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border ${
+              tourMode === 'assessment'
+                ? 'bg-[#FFF4EC] text-[#F37023] border-[#F37023]/25'
+                : 'bg-[#EEF2FB] text-[#264092] border-[#264092]/15'
+            }`}>
+              {tourMode === 'assessment' ? 'Assessment Tour' : 'Platform Tour'} · {currentStepIndex + 1}/{steps.length}
             </span>
             <span className="text-xs font-bold text-[#1A2233] font-editorial">
               {currentStep.spotlightTarget}

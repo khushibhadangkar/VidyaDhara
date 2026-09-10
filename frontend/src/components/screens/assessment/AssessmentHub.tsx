@@ -73,6 +73,7 @@ interface AssessmentHubProps {
   onViewResultHistory: (record: AssessmentHistoryRecord) => void;
   onViewEvidence?: () => void;
   onExploreCourses?: (courseId?: string) => void;
+  onOpenDemoTour?: () => void;
 }
 
 export default function AssessmentHub({
@@ -95,6 +96,7 @@ export default function AssessmentHub({
   onViewResultHistory,
   onViewEvidence,
   onExploreCourses,
+  onOpenDemoTour,
 }: AssessmentHubProps) {
   const { t } = useLanguage();
   const [trainingFilter, setTrainingFilter] = useState<'all' | 'igot' | 'tpac'>('all');
@@ -108,7 +110,7 @@ export default function AssessmentHub({
 
   const handleApplyTpac = (title: string, id: string) => {
     setAppliedCohorts(prev => ({ ...prev, [id]: true }));
-    showFeedback(`Nomination submitted for "${title}". Cadre review pending.`);
+    showFeedback(`Nomination submitted for "${title}". Forwarded to Competency Board.`);
   };
 
   const handleStartModule = (moduleTitle: string, courseId?: string) => {
@@ -119,8 +121,8 @@ export default function AssessmentHub({
   };
 
   return (
-    <div className="p-6 sm:p-8 space-y-6 max-w-6xl mx-auto animate-in fade-in duration-300 relative">
-      {/* Toast Feedback Notification Banner */}
+    <div className="p-8 space-y-6 max-w-6xl mx-auto animate-in fade-in duration-300 relative">
+      {/* Toast Notification */}
       {activeNotification && (
         <div className="fixed bottom-6 right-6 z-50 bg-[#1A2233] text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-in slide-in-from-bottom-3 duration-200 border border-white/10">
           <CheckCircle2 className="w-4 h-4 text-[#138808]" />
@@ -149,6 +151,18 @@ export default function AssessmentHub({
             Assess your skills, view results, and find recommended training
           </p>
         </div>
+
+        {/* Guided Tour Action Button */}
+        {onOpenDemoTour && (
+          <button
+            onClick={onOpenDemoTour}
+            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFF4EC] hover:bg-[#FFE8D6] text-[#F37023] border border-[#F37023]/30 transition-all text-xs font-bold shadow-xs hover:scale-105 shrink-0 self-start sm:self-auto"
+            title="Watch Guided Assessment Demo"
+          >
+            <Sparkles className="w-4 h-4 text-[#F37023]" />
+            <span>Assessment Guided Tour</span>
+          </button>
+        )}
       </div>
 
       {/* Primary 4-Tab Navigation Bar */}
@@ -335,7 +349,7 @@ export default function AssessmentHub({
       {activeTab === 'my-results' && (
         <div className="space-y-6 animate-in fade-in duration-200">
           {/* Streamlined Overall Score & Progression Banner */}
-          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 sm:p-6 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div id="tour-score-card" data-tour="score-card" className="bg-white rounded-2xl border border-[#E6DFD3] p-5 sm:p-6 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
             <div className="md:col-span-8 space-y-2">
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#264092] bg-[#EEF2FB] px-2.5 py-0.5 rounded-md">
@@ -475,7 +489,7 @@ export default function AssessmentHub({
                     {gap.explanationWhatNeedsImprovement}
                   </p>
 
-                  <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                  <div id="tour-recommended-courses-gap" data-tour="recommended-courses-gap" className="pt-2 flex flex-col sm:flex-row gap-3">
                     {gap.linkedIgotModule && (
                       <div className="flex-1 p-3 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3] flex items-center justify-between gap-3">
                         <div className="space-y-0.5">
@@ -672,7 +686,7 @@ export default function AssessmentHub({
       {activeTab === 'progress' && (
         <div className="space-y-6 animate-in fade-in duration-200">
           {/* Before vs After Overview */}
-          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 sm:p-6 shadow-sm space-y-5">
+          <div id="tour-progress-timeline" className="bg-white rounded-2xl border border-[#E6DFD3] p-5 sm:p-6 shadow-sm space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F1F5F9] pb-3">
               <div>
                 <h3 className="text-base font-editorial font-bold text-[#111827]">

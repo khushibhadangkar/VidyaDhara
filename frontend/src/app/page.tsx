@@ -39,6 +39,7 @@ export default function VidyaDharaApp() {
   const [assessmentTab, setAssessmentTab] = useState<AssessmentTab | undefined>('take-assessment');
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const [isDemoTourOpen, setIsDemoTourOpen] = useState(false);
+  const [tourMode, setTourMode] = useState<'general' | 'assessment'>('general');
   const [assistantInitialQuery, setAssistantInitialQuery] = useState<string | undefined>(undefined);
   const [selectedCourseModal, setSelectedCourseModal] = useState<CourseItem | null>(null);
   const [globalToast, setGlobalToast] = useState<string | null>(null);
@@ -62,6 +63,11 @@ export default function VidyaDharaApp() {
     setSelectedCourseModal(course);
   };
 
+  const handleOpenTour = (mode: 'general' | 'assessment' = 'general') => {
+    setTourMode(mode);
+    setIsDemoTourOpen(true);
+  };
+
   return (
     <div className="min-h-screen bg-[#F5F2EB] text-[#111827] flex flex-col antialiased selection:bg-[#EEF2FB] selection:text-[#264092]">
       {/* Top Mandatory GIGW 3.0 Government Accessibility & Identity Bar */}
@@ -80,7 +86,7 @@ export default function VidyaDharaApp() {
           {/* Top Header */}
           <TopHeader
             onOpenAssistant={(q) => handleOpenAssistant(q)}
-            onOpenDemoTour={() => setIsDemoTourOpen(true)}
+            onOpenDemoTour={() => handleOpenTour('general')}
           />
 
           {/* Institutional Breadcrumb Trail */}
@@ -97,7 +103,7 @@ export default function VidyaDharaApp() {
                 <HeroSection
                   onContinueJourney={() => setCurrentScreen('journey')}
                   onBrowseCourses={() => setCurrentScreen('courses')}
-                  onOpenDemoTour={() => setIsDemoTourOpen(true)}
+                  onOpenDemoTour={() => handleOpenTour('general')}
                 />
 
                 {/* Middle 3-Column Row */}
@@ -158,6 +164,8 @@ export default function VidyaDharaApp() {
                 onSelectTab={(tab) => setAssessmentTab(tab)}
                 onViewEvidence={() => setCurrentScreen('evidence')}
                 onExploreCourses={() => setCurrentScreen('courses')}
+                onOpenAssistant={(q) => handleOpenAssistant(q)}
+                onOpenDemoTour={() => handleOpenTour('assessment')}
               />
             )}
 
@@ -300,6 +308,7 @@ export default function VidyaDharaApp() {
         onClose={() => setIsDemoTourOpen(false)}
         onSelectScreen={handleNavigate}
         onOpenAssistant={(q) => handleOpenAssistant(q)}
+        tourMode={tourMode}
       />
     </div>
   );
