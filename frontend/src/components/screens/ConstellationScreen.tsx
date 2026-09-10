@@ -45,16 +45,12 @@ export default function ConstellationScreen({
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>{t.overview}</span>
           </button>
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold uppercase tracking-wider">
-              FRAC Framework
-            </span>
-          </div>
+
           <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#1A2233] tracking-tight mt-1.5">
             {t.myCompetencies}
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Competency levels benchmarked against cadre standards.
+            Your skill levels across key areas.
           </p>
         </div>
 
@@ -95,23 +91,23 @@ export default function ConstellationScreen({
         </div>
 
         <div className="px-8 space-y-1">
-          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Cadre Standing</span>
+          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Peer Ranking</span>
           <div className="flex items-baseline gap-2">
             <span className="text-4xl font-editorial font-bold text-[#1A2233]">
               {MOCK_OFFICER.peerPercentile}
             </span>
-            <span className="text-[11px] text-[#94A3B8]">of 3,840 SSS Officers</span>
+            <span className="text-[11px] text-[#94A3B8]">among peers</span>
           </div>
-          <p className="text-[11px] text-[#94A3B8]">Top quartile for Survey Design</p>
+          <p className="text-[11px] text-[#94A3B8]">Top quartile in Survey Design</p>
         </div>
 
         <div className="pl-8 space-y-1">
-          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Promotion Readiness</span>
+          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Next Level Readiness</span>
           <div className="flex items-baseline gap-2">
             <span className="text-4xl font-editorial font-bold text-[#F37023]">78%</span>
-            <span className="text-[11px] text-[#94A3B8]">Board Review eligible</span>
+            <span className="text-[11px] text-[#94A3B8]">to next promotion</span>
           </div>
-          <p className="text-[11px] text-[#94A3B8]">Remaining: Python data processing</p>
+          <p className="text-[11px] text-[#94A3B8]">Focus: Python & Data Processing</p>
         </div>
       </div>
 

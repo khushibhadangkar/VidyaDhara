@@ -90,7 +90,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
             <span className="text-4xl font-editorial font-bold text-[#264092]">
               +14%
             </span>
-            <span className="text-xs font-medium text-[#64748B]">Cadre average: +6%</span>
+            <span className="text-xs font-medium text-[#64748B]">Peer average: +6%</span>
           </div>
           <p className="text-xs text-[#64748B] mt-2">
             Highest growth in Stratified Sampling.
@@ -110,7 +110,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
             </span>
           </div>
           <p className="text-xs text-[#64748B] mt-2">
-            Includes PLFS Round 80 and ASI rounds.
+            Proctored assessments completed.
           </p>
         </div>
 
@@ -125,7 +125,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
             <span className="text-xs text-[#64748B]">This Month</span>
           </div>
           <p className="text-xs text-[#64748B] mt-2">
-            Monthly mandate: 15 hrs.
+            Monthly target: 15 hrs
           </p>
         </div>
       </div>
@@ -138,7 +138,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
               12-Month Progress
             </h3>
             <p className="text-xs text-[#64748B]">
-              Progress benchmarked against cadre standards.
+              Your progress over the past year.
             </p>
           </div>
           <div className="flex items-center gap-4 text-xs">
@@ -165,11 +165,11 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
 
             {/* Baseline threshold line at 40% (y = 120) */}
             <line x1="50" y1="120" x2="650" y2="120" stroke="#E5E7EB" strokeWidth="1" strokeDasharray="4,4" />
-            <text x="655" y="123" className="text-[9px] fill-[#94A3B8]">SSS Entry (40%)</text>
+            <text x="655" y="123" className="text-[9px] fill-[#94A3B8]">Entry Level (40%)</text>
 
             {/* Target line at 80% (y = 40) */}
             <line x1="50" y1="40" x2="650" y2="40" stroke="#F37023" strokeWidth="1" strokeDasharray="4,4" opacity="0.7" />
-            <text x="655" y="43" className="text-[9px] fill-[#F37023] font-semibold">ISS Readiness (80%)</text>
+            <text x="655" y="43" className="text-[9px] fill-[#F37023] font-semibold">Advanced Target (80%)</text>
 
             {/* Path */}
             <path
@@ -207,7 +207,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
       <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 shadow-xs space-y-4">
         <div>
           <h3 className="text-base font-bold font-editorial text-[#111827]">Zonal Comparison</h3>
-          <p className="text-xs text-[#64748B]">Average proficiency across all 6 MoSPI zones.</p>
+          <p className="text-xs text-[#64748B]">Average proficiency by zone.</p>
         </div>
 
         <div className="space-y-3">
@@ -320,7 +320,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
                 </div>
                 <div className="text-left text-[10px] text-[#7A756C]">
                   <p className="font-mono font-bold text-[#181816]">ID: {MOCK_OFFICER.employeeId}</p>
-                  <p>Cryptographically Signed</p>
+                  <p>Digitally Verified</p>
                   <p>Valid through 2028</p>
                 </div>
               </div>

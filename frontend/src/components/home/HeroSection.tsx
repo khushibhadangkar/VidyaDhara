@@ -84,8 +84,8 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
                 <h3 className="text-base font-bold text-[#1A2233] font-editorial">
                   {MOCK_OFFICER.name}
                 </h3>
-                <span className="px-2 py-0.5 rounded-full bg-[#EEF2FB] text-[#264092] text-[10px] font-bold uppercase tracking-wider">
-                  Verified Officer
+                <span className="px-2 py-0.5 rounded-full bg-[#EBF7ED] text-[#138808] text-[10px] font-bold uppercase tracking-wider">
+                  Active
                 </span>
               </div>
               <p className="text-xs text-[#64748B] mt-0.5">
@@ -119,7 +119,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
                 +14%
               </span>
             </div>
-            <span className="text-[10px] text-[#94A3B8] block">Cadre baseline: 53%</span>
+            <span className="text-[10px] text-[#94A3B8] block">Peer baseline: 53%</span>
           </div>
 
           <div className="space-y-1">
@@ -133,7 +133,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
               </span>
               <span className="text-xs text-[#64748B]">tests</span>
             </div>
-            <span className="text-[10px] text-[#264092] font-semibold block">Proctored Verified</span>
+            <span className="text-[10px] text-[#264092] font-semibold block">Verified</span>
           </div>
 
           <div className="space-y-1">
@@ -156,7 +156,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between text-xs mb-1.5">
               <span className="font-semibold text-[#1A2233] truncate">
-                Active Module: NSS Multi-stage Sampling &amp; Survey Design
+                Current Module: Sampling & Survey Design
               </span>
               <span className="font-bold text-[#264092] ml-2">68%</span>
             </div>

@@ -107,9 +107,6 @@ export default function IGotResourcesScreen({ onBack, onSelectCourse }: IGotReso
             <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#111827] tracking-tight">
               {t.igotCourses}
             </h1>
-            <span className="text-xs uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-[#EEF2FB] border border-[#264092]/30 text-[#264092]">
-              Sync Active
-            </span>
           </div>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
             {t.recommendedCoursesSub}
@@ -126,18 +123,15 @@ export default function IGotResourcesScreen({ onBack, onSelectCourse }: IGotReso
       </div>
 
       {/* Synchronization Banner */}
-      <div className="bg-[#EEF2FB]/60 rounded-2xl border border-[#264092]/20 p-4 flex items-center justify-between gap-4">
+      <div className="bg-[#EEF2FB]/60 rounded-2xl border border-[#264092]/20 p-4 flex items-center gap-4">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-xl bg-[#264092] text-white flex items-center justify-center shrink-0 shadow-xs">
             <ExternalLink className="w-4 h-4 text-[#FFA730]" />
           </div>
           <p className="text-xs text-[#334155]">
-            Course completions synchronize automatically with your official iGOT Karmayogi profile.
+            Your progress syncs with iGOT Karmayogi automatically.
           </p>
         </div>
-        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-white border border-[#264092]/20 text-[#264092] shrink-0 shadow-xs">
-          Automatic Sync
-        </span>
       </div>
 
       {/* Filters and Search Bar */}
@@ -166,7 +160,7 @@ export default function IGotResourcesScreen({ onBack, onSelectCourse }: IGotReso
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Filter courses &amp; manuals..."
+            placeholder="Search courses..."
             className="w-full pl-10 pr-4 py-2 text-xs bg-white rounded-xl border border-[#E5E7EB] focus:outline-none focus:border-[#264092] transition-colors shadow-xs"
           />
         </div>
@@ -230,7 +224,7 @@ export default function IGotResourcesScreen({ onBack, onSelectCourse }: IGotReso
                   {gapCourseIds.has(course.id) && (
                     <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFF4EC] border border-[#F37023]/20">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#F37023]" />
-                      <span className="text-[10px] font-bold text-[#F37023]">Matched to your gap</span>
+                      <span className="text-[10px] font-bold text-[#F37023]">Recommended for you</span>
                     </div>
                   )}
 

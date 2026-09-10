@@ -137,13 +137,10 @@ export default function AssessmentHub({
             <h1 className="text-2xl sm:text-3xl font-editorial font-bold text-[#1A2233] tracking-tight">
               {t.assessmentCenter}
             </h1>
-            <span className="hidden sm:inline-block text-[11px] text-[#264092] font-semibold bg-[#EEF2FB] px-2.5 py-0.5 rounded-full border border-[#264092]/15">
-              MoSPI SSS Framework
-            </span>
           </div>
           
           <p className="text-xs sm:text-sm text-[#64748B]">
-            Adaptive evaluations, competency analytics, and targeted training recommendations
+            Assess your skills, view results, and find recommended training
           </p>
         </div>
       </div>
@@ -303,15 +300,15 @@ export default function AssessmentHub({
             <div className="md:col-span-8 space-y-2">
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#264092] bg-[#EEF2FB] px-2.5 py-0.5 rounded-md">
-                  Official MoSPI Transcript
+                  Assessment Summary
                 </span>
-                <span className="text-xs text-[#64748B]">Top 18% in SSS Cadre</span>
+                <span className="text-xs text-[#64748B]">Top 18% nationally</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-editorial font-bold text-[#111827]">
-                Competency Profile & Skill-Gap Analysis
+                Your Results & Skill Gaps
               </h2>
               <p className="text-xs text-[#64748B] leading-relaxed">
-                Evaluated against the MoSPI FRAC competency matrix across 6 core statistical axes.
+                Performance across 6 competency areas.
               </p>
             </div>
 
@@ -336,7 +333,7 @@ export default function AssessmentHub({
               <div className="flex items-center gap-2">
                 <TrendingUp className="w-4 h-4 text-[#F37023]" />
                 <h3 className="text-sm sm:text-base font-editorial font-bold text-[#111827]">
-                  Growth Timeline (Before → Training → After)
+                  Your Growth Timeline
                 </h3>
               </div>
 
@@ -405,7 +402,7 @@ export default function AssessmentHub({
               <div className="flex items-center gap-2">
                 <Target className="w-4 h-4 text-[#F37023]" />
                 <h3 className="text-base font-editorial font-bold text-[#111827]">
-                  Targeted Skill Gaps & Action Pathways
+                  Skill Gaps & Recommended Actions
                 </h3>
               </div>
               <p className="text-xs text-[#64748B] mt-0.5">
@@ -493,7 +490,7 @@ export default function AssessmentHub({
                 Recommended Training Pathways
               </h3>
               <p className="text-xs text-[#64748B]">
-                Curated courses and residency programmes addressing your skill gaps
+                Courses matched to your skill gaps
               </p>
             </div>
 
@@ -579,7 +576,7 @@ export default function AssessmentHub({
           {(trainingFilter === 'all' || trainingFilter === 'tpac') && (
             <div className="space-y-3 pt-2">
               <h4 className="text-xs uppercase tracking-wider font-bold text-[#64748B]">
-                NSSTA TPAC Masterclasses & Workshops
+                NSSTA Workshops
               </h4>
               <div className="space-y-3">
                 {NSSTA_TPAC_PROGRAMMES.map((prog) => (
@@ -643,7 +640,7 @@ export default function AssessmentHub({
                   Before vs After Competency Growth
                 </h3>
                 <p className="text-xs text-[#64748B]">
-                  Baseline Diagnostic vs Post-Learning Re-evaluations
+                  Before vs after training scores
                 </p>
               </div>
 

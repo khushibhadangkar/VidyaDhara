@@ -33,7 +33,7 @@ export default function GrowthAreasCard({ onExploreGrowthArea }: GrowthAreasCard
           {t.priorityGrowthAreas}
         </h3>
         <p className="text-xs text-[#64748B] mt-0.5 font-sans">
-          Identified from recent assessments and cadre requirements
+          Based on your recent assessments
         </p>
       </div>
 
@@ -92,7 +92,7 @@ export default function GrowthAreasCard({ onExploreGrowthArea }: GrowthAreasCard
             Priority Action
           </span>
           <p className="text-xs font-semibold text-[#1A2233] truncate">
-            Variance Estimation &amp; Field Protocols
+            Estimation Methods & Field Work
           </p>
         </div>
         <div className="w-7 h-7 rounded-full bg-white group-hover:bg-[#264092] group-hover:text-white flex items-center justify-center text-[#64748B] transition-colors shadow-xs shrink-0 border border-[#E6DFD3]">
