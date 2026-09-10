@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { Search, Sun, Bell, ChevronDown, CheckCircle2, FileText, AlertCircle, Award } from 'lucide-react';
+import { Search, Globe, Bell, ChevronDown, CheckCircle2, FileText, AlertCircle, Award } from 'lucide-react';
 import { MOCK_OFFICER } from '@/data/mockData';
 
 interface TopHeaderProps {
@@ -14,6 +14,14 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [selectedLang, setSelectedLang] = useState<'en' | 'hi' | 'mr'>('en');
+  const [showLangMenu, setShowLangMenu] = useState(false);
+
+  const languages = [
+    { code: 'en', name: 'English', native: 'English', short: 'EN' },
+    { code: 'hi', name: 'Hindi', native: 'हिंदी', short: 'हि' },
+    { code: 'mr', name: 'Marathi', native: 'मराठी', short: 'म' },
+  ];
 
   const notifications = [
     {
@@ -79,17 +87,57 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
         </form>
       </div>
 
-      {/* Right Controls: Theme Toggle, Notifications & Profile */}
+      {/* Right Controls: Language Selector, Notifications & Profile */}
       <div className="flex items-center gap-3 relative">
-        {/* Sun / Theme Toggle */}
-        <button
-          type="button"
-          aria-label="Toggle display lighting"
-          className="w-9 h-9 rounded-full flex items-center justify-center bg-[#EEF2FB]/80 hover:bg-[#E2EAF8] text-[#475569] hover:text-[#264092] transition-colors"
-          title="Day Mode"
-        >
-          <Sun className="w-4 h-4 text-[#F37023]" />
-        </button>
+        {/* Language Selector Dropdown */}
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => {
+              setShowLangMenu(!showLangMenu);
+              setShowNotifications(false);
+              setShowProfileMenu(false);
+            }}
+            aria-label="Select language"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EEF2FB]/80 hover:bg-[#E2EAF8] text-[#475569] hover:text-[#264092] transition-colors border border-transparent hover:border-[#264092]/20 text-xs font-semibold"
+            title="Change Language / भाषा बदलें"
+          >
+            <Globe className="w-4 h-4 text-[#264092]" />
+            <span>{languages.find(l => l.code === selectedLang)?.short}</span>
+            <ChevronDown className="w-3 h-3 text-[#64748B]" />
+          </button>
+
+          {/* Language Menu Dropdown */}
+          {showLangMenu && (
+            <div className="absolute right-0 mt-2 w-48 bg-white rounded-2xl border border-[#E6DFD3] shadow-editorial p-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#64748B] border-b border-[#E6DFD3] mb-1">
+                Select Language / भाषा
+              </div>
+              {languages.map((lang) => (
+                <button
+                  key={lang.code}
+                  onClick={() => {
+                    setSelectedLang(lang.code as 'en' | 'hi' | 'mr');
+                    setShowLangMenu(false);
+                  }}
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors ${
+                    selectedLang === lang.code
+                      ? 'bg-[#EEF2FB] text-[#264092] font-bold'
+                      : 'text-[#475569] hover:bg-[#FAF8F5] hover:text-[#1A2233]'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="font-semibold">{lang.native}</span>
+                    <span className="text-[10px] text-[#94A3B8]">({lang.name})</span>
+                  </div>
+                  {selectedLang === lang.code && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#F37023]" />
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* Bell Notifications */}
         <div className="relative">
