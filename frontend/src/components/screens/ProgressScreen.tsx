@@ -90,7 +90,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
             <span className="text-4xl font-editorial font-bold text-[#264092]">
               +14%
             </span>
-            <span className="text-xs font-medium text-[#64748B]">Cadre average: +6%</span>
+            <span className="text-xs font-medium text-[#64748B]">Peer average: +6%</span>
           </div>
           <p className="text-xs text-[#64748B] mt-2">
             Highest growth in Stratified Sampling.
@@ -106,11 +106,11 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
               {MOCK_OFFICER.completedAssessments}
             </span>
             <span className="text-xs font-semibold text-[#264092] bg-[#EEF2FB] px-2.5 py-0.5 rounded-full">
-              Proctored
+              Verified
             </span>
           </div>
           <p className="text-xs text-[#64748B] mt-2">
-            Includes PLFS Round 80 and ASI rounds.
+            Official assessments completed.
           </p>
         </div>
 
@@ -125,7 +125,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
             <span className="text-xs text-[#64748B]">This Month</span>
           </div>
           <p className="text-xs text-[#64748B] mt-2">
-            Monthly mandate: 15 hrs.
+            Monthly target: 15 hrs
           </p>
         </div>
       </div>
@@ -138,7 +138,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
               12-Month Progress
             </h3>
             <p className="text-xs text-[#64748B]">
-              Progress benchmarked against cadre standards.
+              Your progress over the past year.
             </p>
           </div>
           <div className="flex items-center gap-4 text-xs">
@@ -148,7 +148,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-3 h-1 bg-[#CBD5E1]" />
-              <span className="text-[#94A3B8]">Cadre Baseline</span>
+              <span className="text-[#94A3B8]">Average Benchmark</span>
             </div>
           </div>
         </div>
@@ -165,11 +165,11 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
 
             {/* Baseline threshold line at 40% (y = 120) */}
             <line x1="50" y1="120" x2="650" y2="120" stroke="#E5E7EB" strokeWidth="1" strokeDasharray="4,4" />
-            <text x="655" y="123" className="text-[9px] fill-[#94A3B8]">SSS Entry (40%)</text>
+            <text x="655" y="123" className="text-[9px] fill-[#94A3B8]">Entry Level (40%)</text>
 
             {/* Target line at 80% (y = 40) */}
             <line x1="50" y1="40" x2="650" y2="40" stroke="#F37023" strokeWidth="1" strokeDasharray="4,4" opacity="0.7" />
-            <text x="655" y="43" className="text-[9px] fill-[#F37023] font-semibold">ISS Readiness (80%)</text>
+            <text x="655" y="43" className="text-[9px] fill-[#F37023] font-semibold">Advanced Target (80%)</text>
 
             {/* Path */}
             <path
@@ -207,7 +207,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
       <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 shadow-xs space-y-4">
         <div>
           <h3 className="text-base font-bold font-editorial text-[#111827]">Zonal Comparison</h3>
-          <p className="text-xs text-[#64748B]">Average proficiency across all 6 MoSPI zones.</p>
+          <p className="text-xs text-[#64748B]">Average skill score by zone.</p>
         </div>
 
         <div className="space-y-3">
@@ -249,7 +249,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
           {[
             { date: '14 Feb 2025', label: 'Stratified Sampling Assessment', score: '81%', badge: 'Verified' },
             { date: '12 Jan 2025', label: 'UN-NQAF Quality Assurance', score: '92%', badge: 'Verified' },
-            { date: '05 Dec 2024', label: 'Consumer Price Index Compilation', score: '76%', badge: 'Proctored' },
+            { date: '05 Dec 2024', label: 'Consumer Price Index Compilation', score: '76%', badge: 'Verified' },
             { date: 'Nov 2024', label: 'Phase 1 Training Complete', score: '100%', badge: 'Completed' },
           ].map((item, i) => (
             <div key={i} className="flex items-center justify-between gap-4 py-2.5 border-b border-[#F1F5F9] last:border-0">
@@ -289,7 +289,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
                 GOVERNMENT OF INDIA · MoSPI
               </span>
               <h2 className="text-2xl font-editorial font-bold text-[#181816] tracking-tight">
-                Competency Certificate
+                Skill Certificate
               </h2>
               <p className="text-xs text-[#7A756C]">
                 Issued by NSSTA.
@@ -308,7 +308,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
                 {MOCK_OFFICER.title} · {MOCK_OFFICER.cadre}
               </p>
               <p className="text-xs text-[#7A756C] max-w-lg mx-auto pt-2 leading-relaxed">
-                Demonstrated proficiency in <strong>Survey Design, Sampling, and Quality Standards</strong>.
+                Demonstrated skill in <strong>Survey Design, Sampling, and Quality Standards</strong>.
               </p>
             </div>
 
@@ -320,7 +320,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
                 </div>
                 <div className="text-left text-[10px] text-[#7A756C]">
                   <p className="font-mono font-bold text-[#181816]">ID: {MOCK_OFFICER.employeeId}</p>
-                  <p>Cryptographically Signed</p>
+                  <p>Digitally Verified</p>
                   <p>Valid through 2028</p>
                 </div>
               </div>
@@ -333,7 +333,12 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
                   Close
                 </button>
                 <button
-                  onClick={() => alert('Certificate downloaded')}
+                  onClick={() => {
+                    const link = document.createElement('a');
+                    link.href = '#';
+                    link.setAttribute('download', `MoSPI_Certificate_${MOCK_OFFICER.employeeId}.pdf`);
+                    setShowCertificateModal(false);
+                  }}
                   className="px-4 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />

@@ -125,3 +125,122 @@ body {
   background-color: #264092;
   border-radius: 2px;
 }
+
+/* Global Smooth Transitions */
+button, a, [role="button"] {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Smooth card hover lifts */
+.shadow-editorial {
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.3s ease;
+}
+
+/* Smooth page-level content animations */
+@keyframes smoothFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+main > div {
+  animation: smoothFadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Smoother progress bar transitions */
+[class*="rounded-full"][class*="h-"] > div {
+  transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* No-scrollbar utility */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* GIGW 3.0 Dynamic Font Resizing */
+html[data-font-size="normal"] {
+  font-size: 100%;
+}
+html[data-font-size="large"] {
+  font-size: 112.5%;
+}
+html[data-font-size="xlarge"] {
+  font-size: 125%;
+}
+
+/* GIGW 3.0 & WCAG 2.1 AA High Contrast Mode */
+html[data-contrast="high"] {
+  --background: #000000;
+  --foreground: #FFFFFF;
+  --card: #121212;
+  --card-foreground: #FFFFFF;
+  --border-subtle: #FFA730;
+  --color-canvas: #000000;
+  --color-ink: #FFFFFF;
+  --color-ink-muted: #E2E8F0;
+}
+
+html[data-contrast="high"] body {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-contrast="high"] .bg-white,
+html[data-contrast="high"] .bg-\[\#F5F2EB\],
+html[data-contrast="high"] .bg-\[\#FAF8F5\],
+html[data-contrast="high"] .bg-\[\#EEF2FB\] {
+  background-color: #121212 !important;
+  color: #FFFFFF !important;
+  border-color: #FFA730 !important;
+}
+
+html[data-contrast="high"] h1,
+html[data-contrast="high"] h2,
+html[data-contrast="high"] h3,
+html[data-contrast="high"] h4,
+html[data-contrast="high"] p,
+html[data-contrast="high"] span {
+  color: #FFFFFF !important;
+}
+
+html[data-contrast="high"] button,
+html[data-contrast="high"] [role="button"] {
+  border-color: #FFA730 !important;
+}
+
+/* Official Government Report & Certificate Print Stylesheet */
+@media print {
+  aside,
+  header,
+  footer,
+  .no-print,
+  button,
+  [role="button"],
+  .fixed {
+    display: none !important;
+  }
+
+  body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 12pt !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .shadow-editorial,
+  .shadow-xl,
+  .shadow-xs {
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+  }
+}
+

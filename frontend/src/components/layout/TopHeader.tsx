@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { Search, Globe, Bell, ChevronDown, CheckCircle2, FileText, AlertCircle, Award, Compass } from 'lucide-react';
+import { Search, Globe, Bell, ChevronDown, CheckCircle2, FileText, AlertCircle, Award, Compass, Loader2 } from 'lucide-react';
 import { MOCK_OFFICER } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
 import { Language } from '@/data/translations';
@@ -14,17 +14,11 @@ interface TopHeaderProps {
 }
 
 export default function TopHeader({ onOpenAssistant, onOpenDemoTour }: TopHeaderProps) {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, setLanguage, t, supportedLanguages, isLoading } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showLangMenu, setShowLangMenu] = useState(false);
-
-  const languages: { code: Language; name: string; native: string; short: string }[] = [
-    { code: 'en', name: 'English', native: 'English', short: 'EN' },
-    { code: 'hi', name: 'Hindi', native: 'हिंदी', short: 'हि' },
-    { code: 'mr', name: 'Marathi', native: 'मराठी', short: 'म' },
-  ];
 
   const notifications = [
     {
@@ -37,13 +31,13 @@ export default function TopHeader({ onOpenAssistant, onOpenDemoTour }: TopHeader
     {
       id: 2,
       title: 'Periodic Labour Force Data Validation Assessment Due',
-      dept: 'Competency Board',
+      dept: 'Training Division',
       time: 'Yesterday',
       icon: <AlertCircle className="w-4 h-4 text-[#F37023]" />,
     },
     {
       id: 3,
-      title: 'Competency Milestone Achieved: Stratified Sampling',
+      title: 'Skill Milestone Achieved: Stratified Sampling',
       dept: 'iGOT Mission Karmayogi',
       time: '3 days ago',
       icon: <CheckCircle2 className="w-4 h-4 text-[#1D70B8]" />,
@@ -55,6 +49,13 @@ export default function TopHeader({ onOpenAssistant, onOpenDemoTour }: TopHeader
     if (searchQuery.trim()) {
       onOpenAssistant(searchQuery);
     }
+  };
+
+  const currentLangObj = supportedLanguages.find(l => l.code === language) || {
+    code: language,
+    name: language,
+    native: language,
+    short: language.toUpperCase().slice(0, 2)
   };
 
   return (
@@ -118,18 +119,23 @@ export default function TopHeader({ onOpenAssistant, onOpenDemoTour }: TopHeader
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EEF2FB]/80 hover:bg-[#E2EAF8] text-[#475569] hover:text-[#264092] transition-colors border border-transparent hover:border-[#264092]/20 text-xs font-semibold"
             title="Change Language / भाषा बदलें"
           >
-            <Globe className="w-4 h-4 text-[#264092]" />
-            <span>{languages.find(l => l.code === language)?.short}</span>
+            {isLoading ? (
+              <Loader2 className="w-4 h-4 text-[#264092] animate-spin" />
+            ) : (
+              <Globe className="w-4 h-4 text-[#264092]" />
+            )}
+            <span>{currentLangObj.short}</span>
             <ChevronDown className="w-3 h-3 text-[#64748B]" />
           </button>
 
           {/* Language Menu Dropdown */}
           {showLangMenu && (
-            <div className="absolute right-0 mt-2 w-48 bg-white rounded-2xl border border-[#E6DFD3] shadow-editorial p-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#64748B] border-b border-[#E6DFD3] mb-1">
-                Select Language / भाषा
+            <div className="absolute right-0 mt-2 w-56 max-h-80 overflow-y-auto bg-white rounded-2xl border border-[#E6DFD3] shadow-editorial p-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#64748B] border-b border-[#E6DFD3] mb-1 flex items-center justify-between">
+                <span>Select Language / भाषा</span>
+                {isLoading && <Loader2 className="w-3 h-3 text-[#F37023] animate-spin" />}
               </div>
-              {languages.map((lang) => (
+              {supportedLanguages.map((lang) => (
                 <button
                   key={lang.code}
                   onClick={() => {
@@ -269,8 +275,8 @@ export default function TopHeader({ onOpenAssistant, onOpenDemoTour }: TopHeader
                   </span>
                 </div>
                 <div className="flex justify-between py-1">
-                  <span className="text-[#64748B]">Proficiency</span>
-                  <span className="font-bold text-[#264092]">{MOCK_OFFICER.overallProficiency}% ({MOCK_OFFICER.peerPercentile})</span>
+                  <span className="text-[#64748B]">Skill Score</span>
+                  <span className="font-bold text-[#264092]">{MOCK_OFFICER.overallProficiency}%</span>
                 </div>
               </div>
             </div>

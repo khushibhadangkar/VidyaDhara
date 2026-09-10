@@ -37,7 +37,7 @@ export default function RecommendedCourses({ onViewAll, onSelectCourse }: Recomm
             {t.recommendedCoursesTitle}
           </h3>
           <p className="text-xs text-[#64748B] mt-0.5 font-sans">
-            Courses aligned with cadre training requirements.
+            Courses picked for your learning goals.
           </p>
         </div>
         <button

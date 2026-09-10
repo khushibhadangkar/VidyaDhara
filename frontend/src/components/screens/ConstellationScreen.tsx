@@ -28,7 +28,6 @@ export default function ConstellationScreen({
   onExploreCourse,
 }: ConstellationScreenProps) {
   const { t } = useLanguage();
-  const [benchmarkMode, setBenchmarkMode] = useState<'sss' | 'iss'>('sss');
   const [selectedAxisKey, setSelectedAxisKey] = useState<string>('computing');
 
   const selectedAxis =
@@ -46,45 +45,22 @@ export default function ConstellationScreen({
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>{t.overview}</span>
           </button>
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold uppercase tracking-wider">
-              FRAC Framework
-            </span>
-          </div>
+
           <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#1A2233] tracking-tight mt-1.5">
             {t.myCompetencies}
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Competency levels benchmarked against cadre standards.
+            Your skill levels across key areas.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center p-1 bg-[#EEF2FB] rounded-xl text-xs font-semibold">
-            <button
-              onClick={() => setBenchmarkMode('sss')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                benchmarkMode === 'sss'
-                  ? 'bg-white text-[#264092] shadow-xs font-bold'
-                  : 'text-[#64748B] hover:text-[#1A2233]'
-              }`}
-            >
-              SSS Benchmark
-            </button>
-            <button
-              onClick={() => setBenchmarkMode('iss')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                benchmarkMode === 'iss'
-                  ? 'bg-white text-[#264092] shadow-xs font-bold'
-                  : 'text-[#64748B] hover:text-[#1A2233]'
-              }`}
-            >
-              ISS Benchmark
-            </button>
-          </div>
-
           <button
-            onClick={() => alert('Competency profile PDF download initiated.')}
+            onClick={() => {
+              const link = document.createElement('a');
+              link.href = '#';
+              link.setAttribute('download', 'MoSPI_Skill_Profile.pdf');
+            }}
             className="px-3 py-2 rounded-xl border border-[#E2E8F0] hover:bg-white text-xs font-semibold text-[#475569] flex items-center gap-1.5 transition-colors shadow-xs"
           >
             <Download className="w-3.5 h-3.5" />
@@ -104,34 +80,34 @@ export default function ConstellationScreen({
       {/* Flat stats row */}
       <div className="flex items-stretch divide-x divide-[#E6DFD3]">
         <div className="pr-8 space-y-1">
-          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Overall Proficiency</span>
+          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Overall Skill Score</span>
           <div className="flex items-baseline gap-2">
             <span className="text-4xl font-editorial font-bold text-[#1A2233]">
               {MOCK_OFFICER.overallProficiency}%
             </span>
             <span className="text-[11px] font-bold text-[#138808]">+14% this quarter</span>
           </div>
-          <p className="text-[11px] text-[#94A3B8]">Across 6 competency areas</p>
+          <p className="text-[11px] text-[#94A3B8]">Across 6 key skill areas</p>
         </div>
 
         <div className="px-8 space-y-1">
-          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Cadre Standing</span>
+          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Completed Assessments</span>
           <div className="flex items-baseline gap-2">
             <span className="text-4xl font-editorial font-bold text-[#1A2233]">
-              {MOCK_OFFICER.peerPercentile}
+              {MOCK_OFFICER.completedAssessments}
             </span>
-            <span className="text-[11px] text-[#94A3B8]">of 3,840 SSS Officers</span>
+            <span className="text-[11px] font-semibold text-[#264092]">Verified</span>
           </div>
-          <p className="text-[11px] text-[#94A3B8]">Top quartile for Survey Design</p>
+          <p className="text-[11px] text-[#94A3B8]">MoSPI & iGOT certified</p>
         </div>
 
         <div className="pl-8 space-y-1">
-          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Promotion Readiness</span>
+          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Learning Hours</span>
           <div className="flex items-baseline gap-2">
-            <span className="text-4xl font-editorial font-bold text-[#F37023]">78%</span>
-            <span className="text-[11px] text-[#94A3B8]">Board Review eligible</span>
+            <span className="text-4xl font-editorial font-bold text-[#264092]">{MOCK_OFFICER.learningHoursThisMonth}</span>
+            <span className="text-[11px] text-[#94A3B8]">hrs this month</span>
           </div>
-          <p className="text-[11px] text-[#94A3B8]">Remaining: Python data processing</p>
+          <p className="text-[11px] text-[#94A3B8]">Target: 15h monthly</p>
         </div>
       </div>
 
@@ -140,13 +116,13 @@ export default function ConstellationScreen({
         {/* Left: 6 Pillar Selector Cards (7 cols) */}
         <div className="lg:col-span-7 space-y-3">
           <h2 className="text-lg font-bold text-[#1A2233] font-editorial">
-            Competency Areas
+            Skill Areas
           </h2>
 
           <div className="divide-y divide-[#F1F5F9]">
             {COMPETENCY_AXES.map((axis) => {
               const isSelected = selectedAxisKey === axis.key;
-              const target = benchmarkMode === 'sss' ? axis.cadreBenchmark : axis.issTarget;
+              const target = axis.cadreBenchmark;
 
               return (
                 <div

@@ -21,7 +21,7 @@ export default function LearningPathCard({ onContinueJourney, onSelectStep }: Le
           {t.learningPathTitle}
         </h3>
         <p className="text-xs text-[#64748B] mt-0.5 font-sans">
-          4 training phases for your cadre.
+          4 learning stages for your role.
         </p>
       </div>
 

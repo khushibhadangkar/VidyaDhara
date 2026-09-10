@@ -1,10 +1,9 @@
-'use client';
-
-import React from 'react';
-import { ArrowLeft, Clock, Flag, ArrowRight, Sparkles, Languages, CheckCircle2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowLeft, Clock, Flag, ArrowRight, Sparkles, Languages, CheckCircle2, Lightbulb } from 'lucide-react';
 import { AssessmentItem, AssessmentQuestion } from '@/types';
 import { useLanguage } from '@/context/LanguageContext';
 import { MULTILINGUAL_QUESTIONS } from '@/data/mockData';
+import TeachMeWhyModal from './TeachMeWhyModal';
 
 interface AssessmentPlayerProps {
   activeAssessment: AssessmentItem;
@@ -14,12 +13,18 @@ interface AssessmentPlayerProps {
   flaggedQuestions: Set<number>;
   assessmentLanguage: 'en' | 'hi' | 'mr';
   isAdaptiveMode: boolean;
+  lastAutoSavedAt?: string | null;
+  isExitGuardOpen?: boolean;
   onSetLanguage: (lang: 'en' | 'hi' | 'mr') => void;
   onSelectOption: (questionIndex: number, optionIndex: number) => void;
   onToggleFlag: (questionIndex: number) => void;
   onNavigateIndex: (index: number) => void;
   onSubmit: () => void;
   onExit: () => void;
+  onConfirmExit?: () => void;
+  onCancelExit?: () => void;
+  onAskAI?: (query: string) => void;
+  onOpenCourse?: (courseId: string) => void;
 }
 
 export default function AssessmentPlayer({
@@ -30,14 +35,21 @@ export default function AssessmentPlayer({
   flaggedQuestions,
   assessmentLanguage,
   isAdaptiveMode,
+  lastAutoSavedAt,
+  isExitGuardOpen,
   onSetLanguage,
   onSelectOption,
   onToggleFlag,
   onNavigateIndex,
   onSubmit,
   onExit,
+  onConfirmExit,
+  onCancelExit,
+  onAskAI,
+  onOpenCourse,
 }: AssessmentPlayerProps) {
   const { t } = useLanguage();
+  const [isTeachMeWhyOpen, setIsTeachMeWhyOpen] = useState(false);
   const currentQuestion = questions[currentIndex];
   const answeredCount = Object.keys(selectedAnswers).length;
   const isLastQuestion = currentIndex === questions.length - 1;
@@ -74,9 +86,17 @@ export default function AssessmentPlayer({
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#64748B] mt-0.5">
-              {t.question} {currentIndex + 1} {t.of} {questions.length} · {answeredCount} answered
-            </p>
+            <div className="flex items-center gap-2 flex-wrap">
+              <p className="text-xs text-[#64748B]">
+                {t.question} {currentIndex + 1} {t.of} {questions.length} · {answeredCount} answered
+              </p>
+              {lastAutoSavedAt && (
+                <span className="flex items-center gap-1.5 text-[10px] text-[#0D6B3C] bg-[#EBF7ED] px-2 py-0.5 rounded-full border border-[#138808]/25 font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#138808] animate-pulse" />
+                  Auto-Saved {lastAutoSavedAt}
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
@@ -196,6 +216,30 @@ export default function AssessmentPlayer({
           })}
         </div>
 
+        {/* Teach Me Why & Question Learning Bar */}
+        <div className="pt-3 flex items-center justify-between gap-3 border-t border-[#F1F5F9]">
+          <div className="flex items-center gap-2">
+            <button
+              id="tour-teach-me-why-btn"
+              onClick={() => setIsTeachMeWhyOpen(true)}
+              className="px-3.5 py-1.5 rounded-xl bg-[#FFF4EC] hover:bg-[#FFE8D6] text-[#F37023] border border-[#F37023]/30 text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs hover:scale-105"
+              title="Understand mathematical formula, common misconceptions, and official guidelines"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#F37023]" />
+              <span>Teach Me Why (AI Explainer)</span>
+            </button>
+            <span className="hidden sm:inline text-[11px] text-[#64748B]">
+              Explore mathematical derivation & official MoSPI manual
+            </span>
+          </div>
+
+          {selectedAnswers[currentIndex] !== undefined && (
+            <span className="text-[11px] font-semibold text-[#0D6B3C] bg-[#EBF7ED] px-2.5 py-1 rounded-lg">
+              Option {String.fromCharCode(65 + selectedAnswers[currentIndex])} selected
+            </span>
+          )}
+        </div>
+
         {/* Pagination & Controls */}
         <div className="pt-4 border-t border-[#F1F5F9] flex items-center justify-between">
           <button
@@ -239,6 +283,47 @@ export default function AssessmentPlayer({
           </button>
         </div>
       </div>
+
+      {/* Teach Me Why Learning Modal */}
+      <TeachMeWhyModal
+        isOpen={isTeachMeWhyOpen}
+        onClose={() => setIsTeachMeWhyOpen(false)}
+        question={currentQuestion}
+        selectedOptionIndex={selectedAnswers[currentIndex]}
+        onAskAI={onAskAI}
+        onOpenCourse={onOpenCourse}
+      />
+
+      {/* Exit Confirmation Guard Modal */}
+      {isExitGuardOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-150">
+          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-6 max-w-md w-full shadow-2xl space-y-4">
+            <div className="space-y-1.5">
+              <h3 className="text-base font-bold text-[#111827] font-editorial">
+                Exit Assessment?
+              </h3>
+              <p className="text-xs text-[#64748B] leading-relaxed">
+                Your progress has been automatically saved locally. You can return and continue this assessment anytime without losing your answers.
+              </p>
+            </div>
+
+            <div className="flex items-center justify-end gap-3 pt-2">
+              <button
+                onClick={onCancelExit}
+                className="px-4 py-2 rounded-xl border border-[#E2E8F0] text-xs font-semibold text-[#475569] hover:bg-[#F5F2EB] transition-colors"
+              >
+                Continue Assessment
+              </button>
+              <button
+                onClick={onConfirmExit}
+                className="px-4 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs transition-colors"
+              >
+                Save & Exit
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -15,7 +15,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
   const { t } = useLanguage();
 
   return (
-    <section id="tour-hero-overview" data-tour="hero-overview" className="relative pt-6 pb-4 px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <section className="relative pt-6 pb-4 px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       {/* Left Column: Editorial Headline & Actions (5 cols) */}
       <div className="lg:col-span-5 flex flex-col justify-between pr-2 xl:pr-6 z-10 py-2">
         <div>
@@ -72,7 +72,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
       </div>
 
       {/* Right Column: Executive Officer Competency Snapshot Card (7 cols) */}
-      <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E6DFD3] p-6 sm:p-7 shadow-editorial flex flex-col justify-between">
+      <div id="tour-hero-overview" data-tour="hero-overview" className="lg:col-span-7 bg-white rounded-2xl border border-[#E6DFD3] p-6 sm:p-7 shadow-editorial flex flex-col justify-between">
         {/* Officer Header */}
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#F1F5F9]">
           <div className="flex items-center gap-3.5">
@@ -84,8 +84,8 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
                 <h3 className="text-base font-bold text-[#1A2233] font-editorial">
                   {MOCK_OFFICER.name}
                 </h3>
-                <span className="px-2 py-0.5 rounded-full bg-[#EEF2FB] text-[#264092] text-[10px] font-bold uppercase tracking-wider">
-                  Verified Officer
+                <span className="px-2 py-0.5 rounded-full bg-[#EBF7ED] text-[#138808] text-[10px] font-bold uppercase tracking-wider">
+                  Active
                 </span>
               </div>
               <p className="text-xs text-[#64748B] mt-0.5">
@@ -119,7 +119,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
                 +14%
               </span>
             </div>
-            <span className="text-[10px] text-[#94A3B8] block">Cadre baseline: 53%</span>
+            <span className="text-[10px] text-[#94A3B8] block">Average benchmark: 53%</span>
           </div>
 
           <div className="space-y-1">
@@ -133,7 +133,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
               </span>
               <span className="text-xs text-[#64748B]">tests</span>
             </div>
-            <span className="text-[10px] text-[#264092] font-semibold block">Proctored Verified</span>
+            <span className="text-[10px] text-[#264092] font-semibold block">Verified</span>
           </div>
 
           <div className="space-y-1">
@@ -156,7 +156,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between text-xs mb-1.5">
               <span className="font-semibold text-[#1A2233] truncate">
-                Active Module: NSS Multi-stage Sampling &amp; Survey Design
+                Current Module: Sampling & Survey Design
               </span>
               <span className="font-bold text-[#264092] ml-2">68%</span>
             </div>
@@ -168,9 +168,9 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
             </div>
           </div>
           <div className="flex items-center gap-1.5 text-xs text-[#64748B] shrink-0">
-            <CheckCircle2 className="w-4 h-4 text-[#264092]" />
-            <span className="font-medium text-[#1A2233]">{MOCK_OFFICER.peerPercentile}</span>
-            <span>National Rank</span>
+            <CheckCircle2 className="w-4 h-4 text-[#138808]" />
+            <span className="font-semibold text-[#1A2233]">{MOCK_OFFICER.completedAssessments} Assessments</span>
+            <span className="text-[#64748B]">Verified</span>
           </div>
         </div>
       </div>

@@ -18,7 +18,7 @@ interface CertificateModalProps {
 export default function CertificateModal({
   isOpen,
   onClose,
-  title = 'National Statistical Competency Certification',
+  title = 'National Statistical Skill Certification',
   score = 81,
   date = 'March 2025',
   verificationHash = '0x8f9b...4e21a'
@@ -70,7 +70,7 @@ export default function CertificateModal({
             Government of India · Ministry of Statistics &amp; Programme Implementation
           </p>
           <h2 className="text-2xl sm:text-3xl font-editorial font-bold text-[#1A2233]">
-            Certificate of Competency Mastery
+            Certificate of Skill Achievement
           </h2>
           <p className="text-xs text-[#64748B] font-sans">
             This certifies that officer
@@ -83,7 +83,7 @@ export default function CertificateModal({
           </p>
           <div className="pt-2 max-w-lg mx-auto">
             <p className="text-xs text-[#1A2233] font-medium leading-relaxed bg-white p-3 rounded-xl border border-[#E6DFD3]">
-              Has successfully demonstrated proctored proficiency in <strong className="text-[#264092]">{title}</strong> with an evaluation score of <strong className="text-[#F37023]">{score}%</strong> under the iGOT Karmayogi Framework.
+              Has successfully completed the verified evaluation for <strong className="text-[#264092]">{title}</strong> with a score of <strong className="text-[#F37023]">{score}%</strong> on iGOT Karmayogi.
             </p>
           </div>
         </div>
@@ -96,9 +96,9 @@ export default function CertificateModal({
             <span className="text-[10px] text-[#64748B] block">Karmayogi ID: {MOCK_OFFICER.karmayogiId}</span>
           </div>
           <div className="space-y-1 text-right">
-            <span className="text-[10px] uppercase font-bold text-[#94A3B8] block">Verification Hash</span>
+            <span className="text-[10px] uppercase font-bold text-[#94A3B8] block">Verification ID</span>
             <span className="font-mono text-[10px] font-bold text-[#264092] block truncate">{verificationHash}</span>
-            <span className="text-[10px] text-[#138808] font-bold block">Cryptographically Signed</span>
+            <span className="text-[10px] text-[#138808] font-bold block">Verified Official Record</span>
           </div>
         </div>
 

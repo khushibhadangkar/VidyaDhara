@@ -39,9 +39,6 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
             <span>{t.backToOverview}</span>
           </button>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold uppercase tracking-wider">
-              Competency Repository
-            </span>
             <span className="px-2.5 py-0.5 rounded-full bg-[#EBF7ED] border border-[#138808]/25 text-[#0D6B3C] text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
               <ShieldCheck className="w-3 h-3 text-[#138808]" />
               Verified
@@ -61,7 +58,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
             className="px-4 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors"
           >
             <Award className="w-4 h-4 text-[#FFA730]" />
-            <span>Competency Record</span>
+            <span>View Certificate</span>
           </button>
         </div>
       </div>
@@ -97,12 +94,12 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
 
           <div className="lg:col-span-6 flex items-center justify-between border-t lg:border-t-0 lg:border-l border-[#F1F5F9] pt-4 lg:pt-0 lg:pl-6">
             <div>
-              <span className="text-[10px] uppercase font-bold text-[#94A3B8]">Overall Proficiency</span>
+              <span className="text-[10px] uppercase font-bold text-[#94A3B8]">Overall Skill Score</span>
               <span className="text-2xl font-bold font-editorial text-[#264092] block">{MOCK_OFFICER.overallProficiency}%</span>
             </div>
             <div>
-              <span className="text-[10px] uppercase font-bold text-[#94A3B8]">National Percentile</span>
-              <span className="text-2xl font-bold font-editorial text-[#1A2233] block">{MOCK_OFFICER.peerPercentile}</span>
+              <span className="text-[10px] uppercase font-bold text-[#94A3B8]">Learning Hours</span>
+              <span className="text-2xl font-bold font-editorial text-[#1A2233] block">{MOCK_OFFICER.learningHoursThisMonth} hrs</span>
             </div>
             <div>
               <span className="text-[10px] uppercase font-bold text-[#94A3B8]">Assessments Completed</span>
@@ -122,7 +119,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
               : 'border-transparent text-[#64748B] hover:text-[#1A2233]'
           }`}
         >
-          Competency Ledger
+          Skills Overview
         </button>
         <button
           onClick={() => setActiveTab('evidence')}
@@ -132,7 +129,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
               : 'border-transparent text-[#64748B] hover:text-[#1A2233]'
           }`}
         >
-          Verifiable Evidence Audit Vault
+          Certificates & Evidence
         </button>
       </div>
 

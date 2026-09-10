@@ -101,7 +101,7 @@ export default function LearningJourneyScreen({
         { id: 'm-4-1', title: 'Compilation of Consumer Price Index (Base 2012=100)', duration: '4.0 hrs', type: 'theory', isCompleted: false },
         { id: 'm-4-2', title: 'Index of Industrial Production (IIP) Weighting System', duration: '4.0 hrs', type: 'theory', isCompleted: false },
         { id: 'm-4-3', title: 'Gross Value Added (GVA) by Economic Activity', duration: '4.5 hrs', type: 'case_study', isCompleted: false },
-        { id: 'm-4-4', title: 'Final Cadre Assessment', duration: '3.5 hrs', type: 'quiz', isCompleted: false },
+        { id: 'm-4-4', title: 'Final Course Test', duration: '3.5 hrs', type: 'quiz', isCompleted: false },
       ],
     },
   ]);

@@ -69,12 +69,18 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
 
   // Edit Question Modal State
   const [editingQuestion, setEditingQuestion] = useState<GeneratedAiQuestion | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3500);
+  };
 
   const processingSteps = [
-    'Parsing document layout, tables & formulas...',
-    'Extracting MoSPI vector embeddings & manual citations...',
-    'Mapping FRAC competency matrix & Bloom taxonomy...',
-    'Synthesizing MCQs with distractor validation...',
+    'Reading document text, tables, and formulas...',
+    'Finding key statistical concepts and official definitions...',
+    'Matching difficulty levels and topics...',
+    'Creating practice questions with verified explanations...',
   ];
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -235,7 +241,15 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
   };
 
   return (
-    <div id="tour-ai-generator" data-tour="ai-generator" className="p-8 space-y-8 max-w-7xl mx-auto animate-in fade-in duration-300">
+    <div className="p-8 space-y-8 max-w-7xl mx-auto animate-in fade-in duration-300 relative">
+      {/* Toast Feedback Notification Banner */}
+      {toastMessage && (
+        <div className="fixed bottom-6 right-6 z-50 bg-[#1A2233] text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-in slide-in-from-bottom-3 duration-200 border border-white/10">
+          <CheckCircle2 className="w-4 h-4 text-[#138808]" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
       {/* Top Admin Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E6DFD3]">
         <div>
@@ -247,32 +261,34 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
             <span>{t.backToOverview}</span>
           </button>
           <div className="flex items-center gap-2">
-            <Badge variant="navy">SIH26101 Compliant</Badge>
+            <span className="text-xs text-[#264092] font-bold bg-[#EEF2FB] px-2.5 py-0.5 rounded-full border border-[#264092]/20">
+              Practice Generator
+            </span>
             <span className="text-xs text-[#138808] font-bold bg-[#EBF7ED] px-2 py-0.5 rounded border border-[#138808]/20">
-              Admin & Trainer Question Suite
+              MoSPI Manuals & Documents
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#1A2233] tracking-tight mt-1.5">
-            AI Question & Assessment Generator
+            Statistical Document Lab
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Upload MoSPI publications (PDFs, Docs, PPTs), configure parameters, generate MCQs & validate via admin governance pipeline
+            Upload learning materials (PDF, Word, PPT) to generate practice questions and summaries
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <button
-            onClick={() => onOpenAssistant('Help me design a balanced MCQ assessment blueprint for official statistics')}
+            onClick={() => onOpenAssistant('Help me create practice questions for official statistics')}
             className="px-4 py-2.5 rounded-xl border border-[#E6DFD3] hover:bg-white text-xs font-semibold flex items-center gap-2 transition-colors text-[#1A2233] shadow-xs"
           >
             <BookOpen className="w-4 h-4 text-[#264092]" />
-            <span>AI Assessment Blueprint</span>
+            <span>Ask AI for Help</span>
           </button>
         </div>
       </div>
 
       {/* Main 2-Column Layout: Left (Upload & Config), Right (Generated MCQs & Review Pipeline) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <div id="tour-ai-generator-card" data-tour="ai-generator-card" className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         
         {/* LEFT COLUMN: Upload Material & Configuration Panel (5 cols) */}
         <div className="lg:col-span-5 space-y-5">
@@ -359,7 +375,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-[#1A2233] flex items-center gap-1.5">
                 <Target className="w-3.5 h-3.5 text-[#F37023]" />
-                <span>Target Competency</span>
+                <span>Target Topic</span>
               </label>
               <select
                 value={competency}
@@ -379,7 +395,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-[#1A2233] flex items-center gap-1.5">
                 <BarChart3 className="w-3.5 h-3.5 text-[#264092]" />
-                <span>Difficulty Level (FRAC Competency Level)</span>
+                <span>Difficulty Level</span>
               </label>
               <div className="grid grid-cols-2 gap-2">
                 {(['Beginner (Level 1)', 'Intermediate (Level 2)', 'Advanced (Level 3)', 'Master (Level 4)'] as const).map((lvl) => (
@@ -481,7 +497,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
 
               <div className="space-y-2">
                 <h3 className="text-xl font-bold font-editorial text-[#111827]">
-                  SIH26101 AI Question Engine Active
+                  AI Question Generator Active
                 </h3>
                 <p className="text-xs text-[#64748B]">
                   {processingSteps[processStep]}
@@ -513,14 +529,14 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
               </div>
             </div>
           ) : generatedQuestions ? (
-            /* Generated MCQs Suite with Admin Review (Validate -> Edit -> Approve/Reject) */
+            /* Generated MCQs Suite with Review Pipeline */
             <div className="space-y-5">
               {/* Header Action Bar */}
               <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#264092] bg-[#EEF2FB] px-2.5 py-0.5 rounded-full">
-                      Admin Review Pipeline
+                      Review Generated Questions
                     </span>
                     <span className="text-xs text-[#138808] font-bold font-mono">
                       {generatedQuestions.filter((q) => q.status === 'Approved').length} / {generatedQuestions.length} Approved
@@ -541,7 +557,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
                   </button>
 
                   <button
-                    onClick={() => alert('Published approved questions to MoSPI Assessment Center & Question Bank!')}
+                    onClick={() => showToast('Successfully saved approved questions to Assessment Center!')}
                     className="px-4 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5"
                   >
                     <Send className="w-3.5 h-3.5 text-[#FFA730]" />
@@ -700,10 +716,10 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
                 <Sparkles className="w-7 h-7 text-[#264092]" />
               </div>
               <h3 className="text-lg font-bold font-editorial text-[#111827]">
-                SIH26101 Question & Quiz Generator
+                Practice Question &amp; Quiz Generator
               </h3>
               <p className="text-xs text-[#64748B] max-w-md mx-auto leading-relaxed">
-                Select or upload learning material on the left, configure competency parameters, and click "Generate MCQs & Quizzes" to initiate the AI generation & admin validation pipeline.
+                Select or upload study material on the left, choose your settings, and click &quot;Generate Questions&quot; to create practice quizzes.
               </p>
             </div>
           )}

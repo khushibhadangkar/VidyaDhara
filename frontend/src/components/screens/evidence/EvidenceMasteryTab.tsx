@@ -18,9 +18,9 @@ export default function EvidenceMasteryTab({
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-bold uppercase tracking-wider text-[#64748B]">
-          Cadre Competency Mastery Ledger
+          Verified Skills List
         </h3>
-        <span className="text-xs text-[#64748B]">FRAC Standard Mapped</span>
+        <span className="text-xs text-[#64748B]">Official Standards</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -60,7 +60,7 @@ export default function EvidenceMasteryTab({
                     onClick={() => onExploreCourse(item.linkedIgotCourseId!)}
                     className="font-semibold text-[#264092] hover:text-[#F37023] flex items-center gap-1 transition-colors"
                   >
-                    <span>View iGOT Module</span>
+                    <span>View Course</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 )}
