@@ -110,7 +110,7 @@ export default function AssessmentHub({
 
   const handleApplyTpac = (title: string, id: string) => {
     setAppliedCohorts(prev => ({ ...prev, [id]: true }));
-    showFeedback(`Nomination submitted for "${title}". Forwarded to Competency Board.`);
+    showFeedback(`Nomination submitted for "${title}". Forwarded to Training Division.`);
   };
 
   const handleStartModule = (moduleTitle: string, courseId?: string) => {
@@ -358,10 +358,10 @@ export default function AssessmentHub({
                 <span className="text-xs text-[#64748B]">Top 18% nationally</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-editorial font-bold text-[#111827]">
-                Your Results & Skill Gaps
+                Your Results &amp; Skill Gaps
               </h2>
               <p className="text-xs text-[#64748B] leading-relaxed">
-                Performance across 6 competency areas.
+                Performance across 6 skill areas.
               </p>
             </div>
 
@@ -410,21 +410,21 @@ export default function AssessmentHub({
               <div className="p-3.5 rounded-xl bg-[#FFF4EC] border border-[#F37023]/25 text-center space-y-1">
                 <span className="text-[10px] uppercase font-bold text-[#F37023]">2. Training Completed</span>
                 <p className="text-sm font-bold text-[#111827] pt-1">3 Modules</p>
-                <p className="text-[11px] text-[#64748B]">iGOT & TPAC Workshop</p>
+                <p className="text-[11px] text-[#64748B]">iGOT &amp; TPAC Workshop</p>
               </div>
 
               <div className="p-3.5 rounded-xl bg-[#EBF7ED] border border-[#138808]/25 text-center space-y-1">
                 <span className="text-[10px] uppercase font-bold text-[#138808]">3. Current Evaluation</span>
                 <p className="text-2xl font-editorial font-bold text-[#138808]">81%</p>
-                <p className="text-[11px] text-[#138808] font-semibold">+33% Skill Uplift</p>
+                <p className="text-[11px] text-[#138808] font-semibold">+33% Score Growth</p>
               </div>
             </div>
           </div>
 
-          {/* Competency-Wise Scores Breakdown */}
+          {/* Skill Breakdown */}
           <div className="space-y-3">
             <h3 className="text-xs uppercase tracking-wider font-bold text-[#64748B]">
-              Competency Breakdown
+              Skill Breakdown
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {COMPETENCY_AXES.map((axis) => (
@@ -690,7 +690,7 @@ export default function AssessmentHub({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F1F5F9] pb-3">
               <div>
                 <h3 className="text-base font-editorial font-bold text-[#111827]">
-                  Before vs After Competency Growth
+                  Before vs After Skill Improvement
                 </h3>
                 <p className="text-xs text-[#64748B]">
                   Before vs after training scores

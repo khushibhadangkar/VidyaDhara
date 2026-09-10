@@ -94,7 +94,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
 
           <div className="lg:col-span-6 flex items-center justify-between border-t lg:border-t-0 lg:border-l border-[#F1F5F9] pt-4 lg:pt-0 lg:pl-6">
             <div>
-              <span className="text-[10px] uppercase font-bold text-[#94A3B8]">Overall Proficiency</span>
+              <span className="text-[10px] uppercase font-bold text-[#94A3B8]">Overall Skill Score</span>
               <span className="text-2xl font-bold font-editorial text-[#264092] block">{MOCK_OFFICER.overallProficiency}%</span>
             </div>
             <div>

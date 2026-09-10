@@ -18,19 +18,19 @@ export default function Breadcrumbs({ currentScreen, onNavigateHome, extraLabel 
   const getScreenDetails = (screen: NavScreen): { category: string; title: string } => {
     switch (screen) {
       case 'competencies':
-        return { category: 'Competency Framework', title: 'Skills Constellation & Cadre Map' };
+        return { category: 'My Profile', title: 'My Skills' };
       case 'assessment':
-        return { category: 'Evaluation', title: 'Adaptive Competency Assessment' };
+        return { category: 'Assessments', title: 'Skill Assessments' };
       case 'journey':
-        return { category: 'Capacity Building', title: 'Personalized Learning Journey' };
+        return { category: 'Courses', title: 'My Learning Plan' };
       case 'courses':
-        return { category: 'Capacity Building', title: 'iGOT Karmayogi Courses & Resources' };
+        return { category: 'Courses', title: 'iGOT Courses' };
       case 'evidence':
-        return { category: 'Cadre Records', title: 'Certificates & Evidence' };
+        return { category: 'Records', title: 'Test Results & Certificates' };
       case 'progress':
-        return { category: 'Cadre Records', title: 'Competency Progress & Analytics' };
+        return { category: 'Records', title: 'My Progress' };
       case 'pdflab':
-        return { category: 'Tools', title: 'Statistical Document Lab' };
+        return { category: 'Tools', title: 'Document Lab' };
       default:
         return { category: 'Portal', title: 'Overview' };
     }

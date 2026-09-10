@@ -128,7 +128,6 @@ const POLICIES: Record<PolicyKey, PolicyData> = {
 };
 
 export default function GovFooter() {
-  const currentYear = new Date().getFullYear();
   const [activePolicy, setActivePolicy] = useState<PolicyKey | null>(null);
 
   const selectedPolicyData = activePolicy ? POLICIES[activePolicy] : null;
@@ -147,7 +146,7 @@ export default function GovFooter() {
               </h4>
             </div>
             <p className="text-[11px] leading-relaxed text-stone-400">
-              Official competency elevation, learning, and assessment ecosystem for India&apos;s official statistical workforce under Mission Karmayogi, Ministry of Statistics and Programme Implementation (MoSPI).
+              Official learning and assessment platform for India&apos;s statistical officers under Mission Karmayogi, Ministry of Statistics and Programme Implementation (MoSPI).
             </p>
             <div className="flex items-center gap-2 pt-1 text-[11px] text-emerald-400 font-medium">
               <ShieldCheck className="w-4 h-4" />
@@ -265,7 +264,7 @@ export default function GovFooter() {
           {/* Col 4: Helpdesk & Technical Support */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-stone-300">
-              Cadre Helpdesk & Support
+              Helpdesk & Support
             </h4>
             <div className="space-y-2 text-[11px] text-stone-400">
               <div className="flex items-center gap-2">
@@ -282,20 +281,6 @@ export default function GovFooter() {
                 <Lock className="w-3.5 h-3.5 shrink-0 mt-0.5 text-stone-400" />
                 <span>Secured with 256-bit SSL Encryption & Cert-In Guidelines</span>
               </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Sub-Footer: Ownership, NIC Attribution, and Audit Notice */}
-        <div className="border-t border-stone-800 bg-[#0B0F17] py-4 px-8">
-          <div className="max-w-[1536px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-stone-400">
-            <div>
-              Website Content Managed by <strong className="text-stone-300">Ministry of Statistics and Programme Implementation (MoSPI)</strong>, Government of India.
-            </div>
-            <div className="flex items-center gap-3 text-[10px]">
-              <span>Hosted by <strong className="text-stone-300">National Informatics Centre (NIC)</strong></span>
-              <span>·</span>
-              <span>Last Updated: 10 Sep {currentYear}</span>
             </div>
           </div>
         </div>

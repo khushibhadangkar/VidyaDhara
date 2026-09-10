@@ -1,6 +1,42 @@
-export type Language = 'en' | 'hi' | 'mr';
+export type Language = 
+  | 'en' 
+  | 'hi' 
+  | 'mr' 
+  | 'bn' 
+  | 'ta' 
+  | 'te' 
+  | 'gu' 
+  | 'kn' 
+  | 'ml' 
+  | 'pa' 
+  | 'or' 
+  | 'ur' 
+  | string;
+
+export interface LanguageOption {
+  code: string;
+  name: string;
+  native: string;
+  short: string;
+}
+
+export const SUPPORTED_LANGUAGES: LanguageOption[] = [
+  { code: 'en', name: 'English', native: 'English', short: 'EN' },
+  { code: 'hi', name: 'Hindi', native: 'हिन्दी', short: 'हि' },
+  { code: 'mr', name: 'Marathi', native: 'मराठी', short: 'म' },
+  { code: 'bn', name: 'Bengali', native: 'বাংলা', short: 'বা' },
+  { code: 'ta', name: 'Tamil', native: 'தமிழ்', short: 'த' },
+  { code: 'te', name: 'Telugu', native: 'తెలుగు', short: 'తె' },
+  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી', short: 'ગુ' },
+  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ', short: 'ಕ' },
+  { code: 'ml', name: 'Malayalam', native: 'മലയാളം', short: 'മ' },
+  { code: 'pa', name: 'Punjabi', native: 'ਪੰਜਾਬੀ', short: 'ਪं' },
+  { code: 'or', name: 'Odia', native: 'ଓଡ଼ିଆ', short: 'ଓ' },
+  { code: 'ur', name: 'Urdu', native: 'اردو', short: 'ار' },
+];
 
 export interface Translations {
+  [key: string]: string;
   // Navigation & Branding
   overview: string;
   myCompetencies: string;

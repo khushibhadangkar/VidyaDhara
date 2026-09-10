@@ -145,7 +145,7 @@ export default function ConstellationCard({ onViewDetails }: ConstellationCardPr
               textAnchor="middle"
               className="text-[8px] tracking-tight font-medium fill-[#64748B]"
             >
-              Proficiency
+              Score
             </text>
           </g>
 

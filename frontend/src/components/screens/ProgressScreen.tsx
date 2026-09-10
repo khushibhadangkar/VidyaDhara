@@ -106,11 +106,11 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
               {MOCK_OFFICER.completedAssessments}
             </span>
             <span className="text-xs font-semibold text-[#264092] bg-[#EEF2FB] px-2.5 py-0.5 rounded-full">
-              Proctored
+              Verified
             </span>
           </div>
           <p className="text-xs text-[#64748B] mt-2">
-            Proctored assessments completed.
+            Official assessments completed.
           </p>
         </div>
 
@@ -148,7 +148,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-3 h-1 bg-[#CBD5E1]" />
-              <span className="text-[#94A3B8]">Cadre Baseline</span>
+              <span className="text-[#94A3B8]">Average Benchmark</span>
             </div>
           </div>
         </div>
@@ -207,7 +207,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
       <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 shadow-xs space-y-4">
         <div>
           <h3 className="text-base font-bold font-editorial text-[#111827]">Zonal Comparison</h3>
-          <p className="text-xs text-[#64748B]">Average proficiency by zone.</p>
+          <p className="text-xs text-[#64748B]">Average skill score by zone.</p>
         </div>
 
         <div className="space-y-3">
@@ -249,7 +249,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
           {[
             { date: '14 Feb 2025', label: 'Stratified Sampling Assessment', score: '81%', badge: 'Verified' },
             { date: '12 Jan 2025', label: 'UN-NQAF Quality Assurance', score: '92%', badge: 'Verified' },
-            { date: '05 Dec 2024', label: 'Consumer Price Index Compilation', score: '76%', badge: 'Proctored' },
+            { date: '05 Dec 2024', label: 'Consumer Price Index Compilation', score: '76%', badge: 'Verified' },
             { date: 'Nov 2024', label: 'Phase 1 Training Complete', score: '100%', badge: 'Completed' },
           ].map((item, i) => (
             <div key={i} className="flex items-center justify-between gap-4 py-2.5 border-b border-[#F1F5F9] last:border-0">
@@ -289,7 +289,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
                 GOVERNMENT OF INDIA · MoSPI
               </span>
               <h2 className="text-2xl font-editorial font-bold text-[#181816] tracking-tight">
-                Competency Certificate
+                Skill Certificate
               </h2>
               <p className="text-xs text-[#7A756C]">
                 Issued by NSSTA.
@@ -308,7 +308,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
                 {MOCK_OFFICER.title} · {MOCK_OFFICER.cadre}
               </p>
               <p className="text-xs text-[#7A756C] max-w-lg mx-auto pt-2 leading-relaxed">
-                Demonstrated proficiency in <strong>Survey Design, Sampling, and Quality Standards</strong>.
+                Demonstrated skill in <strong>Survey Design, Sampling, and Quality Standards</strong>.
               </p>
             </div>
 

@@ -107,14 +107,14 @@ export default function TeachMeWhyModal({
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#F37023] bg-white px-2 py-0.5 rounded border border-[#F37023]/25">
-                  Teach Me Why · AI Explainer
+                  Teach Me Why · Simple Explanation
                 </span>
                 <span className="text-[10px] text-[#64748B] font-semibold">
                   Skill: {question.skill}
                 </span>
               </div>
               <h3 className="text-base sm:text-lg font-bold text-[#111827] font-editorial mt-1">
-                Deep Pedagogical Breakdown
+                How to Solve &amp; Concept Breakdown
               </h3>
             </div>
           </div>

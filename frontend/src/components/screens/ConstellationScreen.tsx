@@ -59,7 +59,7 @@ export default function ConstellationScreen({
             onClick={() => {
               const link = document.createElement('a');
               link.href = '#';
-              link.setAttribute('download', 'MoSPI_Competency_Profile.pdf');
+              link.setAttribute('download', 'MoSPI_Skill_Profile.pdf');
             }}
             className="px-3 py-2 rounded-xl border border-[#E2E8F0] hover:bg-white text-xs font-semibold text-[#475569] flex items-center gap-1.5 transition-colors shadow-xs"
           >
@@ -80,14 +80,14 @@ export default function ConstellationScreen({
       {/* Flat stats row */}
       <div className="flex items-stretch divide-x divide-[#E6DFD3]">
         <div className="pr-8 space-y-1">
-          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Overall Proficiency</span>
+          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Overall Skill Score</span>
           <div className="flex items-baseline gap-2">
             <span className="text-4xl font-editorial font-bold text-[#1A2233]">
               {MOCK_OFFICER.overallProficiency}%
             </span>
             <span className="text-[11px] font-bold text-[#138808]">+14% this quarter</span>
           </div>
-          <p className="text-[11px] text-[#94A3B8]">Across 6 competency areas</p>
+          <p className="text-[11px] text-[#94A3B8]">Across 6 key skill areas</p>
         </div>
 
         <div className="px-8 space-y-1">
@@ -116,7 +116,7 @@ export default function ConstellationScreen({
         {/* Left: 6 Pillar Selector Cards (7 cols) */}
         <div className="lg:col-span-7 space-y-3">
           <h2 className="text-lg font-bold text-[#1A2233] font-editorial">
-            Competency Areas
+            Skill Areas
           </h2>
 
           <div className="divide-y divide-[#F1F5F9]">

@@ -14,11 +14,11 @@ export default function EvidenceVaultTab({ onOpenCertificate }: EvidenceVaultTab
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-bold uppercase tracking-wider text-[#64748B]">
-          Proctored Assessment Verifiable Audit Log
+          Official Test Records &amp; Certificates
         </h3>
         <span className="text-xs text-[#0D6B3C] font-semibold flex items-center gap-1">
           <ShieldCheck className="w-4 h-4 text-[#138808]" />
-          Immutable Audit Trail
+          Official Records
         </span>
       </div>
 
@@ -28,13 +28,13 @@ export default function EvidenceVaultTab({ onOpenCertificate }: EvidenceVaultTab
             <div className="space-y-1 max-w-xl">
               <div className="flex items-center gap-2">
                 <h4 className="text-sm font-bold text-[#1A2233] font-editorial">{item.title}</h4>
-                <Badge variant="green">Proctored Verified</Badge>
+                <Badge variant="green">Verified</Badge>
               </div>
               <p className="text-xs text-[#64748B]">
-                {item.assessmentDomain} · Date: {item.proctoredDate} · Proctor: {item.proctorName}
+                {item.assessmentDomain} · Date: {item.proctoredDate} · Evaluator: {item.proctorName}
               </p>
               <div className="flex items-center gap-2 pt-1 font-mono text-[10px] text-[#264092]">
-                <span>Hash: {item.verificationHash.slice(0, 18)}...</span>
+                <span>Verification ID: {item.verificationHash.slice(0, 18)}...</span>
                 <span>·</span>
                 <span>Cert ID: {item.certificateId}</span>
               </div>

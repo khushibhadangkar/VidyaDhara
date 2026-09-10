@@ -75,10 +75,10 @@ export default function AssessmentResultsView({
           Government of India · Ministry of Statistics and Programme Implementation (MoSPI)
         </p>
         <h1 className="text-lg font-bold font-editorial text-black">
-          Official Cadre Competency Evaluation Transcript & Record
+          Official Skill Test Record &amp; Summary
         </h1>
         <p className="text-[10px] text-stone-600">
-          Mission Karmayogi ID: KY-2024-8841 · Cadre: Indian Statistical Service (ISS) · Issued: {new Date().toLocaleDateString('en-IN')}
+          Mission Karmayogi ID: KY-2024-8841 · Cadre: Subordinate Statistical Service (SSS) · Issued: {new Date().toLocaleDateString('en-IN')}
         </p>
       </div>
 
@@ -126,7 +126,7 @@ export default function AssessmentResultsView({
               className="px-4 py-2.5 rounded-xl bg-white border border-[#E6DFD3] hover:border-[#264092]/30 text-xs font-semibold text-[#264092] flex items-center gap-1.5 transition-colors"
             >
               <ShieldCheck className="w-4 h-4 text-[#264092]" />
-              <span>Download Transcript</span>
+              <span>Download Record</span>
             </button>
           )}
         </div>
@@ -141,10 +141,10 @@ export default function AssessmentResultsView({
           <div className="flex items-center gap-2 justify-center md:justify-start">
             <Badge variant={isPassed ? 'green' : 'saffron'}>
               <CheckCircle2 className="w-3.5 h-3.5" />
-              Automated Skill Evaluation: {isPassed ? 'Passed (Verified)' : 'Action Required'}
+              Skill Evaluation: {isPassed ? 'Passed (Verified)' : 'Practice Needed'}
             </Badge>
             <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] text-[#264092] text-[10px] font-bold uppercase tracking-wider">
-              MoSPI FRAC Matrix
+              MoSPI Skill Matrix
             </span>
           </div>
 
@@ -153,14 +153,14 @@ export default function AssessmentResultsView({
               {result.title}
             </h2>
             <p className="text-xs sm:text-sm text-[#64748B] mt-1 max-w-lg leading-relaxed">
-              Automated evaluation complete. Competency levels registered on your Karmayogi officer transcript.
+              Test completed. Your scores are updated in your learning profile.
             </p>
           </div>
 
           <div className="flex items-center gap-4 text-xs font-semibold text-[#64748B] pt-1 justify-center md:justify-start">
-            <span>Audit Hash: <code className="font-mono text-[10px] text-[#264092]">0x8f2a9c41...</code></span>
+            <span>Verification ID: <code className="font-mono text-[10px] text-[#264092]">0x8f2a9c41...</code></span>
             <span>·</span>
-            <span>Cadre Percentile: <strong className="text-[#1A2233]">Top 18%</strong></span>
+            <span>National Standing: <strong className="text-[#1A2233]">Top 18%</strong></span>
           </div>
         </div>
 
@@ -170,10 +170,10 @@ export default function AssessmentResultsView({
             {result.score}%
           </span>
           <span className="text-[10px] uppercase font-bold text-[#64748B] mt-1 tracking-wider">
-            Overall Competency Score
+            Overall Test Score
           </span>
           <span className="text-[10px] text-[#138808] font-bold mt-1 bg-[#EBF7ED] px-2 py-0.5 rounded">
-            FRAC Level 3 Practitioner
+            Level 3 Practitioner
           </span>
         </div>
       </div>
@@ -214,7 +214,7 @@ export default function AssessmentResultsView({
                 <div className="flex items-center gap-2">
                   <TrendingUp className="w-4 h-4 text-[#F37023]" />
                   <h3 className="text-base font-editorial font-bold text-[#111827]">
-                    Competency Growth Timeline (Before → Training → After)
+                    Skill Growth Timeline (Before → Training → After)
                   </h3>
                 </div>
                 <p className="text-xs text-[#64748B]">
@@ -249,7 +249,7 @@ export default function AssessmentResultsView({
               {/* Step 2: TRAINING */}
               <div className="p-5 rounded-2xl bg-[#FFF4EC] border border-[#F37023]/30 space-y-2 text-center relative">
                 <span className="text-[10px] uppercase tracking-wider font-bold text-[#F37023] block">
-                  2. Active Training (iGOT & TPAC)
+                  2. Active Training (iGOT &amp; TPAC)
                 </span>
                 <div className="flex items-center justify-center gap-2 my-1">
                   <GraduationCap className="w-5 h-5 text-[#F37023]" />
@@ -267,7 +267,7 @@ export default function AssessmentResultsView({
                   3. Re-Evaluated Score (After)
                 </span>
                 <span className="text-3xl font-editorial font-bold text-[#0D6B3C]">81%</span>
-                <p className="text-[11px] text-[#0D6B3C] font-bold">+33% Skill Uplift (Level 3 Practitioner)</p>
+                <p className="text-[11px] text-[#0D6B3C] font-bold">+33% Score Growth (Level 3 Practitioner)</p>
                 <span className="inline-block px-2.5 py-0.5 rounded text-[10px] font-bold bg-white text-[#0D6B3C] border border-[#138808]/30">
                   Verified Mastery
                 </span>
@@ -275,13 +275,13 @@ export default function AssessmentResultsView({
             </div>
           </div>
 
-          {/* SECTION 2: Competency-Wise Scores vs Target Levels */}
+          {/* SECTION 2: Topic-Wise Scores vs Target Levels */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-editorial font-bold text-[#111827]">
-                Competency-Wise Scores & Target Benchmarks
+                Topic-Wise Scores &amp; Target Benchmarks
               </h3>
-              <span className="text-xs text-[#64748B]">Mapped to MoSPI SSS Cadre Rules</span>
+              <span className="text-xs text-[#64748B]">Official MoSPI Benchmarks</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -325,12 +325,12 @@ export default function AssessmentResultsView({
             </div>
           </div>
 
-          {/* SECTION 3: Strengths & Mastered Competencies */}
+          {/* SECTION 3: Strengths & Mastered Skills */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <Award className="w-4 h-4 text-[#138808]" />
               <h3 className="text-base font-editorial font-bold text-[#111827]">
-                Verified Strengths & Demonstrated Mastery
+                Verified Strengths &amp; Mastered Skills
               </h3>
             </div>
 
@@ -352,17 +352,17 @@ export default function AssessmentResultsView({
             </div>
           </div>
 
-          {/* SECTION 4: CENTERPIECE - Weak Skills & Automated Skill-Gap Analysis */}
+          {/* SECTION 4: CENTERPIECE - Weak Skills & Skill-Gap Analysis */}
           <div id="tour-skill-gaps" className="space-y-5">
             <div className="border-b border-[#E6DFD3] pb-3">
               <div className="flex items-center gap-2">
                 <Target className="w-5 h-5 text-[#F37023]" />
                 <h3 className="text-lg font-editorial font-bold text-[#111827]">
-                  Automated Skill-Gap Analysis & Direct Training Pathways
+                  Skill Gaps &amp; Recommended Courses
                 </h3>
               </div>
               <p className="text-xs text-[#64748B] mt-0.5">
-                Every identified gap is analyzed for specific weakness and linked directly to iGOT Course Modules or NSSTA TPAC Programmes.
+                Every gap is analyzed with direct links to helpful iGOT courses and NSSTA workshops.
               </p>
             </div>
 
@@ -410,7 +410,7 @@ export default function AssessmentResultsView({
                   {/* Connected Recommended Training: iGOT Modules & NSSTA TPAC */}
                   <div id="tour-recommended-courses-gap" className="space-y-3 pt-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#64748B] block">
-                      Recommended Direct Training Pathways:
+                      Recommended Courses:
                     </span>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -449,7 +449,7 @@ export default function AssessmentResultsView({
                           <div className="space-y-1">
                             <div className="flex items-center justify-between">
                               <span className="text-[10px] font-bold uppercase tracking-wider text-[#F37023] bg-[#FFF4EC] px-2 py-0.5 rounded">
-                                NSSTA TPAC Programme
+                                NSSTA Workshop
                               </span>
                               <span className="text-[11px] font-mono text-[#64748B]">{gap.linkedTpacProgramme.code}</span>
                             </div>
@@ -469,7 +469,7 @@ export default function AssessmentResultsView({
                             }`}
                           >
                             <Building2 className="w-3.5 h-3.5" />
-                            <span>{appliedCohorts[gap.linkedTpacProgramme.id] ? 'Nomination Submitted' : 'Apply for TPAC Cohort'}</span>
+                            <span>{appliedCohorts[gap.linkedTpacProgramme.id] ? 'Nomination Submitted' : 'Apply for Workshop'}</span>
                           </button>
                         </div>
                       )}
@@ -560,12 +560,12 @@ export default function AssessmentResultsView({
                   })}
                 </div>
 
-                {/* Pedagogical Rationale & Official Citation & Teach Me Why Action */}
+                {/* Explanation & How to Solve & Official Citation & Teach Me Why Action */}
                 <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3] space-y-3 text-xs">
                   {q.pedagogicalRationale && (
                     <div>
                       <span className="font-bold text-[#111827] block mb-0.5">
-                        Pedagogical Rationale & Feedback:
+                        Explanation &amp; How to Solve:
                       </span>
                       <p className="text-[#475569] leading-relaxed">
                         {q.pedagogicalRationale}
@@ -586,7 +586,7 @@ export default function AssessmentResultsView({
                       className="px-3 py-1.5 rounded-xl bg-[#FFF4EC] hover:bg-[#FFE8D6] text-[#F37023] border border-[#F37023]/30 text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs shrink-0 self-start sm:self-auto"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span>Teach Me Why (AI Explainer)</span>
+                      <span>Teach Me Why (How to Solve)</span>
                     </button>
                   </div>
                 </div>

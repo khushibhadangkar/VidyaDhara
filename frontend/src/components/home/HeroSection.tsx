@@ -119,7 +119,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
                 +14%
               </span>
             </div>
-            <span className="text-[10px] text-[#94A3B8] block">Peer baseline: 53%</span>
+            <span className="text-[10px] text-[#94A3B8] block">Average benchmark: 53%</span>
           </div>
 
           <div className="space-y-1">

@@ -375,7 +375,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-[#1A2233] flex items-center gap-1.5">
                 <Target className="w-3.5 h-3.5 text-[#F37023]" />
-                <span>Target Competency</span>
+                <span>Target Topic</span>
               </label>
               <select
                 value={competency}
@@ -395,7 +395,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-[#1A2233] flex items-center gap-1.5">
                 <BarChart3 className="w-3.5 h-3.5 text-[#264092]" />
-                <span>Difficulty Level (FRAC Competency Level)</span>
+                <span>Difficulty Level</span>
               </label>
               <div className="grid grid-cols-2 gap-2">
                 {(['Beginner (Level 1)', 'Intermediate (Level 2)', 'Advanced (Level 3)', 'Master (Level 4)'] as const).map((lvl) => (
@@ -497,7 +497,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
 
               <div className="space-y-2">
                 <h3 className="text-xl font-bold font-editorial text-[#111827]">
-                  SIH26101 AI Question Engine Active
+                  AI Question Generator Active
                 </h3>
                 <p className="text-xs text-[#64748B]">
                   {processingSteps[processStep]}
@@ -529,14 +529,14 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
               </div>
             </div>
           ) : generatedQuestions ? (
-            /* Generated MCQs Suite with Admin Review (Validate -> Edit -> Approve/Reject) */
+            /* Generated MCQs Suite with Review Pipeline */
             <div className="space-y-5">
               {/* Header Action Bar */}
               <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#264092] bg-[#EEF2FB] px-2.5 py-0.5 rounded-full">
-                      Admin Review Pipeline
+                      Review Generated Questions
                     </span>
                     <span className="text-xs text-[#138808] font-bold font-mono">
                       {generatedQuestions.filter((q) => q.status === 'Approved').length} / {generatedQuestions.length} Approved
@@ -557,7 +557,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
                   </button>
 
                   <button
-                    onClick={() => showToast('Successfully published approved questions to MoSPI Assessment Center & Cadre Question Bank!')}
+                    onClick={() => showToast('Successfully saved approved questions to Assessment Center!')}
                     className="px-4 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5"
                   >
                     <Send className="w-3.5 h-3.5 text-[#FFA730]" />
@@ -716,10 +716,10 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
                 <Sparkles className="w-7 h-7 text-[#264092]" />
               </div>
               <h3 className="text-lg font-bold font-editorial text-[#111827]">
-                SIH26101 Question & Quiz Generator
+                Practice Question &amp; Quiz Generator
               </h3>
               <p className="text-xs text-[#64748B] max-w-md mx-auto leading-relaxed">
-                Select or upload learning material on the left, configure competency parameters, and click "Generate MCQs & Quizzes" to initiate the AI generation & admin validation pipeline.
+                Select or upload study material on the left, choose your settings, and click &quot;Generate Questions&quot; to create practice quizzes.
               </p>
             </div>
           )}
