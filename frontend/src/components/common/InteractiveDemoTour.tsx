@@ -44,8 +44,8 @@ const GENERAL_TOUR_STEPS: DemoStep[] = [
     screen: 'home',
     targetSelector: '#tour-hero-overview',
     title: 'Dashboard Overview',
-    description: 'View your overall skill score, national rank, and active courses in one simple place.',
-    narrationText: 'Welcome to VidyaDhara. Here you can see your profile, skill score, national rank, and current courses.',
+    description: 'View your overall skill score, verified assessments, and active courses in one simple place.',
+    narrationText: 'Welcome to VidyaDhara. Here you can see your profile, skill score, verified assessments, and current courses.',
     spotlightTarget: 'Dashboard Overview',
     actionLabel: 'Explore Dashboard'
   },

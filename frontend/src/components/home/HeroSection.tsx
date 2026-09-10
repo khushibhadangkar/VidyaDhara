@@ -168,9 +168,9 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
             </div>
           </div>
           <div className="flex items-center gap-1.5 text-xs text-[#64748B] shrink-0">
-            <CheckCircle2 className="w-4 h-4 text-[#264092]" />
-            <span className="font-medium text-[#1A2233]">{MOCK_OFFICER.peerPercentile}</span>
-            <span>National Rank</span>
+            <CheckCircle2 className="w-4 h-4 text-[#138808]" />
+            <span className="font-semibold text-[#1A2233]">{MOCK_OFFICER.completedAssessments} Assessments</span>
+            <span className="text-[#64748B]">Verified</span>
           </div>
         </div>
       </div>

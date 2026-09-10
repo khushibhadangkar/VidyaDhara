@@ -78,7 +78,7 @@ export default function AssessmentResultsView({
           Official Skill Test Record &amp; Summary
         </h1>
         <p className="text-[10px] text-stone-600">
-          Mission Karmayogi ID: KY-2024-8841 · Cadre: Subordinate Statistical Service (SSS) · Issued: {new Date().toLocaleDateString('en-IN')}
+          Mission Karmayogi ID: KY-2024-8841 · Cadre: Subordinate Statistical Service (SSS) · Issued: <span suppressHydrationWarning>{new Date().toLocaleDateString('en-IN')}</span>
         </p>
       </div>
 

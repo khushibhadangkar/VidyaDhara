@@ -91,23 +91,23 @@ export default function ConstellationScreen({
         </div>
 
         <div className="px-8 space-y-1">
-          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Peer Ranking</span>
+          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Completed Assessments</span>
           <div className="flex items-baseline gap-2">
             <span className="text-4xl font-editorial font-bold text-[#1A2233]">
-              {MOCK_OFFICER.peerPercentile}
+              {MOCK_OFFICER.completedAssessments}
             </span>
-            <span className="text-[11px] text-[#94A3B8]">among peers</span>
+            <span className="text-[11px] font-semibold text-[#264092]">Verified</span>
           </div>
-          <p className="text-[11px] text-[#94A3B8]">Top quartile in Survey Design</p>
+          <p className="text-[11px] text-[#94A3B8]">MoSPI & iGOT certified</p>
         </div>
 
         <div className="pl-8 space-y-1">
-          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Next Level Readiness</span>
+          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Learning Hours</span>
           <div className="flex items-baseline gap-2">
-            <span className="text-4xl font-editorial font-bold text-[#F37023]">78%</span>
-            <span className="text-[11px] text-[#94A3B8]">to next promotion</span>
+            <span className="text-4xl font-editorial font-bold text-[#264092]">{MOCK_OFFICER.learningHoursThisMonth}</span>
+            <span className="text-[11px] text-[#94A3B8]">hrs this month</span>
           </div>
-          <p className="text-[11px] text-[#94A3B8]">Focus: Python & Data Processing</p>
+          <p className="text-[11px] text-[#94A3B8]">Target: 15h monthly</p>
         </div>
       </div>
 

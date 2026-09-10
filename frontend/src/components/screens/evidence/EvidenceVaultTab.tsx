@@ -43,7 +43,7 @@ export default function EvidenceVaultTab({ onOpenCertificate }: EvidenceVaultTab
             <div className="flex items-center gap-4 shrink-0">
               <div className="text-right">
                 <span className="text-lg font-bold font-editorial text-[#264092] block">{item.score}%</span>
-                <span className="text-[10px] text-[#64748B] block">{item.percentile}</span>
+                <span className="text-[10px] text-[#138808] font-medium block">Passed</span>
               </div>
 
               <button

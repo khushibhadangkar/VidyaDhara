@@ -98,8 +98,8 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
               <span className="text-2xl font-bold font-editorial text-[#264092] block">{MOCK_OFFICER.overallProficiency}%</span>
             </div>
             <div>
-              <span className="text-[10px] uppercase font-bold text-[#94A3B8]">National Percentile</span>
-              <span className="text-2xl font-bold font-editorial text-[#1A2233] block">{MOCK_OFFICER.peerPercentile}</span>
+              <span className="text-[10px] uppercase font-bold text-[#94A3B8]">Learning Hours</span>
+              <span className="text-2xl font-bold font-editorial text-[#1A2233] block">{MOCK_OFFICER.learningHoursThisMonth} hrs</span>
             </div>
             <div>
               <span className="text-[10px] uppercase font-bold text-[#94A3B8]">Assessments Completed</span>

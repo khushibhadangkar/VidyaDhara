@@ -23,10 +23,11 @@ import IGotResourcesScreen from '@/components/screens/IGotResourcesScreen';
 import ProgressScreen from '@/components/screens/ProgressScreen';
 import EvidenceScreen from '@/components/screens/EvidenceScreen';
 
-// AI Drawer & Tour
+// AI Drawer, Tour & Preloader
 import AskVidyaDharaDrawer from '@/components/assistant/AskVidyaDharaDrawer';
 import FloatingVidyaDhara from '@/components/assistant/FloatingVidyaDhara';
 import InteractiveDemoTour from '@/components/common/InteractiveDemoTour';
+import Preloader from '@/components/common/Preloader';
 
 import { CourseItem, RECOMMENDED_COURSES } from '@/data/mockData';
 import { X, Clock, BarChart, Bookmark, CheckCircle2 } from 'lucide-react';
@@ -70,6 +71,9 @@ export default function VidyaDharaApp() {
 
   return (
     <div className="min-h-screen bg-[#F5F2EB] text-[#111827] flex flex-col antialiased selection:bg-[#EEF2FB] selection:text-[#264092]">
+      {/* Visual Splash & Portal Preloader */}
+      <Preloader />
+
       {/* Top Mandatory GIGW 3.0 Government Accessibility & Identity Bar */}
       <GovAccessibilityBar />
 

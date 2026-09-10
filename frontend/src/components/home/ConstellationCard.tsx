@@ -23,12 +23,12 @@ export default function ConstellationCard({ onViewDetails }: ConstellationCardPr
   const points = COMPETENCY_AXES.map((axis, i) => {
     const r = (axis.score / 100) * maxR;
     const angle = angles[i];
-    const x = cx + r * Math.cos(angle);
-    const y = cy + r * Math.sin(angle);
+    const x = Number((cx + r * Math.cos(angle)).toFixed(1));
+    const y = Number((cy + r * Math.sin(angle)).toFixed(1));
     return { x, y, label: axis.label, score: axis.score, key: axis.key };
   });
 
-  const polygonPath = points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const polygonPath = points.map((p) => `${p.x},${p.y}`).join(' ');
 
   // Outer rings for concentric radar guides
   const rings = [0.35, 0.65, 1.0];
@@ -76,8 +76,8 @@ export default function ConstellationCard({ onViewDetails }: ConstellationCardPr
 
           {/* Axis Spokes */}
           {angles.map((angle, idx) => {
-            const x2 = cx + maxR * Math.cos(angle);
-            const y2 = cy + maxR * Math.sin(angle);
+            const x2 = Number((cx + maxR * Math.cos(angle)).toFixed(1));
+            const y2 = Number((cy + maxR * Math.sin(angle)).toFixed(1));
             return (
               <line
                 key={idx}

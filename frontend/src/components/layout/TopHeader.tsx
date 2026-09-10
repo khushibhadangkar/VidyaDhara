@@ -276,7 +276,7 @@ export default function TopHeader({ onOpenAssistant, onOpenDemoTour }: TopHeader
                 </div>
                 <div className="flex justify-between py-1">
                   <span className="text-[#64748B]">Skill Score</span>
-                  <span className="font-bold text-[#264092]">{MOCK_OFFICER.overallProficiency}% ({MOCK_OFFICER.peerPercentile})</span>
+                  <span className="font-bold text-[#264092]">{MOCK_OFFICER.overallProficiency}%</span>
                 </div>
               </div>
             </div>
