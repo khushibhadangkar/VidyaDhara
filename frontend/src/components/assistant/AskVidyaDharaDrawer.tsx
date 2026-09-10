@@ -132,12 +132,12 @@ export default function AskVidyaDharaDrawer({
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-[#E6DFD3] flex items-center justify-between bg-[#F5F2EB]">
           <div className="flex items-center gap-3">
-            <div className="relative w-9 h-9 rounded-2xl overflow-hidden shadow-xs border border-[#E6DFD3] bg-white p-0.5 shrink-0">
+            <div className="relative w-10 h-10 rounded-full overflow-hidden shadow-xs border border-[#E6DFD3] ring-1 ring-[#264092]/10 bg-white p-1 shrink-0">
               <Image
                 src="/assets/logo.png"
                 alt="VidyaDhara AI Logo"
                 fill
-                className="object-contain p-0.5"
+                className="object-contain p-0.5 rounded-full"
               />
             </div>
             <div>

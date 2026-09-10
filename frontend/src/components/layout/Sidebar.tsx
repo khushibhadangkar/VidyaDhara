@@ -84,15 +84,15 @@ export default function Sidebar({
           className="flex flex-col items-center text-center cursor-pointer group"
         >
           {/* VidyaDhara Insignia */}
-          <div className={`relative rounded-2xl overflow-hidden shadow-xs border border-[#E6DFD3] bg-white p-1 transition-all duration-300 group-hover:scale-105 ${
-            isCollapsed ? 'w-10 h-10 mb-1' : 'w-14 h-14 mb-2'
+          <div className={`relative rounded-full overflow-hidden shadow-sm border border-[#E6DFD3] ring-2 ring-[#264092]/15 bg-white p-1.5 transition-all duration-300 group-hover:scale-105 group-hover:ring-[#F37023]/30 ${
+            isCollapsed ? 'w-11 h-11 mb-1' : 'w-[68px] h-[68px] mb-2.5'
           }`}>
             <Image
               src="/assets/logo.png"
               alt="VidyaDhara"
-              width={56}
-              height={56}
-              className="w-full h-full object-contain"
+              width={68}
+              height={68}
+              className="w-full h-full object-contain rounded-full"
               priority
             />
           </div>
