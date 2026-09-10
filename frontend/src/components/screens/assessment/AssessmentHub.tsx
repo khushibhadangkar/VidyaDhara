@@ -204,68 +204,6 @@ export default function AssessmentHub({
       {/* ========================================================================= */}
       {activeTab === 'take-assessment' && (
         <div id="tour-take-assessment" data-tour="take-assessment-hub" className="space-y-6 animate-in fade-in duration-200">
-          {/* Sleek, Compact Filter Bar */}
-          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
-            {/* Question Source */}
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-[#64748B] hidden md:inline">Source:</span>
-              <div className="flex items-center bg-[#F5F2EB] p-0.5 rounded-xl border border-[#E6DFD3]/80">
-                <button
-                  onClick={() => onSetQuestionSource('existing')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                    questionSource === 'existing'
-                      ? 'bg-white text-[#264092] shadow-xs font-bold'
-                      : 'text-[#64748B] hover:text-[#1A2233]'
-                  }`}
-                >
-                  Cadre Bank
-                </button>
-                <button
-                  onClick={() => onSetQuestionSource('ai-generated')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 ${
-                    questionSource === 'ai-generated'
-                      ? 'bg-white text-[#264092] shadow-xs font-bold'
-                      : 'text-[#64748B] hover:text-[#1A2233]'
-                  }`}
-                >
-                  <Sparkles className="w-3 h-3 text-[#F37023]" />
-                  AI Generated
-                </button>
-              </div>
-            </div>
-
-            {/* Adaptive Engine Mode */}
-            <button
-              onClick={onToggleAdaptiveMode}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold border flex items-center gap-1.5 transition-all ${
-                isAdaptiveMode
-                  ? 'bg-[#FFF4EC] text-[#F37023] border-[#F37023]/30 shadow-xs'
-                  : 'bg-[#FAF8F5] text-[#64748B] border-[#E6DFD3] hover:text-[#1A2233]'
-              }`}
-            >
-              <Zap className="w-3.5 h-3.5" />
-              <span>{isAdaptiveMode ? 'Adaptive Mode (On)' : 'Standard Mode'}</span>
-            </button>
-
-            {/* Language Switcher */}
-            <div className="flex items-center gap-1 bg-[#F5F2EB] p-0.5 rounded-xl border border-[#E6DFD3]/80">
-              <Languages className="w-3.5 h-3.5 text-[#64748B] ml-2 mr-1" />
-              {(['en', 'hi', 'mr'] as const).map((lang) => (
-                <button
-                  key={lang}
-                  onClick={() => onSetLanguage(lang)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                    assessmentLanguage === lang
-                      ? 'bg-white text-[#264092] shadow-xs font-bold'
-                      : 'text-[#64748B] hover:text-[#1A2233]'
-                  }`}
-                >
-                  {lang === 'en' ? 'EN' : lang === 'hi' ? 'हिन्दी' : 'मराठी'}
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Today's Recommended Assessment Hero */}
           <div className="bg-white rounded-2xl border border-[#E6DFD3] p-6 shadow-sm hover:border-[#264092]/30 transition-all flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="space-y-2 max-w-2xl">
