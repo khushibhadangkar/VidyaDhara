@@ -15,6 +15,7 @@ import {
   ChevronLeft,
   ChevronRight
 } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export type NavScreen = 
   | 'home'
@@ -41,19 +42,20 @@ export default function Sidebar({
   isCollapsed: controlledIsCollapsed,
   onToggleCollapse
 }: SidebarProps) {
+  const { t } = useLanguage();
   const [internalIsCollapsed, setInternalIsCollapsed] = useState(false);
   
   const isCollapsed = controlledIsCollapsed !== undefined ? controlledIsCollapsed : internalIsCollapsed;
   const toggleCollapse = onToggleCollapse || (() => setInternalIsCollapsed(!internalIsCollapsed));
 
   const navItems: { id: NavScreen; label: string; icon: React.ReactNode; badge?: string }[] = [
-    { id: 'home', label: 'Overview', icon: <Compass className="w-4 h-4" strokeWidth={1.75} /> },
-    { id: 'competencies', label: 'My Competencies', icon: <Layers className="w-4 h-4" strokeWidth={1.75} /> },
-    { id: 'assessment', label: 'Assessments', icon: <CheckSquare className="w-4 h-4" strokeWidth={1.75} /> },
-    { id: 'journey', label: 'My Learning', icon: <Route className="w-4 h-4" strokeWidth={1.75} /> },
-    { id: 'courses', label: 'iGOT Courses', icon: <BookOpen className="w-4 h-4" strokeWidth={1.75} />, badge: 'iGOT' },
-    { id: 'evidence', label: 'Assessment Results', icon: <ShieldCheck className="w-4 h-4" strokeWidth={1.75} /> },
-    { id: 'progress', label: 'Progress', icon: <TrendingUp className="w-4 h-4" strokeWidth={1.75} /> },
+    { id: 'home', label: t.overview, icon: <Compass className="w-4 h-4" strokeWidth={1.75} /> },
+    { id: 'competencies', label: t.myCompetencies, icon: <Layers className="w-4 h-4" strokeWidth={1.75} /> },
+    { id: 'assessment', label: t.assessments, icon: <CheckSquare className="w-4 h-4" strokeWidth={1.75} /> },
+    { id: 'journey', label: t.myLearning, icon: <Route className="w-4 h-4" strokeWidth={1.75} /> },
+    { id: 'courses', label: t.igotCourses, icon: <BookOpen className="w-4 h-4" strokeWidth={1.75} />, badge: 'iGOT' },
+    { id: 'evidence', label: t.assessmentResults, icon: <ShieldCheck className="w-4 h-4" strokeWidth={1.75} /> },
+    { id: 'progress', label: t.progress, icon: <TrendingUp className="w-4 h-4" strokeWidth={1.75} /> },
   ];
 
   return (
@@ -178,7 +180,7 @@ export default function Sidebar({
           {!isCollapsed && (
             <div className="px-3 pb-1 flex items-center justify-between">
               <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#94A3B8]">
-                AI Tools
+                {t.aiTools}
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#138808]" />
             </div>
@@ -186,7 +188,7 @@ export default function Sidebar({
 
           <button
             onClick={() => onSelectScreen('pdflab')}
-            title={isCollapsed ? 'Question Generator' : undefined}
+            title={isCollapsed ? t.questionGenerator : undefined}
             className={`w-full flex items-center rounded-xl text-xs font-medium transition-all relative group ${
               isCollapsed ? 'justify-center p-2.5' : 'justify-between px-3 py-2'
             } ${
@@ -197,31 +199,31 @@ export default function Sidebar({
           >
             <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'gap-2.5'}`}>
               <Sparkles className="w-3.5 h-3.5 text-[#F37023]" />
-              {!isCollapsed && <span>Question Generator</span>}
+              {!isCollapsed && <span>{t.questionGenerator}</span>}
             </div>
 
             {isCollapsed && (
               <div className="absolute left-full ml-3 px-2.5 py-1.5 bg-[#1A2233] text-white text-xs font-medium rounded-lg shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-50 whitespace-nowrap">
-                Question Generator
+                {t.questionGenerator}
               </div>
             )}
           </button>
 
           <button
             onClick={onOpenAssistant}
-            title={isCollapsed ? 'Ask VidyaDhara' : undefined}
+            title={isCollapsed ? t.askVidyaDhara : undefined}
             className={`w-full flex items-center rounded-xl text-xs font-medium text-[#475569] hover:bg-[#EEF2FB] hover:text-[#264092] transition-colors group relative ${
               isCollapsed ? 'justify-center p-2.5' : 'justify-between px-3 py-2'
             }`}
           >
             <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'gap-2.5'}`}>
               <Bot className="w-3.5 h-3.5 text-[#264092] group-hover:text-[#F37023] transition-colors" />
-              {!isCollapsed && <span>Ask VidyaDhara</span>}
+              {!isCollapsed && <span>{t.askVidyaDhara}</span>}
             </div>
 
             {isCollapsed && (
               <div className="absolute left-full ml-3 px-2.5 py-1.5 bg-[#1A2233] text-white text-xs font-medium rounded-lg shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-50 whitespace-nowrap">
-                Ask VidyaDhara
+                {t.askVidyaDhara}
               </div>
             )}
           </button>
@@ -247,13 +249,10 @@ export default function Sidebar({
             {/* Editorial Slogan with Official Institutional Cues */}
             <div className="space-y-0.5 text-left">
               <p className="text-[10px] text-[#F37023] font-bold tracking-wider uppercase font-sans">
-                National Mission
+                {t.nationalMission}
               </p>
               <p className="text-xs font-bold text-[#1A2233] tracking-tight font-editorial">
-                Better Data, Brighter Bharat
-              </p>
-              <p className="text-[10px] text-[#64748B] font-devanagari">
-                बेटर डेटा, ब्राइटर भारत
+                {t.slogan}
               </p>
             </div>
 
@@ -266,7 +265,7 @@ export default function Sidebar({
 
             <div className="mt-2 pt-2 border-t border-[#E6DFD3] space-y-1">
               <div className="text-[9px] tracking-[0.16em] text-[#64748B] uppercase text-center font-semibold">
-                Government of India · MoSPI
+                {t.govIndia}
               </div>
               <div className="text-center">
                 <span className="text-[10px] font-mono font-bold text-[#264092]">KMY-GOV-992147</span>
@@ -286,9 +285,9 @@ export default function Sidebar({
 
             {/* Hover tooltip for collapsed bottom */}
             <div className="absolute left-full ml-3 bottom-0 px-3 py-2 bg-[#1A2233] text-white text-xs font-medium rounded-lg shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-50 whitespace-nowrap space-y-0.5">
-              <div className="text-[#F37023] font-bold text-[10px] uppercase">National Mission</div>
-              <div>Better Data, Brighter Bharat</div>
-              <div className="text-[10px] text-[#94A3B8]">Government of India · MoSPI</div>
+              <div className="text-[#F37023] font-bold text-[10px] uppercase">{t.nationalMission}</div>
+              <div>{t.slogan}</div>
+              <div className="text-[10px] text-[#94A3B8]">{t.govIndia}</div>
             </div>
           </div>
         )}

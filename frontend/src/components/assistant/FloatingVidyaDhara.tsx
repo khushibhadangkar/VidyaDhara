@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface FloatingVidyaDharaProps {
   onOpen: () => void;
@@ -19,6 +20,7 @@ const PARTICLES = [
 ];
 
 export default function FloatingVidyaDhara({ onOpen }: FloatingVidyaDharaProps) {
+  const { t } = useLanguage();
   const [showBubble, setShowBubble] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -168,19 +170,8 @@ export default function FloatingVidyaDhara({ onOpen }: FloatingVidyaDharaProps) 
               </div>
 
               <p style={{ fontSize:12, fontWeight:700, color:'#1A2233', lineHeight:1.45, margin:0 }}>
-                Have a question on NSS sampling, CPI formulas, or Python microdata?
+                {t.floatingPrompt}
               </p>
-              <p style={{ fontSize:10.5, color:'#64748B', marginTop:6, lineHeight:1.5 }}>
-                Ask <strong style={{color:'#264092'}}>VidyaDhara</strong> — your statistical assistant.
-              </p>
-
-              {/* Typing dots */}
-              <div style={{ display:'flex', gap:4, marginTop:8, alignItems:'center' }}>
-                <span className="vd-dot-1" style={{ width:6, height:6, borderRadius:'50%', background:'#F37023', display:'inline-block' }} />
-                <span className="vd-dot-2" style={{ width:6, height:6, borderRadius:'50%', background:'#264092', display:'inline-block' }} />
-                <span className="vd-dot-3" style={{ width:6, height:6, borderRadius:'50%', background:'#138808', display:'inline-block' }} />
-                <span style={{ fontSize:10, color:'#94A3B8', marginLeft:4 }}>Ask anything</span>
-              </div>
             </div>
           </div>
         )}

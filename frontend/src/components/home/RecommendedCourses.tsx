@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { Clock, BarChart, Bookmark, ArrowRight } from 'lucide-react';
 import { RECOMMENDED_COURSES, CourseItem } from '@/data/mockData';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface RecommendedCoursesProps {
   onViewAll: () => void;
@@ -11,6 +12,7 @@ interface RecommendedCoursesProps {
 }
 
 export default function RecommendedCourses({ onViewAll, onSelectCourse }: RecommendedCoursesProps) {
+  const { t } = useLanguage();
   const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(new Set());
 
   const toggleBookmark = (e: React.MouseEvent, id: string) => {
@@ -32,7 +34,7 @@ export default function RecommendedCourses({ onViewAll, onSelectCourse }: Recomm
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="text-base font-bold text-[#1A2233] tracking-tight font-editorial">
-            Recommended Courses
+            {t.recommendedCoursesTitle}
           </h3>
           <p className="text-xs text-[#64748B] mt-0.5 font-sans">
             Courses aligned with cadre training requirements.

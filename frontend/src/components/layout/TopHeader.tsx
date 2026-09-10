@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { Search, Globe, Bell, ChevronDown, CheckCircle2, FileText, AlertCircle, Award } from 'lucide-react';
 import { MOCK_OFFICER } from '@/data/mockData';
+import { useLanguage } from '@/context/LanguageContext';
+import { Language } from '@/data/translations';
 
 interface TopHeaderProps {
   onOpenAssistant: (query?: string) => void;
@@ -11,13 +13,13 @@ interface TopHeaderProps {
 }
 
 export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
+  const { language, setLanguage, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
-  const [selectedLang, setSelectedLang] = useState<'en' | 'hi' | 'mr'>('en');
   const [showLangMenu, setShowLangMenu] = useState(false);
 
-  const languages = [
+  const languages: { code: Language; name: string; native: string; short: string }[] = [
     { code: 'en', name: 'English', native: 'English', short: 'EN' },
     { code: 'hi', name: 'Hindi', native: 'हिंदी', short: 'हि' },
     { code: 'mr', name: 'Marathi', native: 'मराठी', short: 'म' },
@@ -68,7 +70,7 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
           <span className="text-[#264092]">Mission Karmayogi</span>
           <span className="text-[#CBD5E1]">|</span>
           <span className="text-[#F37023] font-bold tracking-normal normal-case font-editorial text-xs">
-            Better Data, Brighter Bharat
+            {t.slogan}
           </span>
         </div>
       </div>
@@ -81,7 +83,7 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search competencies, courses, or topics..."
+            placeholder={t.searchPlaceholder}
             className="w-full pl-11 pr-4 py-2 text-xs md:text-sm bg-[#EEF2FB]/70 hover:bg-[#EEF2FB] focus:bg-white text-[#1A2233] placeholder-[#64748B] rounded-full border border-transparent focus:border-[#264092]/40 focus:outline-none transition-all duration-200 shadow-xs"
           />
         </form>
@@ -103,7 +105,7 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
             title="Change Language / भाषा बदलें"
           >
             <Globe className="w-4 h-4 text-[#264092]" />
-            <span>{languages.find(l => l.code === selectedLang)?.short}</span>
+            <span>{languages.find(l => l.code === language)?.short}</span>
             <ChevronDown className="w-3 h-3 text-[#64748B]" />
           </button>
 
@@ -117,11 +119,11 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
                 <button
                   key={lang.code}
                   onClick={() => {
-                    setSelectedLang(lang.code as 'en' | 'hi' | 'mr');
+                    setLanguage(lang.code);
                     setShowLangMenu(false);
                   }}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors ${
-                    selectedLang === lang.code
+                    language === lang.code
                       ? 'bg-[#EEF2FB] text-[#264092] font-bold'
                       : 'text-[#475569] hover:bg-[#FAF8F5] hover:text-[#1A2233]'
                   }`}
@@ -130,7 +132,7 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
                     <span className="font-semibold">{lang.native}</span>
                     <span className="text-[10px] text-[#94A3B8]">({lang.name})</span>
                   </div>
-                  {selectedLang === lang.code && (
+                  {language === lang.code && (
                     <span className="w-1.5 h-1.5 rounded-full bg-[#F37023]" />
                   )}
                 </button>

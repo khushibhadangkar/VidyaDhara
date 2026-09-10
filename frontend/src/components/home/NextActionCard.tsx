@@ -2,22 +2,25 @@
 
 import React from 'react';
 import { CheckSquare, Clock, ArrowRight, AlertTriangle } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface NextActionCardProps {
   onStartAssessment: () => void;
 }
 
 export default function NextActionCard({ onStartAssessment }: NextActionCardProps) {
+  const { t } = useLanguage();
+
   return (
     <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-editorial flex flex-col justify-between hover:shadow-editorial-hover transition-all duration-300">
       {/* Header */}
       <div className="flex items-start justify-between gap-2 mb-4">
         <div>
           <span className="text-[10px] font-bold uppercase tracking-wider text-[#F37023]">
-            Action Required
+            {t.nextRecommendedAction}
           </span>
           <h3 className="text-base font-bold text-[#1A2233] tracking-tight font-editorial mt-0.5">
-            Today's Priority
+            Stratified Sampling Assessment
           </h3>
         </div>
         <div className="w-8 h-8 rounded-xl bg-[#FFF4EC] border border-[#F37023]/20 flex items-center justify-center shrink-0">
@@ -55,7 +58,7 @@ export default function NextActionCard({ onStartAssessment }: NextActionCardProp
         onClick={onStartAssessment}
         className="mt-4 w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold transition-colors shadow-xs group"
       >
-        <span>Start Assessment</span>
+        <span>{t.takeAssessment}</span>
         <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
       </button>
     </div>

@@ -3,6 +3,7 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, TrendingUp, Award, Clock } from 'lucide-react';
 import { MOCK_OFFICER } from '@/data/mockData';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface HeroSectionProps {
   onContinueJourney: () => void;
@@ -10,6 +11,8 @@ interface HeroSectionProps {
 }
 
 export default function HeroSection({ onContinueJourney, onBrowseCourses }: HeroSectionProps) {
+  const { t } = useLanguage();
+
   return (
     <section className="relative pt-6 pb-4 px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       {/* Left Column: Editorial Headline & Actions (5 cols) */}
@@ -24,13 +27,12 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses }: Hero
           </div>
 
           <h1 className="text-4xl sm:text-5xl xl:text-[56px] leading-[1.06] tracking-[-0.02em] font-editorial text-[#1A2233]">
-            Statistical<br />
-            Competency &amp;<br />
-            Learning.
+            {t.welcomeBack}<br />
+            <span className="text-[#264092]">{MOCK_OFFICER.name.split(' ')[0]}</span>
           </h1>
 
           <p className="mt-4 text-xs sm:text-sm leading-relaxed text-[#475569] max-w-md font-sans">
-            Official competency tracking, training modules, and proctored assessments under Mission Karmayogi.
+            {t.portalSubtitle}
           </p>
         </div>
 
@@ -43,7 +45,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses }: Hero
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
             </div>
             <span className="text-sm font-semibold text-[#1A2233] tracking-tight group-hover:text-[#F37023] transition-colors">
-              Continue Learning
+              {t.continueJourney}
             </span>
           </button>
 
@@ -52,7 +54,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses }: Hero
               onClick={onBrowseCourses}
               className="px-4 py-2.5 rounded-full border border-[#E6DFD3] hover:border-[#264092]/30 hover:bg-white text-xs font-semibold text-[#475569] hover:text-[#264092] transition-all shadow-xs"
             >
-              Browse Courses
+              {t.igotCourses}
             </button>
           )}
         </div>
@@ -96,7 +98,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses }: Hero
           <div className="space-y-1">
             <div className="flex items-center gap-1.5 text-[11px] text-[#64748B] font-medium">
               <TrendingUp className="w-3.5 h-3.5 text-[#264092]" />
-              <span>Proficiency</span>
+              <span>{t.overallProficiency}</span>
             </div>
             <div className="flex items-baseline gap-1.5">
               <span className="text-2xl sm:text-3xl font-bold font-editorial text-[#264092]">
@@ -112,7 +114,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses }: Hero
           <div className="space-y-1">
             <div className="flex items-center gap-1.5 text-[11px] text-[#64748B] font-medium">
               <Award className="w-3.5 h-3.5 text-[#FFA730]" />
-              <span>Assessments</span>
+              <span>{t.assessments}</span>
             </div>
             <div className="flex items-baseline gap-1">
               <span className="text-2xl sm:text-3xl font-bold font-editorial text-[#1A2233]">
@@ -126,7 +128,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses }: Hero
           <div className="space-y-1">
             <div className="flex items-center gap-1.5 text-[11px] text-[#64748B] font-medium">
               <Clock className="w-3.5 h-3.5 text-[#1D70B8]" />
-              <span>Learning Hours</span>
+              <span>{t.hoursLearned}</span>
             </div>
             <div className="flex items-baseline gap-1">
               <span className="text-2xl sm:text-3xl font-bold font-editorial text-[#1A2233]">

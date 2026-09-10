@@ -3,6 +3,7 @@
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import { LEARNING_PATH_STEPS } from '@/data/mockData';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface LearningPathCardProps {
   onContinueJourney: () => void;
@@ -10,12 +11,14 @@ interface LearningPathCardProps {
 }
 
 export default function LearningPathCard({ onContinueJourney, onSelectStep }: LearningPathCardProps) {
+  const { t } = useLanguage();
+
   return (
     <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-editorial hover:shadow-editorial-hover transition-all duration-300 flex flex-col">
       {/* Header */}
       <div className="mb-5">
         <h3 className="text-base font-bold text-[#1A2233] tracking-tight font-editorial">
-          My Learning Path
+          {t.learningPathTitle}
         </h3>
         <p className="text-xs text-[#64748B] mt-0.5 font-sans">
           4 training phases for your cadre.
@@ -88,7 +91,7 @@ export default function LearningPathCard({ onContinueJourney, onSelectStep }: Le
         onClick={onContinueJourney}
         className="mt-4 pt-3 border-t border-[#F1F5F9] w-full text-left text-xs font-semibold text-[#264092] hover:text-[#F37023] transition-colors flex items-center gap-1"
       >
-        View full learning plan →
+        {t.viewFullPlan}
       </button>
     </div>
   );

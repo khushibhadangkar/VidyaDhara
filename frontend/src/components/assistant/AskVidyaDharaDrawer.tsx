@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { X, BookOpen, Bot, User, CornerDownLeft } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export interface AskVidyaDharaDrawerProps {
   isOpen: boolean;
@@ -26,6 +27,7 @@ export default function AskVidyaDharaDrawer({
   onClose,
   initialQuery,
 }: AskVidyaDharaDrawerProps) {
+  const { t } = useLanguage();
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -225,7 +227,7 @@ export default function AskVidyaDharaDrawer({
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask a question on formulas, manuals, or surveys..."
+              placeholder={t.typeMessage}
               className="flex-1 px-4 py-2.5 text-xs sm:text-sm bg-[#F5F2EB] border border-[#E6DFD3] rounded-xl focus:outline-none focus:border-[#264092] transition-colors"
             />
             <button
