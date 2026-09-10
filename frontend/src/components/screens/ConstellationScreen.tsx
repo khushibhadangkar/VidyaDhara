@@ -99,55 +99,37 @@ export default function ConstellationScreen({
         </div>
       </div>
 
-      {/* Highlights Banner */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-editorial">
-          <span className="text-xs uppercase tracking-wider font-semibold text-[#64748B]">
-            Overall Proficiency
-          </span>
-          <div className="flex items-baseline gap-2 mt-2">
+      {/* Flat stats row */}
+      <div className="flex items-stretch divide-x divide-[#E6DFD3]">
+        <div className="pr-8 space-y-1">
+          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Overall Proficiency</span>
+          <div className="flex items-baseline gap-2">
             <span className="text-4xl font-editorial font-bold text-[#1A2233]">
               {MOCK_OFFICER.overallProficiency}%
             </span>
-            <span className="text-xs font-semibold text-[#264092] bg-[#EEF2FB] px-2 py-0.5 rounded-full border border-[#264092]/20">
-              +14% in last quarter
-            </span>
+            <span className="text-[11px] font-bold text-[#138808]">+14% this quarter</span>
           </div>
-          <p className="text-xs text-[#64748B] mt-2">
-            Evaluated across 6 technical competency areas.
-          </p>
+          <p className="text-[11px] text-[#94A3B8]">Across 6 competency areas</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-editorial">
-          <span className="text-xs uppercase tracking-wider font-semibold text-[#64748B]">
-            Cadre Standing
-          </span>
-          <div className="flex items-baseline gap-2 mt-2">
+        <div className="px-8 space-y-1">
+          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Cadre Standing</span>
+          <div className="flex items-baseline gap-2">
             <span className="text-4xl font-editorial font-bold text-[#1A2233]">
               {MOCK_OFFICER.peerPercentile}
             </span>
-            <span className="text-xs font-semibold text-[#64748B]">
-              among 3,840 SSS Officers
-            </span>
+            <span className="text-[11px] text-[#94A3B8]">of 3,840 SSS Officers</span>
           </div>
-          <p className="text-xs text-[#64748B] mt-2">
-            Ranked in top quartile for Survey Design.
-          </p>
+          <p className="text-[11px] text-[#94A3B8]">Top quartile for Survey Design</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-editorial">
-          <span className="text-xs uppercase tracking-wider font-semibold text-[#64748B]">
-            Promotion Readiness
-          </span>
-          <div className="flex items-baseline gap-2 mt-2">
-            <span className="text-4xl font-editorial font-bold text-[#F37023]">
-              78%
-            </span>
-            <span className="text-xs text-[#64748B]">Ready for Board Review</span>
+        <div className="pl-8 space-y-1">
+          <span className="text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8]">Promotion Readiness</span>
+          <div className="flex items-baseline gap-2">
+            <span className="text-4xl font-editorial font-bold text-[#F37023]">78%</span>
+            <span className="text-[11px] text-[#94A3B8]">Board Review eligible</span>
           </div>
-          <p className="text-xs text-[#64748B] mt-2">
-            Remaining target: Python data processing.
-          </p>
+          <p className="text-[11px] text-[#94A3B8]">Remaining: Python data processing</p>
         </div>
       </div>
 
