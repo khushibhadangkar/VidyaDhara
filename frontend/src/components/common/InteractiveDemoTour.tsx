@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { 
   Sparkles, 
   Play, 
@@ -75,7 +75,7 @@ export default function InteractiveDemoTour({
       title: '1. Dashboard Overview',
       subtitle: 'Officer Profile & Core Metrics',
       description: 'View your overall proficiency score, national cadre rank, and active learning modules in one central place.',
-      narrationText: 'Here is your dashboard overview showing your overall proficiency score, cadre rank, and active learning modules.',
+      narrationText: 'Welcome to VidyaDhara. This is your main dashboard where you can see your profile, overall score, national rank, and active courses.',
       keyHighlights: [
         'Overall Proficiency: 78%',
         'National Cadre Rank: Top 18%',
@@ -92,7 +92,7 @@ export default function InteractiveDemoTour({
       title: '2. Competency Radar Matrix',
       subtitle: 'FRAC Skill Framework',
       description: 'Interactive radar chart comparing your statistical skills against target cadre benchmarks.',
-      narrationText: 'This radar matrix compares your statistical skills against official cadre benchmarks across core domains.',
+      narrationText: 'This radar chart shows your skill levels in statistics, survey design, data quality, and computing compared to target goals.',
       keyHighlights: [
         'Interactive 6-Axis Radar Chart',
         'Cadre & Target Benchmarks',
@@ -110,7 +110,7 @@ export default function InteractiveDemoTour({
       title: '3. Proctored Assessments',
       subtitle: 'Adaptive Engine & Languages',
       description: 'Take proctored assessments with dynamic difficulty in English, Hindi, or Marathi.',
-      narrationText: 'In Proctored Assessments, you can select question sources, adaptive difficulty, and languages.',
+      narrationText: 'In this section, you can take practice tests with adaptive difficulty, and switch between English, Hindi, or Marathi.',
       keyHighlights: [
         'AI or Question Bank Selector',
         'Real-time Adaptive Difficulty',
@@ -128,7 +128,7 @@ export default function InteractiveDemoTour({
       title: '4. Skill-Gap Analysis',
       subtitle: 'Automated Training Recommendations',
       description: 'Automated gap analysis showing what needs improvement with direct links to iGOT and TPAC courses.',
-      narrationText: 'Automated Skill Gap Analysis identifies weak areas and connects them directly to iGOT and TPAC courses.',
+      narrationText: 'Here, VidyaDhara automatically finds your weak skills and suggests the best iGOT and TPAC courses to help you improve.',
       keyHighlights: [
         'Automated Gap Detection',
         'Clear "What Needs Improvement" Guide',
@@ -146,7 +146,7 @@ export default function InteractiveDemoTour({
       title: '5. Progress & Reassessment',
       subtitle: 'Before → Training → After Uplift',
       description: 'Track your growth from baseline entry score to verified post-training mastery.',
-      narrationText: 'Track your progress from baseline to mastery, and launch reassessments anytime.',
+      narrationText: 'Track your progress before and after training, and click Reassess Now anytime to test yourself and update your score.',
       keyHighlights: [
         'Before → Training → After Timeline',
         'Reassess Now Action Button',
@@ -163,7 +163,7 @@ export default function InteractiveDemoTour({
       title: '6. AI Question Generator',
       subtitle: 'Admin & Trainer Suite',
       description: 'Upload learning materials (PDF, Word, PPT) to auto-generate quizzes with an admin review pipeline.',
-      narrationText: 'Upload learning material here to generate questions with a validate, edit, and approve review workflow.',
+      narrationText: 'Upload your study files like PDFs or Word documents to automatically generate practice questions and quizzes.',
       keyHighlights: [
         'PDF, Word & PPT File Uploads',
         'Competency & Difficulty Parameters',
@@ -180,7 +180,7 @@ export default function InteractiveDemoTour({
       title: '7. VidyaDhara AI Assistant',
       subtitle: '24/7 Statistical Mentor',
       description: 'Ask questions anytime to get instant answers based on official MoSPI manuals and guidelines.',
-      narrationText: 'Use VidyaDhara AI Assistant for instant statistical guidance grounded in MoSPI manuals.',
+      narrationText: 'Ask the AI assistant any question to get quick, clear answers based on official MoSPI manuals.',
       keyHighlights: [
         'Instant Statistical Answers',
         'MoSPI Survey Manual Grounding',
@@ -217,15 +217,33 @@ export default function InteractiveDemoTour({
     }
   };
 
-  // Speech Narration Web Speech API
+  // Speech Narration Web Speech API with Natural English Voice Selection
   const speakNarration = useCallback((text: string) => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window) || isMuted) return;
 
     try {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 1.0;
+      utterance.rate = 0.95; // Calm, clear speaking rate
       utterance.pitch = 1.0;
+      utterance.lang = 'en-US';
+
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoice = voices.find(
+        v => v.lang.startsWith('en') && (
+          v.name.includes('Google') || 
+          v.name.includes('Natural') || 
+          v.name.includes('Samantha') || 
+          v.name.includes('Alex') || 
+          v.name.includes('Karen') || 
+          v.name.includes('Daniel')
+        )
+      ) || voices.find(v => v.lang.startsWith('en'));
+
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+
       window.speechSynthesis.speak(utterance);
     } catch {
       // Speech synthesis fallback
@@ -361,7 +379,7 @@ export default function InteractiveDemoTour({
         />
       </svg>
 
-      {/* PERFECTLY ACCURATE CAMERA SPOTLIGHT LENS BORDER */}
+      {/* PERFECTLY ACCURATE SPOTLIGHT BORDER FRAME */}
       <div
         className="absolute rounded-2xl border-2 border-[#F37023] shadow-[0_0_45px_rgba(243,112,35,0.5)] pointer-events-none transition-all duration-300 ease-out z-20 overflow-visible"
         style={{
@@ -391,7 +409,7 @@ export default function InteractiveDemoTour({
         </div>
       </div>
 
-      {/* TOP VIEWFINDER STATUS BAR */}
+      {/* TOP STATUS BAR */}
       <div className="absolute top-4 left-6 right-6 pointer-events-none flex items-center justify-between z-30">
         <div className="flex items-center gap-2">
           <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] font-bold text-[10px] tracking-wider uppercase shadow-xs">
