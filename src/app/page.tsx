@@ -124,6 +124,7 @@ export default function VidyaDharaApp() {
             <AssessmentScreen
               onBack={() => setCurrentScreen('home')}
               onViewEvidence={() => setCurrentScreen('evidence')}
+              onExploreCourses={() => setCurrentScreen('courses')}
             />
           )}
 

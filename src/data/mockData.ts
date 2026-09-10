@@ -315,9 +315,36 @@ export const TODAY_THOUGHTS: ThoughtItem[] = [
   },
 ];
 
+export interface AssessmentItem {
+  id: string;
+  title: string;
+  reason?: string;
+  domain: string;
+  questionsCount: number;
+  durationMinutes: number;
+  skills: string[];
+  status: 'recommended' | 'available' | 'in-progress' | 'completed';
+  lastScore?: number;
+  lastDate?: string;
+}
+
+export interface AssessmentHistoryRecord {
+  id: string;
+  assessmentId: string;
+  title: string;
+  date: string;
+  score: number;
+  previousScore?: number;
+  status: 'Verified' | 'Proctored';
+  skillPerformance: { skill: string; score: number }[];
+  areasNeedingImprovement: string[];
+  recommendedCourses: { id: string; title: string; duration: string; provider: string }[];
+}
+
 export interface AssessmentQuestion {
   id: number;
   domain: string;
+  skill: string;
   context: string;
   question: string;
   options: string[];
@@ -327,10 +354,138 @@ export interface AssessmentQuestion {
   competencyImpact: string;
 }
 
+export const RECOMMENDED_ASSESSMENT: AssessmentItem = {
+  id: "asmt-sampling",
+  title: "Stratified & Multi-Stage Sampling",
+  reason: "Recommended based on gap in Variance Estimation & NSS Field Protocols",
+  domain: "Core Methodology",
+  questionsCount: 5,
+  durationMinutes: 15,
+  skills: ["Sample Allocation", "Variance Estimation", "Design Effects", "FSU Selection"],
+  status: "recommended"
+};
+
+export const AVAILABLE_ASSESSMENTS: AssessmentItem[] = [
+  {
+    id: "asmt-cpi",
+    title: "Consumer Price Index Compilation",
+    domain: "Official Statistics & Macro Indicators",
+    questionsCount: 12,
+    durationMinutes: 20,
+    skills: ["Price Relatives", "Missing Imputation", "Elementary Indices"],
+    status: "available",
+  },
+  {
+    id: "asmt-python",
+    title: "Python Survey Microdata Processing",
+    domain: "Digital Transformation & Computing",
+    questionsCount: 15,
+    durationMinutes: 25,
+    skills: ["Fixed-Width Files", "Vectorized Cleaning", "Consistency Checks"],
+    status: "available",
+  },
+  {
+    id: "asmt-quality",
+    title: "UN-NQAF Statistical Quality Assurance",
+    domain: "Governance & Quality",
+    questionsCount: 10,
+    durationMinutes: 15,
+    skills: ["Cell Suppression", "Non-sampling Error", "Audit Protocols"],
+    status: "completed",
+    lastScore: 92,
+    lastDate: "12 Jan 2025"
+  },
+  {
+    id: "asmt-iip",
+    title: "Index of Industrial Production Compilation",
+    domain: "Economic Statistics",
+    questionsCount: 10,
+    durationMinutes: 15,
+    skills: ["Weighting Diagram", "Item Substitution", "Seasonal Adjustments"],
+    status: "available"
+  },
+  {
+    id: "asmt-national-accounts",
+    title: "National Accounts & Gross Value Added (GVA)",
+    domain: "Macroeconomic Statistics",
+    questionsCount: 14,
+    durationMinutes: 25,
+    skills: ["SNA 2008", "Double Deflation", "Informal Economy Estimation"],
+    status: "available"
+  }
+];
+
+export const ASSESSMENT_HISTORY: AssessmentHistoryRecord[] = [
+  {
+    id: "hist-1",
+    assessmentId: "asmt-sampling",
+    title: "Stratified & Multi-Stage Sampling",
+    date: "14 Feb 2025",
+    score: 81,
+    previousScore: 48,
+    status: "Verified",
+    skillPerformance: [
+      { skill: "Sample Allocation & FSU Selection", score: 90 },
+      { skill: "Variance Estimation (Jackknife & BRR)", score: 78 },
+      { skill: "Design Effects (DEFF & DEFT)", score: 85 },
+      { skill: "Small Area Estimation (SAE)", score: 58 }
+    ],
+    areasNeedingImprovement: [
+      "Small Area Estimation empirical Bayes formulation for district estimators",
+      "Variance formula derivations under unequal probability cluster selection"
+    ],
+    recommendedCourses: [
+      { id: "course-1", title: "Sampling Techniques for Official Statistics", duration: "2.5 hrs", provider: "iGOT Karmayogi" },
+      { id: "course-3", title: "Data Quality Frameworks in NSS", duration: "2 hrs", provider: "iGOT Karmayogi" }
+    ]
+  },
+  {
+    id: "hist-2",
+    assessmentId: "asmt-quality",
+    title: "UN-NQAF Statistical Quality Assurance",
+    date: "12 Jan 2025",
+    score: 92,
+    previousScore: 74,
+    status: "Verified",
+    skillPerformance: [
+      { skill: "Statistical Confidentiality (n < 3)", score: 96 },
+      { skill: "Complementary Suppression", score: 92 },
+      { skill: "Field Enumerator Audit Log", score: 88 }
+    ],
+    areasNeedingImprovement: [
+      "Secondary suppression in multi-dimensional contingency tables"
+    ],
+    recommendedCourses: [
+      { id: "course-3", title: "Data Quality Frameworks in NSS", duration: "2 hrs", provider: "iGOT Karmayogi" }
+    ]
+  },
+  {
+    id: "hist-3",
+    assessmentId: "asmt-cpi",
+    title: "Consumer Price Index Compilation",
+    date: "05 Dec 2024",
+    score: 76,
+    previousScore: 60,
+    status: "Proctored",
+    skillPerformance: [
+      { skill: "Imputation of Missing Quotes", score: 82 },
+      { skill: "Elementary Aggregation (Dutot/Jevons)", score: 75 },
+      { skill: "State vs National Weighting", score: 70 }
+    ],
+    areasNeedingImprovement: [
+      "Hedonic quality adjustments for seasonal durables"
+    ],
+    recommendedCourses: [
+      { id: "course-4", title: "SDG Indicators and Monitoring", duration: "2.5 hrs", provider: "iGOT Karmayogi" }
+    ]
+  }
+];
+
 export const MOCK_ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
   {
     id: 1,
     domain: "Survey Design & Sampling",
+    skill: "Sample Allocation & FSU Selection",
     context: "In the Periodic Labour Force Survey (PLFS), an urban stratum exhibits high intra-class correlation (roh) within First Stage Units (Census Enumeration Blocks).",
     question: "When fixing the sample allocation between FSUs and Ultimate Stage Units (Households) under a fixed survey budget, which modification minimizes the variance of the estimated Worker Population Ratio (WPR)?",
     options: [
@@ -347,6 +502,7 @@ export const MOCK_ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
   {
     id: 2,
     domain: "Official Statistics & Macro Indicators",
+    skill: "Imputation of Missing Quotes",
     context: "MoSPI compiles the Consumer Price Index (CPI) with base year 2012=100. During periods of rapid commodity price fluctuations, price collectors encounter seasonal non-availability of fresh produce.",
     question: "According to official MoSPI CPI compilation guidelines, what is the standard imputation methodology for a missing price quotation in a rural market?",
     options: [
@@ -363,6 +519,7 @@ export const MOCK_ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
   {
     id: 3,
     domain: "Data Quality & Validation",
+    skill: "Statistical Confidentiality (n < 3)",
     context: "Under the United Nations National Quality Assurance Framework (UN-NQAF Principle 4: Statistical Confidentiality), microdata release protocols mandate strict safeguarding against respondent re-identification.",
     question: "What is the standard statistical threshold requirement enforced before releasing NSS tabular aggregates with small sample counts?",
     options: [
@@ -375,6 +532,40 @@ export const MOCK_ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
     officialCitation: "National Data Sharing and Accessibility Policy (NDSAP) & MoSPI Microdata Anonymization Guidelines.",
     pedagogicalRationale: "Cell suppression (threshold rule n < 3) along with secondary suppression prevents identity disclosure via complementary arithmetic deduction in marginal totals.",
     competencyImpact: "+4.9% in Data Quality & Governance"
+  },
+  {
+    id: 4,
+    domain: "Survey Design & Sampling",
+    skill: "Design Effects (DEFF & DEFT)",
+    context: "A complex multi-stage survey design produces an estimated sampling variance of 0.045, whereas an equivalent simple random sample of the same size yields a variance of 0.025.",
+    question: "What is the Design Effect (DEFF) of this survey design, and what does it indicate about the clustering?",
+    options: [
+      "DEFF = 0.55; clustering has improved precision compared to simple random sampling.",
+      "DEFF = 1.80; clustering has increased variance relative to simple random sampling.",
+      "DEFF = 1.00; the design is identical in variance to simple random sampling.",
+      "DEFF = 0.02; non-sampling error exceeds sampling error."
+    ],
+    correctIndex: 1,
+    officialCitation: "MoSPI NSS Sampling Handbook Section 5: Complex Variance & Kish Design Effects.",
+    pedagogicalRationale: "DEFF is the ratio of complex design variance to SRS variance (0.045 / 0.025 = 1.80). A DEFF > 1 shows that clustering has increased the variance by 80%.",
+    competencyImpact: "+5.2% in Design Effects"
+  },
+  {
+    id: 5,
+    domain: "Survey Design & Sampling",
+    skill: "Small Area Estimation (SAE)",
+    context: "District-level estimates for SDG indicators often suffer from inadequate sample sizes in individual Primary Sampling Units.",
+    question: "Which methodological technique is recommended under the National Indicator Framework to borrow strength across domains for reliable local estimates?",
+    options: [
+      "Simple arithmetic averaging across all districts in the state.",
+      "Fay-Herriot area-level empirical Bayes regression model integrating satellite and administrative covariates.",
+      "Discarding districts with sample size below 100 households.",
+      "Extrapolating previous decennial census figures without survey adjustment."
+    ],
+    correctIndex: 1,
+    officialCitation: "National Statistical Commission Technical Paper on Small Area Estimation in Official Statistics.",
+    pedagogicalRationale: "The Fay-Herriot model combines direct survey estimators with synthetic auxiliary covariates (like satellite night lights or administrative registries) to borrow statistical strength across small domains.",
+    competencyImpact: "+7.1% in Small Area Estimation"
   }
 ];
 

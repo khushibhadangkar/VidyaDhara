@@ -35,7 +35,7 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
   const navItems: { id: NavScreen; label: string; icon: React.ReactNode; badge?: string }[] = [
     { id: 'home', label: 'Overview', icon: <Compass className="w-4 h-4" strokeWidth={1.75} /> },
     { id: 'competencies', label: 'My Competencies', icon: <Layers className="w-4 h-4" strokeWidth={1.75} /> },
-    { id: 'assessment', label: 'Diagnostic Assessment', icon: <CheckSquare className="w-4 h-4" strokeWidth={1.75} /> },
+    { id: 'assessment', label: 'Assessments', icon: <CheckSquare className="w-4 h-4" strokeWidth={1.75} /> },
     { id: 'journey', label: 'My Learning', icon: <Route className="w-4 h-4" strokeWidth={1.75} /> },
     { id: 'courses', label: 'iGOT Courses', icon: <BookOpen className="w-4 h-4" strokeWidth={1.75} />, badge: 'iGOT' },
     { id: 'evidence', label: 'Assessment Results', icon: <ShieldCheck className="w-4 h-4" strokeWidth={1.75} /> },
