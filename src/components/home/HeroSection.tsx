@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2, TrendingUp, Award, Clock } from 'lucide-react';
+import { MOCK_OFFICER } from '@/data/mockData';
 
 interface HeroSectionProps {
   onContinueJourney: () => void;
@@ -10,28 +10,30 @@ interface HeroSectionProps {
 
 export default function HeroSection({ onContinueJourney }: HeroSectionProps) {
   return (
-    <section className="relative pt-6 pb-4 px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-      {/* Left Column: Editorial Headline & Actions (approx 5 cols) */}
-      <div className="lg:col-span-5 flex flex-col justify-center pr-2 xl:pr-6 z-10">
-        <div className="inline-flex items-center gap-2 mb-3">
-          <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold tracking-wider uppercase">
-            iGOT Karmayogi Competency Hub
-          </span>
+    <section className="relative pt-6 pb-4 px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      {/* Left Column: Editorial Headline & Actions (5 cols) */}
+      <div className="lg:col-span-5 flex flex-col justify-between pr-2 xl:pr-6 z-10 py-2">
+        <div>
+          <div className="inline-flex items-center gap-2 mb-3">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold tracking-wider uppercase">
+              iGOT Karmayogi Competency Hub
+            </span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl xl:text-[56px] leading-[1.06] tracking-[-0.02em] font-editorial text-[#1A2233]">
+            Your<br />
+            Growth<br />
+            Strengthens<br />
+            India&apos;s Story.
+          </h1>
+
+          <p className="mt-4 text-xs sm:text-sm leading-relaxed text-[#475569] max-w-md font-sans">
+            Build the skills to turn data into better decisions. Personalised learning
+            for a stronger Official Statistical System under Mission Karmayogi.
+          </p>
         </div>
 
-        <h1 className="text-5xl sm:text-6xl xl:text-[68px] leading-[1.04] tracking-[-0.02em] font-editorial text-[#1A2233]">
-          Your<br />
-          Growth<br />
-          Strengthens<br />
-          India&apos;s Story.
-        </h1>
-
-        <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-[#475569] max-w-md font-sans">
-          Build the skills to turn data into better decisions. Personalised learning
-          for a stronger Official Statistical System under Mission Karmayogi.
-        </p>
-
-        <div className="mt-7 flex items-center">
+        <div className="mt-6 flex items-center">
           <button
             onClick={onContinueJourney}
             className="group flex items-center gap-3.5 pr-5 py-1.5 rounded-full hover:bg-[#EEF2FB]/80 transition-all duration-200"
@@ -46,18 +48,108 @@ export default function HeroSection({ onContinueJourney }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Right Column: Monumental India Gate Archway Vista & Connected Spine (approx 7 cols) */}
-      <div className="lg:col-span-7 relative w-full h-[360px] sm:h-[400px] xl:h-[430px] rounded-2xl overflow-hidden shadow-arch border border-[#264092]/10">
-        <Image
-          src="/assets/hero_arch.png"
-          alt="India Gate Monumental Archway with MoSPI Statistical Officer"
-          fill
-          className="object-cover object-center"
-          priority
-        />
+      {/* Right Column: Executive Officer Competency Snapshot Card (7 cols) */}
+      <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E6DFD3] p-6 sm:p-7 shadow-editorial flex flex-col justify-between">
+        {/* Officer Header */}
+        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#F1F5F9]">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-2xl bg-[#EEF2FB] border border-[#264092]/20 flex items-center justify-center text-[#264092] font-editorial font-bold text-lg shadow-xs">
+              AS
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="text-base font-bold text-[#1A2233] font-editorial">
+                  {MOCK_OFFICER.name}
+                </h3>
+                <span className="px-2 py-0.5 rounded-full bg-[#EEF2FB] text-[#264092] text-[10px] font-bold uppercase tracking-wider">
+                  Verified Officer
+                </span>
+              </div>
+              <p className="text-xs text-[#64748B] mt-0.5">
+                {MOCK_OFFICER.title} · {MOCK_OFFICER.division}
+              </p>
+            </div>
+          </div>
 
-        {/* Subtle top edge gradient overlay for depth */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent pointer-events-none" />
+          <div className="text-right hidden sm:block">
+            <span className="text-[10px] uppercase font-bold tracking-wider text-[#94A3B8] block">
+              Karmayogi ID
+            </span>
+            <span className="text-xs font-mono font-bold text-[#264092]">
+              {MOCK_OFFICER.karmayogiId}
+            </span>
+          </div>
+        </div>
+
+        {/* 3 Metric Pillars */}
+        <div className="grid grid-cols-3 gap-4 py-5 border-b border-[#F1F5F9]">
+          <div className="space-y-1">
+            <div className="flex items-center gap-1.5 text-[11px] text-[#64748B] font-medium">
+              <TrendingUp className="w-3.5 h-3.5 text-[#264092]" />
+              <span>Proficiency</span>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-bold font-editorial text-[#264092]">
+                {MOCK_OFFICER.overallProficiency}%
+              </span>
+              <span className="text-[10px] font-bold text-[#F37023] bg-[#FFF4EC] px-1.5 py-0.5 rounded">
+                +14%
+              </span>
+            </div>
+            <span className="text-[10px] text-[#94A3B8] block">vs national cadre baseline</span>
+          </div>
+
+          <div className="space-y-1">
+            <div className="flex items-center gap-1.5 text-[11px] text-[#64748B] font-medium">
+              <Award className="w-3.5 h-3.5 text-[#FFA730]" />
+              <span>Assessments</span>
+            </div>
+            <div className="flex items-baseline gap-1">
+              <span className="text-2xl sm:text-3xl font-bold font-editorial text-[#1A2233]">
+                {MOCK_OFFICER.completedAssessments}
+              </span>
+              <span className="text-xs text-[#64748B]">tests</span>
+            </div>
+            <span className="text-[10px] text-[#264092] font-semibold block">100% Proctored Verified</span>
+          </div>
+
+          <div className="space-y-1">
+            <div className="flex items-center gap-1.5 text-[11px] text-[#64748B] font-medium">
+              <Clock className="w-3.5 h-3.5 text-[#1D70B8]" />
+              <span>Learning CPE</span>
+            </div>
+            <div className="flex items-baseline gap-1">
+              <span className="text-2xl sm:text-3xl font-bold font-editorial text-[#1A2233]">
+                {MOCK_OFFICER.learningHoursThisMonth}
+              </span>
+              <span className="text-xs text-[#64748B]">hrs</span>
+            </div>
+            <span className="text-[10px] text-[#94A3B8] block">this month (Target: 15h)</span>
+          </div>
+        </div>
+
+        {/* Milestone & Active Progression */}
+        <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center justify-between text-xs mb-1.5">
+              <span className="font-semibold text-[#1A2233] truncate">
+                Active Roadmap: NSS Multi-stage Sampling &amp; Survey Design
+              </span>
+              <span className="font-bold text-[#264092] ml-2">68%</span>
+            </div>
+            <div className="w-full h-2 bg-[#EEF2F6] rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[#264092] rounded-full transition-all duration-500"
+                style={{ width: '68%' }}
+              />
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5 text-xs text-[#64748B] shrink-0">
+            <CheckCircle2 className="w-4 h-4 text-[#264092]" />
+            <span className="font-medium text-[#1A2233]">{MOCK_OFFICER.peerPercentile}</span>
+            <span>National Rank</span>
+          </div>
+        </div>
       </div>
     </section>
   );
