@@ -15,6 +15,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { SAMPLE_DOCUMENTS, SampleDoc } from '@/data/mockData';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface PdfLabScreenProps {
   onBack: () => void;
@@ -32,6 +33,7 @@ interface GeneratedMCQ {
 }
 
 export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenProps) {
+  const { t } = useLanguage();
   const [selectedDoc, setSelectedDoc] = useState<SampleDoc>(SAMPLE_DOCUMENTS[0]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [processStep, setProcessStep] = useState(0);
@@ -129,13 +131,13 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748B] hover:text-[#264092] mb-2 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Overview</span>
+            <span>{t.backToOverview}</span>
           </button>
           <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#111827] tracking-tight">
-            Question Generator
+            {t.questionGenerator}
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Generate practice questions from official reports and manuals.
+            {t.pdfLabSub}
           </p>
         </div>
 
@@ -144,7 +146,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
           className="px-4 py-2 rounded-xl border border-[#E5E7EB] hover:bg-white text-xs font-semibold flex items-center gap-2 transition-colors text-[#111827] shadow-xs self-start sm:self-auto"
         >
           <BookOpen className="w-3.5 h-3.5 text-[#264092]" />
-          <span>Ask Assistant</span>
+          <span>{t.askAssistant}</span>
         </button>
       </div>
 

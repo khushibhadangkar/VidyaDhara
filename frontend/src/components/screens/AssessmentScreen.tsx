@@ -26,6 +26,7 @@ import {
   AssessmentHistoryRecord, 
   AssessmentQuestion 
 } from '@/data/mockData';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface AssessmentScreenProps {
   onBack: () => void;
@@ -38,6 +39,7 @@ export default function AssessmentScreen({
   onViewEvidence,
   onExploreCourses,
 }: AssessmentScreenProps) {
+  const { t } = useLanguage();
   // Screen views: 'hub' (default list) | 'player' (taking assessment) | 'results' (viewing score)
   const [currentView, setCurrentView] = useState<'hub' | 'player' | 'results'>('hub');
   

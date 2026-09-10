@@ -28,6 +28,7 @@ import {
   MasteryCompetency,
   ProctoredAssessmentEvidence
 } from '@/data/mockData';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface EvidenceScreenProps {
   onBack: () => void;
@@ -36,6 +37,7 @@ interface EvidenceScreenProps {
 }
 
 export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessment }: EvidenceScreenProps) {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<'mastery' | 'evidence'>('mastery');
   const [copiedHash, setCopiedHash] = useState<string | null>(null);
   const [showCertificateModal, setShowCertificateModal] = useState(false);
@@ -57,7 +59,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748B] hover:text-[#264092] mb-2 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back</span>
+            <span>{t.backToOverview}</span>
           </button>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold uppercase tracking-wider">
@@ -69,10 +71,10 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#1A2233] tracking-tight mt-1.5">
-            Assessment Results
+            {t.assessmentResults}
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Verified competency levels and proctored assessment records.
+            {t.assessmentResultsSub}
           </p>
         </div>
 

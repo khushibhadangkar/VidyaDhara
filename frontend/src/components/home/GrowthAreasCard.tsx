@@ -3,12 +3,15 @@
 import React from 'react';
 import { ArrowUpRight, Code, ShieldCheck, ArrowRight } from 'lucide-react';
 import { TOP_GROWTH_AREAS } from '@/data/mockData';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface GrowthAreasCardProps {
   onExploreGrowthArea: (id: string) => void;
 }
 
 export default function GrowthAreasCard({ onExploreGrowthArea }: GrowthAreasCardProps) {
+  const { t } = useLanguage();
+
   const getIcon = (type: string) => {
     switch (type) {
       case 'sampling':
@@ -27,7 +30,7 @@ export default function GrowthAreasCard({ onExploreGrowthArea }: GrowthAreasCard
       {/* Header */}
       <div>
         <h3 className="text-base font-bold text-[#1A2233] tracking-tight font-editorial">
-          Skills to Improve
+          {t.priorityGrowthAreas}
         </h3>
         <p className="text-xs text-[#64748B] mt-0.5 font-sans">
           Identified from recent assessments and cadre requirements

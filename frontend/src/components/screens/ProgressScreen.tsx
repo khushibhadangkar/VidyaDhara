@@ -14,6 +14,7 @@ import {
   QrCode
 } from 'lucide-react';
 import { MOCK_OFFICER, ZONAL_WORKFORCE } from '@/data/mockData';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface ProgressScreenProps {
   onBack: () => void;
@@ -21,6 +22,7 @@ interface ProgressScreenProps {
 }
 
 export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScreenProps) {
+  const { t } = useLanguage();
   const [showCertificateModal, setShowCertificateModal] = useState(false);
 
   const monthlyHistory = [
@@ -43,7 +45,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748B] hover:text-[#264092] mb-2 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back</span>
+            <span>{t.backToOverview}</span>
           </button>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold uppercase tracking-wider">
@@ -51,10 +53,10 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#111827] tracking-tight mt-1.5">
-            Progress
+            {t.progress}
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Competency progress and training hours.
+            {t.progressAnalyticsSub}
           </p>
         </div>
 

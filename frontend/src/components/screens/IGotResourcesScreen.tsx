@@ -16,6 +16,7 @@ import {
   Filter
 } from 'lucide-react';
 import { RECOMMENDED_COURSES, CourseItem, MOCK_OFFICER } from '@/data/mockData';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface IGotResourcesScreenProps {
   onBack: () => void;
@@ -23,6 +24,7 @@ interface IGotResourcesScreenProps {
 }
 
 export default function IGotResourcesScreen({ onBack, onSelectCourse }: IGotResourcesScreenProps) {
+  const { t } = useLanguage();
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [enrolledCourseIds, setEnrolledCourseIds] = useState<Set<string>>(new Set(['course-1']));
@@ -99,18 +101,18 @@ export default function IGotResourcesScreen({ onBack, onSelectCourse }: IGotReso
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748B] hover:text-[#264092] mb-2 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Dashboard</span>
+            <span>{t.backToOverview}</span>
           </button>
           <div className="flex items-center gap-3">
             <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#111827] tracking-tight">
-              iGOT Courses
+              {t.igotCourses}
             </h1>
             <span className="text-xs uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-[#EEF2FB] border border-[#264092]/30 text-[#264092]">
               Sync Active
             </span>
           </div>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Accredited courses mapped to statistical cadre competencies.
+            {t.recommendedCoursesSub}
           </p>
         </div>
 
