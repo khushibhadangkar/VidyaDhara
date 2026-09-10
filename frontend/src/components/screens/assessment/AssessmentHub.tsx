@@ -181,7 +181,7 @@ export default function AssessmentHub({
 
       {/* TAB 1: TAKE ASSESSMENT */}
       {activeTab === 'take-assessment' && (
-        <div className="space-y-8 animate-in fade-in duration-200">
+        <div id="tour-take-assessment" data-tour="take-assessment-hub" className="space-y-8 animate-in fade-in duration-200">
           {/* Controls Bar: Question Source, Adaptive Mode, Language Switcher */}
           <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 shadow-xs flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
             {/* AI vs Existing Questions Toggle */}
@@ -403,7 +403,7 @@ export default function AssessmentHub({
           </div>
 
           {/* Before → Training → After Progression Card */}
-          <div className="bg-white rounded-3xl border border-[#E6DFD3] p-7 shadow-editorial space-y-5">
+          <div id="tour-progress-timeline" data-tour="progress-timeline" className="bg-white rounded-3xl border border-[#E6DFD3] p-7 shadow-editorial space-y-5">
             <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-4">
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
@@ -526,7 +526,7 @@ export default function AssessmentHub({
           </div>
 
           {/* Weak Skills & Automated Skill-Gap Analysis Centerpiece */}
-          <div className="space-y-5">
+          <div id="tour-skill-gaps" data-tour="skill-gaps" className="space-y-5">
             <div className="border-b border-[#E6DFD3] pb-3">
               <div className="flex items-center gap-2">
                 <Target className="w-5 h-5 text-[#F37023]" />

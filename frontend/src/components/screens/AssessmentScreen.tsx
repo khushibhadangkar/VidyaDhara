@@ -1,24 +1,28 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useAssessmentPlayer } from '@/hooks/useAssessmentPlayer';
 import AssessmentHub from './assessment/AssessmentHub';
 import AssessmentPlayer from './assessment/AssessmentPlayer';
 import AssessmentResultsView from './assessment/AssessmentResultsView';
 
+import { AssessmentTab } from './assessment/AssessmentHub';
+
 interface AssessmentScreenProps {
   onBack: () => void;
+  activeTab?: AssessmentTab;
   onViewEvidence?: () => void;
   onExploreCourses?: (courseId?: string) => void;
 }
 
 export default function AssessmentScreen({
   onBack,
+  activeTab: externalActiveTab,
   onViewEvidence,
   onExploreCourses,
 }: AssessmentScreenProps) {
   const {
-    activeTab,
+    activeTab: internalActiveTab,
     setActiveTab,
     currentView,
     setCurrentView,
@@ -44,6 +48,15 @@ export default function AssessmentScreen({
     handleToggleFlag,
     handleSubmitAssessment,
   } = useAssessmentPlayer();
+
+  useEffect(() => {
+    if (externalActiveTab) {
+      setActiveTab(externalActiveTab);
+      setCurrentView('hub');
+    }
+  }, [externalActiveTab, setActiveTab, setCurrentView]);
+
+  const activeTab = externalActiveTab || internalActiveTab;
 
   if (currentView === 'hub') {
     return (

@@ -235,7 +235,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
   };
 
   return (
-    <div className="p-8 space-y-8 max-w-7xl mx-auto animate-in fade-in duration-300">
+    <div id="tour-ai-generator" data-tour="ai-generator" className="p-8 space-y-8 max-w-7xl mx-auto animate-in fade-in duration-300">
       {/* Top Admin Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E6DFD3]">
         <div>
