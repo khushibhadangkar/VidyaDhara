@@ -10,7 +10,8 @@ import {
   Award, 
   TrendingUp, 
   ChevronRight,
-  ShieldCheck
+  ShieldCheck,
+  Download
 } from 'lucide-react';
 import { COMPETENCY_AXES, MOCK_OFFICER } from '@/data/mockData';
 
@@ -79,6 +80,14 @@ export default function ConstellationScreen({
               ISS Benchmark
             </button>
           </div>
+
+          <button
+            onClick={() => alert('Competency profile PDF download initiated.')}
+            className="px-3 py-2 rounded-xl border border-[#E2E8F0] hover:bg-white text-xs font-semibold text-[#475569] flex items-center gap-1.5 transition-colors shadow-xs"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Download Profile</span>
+          </button>
 
           <button
             onClick={onStartAssessment}
@@ -196,6 +205,19 @@ export default function ConstellationScreen({
                       <span className="text-xs text-[#64748B]">
                         / Target {target}%
                       </span>
+                    </div>
+
+                    {/* Gap delta */}
+                    <div className="mt-1">
+                      {axis.score >= target ? (
+                        <span className="text-[10px] font-bold text-[#138808]">
+                          +{axis.score - target}% above target
+                        </span>
+                      ) : (
+                        <span className="text-[10px] font-bold text-[#F37023]">
+                          −{target - axis.score}% below target
+                        </span>
+                      )}
                     </div>
 
                     <div className="w-36 h-2 bg-[#EEF2F6] rounded-full overflow-hidden mt-1 sm:ml-auto">

@@ -8,7 +8,7 @@ import ConstellationCard from '@/components/home/ConstellationCard';
 import GrowthAreasCard from '@/components/home/GrowthAreasCard';
 import LearningPathCard from '@/components/home/LearningPathCard';
 import RecommendedCourses from '@/components/home/RecommendedCourses';
-import ThoughtCard from '@/components/home/ThoughtCard';
+import NextActionCard from '@/components/home/NextActionCard';
 import AskCard from '@/components/home/AskCard';
 
 // Dedicated Screens
@@ -22,6 +22,7 @@ import EvidenceScreen from '@/components/screens/EvidenceScreen';
 
 // AI Drawer
 import AskVidyaDharaDrawer from '@/components/assistant/AskVidyaDharaDrawer';
+import FloatingVidyaDhara from '@/components/assistant/FloatingVidyaDhara';
 
 import { CourseItem, RECOMMENDED_COURSES } from '@/data/mockData';
 import { X, Clock, BarChart, Bookmark, CheckCircle2 } from 'lucide-react';
@@ -103,9 +104,9 @@ export default function VidyaDharaApp() {
                   />
                 </div>
 
-                {/* Right Widgets: Today's Thought + Ask VidyaDhara (approx 3.5 cols) */}
+                {/* Right Widgets: Next Action + Ask VidyaDhara (approx 3.5 cols) */}
                 <div className="lg:col-span-4 xl:col-span-3 flex flex-col justify-between gap-3">
-                  <ThoughtCard />
+                  <NextActionCard onStartAssessment={() => setCurrentScreen('assessment')} />
                   <AskCard onOpenAssistant={() => handleOpenAssistant()} />
                 </div>
               </div>
@@ -246,6 +247,9 @@ export default function VidyaDharaApp() {
         onClose={() => setIsAssistantOpen(false)}
         initialQuery={assistantInitialQuery}
       />
+
+      {/* Always-visible 3D Floating Assistant Button */}
+      <FloatingVidyaDhara onOpen={() => handleOpenAssistant()} />
     </div>
   );
 }

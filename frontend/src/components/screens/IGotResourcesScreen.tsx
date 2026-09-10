@@ -27,7 +27,10 @@ export default function IGotResourcesScreen({ onBack, onSelectCourse }: IGotReso
   const [searchQuery, setSearchQuery] = useState('');
   const [enrolledCourseIds, setEnrolledCourseIds] = useState<Set<string>>(new Set(['course-1']));
 
-  const filters = ['All', 'Survey Design', 'Python & Computing', 'Data Quality', 'Macro Indicators'];
+  const filters = ['All', 'Recommended for You', 'Survey Design', 'Python & Computing', 'Data Quality', 'Macro Indicators'];
+
+  // Courses that directly address the officer's identified skill gaps
+  const gapCourseIds = new Set(['course-1', 'course-2', 'course-3']);
 
   const extendedCourses: CourseItem[] = [
     ...RECOMMENDED_COURSES,
@@ -73,6 +76,7 @@ export default function IGotResourcesScreen({ onBack, onSelectCourse }: IGotReso
   const filteredCourses = extendedCourses.filter((c) => {
     const matchesFilter =
       selectedFilter === 'All' ||
+      (selectedFilter === 'Recommended for You' && gapCourseIds.has(c.id)) ||
       (selectedFilter === 'Survey Design' && c.competency.includes('Survey')) ||
       (selectedFilter === 'Python & Computing' && c.competency.includes('Python')) ||
       (selectedFilter === 'Data Quality' && c.competency.includes('Quality')) ||
@@ -219,6 +223,14 @@ export default function IGotResourcesScreen({ onBack, onSelectCourse }: IGotReso
                       <span className="font-bold text-[#111827]">{course.rating}</span>
                     </div>
                   </div>
+
+                  {/* Gap match badge */}
+                  {gapCourseIds.has(course.id) && (
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFF4EC] border border-[#F37023]/20">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#F37023]" />
+                      <span className="text-[10px] font-bold text-[#F37023]">Matched to your gap</span>
+                    </div>
+                  )}
 
                   <h3 className="text-sm font-bold text-[#111827] group-hover:text-[#264092] transition-colors leading-snug line-clamp-2 font-editorial">
                     {course.title}

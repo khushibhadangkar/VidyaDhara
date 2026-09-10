@@ -39,6 +39,9 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
   const [userAnswers, setUserAnswers] = useState<{ [qId: number]: number }>({});
   const [showResults, setShowResults] = useState(false);
 
+  const [questionCount, setQuestionCount] = useState<5 | 10 | 15>(5);
+  const [difficulty, setDifficulty] = useState<'Easy' | 'Medium' | 'Hard'>('Medium');
+
   const processingSteps = [
     'Parsing document layout & statistical tables...',
     'Extracting methodologies, formulas & sampling schemes...',
@@ -198,6 +201,49 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
               <p className="text-[10px] text-[#64748B] mt-0.5">
                 PDF, DOCX, or XLSX up to 50MB
               </p>
+            </div>
+
+            {/* Configuration */}
+            <div className="p-4 rounded-xl bg-[#F5F2EB] border border-[#E6DFD3] space-y-3">
+              <span className="text-[10px] uppercase font-bold text-[#64748B] tracking-wider">Configuration</span>
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-[#1A2233]">Questions</span>
+                <div className="flex items-center gap-1">
+                  {([5, 10, 15] as const).map((n) => (
+                    <button
+                      key={n}
+                      onClick={() => setQuestionCount(n)}
+                      className={`w-9 h-7 rounded-lg text-xs font-bold transition-all ${
+                        questionCount === n
+                          ? 'bg-[#264092] text-white shadow-xs'
+                          : 'bg-white border border-[#E6DFD3] text-[#475569] hover:border-[#264092]/40'
+                      }`}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-[#1A2233]">Difficulty</span>
+                <div className="flex items-center gap-1">
+                  {(['Easy', 'Medium', 'Hard'] as const).map((d) => (
+                    <button
+                      key={d}
+                      onClick={() => setDifficulty(d)}
+                      className={`px-2.5 h-7 rounded-lg text-xs font-bold transition-all ${
+                        difficulty === d
+                          ? d === 'Easy' ? 'bg-[#EBF7ED] text-[#138808] border border-[#138808]/30'
+                            : d === 'Hard' ? 'bg-[#FDEEEC] text-[#B02925] border border-[#B02925]/30'
+                            : 'bg-[#EEF2FB] text-[#264092] border border-[#264092]/30'
+                          : 'bg-white border border-[#E6DFD3] text-[#475569] hover:border-[#264092]/40'
+                      }`}
+                    >
+                      {d}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* Generate Action Button */}

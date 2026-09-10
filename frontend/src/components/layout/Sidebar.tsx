@@ -174,18 +174,14 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
           <div className="w-6 h-[3px] rounded-full bg-[#138808]" />
         </div>
 
-        {/* Watermark Illustration of Parliament / Rashtrapati Bhavan Dome */}
-        <div className="relative w-full h-20 opacity-35 pointer-events-none mt-1 mix-blend-multiply">
-          <Image
-            src="/assets/parliament_watermark.png"
-            alt="National Architecture Watermark"
-            fill
-            className="object-contain object-bottom filter grayscale contrast-125"
-          />
-        </div>
 
-        <div className="text-[9px] tracking-[0.16em] text-[#64748B] uppercase text-center font-semibold mt-1">
-          Government of India · MoSPI
+        <div className="mt-2 pt-2 border-t border-[#E6DFD3] space-y-1">
+          <div className="text-[9px] tracking-[0.16em] text-[#64748B] uppercase text-center font-semibold">
+            Government of India · MoSPI
+          </div>
+          <div className="text-center">
+            <span className="text-[10px] font-mono font-bold text-[#264092]">KMY-GOV-992147</span>
+          </div>
         </div>
       </div>
     </aside>
