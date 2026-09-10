@@ -159,7 +159,7 @@ export default function ConstellationScreen({
             Competency Areas
           </h2>
 
-          <div className="space-y-2.5">
+          <div className="divide-y divide-[#F1F5F9]">
             {COMPETENCY_AXES.map((axis) => {
               const isSelected = selectedAxisKey === axis.key;
               const target = benchmarkMode === 'sss' ? axis.cadreBenchmark : axis.issTarget;
@@ -168,59 +168,59 @@ export default function ConstellationScreen({
                 <div
                   key={axis.key}
                   onClick={() => setSelectedAxisKey(axis.key)}
-                  className={`p-4 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                  className={`py-4 px-3 transition-all duration-200 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl ${
                     isSelected
-                      ? 'bg-white border-[#264092] shadow-md ring-1 ring-[#264092]'
-                      : 'bg-white border-[#E2E8F0] hover:border-[#CBD5E1] shadow-xs'
+                      ? 'bg-[#F8F9FF]'
+                      : 'hover:bg-[#FAFAFA]'
                   }`}
+                  style={isSelected ? { borderLeft: '3px solid #264092', paddingLeft: 12 } : { borderLeft: '3px solid transparent', paddingLeft: 12 }}
                 >
-                  <div className="space-y-1">
+                  <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#94A3B8]">
                         {axis.category}
                       </span>
                       {axis.score >= target ? (
-                        <span className="text-[10px] font-semibold text-[#264092] bg-[#EEF2FB] px-1.5 py-0.5 rounded border border-[#264092]/20">
-                          Above Benchmark
+                        <span className="text-[9px] font-bold text-[#138808] bg-[#EBF7ED] px-1.5 py-0.5 rounded">
+                          ↑ Above
                         </span>
                       ) : (
-                        <span className="text-[10px] font-semibold text-[#F37023] bg-[#FFF4EC] px-1.5 py-0.5 rounded border border-[#F37023]/20">
-                          Focus Area
+                        <span className="text-[9px] font-bold text-[#F37023] bg-[#FFF4EC] px-1.5 py-0.5 rounded">
+                          ↓ Gap
                         </span>
                       )}
                     </div>
-                    <h3 className="text-base font-bold text-[#1A2233] font-editorial">
+                    <h3 className={`text-sm font-bold font-editorial transition-colors ${isSelected ? 'text-[#264092]' : 'text-[#1A2233]'}`}>
                       {axis.label}
                     </h3>
-                    <p className="text-xs text-[#64748B] max-w-md line-clamp-1">
+                    <p className="text-[11px] text-[#94A3B8] max-w-md line-clamp-1 hidden sm:block">
                       {axis.description}
                     </p>
                   </div>
 
-                  <div className="sm:text-right shrink-0">
-                    <div className="flex items-baseline sm:justify-end gap-2">
-                      <span className="text-2xl font-bold font-editorial text-[#1A2233]">
+                  <div className="sm:text-right shrink-0 flex sm:flex-col items-center sm:items-end gap-3 sm:gap-0">
+                    <div className="flex items-baseline sm:justify-end gap-1.5">
+                      <span className="text-xl font-bold font-editorial text-[#1A2233]">
                         {axis.score}%
                       </span>
-                      <span className="text-xs text-[#64748B]">
-                        / Target {target}%
+                      <span className="text-[11px] text-[#94A3B8]">
+                        / {target}%
                       </span>
                     </div>
 
-                    {/* Gap delta */}
-                    <div className="mt-1">
+                    <div>
                       {axis.score >= target ? (
                         <span className="text-[10px] font-bold text-[#138808]">
-                          +{axis.score - target}% above target
+                          +{axis.score - target}%
                         </span>
                       ) : (
                         <span className="text-[10px] font-bold text-[#F37023]">
-                          −{target - axis.score}% below target
+                          −{target - axis.score}%
                         </span>
                       )}
                     </div>
 
-                    <div className="w-36 h-2 bg-[#EEF2F6] rounded-full overflow-hidden mt-1 sm:ml-auto">
+                    <div className="w-28 h-1.5 bg-[#EEF2F6] rounded-full overflow-hidden sm:mt-1.5 sm:ml-auto hidden sm:block">
                       <div
                         className="h-full rounded-full transition-all duration-500"
                         style={{
