@@ -1,0 +1,130 @@
+{
+  "assessments": [
+    {
+      "id": "asmt-sampling",
+      "title": "Stratified & Multi-Stage Sampling",
+      "reason": "Recommended based on gap in Variance Estimation & NSS Field Protocols",
+      "domain": "Core Methodology",
+      "duration_minutes": 15,
+      "questions_count": 5,
+      "passing_score": 65,
+      "status_default": "recommended",
+      "competencies": ["comp-methods", "comp-design"],
+      "skills": ["Sample Allocation", "Variance Estimation", "Design Effects", "FSU Selection"],
+      "question_ids": ["q-001", "q-002", "q-004", "q-005", "q-006"],
+      "accreditation": "MoSPI · NSSTA",
+      "difficulty": "Intermediate",
+      "translations": {
+        "en": { "title": "Stratified & Multi-Stage Sampling" },
+        "hi": { "title": "स्तरीकृत और बहु-चरण नमूनाकरण" },
+        "mr": { "title": "स्तरीकृत आणि बहु-स्तरीय नमुनाकरण" }
+      },
+      "created_at": "2024-10-01T00:00:00Z"
+    },
+    {
+      "id": "asmt-cpi",
+      "title": "Consumer Price Index Compilation",
+      "reason": null,
+      "domain": "Official Statistics & Macro Indicators",
+      "duration_minutes": 20,
+      "questions_count": 12,
+      "passing_score": 65,
+      "status_default": "available",
+      "competencies": ["comp-macro", "comp-analysis"],
+      "skills": ["Price Relatives", "Missing Imputation", "Elementary Indices"],
+      "question_ids": ["q-003", "q-007", "q-008"],
+      "accreditation": "MoSPI",
+      "difficulty": "Intermediate",
+      "translations": {
+        "en": { "title": "Consumer Price Index Compilation" },
+        "hi": { "title": "उपभोक्ता मूल्य सूचकांक संकलन" },
+        "mr": { "title": "ग्राहक किंमत निर्देशांक संकलन" }
+      },
+      "created_at": "2024-10-01T00:00:00Z"
+    },
+    {
+      "id": "asmt-python",
+      "title": "Python Survey Microdata Processing",
+      "reason": null,
+      "domain": "Digital Transformation & Computing",
+      "duration_minutes": 25,
+      "questions_count": 15,
+      "passing_score": 60,
+      "status_default": "available",
+      "competencies": ["comp-computing"],
+      "skills": ["Fixed-Width Files", "Vectorized Cleaning", "Consistency Checks"],
+      "question_ids": ["q-009", "q-010", "q-011"],
+      "accreditation": "DoPT · Mission Karmayogi",
+      "difficulty": "Intermediate",
+      "translations": {
+        "en": { "title": "Python Survey Microdata Processing" },
+        "hi": { "title": "पायथन सर्वेक्षण माइक्रोडेटा प्रसंस्करण" },
+        "mr": { "title": "पायथन सर्वेक्षण मायक्रोडेटा प्रक्रिया" }
+      },
+      "created_at": "2024-10-01T00:00:00Z"
+    },
+    {
+      "id": "asmt-quality",
+      "title": "UN-NQAF Statistical Quality Assurance",
+      "reason": null,
+      "domain": "Governance & Quality",
+      "duration_minutes": 15,
+      "questions_count": 10,
+      "passing_score": 65,
+      "status_default": "available",
+      "competencies": ["comp-quality"],
+      "skills": ["Cell Suppression", "Non-sampling Error", "Audit Protocols"],
+      "question_ids": ["q-002", "q-012", "q-013"],
+      "accreditation": "UN-NQAF · MoSPI",
+      "difficulty": "Advanced",
+      "translations": {
+        "en": { "title": "UN-NQAF Statistical Quality Assurance" },
+        "hi": { "title": "UN-NQAF सांख्यिकीय गुणवत्ता आश्वासन" },
+        "mr": { "title": "UN-NQAF सांख्यिकीय गुणवत्ता आश्वासन" }
+      },
+      "created_at": "2024-10-01T00:00:00Z"
+    },
+    {
+      "id": "asmt-iip",
+      "title": "Index of Industrial Production Compilation",
+      "reason": null,
+      "domain": "Economic Statistics",
+      "duration_minutes": 15,
+      "questions_count": 10,
+      "passing_score": 65,
+      "status_default": "available",
+      "competencies": ["comp-macro"],
+      "skills": ["Weighting Diagram", "Item Substitution", "Seasonal Adjustments"],
+      "question_ids": ["q-014", "q-015"],
+      "accreditation": "MoSPI · CSO",
+      "difficulty": "Advanced",
+      "translations": {
+        "en": { "title": "Index of Industrial Production Compilation" },
+        "hi": { "title": "औद्योगिक उत्पादन सूचकांक संकलन" },
+        "mr": { "title": "औद्योगिक उत्पादन निर्देशांक संकलन" }
+      },
+      "created_at": "2024-10-01T00:00:00Z"
+    },
+    {
+      "id": "asmt-national-accounts",
+      "title": "National Accounts & Gross Value Added (GVA)",
+      "reason": null,
+      "domain": "Macroeconomic Statistics",
+      "duration_minutes": 25,
+      "questions_count": 14,
+      "passing_score": 65,
+      "status_default": "available",
+      "competencies": ["comp-macro", "comp-analysis"],
+      "skills": ["SNA 2008", "Double Deflation", "Informal Economy Estimation"],
+      "question_ids": ["q-016", "q-017"],
+      "accreditation": "MoSPI · NSC",
+      "difficulty": "Advanced",
+      "translations": {
+        "en": { "title": "National Accounts & Gross Value Added (GVA)" },
+        "hi": { "title": "राष्ट्रीय लेखा और सकल मूल्य वर्धित (GVA)" },
+        "mr": { "title": "राष्ट्रीय लेखे आणि एकूण मूल्य वर्धित (GVA)" }
+      },
+      "created_at": "2024-10-01T00:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "sub_skills": [
+    {
+      "id": "ss-001",
+      "competency_id": "comp-methods",
+      "name": "Stratified & Multistage Sampling",
+      "description": "Stratification schemes, multi-stage cluster selection, PPS sampling and FSU allocation.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Stratified & Multistage Sampling", "hi": "स्तरीकृत और बहुचरण नमूनाकरण", "mr": "स्तरीकृत आणि बहुस्तरीय नमुनाकरण" }
+    },
+    {
+      "id": "ss-002",
+      "competency_id": "comp-methods",
+      "name": "Variance Estimation & DEFF",
+      "description": "Design effects, Jackknife, Balanced Repeated Replication (BRR), and Kish's DEFF formula.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Variance Estimation & DEFF", "hi": "प्रसरण अनुमान और DEFF", "mr": "विचरण अनुमान आणि DEFF" }
+    },
+    {
+      "id": "ss-003",
+      "competency_id": "comp-methods",
+      "name": "Non-parametric Statistics",
+      "description": "Rank-based tests, Mann-Whitney, Kruskal-Wallis, and sign tests for survey data.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Non-parametric Statistics", "hi": "गैर-पैरामीट्रिक सांख्यिकी", "mr": "अ-पॅरामेट्रिक सांख्यिकी" }
+    },
+    {
+      "id": "ss-004",
+      "competency_id": "comp-visualisation",
+      "name": "Infographic Guidelines for Cabinet",
+      "description": "Statistical data storytelling, policy-grade charting standards, and Cabinet Secretariat infographic guidelines.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Infographic Guidelines for Cabinet", "hi": "कैबिनेट के लिए इन्फोग्राफिक दिशानिर्देश", "mr": "कॅबिनेटसाठी इन्फोग्राफिक मार्गदर्शक तत्त्वे" }
+    },
+    {
+      "id": "ss-005",
+      "competency_id": "comp-visualisation",
+      "name": "Geospatial Thematic Mapping (GIS)",
+      "description": "Choropleth maps, QGIS-based satellite frame delineation, and district-level indicator heat maps.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Geospatial Thematic Mapping (GIS)", "hi": "भू-स्थानिक विषयगत मैपिंग (GIS)", "mr": "भू-स्थानिक विषयात्मक मॅपिंग (GIS)" }
+    },
+    {
+      "id": "ss-006",
+      "competency_id": "comp-visualisation",
+      "name": "Interactive Visual Analytics",
+      "description": "Dashboard development using Plotly, Streamlit, and Power BI for official statistics dissemination.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Interactive Visual Analytics", "hi": "इंटरैक्टिव विज़ुअल एनालिटिक्स", "mr": "परस्परसंवादी व्हिज्युअल विश्लेषण" }
+    },
+    {
+      "id": "ss-007",
+      "competency_id": "comp-analysis",
+      "name": "Time Series Decomposition (IIP, CPI)",
+      "description": "Trend-cycle-seasonal decomposition, X-13ARIMA-SEATS for IIP and CPI official series.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Time Series Decomposition (IIP, CPI)", "hi": "समय श्रृंखला अपघटन (IIP, CPI)", "mr": "वेळ मालिका विघटन (IIP, CPI)" }
+    },
+    {
+      "id": "ss-008",
+      "competency_id": "comp-analysis",
+      "name": "Multivariate Regression",
+      "description": "OLS, GLS, logistic regression, and panel data models for socioeconomic survey data analysis.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Multivariate Regression", "hi": "बहुचर प्रतिगमन", "mr": "बहुचल प्रतिगमन" }
+    },
+    {
+      "id": "ss-009",
+      "competency_id": "comp-analysis",
+      "name": "Poverty Line & Gini Estimation",
+      "description": "Tendulkar and Rangarajan poverty line methodologies, Gini coefficient computation from HCES data.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Poverty Line & Gini Estimation", "hi": "गरीबी रेखा और जिनी अनुमान", "mr": "दारिद्र्य रेषा आणि जिनी अनुमान" }
+    },
+    {
+      "id": "ss-010",
+      "competency_id": "comp-computing",
+      "name": "Pandas for NSS Microdata (Fixed-Width)",
+      "description": "Parsing fixed-width NSS/PLFS/ASI raw files using Pandas and Polars with layout specification files.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Pandas for NSS Microdata (Fixed-Width)", "hi": "NSS माइक्रोडेटा के लिए Pandas (फिक्स्ड-विड्थ)", "mr": "NSS मायक्रोडेटासाठी Pandas (फिक्स्ड-विड्थ)" }
+    },
+    {
+      "id": "ss-011",
+      "competency_id": "comp-computing",
+      "name": "Automated Data Validation Scripts",
+      "description": "Python rule-based consistency checks, range validation, and cross-variable edit checks for CAPI data.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Automated Data Validation Scripts", "hi": "स्वचालित डेटा सत्यापन स्क्रिप्ट", "mr": "स्वयंचलित डेटा सत्यापन स्क्रिप्ट" }
+    },
+    {
+      "id": "ss-012",
+      "competency_id": "comp-computing",
+      "name": "SQL & Relational Databases for Surveys",
+      "description": "PostgreSQL and SQLite database design for survey metadata, query optimization for large microdata sets.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "SQL & Relational Databases for Surveys", "hi": "सर्वेक्षण के लिए SQL और रिलेशनल डेटाबेस", "mr": "सर्वेक्षणांसाठी SQL आणि रिलेशनल डेटाबेस" }
+    },
+    {
+      "id": "ss-013",
+      "competency_id": "comp-quality",
+      "name": "UN-NQAF Quality Assurance Protocol",
+      "description": "Application of UN National Quality Assurance Framework principles across all stages of the statistical production process.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "UN-NQAF Quality Assurance Protocol", "hi": "UN-NQAF गुणवत्ता आश्वासन प्रोटोकॉल", "mr": "UN-NQAF गुणवत्ता आश्वासन प्रोटोकॉल" }
+    },
+    {
+      "id": "ss-014",
+      "competency_id": "comp-quality",
+      "name": "Outlier Detection & Imputation Rules",
+      "description": "Statistical confidentiality, cell suppression (n<3 rule), secondary suppression, and imputation protocols for missing data.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Outlier Detection & Imputation Rules", "hi": "आउटलियर डिटेक्शन और प्रतिस्थापन नियम", "mr": "बाह्य मूल्य शोध आणि आरोपण नियम" }
+    },
+    {
+      "id": "ss-015",
+      "competency_id": "comp-quality",
+      "name": "Field Enumerator Audit Metrics",
+      "description": "Re-interview methodology, field audit logs, enumerator performance scoring, and CAPI time-stamp integrity checks.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Field Enumerator Audit Metrics", "hi": "फील्ड गणनाकर्ता ऑडिट मेट्रिक्स", "mr": "क्षेत्र गणक ऑडिट मेट्रिक्स" }
+    },
+    {
+      "id": "ss-016",
+      "competency_id": "comp-design",
+      "name": "Urban Frame Survey (UFS) Utilization",
+      "description": "FSU delineation using Urban Frame Survey maps, satellite imagery integration, and enumeration block listing procedures.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Urban Frame Survey (UFS) Utilization", "hi": "शहरी फ्रेम सर्वेक्षण (UFS) उपयोग", "mr": "नागरी फ्रेम सर्वेक्षण (UFS) वापर" }
+    },
+    {
+      "id": "ss-017",
+      "competency_id": "comp-design",
+      "name": "Multi-round Survey Scheduling",
+      "description": "Rotational panel design, visit scheduling, uniform spread allocation, and PLFS sub-round management.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Multi-round Survey Scheduling", "hi": "बहु-दौर सर्वेक्षण शेड्यूलिंग", "mr": "बहु-फेरी सर्वेक्षण वेळापत्रक" }
+    },
+    {
+      "id": "ss-018",
+      "competency_id": "comp-design",
+      "name": "CAPI Ergonomics & Logic Checks",
+      "description": "Questionnaire flow design, skip pattern programming, built-in constraint checks, and tablet form validation.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "CAPI Ergonomics & Logic Checks", "hi": "CAPI एर्गोनॉमिक्स और लॉजिक चेक", "mr": "CAPI एर्गोनॉमिक्स आणि तर्क तपासणी" }
+    },
+    {
+      "id": "ss-019",
+      "competency_id": "comp-macro",
+      "name": "Consumer Price Index Compilation",
+      "description": "Laspeyres index, Dutot/Jevons elementary aggregation, imputation of missing quotes, and state-national weighting.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Consumer Price Index Compilation", "hi": "उपभोक्ता मूल्य सूचकांक संकलन", "mr": "ग्राहक किंमत निर्देशांक संकलन" }
+    },
+    {
+      "id": "ss-020",
+      "competency_id": "comp-macro",
+      "name": "Index of Industrial Production (IIP)",
+      "description": "Weighting diagram construction, item substitution, seasonal adjustments under SNA 2008.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "Index of Industrial Production (IIP)", "hi": "औद्योगिक उत्पादन सूचकांक (IIP)", "mr": "औद्योगिक उत्पादन निर्देशांक (IIP)" }
+    },
+    {
+      "id": "ss-021",
+      "competency_id": "comp-macro",
+      "name": "SDG Indicators & National Indicator Framework",
+      "description": "India's National Indicator Framework (NIF) for tracking SDG targets, NITI Aayog reporting protocols.",
+      "status_levels": ["growth", "in-progress", "proficient"],
+      "translations": { "en": "SDG Indicators & National Indicator Framework", "hi": "SDG संकेतक और राष्ट्रीय संकेतक ढांचा", "mr": "SDG निर्देशक आणि राष्ट्रीय निर्देशक चौकट" }
+    }
+  ]
+}

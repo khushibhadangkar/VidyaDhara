@@ -1,0 +1,130 @@
+{
+  "competencies": [
+    {
+      "id": "comp-methods",
+      "key": "methods",
+      "name": "Statistical Methods",
+      "label": "Statistical Methods",
+      "category": "Core Methodology",
+      "description": "Probability theory, inferential statistics, hypothesis testing, and design of experiments.",
+      "frac_level_range": [1, 5],
+      "sss_benchmark": 65,
+      "iss_target": 85,
+      "sub_skill_ids": ["ss-001", "ss-002", "ss-003"],
+      "linked_assessment_ids": ["asmt-sampling"],
+      "translations": {
+        "en": "Statistical Methods",
+        "hi": "सांख्यिकीय तरीके",
+        "mr": "सांख्यिकीय पद्धती"
+      }
+    },
+    {
+      "id": "comp-visualisation",
+      "key": "visualisation",
+      "name": "Visualisation",
+      "label": "Visualisation",
+      "category": "Dissemination",
+      "description": "Statistical charting, geospatial thematic mapping, and policy dashboards.",
+      "frac_level_range": [1, 5],
+      "sss_benchmark": 52,
+      "iss_target": 75,
+      "sub_skill_ids": ["ss-004", "ss-005", "ss-006"],
+      "linked_assessment_ids": [],
+      "translations": {
+        "en": "Visualisation",
+        "hi": "विज़ुअलाइज़ेशन",
+        "mr": "व्हिज्युअलायझेशन"
+      }
+    },
+    {
+      "id": "comp-analysis",
+      "key": "analysis",
+      "name": "Data Analysis",
+      "label": "Data Analysis",
+      "category": "Analytical Rigour",
+      "description": "Exploratory data analysis, econometric modeling, time-series decomposition.",
+      "frac_level_range": [1, 5],
+      "sss_benchmark": 60,
+      "iss_target": 80,
+      "sub_skill_ids": ["ss-007", "ss-008", "ss-009"],
+      "linked_assessment_ids": ["asmt-cpi", "asmt-iip"],
+      "translations": {
+        "en": "Data Analysis",
+        "hi": "डेटा विश्लेषण",
+        "mr": "डेटा विश्लेषण"
+      }
+    },
+    {
+      "id": "comp-computing",
+      "key": "computing",
+      "name": "Python & Computing",
+      "label": "Python & Computing",
+      "category": "Digital Transformation",
+      "description": "Python scripting for microdata processing, automated cleaning, and CAPI automation.",
+      "frac_level_range": [1, 5],
+      "sss_benchmark": 38,
+      "iss_target": 70,
+      "sub_skill_ids": ["ss-010", "ss-011", "ss-012"],
+      "linked_assessment_ids": ["asmt-python"],
+      "translations": {
+        "en": "Python & Computing",
+        "hi": "पायथन और कंप्यूटिंग",
+        "mr": "पायथन आणि संगणन"
+      }
+    },
+    {
+      "id": "comp-quality",
+      "key": "quality",
+      "name": "Data Quality",
+      "label": "Data Quality",
+      "category": "Governance & Standards",
+      "description": "UN-NQAF framework adherence, non-sampling error detection, imputation protocols.",
+      "frac_level_range": [1, 5],
+      "sss_benchmark": 58,
+      "iss_target": 80,
+      "sub_skill_ids": ["ss-013", "ss-014", "ss-015"],
+      "linked_assessment_ids": ["asmt-quality"],
+      "translations": {
+        "en": "Data Quality",
+        "hi": "डेटा गुणवत्ता",
+        "mr": "डेटा गुणवत्ता"
+      }
+    },
+    {
+      "id": "comp-design",
+      "key": "design",
+      "name": "Survey Design",
+      "label": "Survey Design",
+      "category": "Field Operations",
+      "description": "FSU allocation, sample frame curation, CAPI questionnaire ergonomics, and pilot studies.",
+      "frac_level_range": [1, 5],
+      "sss_benchmark": 64,
+      "iss_target": 85,
+      "sub_skill_ids": ["ss-016", "ss-017", "ss-018"],
+      "linked_assessment_ids": ["asmt-sampling"],
+      "translations": {
+        "en": "Survey Design",
+        "hi": "सर्वेक्षण डिज़ाइन",
+        "mr": "सर्वेक्षण रचना"
+      }
+    },
+    {
+      "id": "comp-macro",
+      "key": "macro",
+      "name": "Official Statistics & Macro Indicators",
+      "label": "Official Statistics & Macro Indicators",
+      "category": "Economic Statistics",
+      "description": "National accounts, CPI, IIP, SDG indicators and macro-economic price deflation.",
+      "frac_level_range": [1, 5],
+      "sss_benchmark": 60,
+      "iss_target": 80,
+      "sub_skill_ids": ["ss-019", "ss-020", "ss-021"],
+      "linked_assessment_ids": ["asmt-cpi", "asmt-iip", "asmt-national-accounts"],
+      "translations": {
+        "en": "Official Statistics & Macro Indicators",
+        "hi": "आधिकारिक सांख्यिकी और मैक्रो संकेतक",
+        "mr": "अधिकृत सांख्यिकी आणि मॅक्रो निर्देशक"
+      }
+    }
+  ]
+}
