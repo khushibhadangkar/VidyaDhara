@@ -142,6 +142,7 @@ export default function VidyaDharaApp() {
             <AssessmentScreen
               onBack={() => setCurrentScreen('home')}
               activeTab={assessmentTab}
+              onSelectTab={(tab) => setAssessmentTab(tab)}
               onViewEvidence={() => setCurrentScreen('evidence')}
               onExploreCourses={() => setCurrentScreen('courses')}
             />

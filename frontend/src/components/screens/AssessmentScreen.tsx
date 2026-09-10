@@ -11,6 +11,7 @@ import { AssessmentTab } from './assessment/AssessmentHub';
 interface AssessmentScreenProps {
   onBack: () => void;
   activeTab?: AssessmentTab;
+  onSelectTab?: (tab: AssessmentTab) => void;
   onViewEvidence?: () => void;
   onExploreCourses?: (courseId?: string) => void;
 }
@@ -18,11 +19,12 @@ interface AssessmentScreenProps {
 export default function AssessmentScreen({
   onBack,
   activeTab: externalActiveTab,
+  onSelectTab: externalOnSelectTab,
   onViewEvidence,
   onExploreCourses,
 }: AssessmentScreenProps) {
   const {
-    activeTab: internalActiveTab,
+    activeTab,
     setActiveTab,
     currentView,
     setCurrentView,
@@ -54,16 +56,21 @@ export default function AssessmentScreen({
       setActiveTab(externalActiveTab);
       setCurrentView('hub');
     }
-  }, [externalActiveTab, setActiveTab, setCurrentView]);
+  }, [externalActiveTab]);
 
-  const activeTab = externalActiveTab || internalActiveTab;
+  const handleSelectTab = (tab: AssessmentTab) => {
+    setActiveTab(tab);
+    if (externalOnSelectTab) {
+      externalOnSelectTab(tab);
+    }
+  };
 
   if (currentView === 'hub') {
     return (
       <AssessmentHub
         onBack={onBack}
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={handleSelectTab}
         questionSource={questionSource}
         onSetQuestionSource={setQuestionSource}
         isAdaptiveMode={isAdaptiveMode}
