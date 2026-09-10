@@ -5,8 +5,8 @@ import {
   Sparkles, 
   Play, 
   Pause, 
-  SkipForward, 
-  SkipBack, 
+  ChevronRight, 
+  ChevronLeft, 
   X, 
   CheckCircle2, 
   ArrowRight, 
@@ -14,7 +14,8 @@ import {
   VolumeX, 
   RotateCcw,
   Compass,
-  Radio
+  Radio,
+  ExternalLink
 } from 'lucide-react';
 import { NavScreen } from '@/components/layout/Sidebar';
 import { AssessmentTab } from '@/components/screens/assessment/AssessmentHub';
@@ -224,7 +225,7 @@ export default function InteractiveDemoTour({
     try {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 0.95; // Calm, clear speaking rate
+      utterance.rate = 0.95;
       utterance.pitch = 1.0;
       utterance.lang = 'en-US';
 
@@ -350,10 +351,12 @@ export default function InteractiveDemoTour({
     onClose();
   };
 
+  const progressPercentage = ((currentStepIndex + 1) / steps.length) * 100;
+
   return (
-    <div className="fixed inset-0 z-50 pointer-events-auto select-none overflow-hidden animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 pointer-events-auto select-none overflow-hidden animate-in fade-in duration-300">
       {/* SVG CUTOUT SPOTLIGHT MASK OVERLAY */}
-      <svg className="absolute inset-0 w-full h-full pointer-events-none z-10 transition-all duration-300 ease-out">
+      <svg className="absolute inset-0 w-full h-full pointer-events-none z-10 transition-all duration-500 ease-out">
         <defs>
           <mask id="spotlight-mask">
             <rect x="0" y="0" width="100%" height="100%" fill="white" />
@@ -362,10 +365,10 @@ export default function InteractiveDemoTour({
               y={boxRect.top}
               width={boxRect.width}
               height={boxRect.height}
-              rx="18"
-              ry="18"
+              rx="20"
+              ry="20"
               fill="black"
-              className="transition-all duration-300 ease-out"
+              className="transition-all duration-500 ease-out"
             />
           </mask>
         </defs>
@@ -374,14 +377,14 @@ export default function InteractiveDemoTour({
           y="0"
           width="100%"
           height="100%"
-          fill="rgba(15, 23, 42, 0.68)"
+          fill="rgba(15, 23, 42, 0.65)"
           mask="url(#spotlight-mask)"
         />
       </svg>
 
-      {/* PERFECTLY ACCURATE SPOTLIGHT BORDER FRAME */}
+      {/* GLOWING SPOTLIGHT BORDER FRAME */}
       <div
-        className="absolute rounded-2xl border-2 border-[#F37023] shadow-[0_0_45px_rgba(243,112,35,0.5)] pointer-events-none transition-all duration-300 ease-out z-20 overflow-visible"
+        className="absolute rounded-2xl border-2 border-[#F37023] shadow-[0_0_50px_rgba(243,112,35,0.5)] pointer-events-none transition-all duration-500 ease-out z-20 overflow-visible"
         style={{
           top: `${boxRect.top}px`,
           left: `${boxRect.left}px`,
@@ -389,59 +392,68 @@ export default function InteractiveDemoTour({
           height: `${boxRect.height}px`,
         }}
       >
-        {/* Precision Lens Viewfinder Corner Brackets */}
-        <div className="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-[#FFA730]" />
-        <div className="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-[#FFA730]" />
-        <div className="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-[#FFA730]" />
-        <div className="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-[#FFA730]" />
+        {/* Viewfinder Corner Brackets */}
+        <div className="absolute -top-1.5 -left-1.5 w-5 h-5 border-t-3 border-l-3 border-[#FFA730] rounded-tl" />
+        <div className="absolute -top-1.5 -right-1.5 w-5 h-5 border-t-3 border-r-3 border-[#FFA730] rounded-tr" />
+        <div className="absolute -bottom-1.5 -left-1.5 w-5 h-5 border-b-3 border-l-3 border-[#FFA730] rounded-bl" />
+        <div className="absolute -bottom-1.5 -right-1.5 w-5 h-5 border-b-3 border-r-3 border-[#FFA730] rounded-br" />
 
-        {/* Center Target Reticle Ring */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center opacity-30 pointer-events-none">
-          <div className="w-12 h-12 border border-[#F37023] rounded-full flex items-center justify-center animate-ping">
-            <div className="w-2 h-2 bg-[#F37023] rounded-full" />
-          </div>
-        </div>
-
-        {/* Section Target Label Tag */}
-        <div className="absolute bottom-3 left-3 bg-[#1A2233]/95 text-[#FFA730] text-[10px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-lg border border-[#F37023]/40 backdrop-blur-xs shadow-md flex items-center gap-1.5">
-          <Radio className="w-3 h-3 text-[#F37023] animate-pulse" />
-          <span>FOCUSED: {currentStep.spotlightTarget}</span>
+        {/* Section Tag */}
+        <div className="absolute bottom-3 left-3 bg-[#1A2233]/95 text-[#FFA730] text-[10px] font-mono font-bold uppercase tracking-wider px-3.5 py-1 rounded-lg border border-[#F37023]/40 backdrop-blur-md shadow-lg flex items-center gap-2">
+          <Radio className="w-3.5 h-3.5 text-[#F37023] animate-pulse" />
+          <span>HIGHLIGHTING: {currentStep.spotlightTarget}</span>
         </div>
       </div>
 
       {/* TOP STATUS BAR */}
-      <div className="absolute top-4 left-6 right-6 pointer-events-none flex items-center justify-between z-30">
-        <div className="flex items-center gap-2">
-          <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] font-bold text-[10px] tracking-wider uppercase shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#F37023]" />
-            GUIDED TOUR
+      <div className="absolute top-5 left-6 right-6 pointer-events-none flex items-center justify-between z-30">
+        <div className="flex items-center gap-2.5">
+          <span className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1A2233] border border-white/20 text-white font-bold text-xs tracking-wider uppercase shadow-md backdrop-blur-md">
+            <Sparkles className="w-4 h-4 text-[#F37023] animate-pulse" />
+            VIDYADHARA GUIDED TOUR
           </span>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full bg-white/10 text-white text-[11px] font-mono border border-white/20 backdrop-blur-xs">
-            STEP {currentStepIndex + 1} / {steps.length}
+          <span className="px-3.5 py-1.5 rounded-full bg-[#1A2233]/90 text-amber-300 text-xs font-mono font-bold border border-white/20 backdrop-blur-md shadow-md">
+            STEP {currentStepIndex + 1} OF {steps.length}
           </span>
         </div>
       </div>
 
-      {/* FLOATING CONTROL CARD AT BOTTOM */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 max-w-xl w-[92%] bg-[#1A2233]/95 text-white rounded-3xl border border-white/15 p-5 shadow-2xl backdrop-blur-md space-y-3 z-30 animate-in slide-in-from-bottom-4 duration-300">
+      {/* FLOATING DECK CARD AT BOTTOM */}
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 max-w-xl w-[94%] bg-[#1A2233]/95 text-white rounded-3xl border border-white/20 p-6 shadow-2xl backdrop-blur-md space-y-4 z-30 animate-in slide-in-from-bottom-5 duration-300 overflow-hidden">
         
+        {/* Animated Progress Bar */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-white/10">
+          <div 
+            className="h-full bg-gradient-to-r from-[#F37023] via-[#FFA730] to-[#138808] transition-all duration-500 ease-out"
+            style={{ width: `${progressPercentage}%` }}
+          />
+        </div>
+
         {/* Card Header & Controls */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-          <div className="flex items-center gap-2">
-            <Compass className="w-4 h-4 text-[#F37023]" />
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-400 font-mono">
-              VidyaDhara Tour
-            </span>
+        <div className="flex items-center justify-between border-b border-white/10 pb-3 pt-1">
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-xl bg-[#F37023]/20 border border-[#F37023]/40 flex items-center justify-center text-[#F37023]">
+              <Compass className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-400 font-mono block">
+                VidyaDhara Portal Tour
+              </span>
+              <span className="text-[10px] text-stone-400 block font-sans">
+                Interactive Feature Guide
+              </span>
+            </div>
           </div>
 
+          {/* Quick Utility Controls */}
           <div className="flex items-center gap-1.5">
             {/* Replay Speech */}
             <button
               onClick={() => speakNarration(currentStep.narrationText)}
-              className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-stone-300 hover:text-white transition-colors"
+              className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-stone-300 hover:text-white transition-colors"
               title="Replay Voice Narration"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -455,7 +467,7 @@ export default function InteractiveDemoTour({
                   window.speechSynthesis.cancel();
                 }
               }}
-              className={`p-1.5 rounded-xl transition-colors ${
+              className={`p-2 rounded-xl transition-colors ${
                 !isMuted ? 'bg-[#F37023] text-white' : 'bg-white/10 text-stone-400 hover:text-white'
               }`}
               title={isMuted ? 'Unmute Voice' : 'Mute Voice'}
@@ -466,8 +478,8 @@ export default function InteractiveDemoTour({
             {/* Play/Pause */}
             <button
               onClick={() => setIsPlaying(!isPlaying)}
-              className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
-              title={isPlaying ? 'Pause Tour' : 'Play Tour'}
+              className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+              title={isPlaying ? 'Pause Auto Tour' : 'Play Auto Tour'}
             >
               {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             </button>
@@ -475,24 +487,24 @@ export default function InteractiveDemoTour({
             {/* Exit */}
             <button
               onClick={handleClose}
-              className="p-1.5 rounded-xl bg-white/10 hover:bg-red-500 text-white transition-colors"
-              title="Close Tour"
+              className="p-2 rounded-xl bg-white/10 hover:bg-red-500 text-white transition-colors"
+              title="Close Tour (ESC)"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
 
-        {/* Step Title & Simple Description */}
-        <div className="space-y-1">
+        {/* Step Title & Simple Description with Fade Transition */}
+        <div key={currentStepIndex} className="space-y-1.5 animate-in fade-in slide-in-from-right-3 duration-250">
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded-full bg-[#F37023] text-white text-[9px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F37023] text-white text-[10px] font-bold uppercase tracking-wider shadow-xs">
               {currentStep.badge}
             </span>
-            <span className="text-[11px] text-stone-400 font-sans">{currentStep.subtitle}</span>
+            <span className="text-xs text-stone-300 font-sans font-medium">{currentStep.subtitle}</span>
           </div>
 
-          <h3 className="text-base font-bold font-editorial text-white">
+          <h3 className="text-lg font-bold font-editorial text-white tracking-tight">
             {currentStep.title}
           </h3>
 
@@ -502,56 +514,62 @@ export default function InteractiveDemoTour({
         </div>
 
         {/* Highlights */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 border-t border-white/10 text-[11px] text-stone-200">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 border-t border-white/10 text-xs text-stone-200">
           {currentStep.keyHighlights.map((hl, idx) => (
             <div key={idx} className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3 h-3 text-amber-400 shrink-0" />
-              <span>{hl}</span>
+              <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span className="text-[11px]">{hl}</span>
             </div>
           ))}
         </div>
 
-        {/* Bottom Actions */}
-        <div className="flex items-center justify-between pt-2 border-t border-white/10">
-          <div className="flex items-center gap-1.5">
+        {/* Bottom Actions: SUPER CLEAR NAVIGATION & ACTION BUTTONS */}
+        <div className="flex items-center justify-between pt-3 border-t border-white/10">
+          {/* Left Navigation Buttons */}
+          <div className="flex items-center gap-2">
             <button
               onClick={handlePrev}
-              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center gap-1 transition-colors"
+              className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition-all border border-white/15 hover:border-white/30"
             >
-              <SkipBack className="w-3 h-3" />
-              <span>Prev</span>
+              <ChevronLeft className="w-4 h-4 text-stone-300" />
+              <span>Back</span>
             </button>
 
             {/* Step Indicator Pills */}
-            <div className="flex items-center gap-1 px-1.5">
+            <div className="flex items-center gap-1 px-1">
               {steps.map((s, idx) => (
                 <button
                   key={s.stepNumber}
                   onClick={() => setCurrentStepIndex(idx)}
-                  className={`h-2 rounded-full transition-all ${
-                    currentStepIndex === idx ? 'bg-amber-400 w-5' : 'bg-white/30 w-2 hover:bg-white/60'
+                  className={`h-2.5 rounded-full transition-all ${
+                    currentStepIndex === idx ? 'bg-amber-400 w-6' : 'bg-white/30 w-2.5 hover:bg-white/60'
                   }`}
-                  title={`Step ${s.stepNumber}`}
+                  title={`Jump to Step ${s.stepNumber}`}
                 />
               ))}
             </div>
-
-            <button
-              onClick={handleNext}
-              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center gap-1 transition-colors"
-            >
-              <span>Next</span>
-              <SkipForward className="w-3 h-3" />
-            </button>
           </div>
 
-          <button
-            onClick={handleAction}
-            className="px-4 py-1.5 rounded-xl bg-[#F37023] hover:bg-[#D95F17] text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 hover:scale-105"
-          >
-            <span>{currentStep.actionLabel}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          {/* Right Action Buttons */}
+          <div className="flex items-center gap-2">
+            {/* Feature Action Shortcut Button */}
+            <button
+              onClick={handleAction}
+              className="px-3.5 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5"
+            >
+              <span>{currentStep.actionLabel}</span>
+              <ExternalLink className="w-3.5 h-3.5 text-amber-300" />
+            </button>
+
+            {/* PROMINENT CLEAR "NEXT STEP" BUTTON */}
+            <button
+              onClick={handleNext}
+              className="px-5 py-2 rounded-xl bg-[#F37023] hover:bg-[#D95F17] text-white text-xs font-extrabold shadow-lg transition-all flex items-center gap-2 hover:scale-105"
+            >
+              <span>Next Step</span>
+              <ChevronRight className="w-4 h-4 stroke-[3]" />
+            </button>
+          </div>
         </div>
       </div>
     </div>
