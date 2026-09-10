@@ -11,7 +11,8 @@ import {
   Volume2, 
   VolumeX, 
   RotateCcw,
-  ExternalLink
+  ExternalLink,
+  Check
 } from 'lucide-react';
 import { NavScreen } from '@/components/layout/Sidebar';
 import { AssessmentTab } from '@/components/screens/assessment/AssessmentHub';
@@ -264,21 +265,45 @@ export default function InteractiveDemoTour({
     };
   }, [currentStepIndex, isOpen, onSelectScreen, currentStep.screen, currentStep.tab, currentStep.targetSelector, speakNarration, currentStep.narrationText]);
 
-  // Auto-advance timer (8 seconds)
+  // Auto-advance timer (8 seconds) - Stops at the last step, does NOT loop
   useEffect(() => {
     if (!isOpen || !isPlaying) return;
 
+    if (currentStepIndex >= steps.length - 1) {
+      setIsPlaying(false);
+      return;
+    }
+
     const timer = setInterval(() => {
-      setCurrentStepIndex((prev) => (prev + 1) % steps.length);
+      setCurrentStepIndex((prev) => {
+        if (prev < steps.length - 1) {
+          return prev + 1;
+        } else {
+          setIsPlaying(false);
+          return prev;
+        }
+      });
     }, 8000);
 
     return () => clearInterval(timer);
-  }, [isOpen, isPlaying, steps.length]);
+  }, [isOpen, isPlaying, steps.length, currentStepIndex]);
 
   if (!isOpen) return null;
 
-  const handleNext = () => setCurrentStepIndex((prev) => (prev + 1) % steps.length);
-  const handlePrev = () => setCurrentStepIndex((prev) => (prev - 1 + steps.length) % steps.length);
+  const isLastStep = currentStepIndex === steps.length - 1;
+  const isFirstStep = currentStepIndex === 0;
+
+  const handleNext = () => {
+    if (isLastStep) {
+      handleClose();
+    } else {
+      setCurrentStepIndex((prev) => Math.min(steps.length - 1, prev + 1));
+    }
+  };
+
+  const handlePrev = () => {
+    setCurrentStepIndex((prev) => Math.max(0, prev - 1));
+  };
 
   const handleAction = () => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -414,8 +439,9 @@ export default function InteractiveDemoTour({
         <div className="flex items-center justify-between pt-1 border-t border-[#F1F5F9]">
           <div className="flex items-center gap-2">
             <button
+              disabled={isFirstStep}
               onClick={handlePrev}
-              className="px-2.5 py-1.5 rounded-lg border border-[#E6DFD3] hover:bg-[#FAF8F5] text-[#475569] text-xs font-semibold flex items-center gap-1 transition-colors"
+              className="px-2.5 py-1.5 rounded-lg border border-[#E6DFD3] hover:bg-[#FAF8F5] text-[#475569] text-xs font-semibold flex items-center gap-1 transition-colors disabled:opacity-40 disabled:pointer-events-none"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>Back</span>
@@ -446,10 +472,14 @@ export default function InteractiveDemoTour({
 
             <button
               onClick={handleNext}
-              className="px-4 py-1.5 rounded-lg bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-bold shadow-xs transition-colors flex items-center gap-1.5"
+              className={`px-4 py-1.5 rounded-lg text-white text-xs font-bold shadow-xs transition-all flex items-center gap-1.5 ${
+                isLastStep
+                  ? 'bg-[#138808] hover:bg-[#0D6B3C]'
+                  : 'bg-[#264092] hover:bg-[#1A2F6E]'
+              }`}
             >
-              <span>Next</span>
-              <ChevronRight className="w-3.5 h-3.5" />
+              <span>{isLastStep ? 'Finish' : 'Next'}</span>
+              {isLastStep ? <Check className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
             </button>
           </div>
         </div>
