@@ -22,8 +22,7 @@ export type NavScreen =
   | 'pdflab'
   | 'insights'
   | 'community'
-  | 'resources'
-  | 'workforce';
+  | 'resources';
 
 interface SidebarProps {
   currentScreen: NavScreen;
@@ -102,7 +101,7 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
           })}
         </nav>
 
-        {/* Special Quick Action: MCQ Laboratory, Constellation & Workforce */}
+        {/* Special Quick Action: MCQ Laboratory & Constellation */}
         <div className="mt-6 pt-4 border-t border-[#E2E8F0] space-y-1">
           <button
             onClick={() => onSelectScreen('constellation')}
@@ -125,17 +124,6 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
           >
             <span className="w-2 h-2 rounded-full bg-[#F37023]" />
             <span>PDF → MCQ Lab</span>
-          </button>
-          <button
-            onClick={() => onSelectScreen('workforce')}
-            className={`w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors ${
-              currentScreen === 'workforce'
-                ? 'bg-[#EEF2FB] text-[#264092] font-semibold'
-                : 'text-[#475569] hover:bg-[#F1F4F9] hover:text-[#1A2233]'
-            }`}
-          >
-            <span className="w-2 h-2 rounded-full bg-[#1D70B8]" />
-            <span>Workforce Intel</span>
           </button>
         </div>
       </div>

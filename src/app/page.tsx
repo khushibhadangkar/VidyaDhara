@@ -18,7 +18,6 @@ import AssessmentScreen from '@/components/screens/AssessmentScreen';
 import PdfLabScreen from '@/components/screens/PdfLabScreen';
 import IGotResourcesScreen from '@/components/screens/IGotResourcesScreen';
 import ProgressScreen from '@/components/screens/ProgressScreen';
-import WorkforceIntelligenceScreen from '@/components/screens/WorkforceIntelligenceScreen';
 
 // AI Drawer
 import AskStatSaarthiDrawer from '@/components/assistant/AskStatSaarthiDrawer';
@@ -148,12 +147,6 @@ export default function StatSaarthiApp() {
 
           {currentScreen === 'insights' && (
             <ProgressScreen
-              onBack={() => setCurrentScreen('home')}
-            />
-          )}
-
-          {currentScreen === 'workforce' && (
-            <WorkforceIntelligenceScreen
               onBack={() => setCurrentScreen('home')}
             />
           )}
