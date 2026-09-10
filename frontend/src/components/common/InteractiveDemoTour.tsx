@@ -205,57 +205,25 @@ export default function InteractiveDemoTour({
       const el = document.querySelector(currentStep.targetSelector);
       if (el) {
         const rect = el.getBoundingClientRect();
-        const pad = 12;
+        const pad = currentStep.targetSelector === '#tour-assistant-trigger' ? 8 : 10;
 
-        const isAssistantFab = currentStep.targetSelector === '#tour-assistant-trigger';
+        const top = Math.max(8, rect.top - pad);
+        const left = Math.max(8, rect.left - pad);
+        const width = Math.min(window.innerWidth - left - 8, rect.width + pad * 2);
+        const height = Math.min(window.innerHeight - top - 8, rect.height + pad * 2);
 
-        if (isAssistantFab) {
-          const top = Math.max(76, rect.top - pad);
-          const left = Math.max(200, rect.left - pad);
-          const width = rect.width + pad * 2;
-          const height = rect.height + pad * 2;
-
-          setBoxRect((prev) => {
-            if (
-              Math.abs(prev.top - top) < 0.5 &&
-              Math.abs(prev.left - left) < 0.5 &&
-              Math.abs(prev.width - width) < 0.5 &&
-              Math.abs(prev.height - height) < 0.5 &&
-              prev.found === true
-            ) {
-              return prev;
-            }
-            return { top, left, width, height, found: true };
-          });
-        } else {
-          const minTop = 76;
-          const minLeft = 268;
-          const maxBottom = Math.max(minTop + 100, window.innerHeight - 175);
-
-          const rawTop = rect.top - pad;
-          const rawLeft = rect.left - pad;
-          const rawWidth = rect.width + pad * 2;
-          const rawHeight = rect.height + pad * 2;
-
-          const top = Math.max(minTop, Math.min(rawTop, window.innerHeight - 180));
-          const left = Math.max(minLeft, rawLeft);
-          const width = Math.min(window.innerWidth - left - 16, Math.max(100, rawWidth));
-          const availableHeight = Math.max(100, maxBottom - top);
-          const height = Math.min(availableHeight, Math.max(100, rawHeight));
-
-          setBoxRect((prev) => {
-            if (
-              Math.abs(prev.top - top) < 0.5 &&
-              Math.abs(prev.left - left) < 0.5 &&
-              Math.abs(prev.width - width) < 0.5 &&
-              Math.abs(prev.height - height) < 0.5 &&
-              prev.found === true
-            ) {
-              return prev;
-            }
-            return { top, left, width, height, found: true };
-          });
-        }
+        setBoxRect((prev) => {
+          if (
+            Math.abs(prev.top - top) < 0.5 &&
+            Math.abs(prev.left - left) < 0.5 &&
+            Math.abs(prev.width - width) < 0.5 &&
+            Math.abs(prev.height - height) < 0.5 &&
+            prev.found === true
+          ) {
+            return prev;
+          }
+          return { top, left, width, height, found: true };
+        });
       } else {
         setBoxRect({
           top: 80,

@@ -203,9 +203,9 @@ export default function AssessmentHub({
       {/* TAB 1: TAKE ASSESSMENT                                                    */}
       {/* ========================================================================= */}
       {activeTab === 'take-assessment' && (
-        <div id="tour-take-assessment" data-tour="take-assessment-hub" className="space-y-6 animate-in fade-in duration-200">
+        <div className="space-y-6 animate-in fade-in duration-200">
           {/* Today's Recommended Assessment Hero */}
-          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-6 shadow-sm hover:border-[#264092]/30 transition-all flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div id="tour-take-assessment" data-tour="take-assessment-card" className="bg-white rounded-2xl border border-[#E6DFD3] p-6 shadow-sm hover:border-[#264092]/30 transition-all flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="space-y-2 max-w-2xl">
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#264092] bg-[#EEF2FB] px-2.5 py-0.5 rounded-md">
