@@ -1,8 +1,7 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
-import { ChevronRight, ArrowRight } from 'lucide-react';
+import { CheckCircle2, Circle, ChevronRight, ArrowRight } from 'lucide-react';
 import { LEARNING_PATH_STEPS } from '@/data/mockData';
 
 interface LearningPathCardProps {
@@ -11,106 +10,91 @@ interface LearningPathCardProps {
 }
 
 export default function LearningPathCard({ onContinueJourney, onSelectStep }: LearningPathCardProps) {
+  const completedCount = LEARNING_PATH_STEPS.filter(s => s.isCompleted).length;
+  const totalCount = LEARNING_PATH_STEPS.length;
+  const progressPct = Math.round((completedCount / totalCount) * 100);
+
   return (
-    <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-editorial flex flex-col justify-between hover:shadow-editorial-hover transition-all duration-300">
+    <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-editorial flex flex-col gap-4 hover:shadow-editorial-hover transition-all duration-300">
       {/* Header */}
-      <div>
-        <h3 className="text-base font-bold text-[#1A2233] tracking-tight font-editorial">
-          My Learning
-        </h3>
-        <p className="text-xs text-[#64748B] mt-0.5 font-sans">
-          Prescribed training modules for your cadre.
-        </p>
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <h3 className="text-base font-bold text-[#1A2233] tracking-tight font-editorial">
+            My Learning
+          </h3>
+          <p className="text-xs text-[#64748B] mt-0.5">
+            Phase {completedCount + 1} of {totalCount} · SSS Cadre Plan
+          </p>
+        </div>
+        <span className="text-xs font-bold text-[#264092] bg-[#EEF2FB] px-2.5 py-1 rounded-full border border-[#264092]/20 shrink-0">
+          {progressPct}%
+        </span>
       </div>
 
-      {/* Main Content: Split into Steps (Left) + Dark Foliage Promo Card (Right) */}
-      <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5 my-2 items-stretch">
-        {/* Steps List (approx 7 cols) */}
-        <div className="sm:col-span-7 space-y-2 flex flex-col justify-between">
-          {LEARNING_PATH_STEPS.map((step) => {
-            const isCompleted = step.number === 1;
-            const isActive = step.number === 2;
+      {/* Progress bar */}
+      <div className="w-full h-1.5 bg-[#EEF2F6] rounded-full overflow-hidden">
+        <div
+          className="h-full bg-[#264092] rounded-full transition-all duration-700"
+          style={{ width: `${progressPct}%` }}
+        />
+      </div>
 
-            return (
-              <div
-                key={step.number}
-                onClick={() => onSelectStep(step.number)}
-                className={`p-2.5 rounded-xl border transition-all duration-200 flex items-center justify-between group cursor-pointer ${
-                  isActive
-                    ? 'bg-[#FFF4EC] border-[#F37023]/40 shadow-xs'
-                    : 'bg-white border-[#F1F5F9] hover:border-[#CBD5E1]'
-                }`}
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  {/* Number Badge */}
-                  <div
-                    className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 ${
-                      isActive
-                        ? 'bg-[#F37023] text-white'
-                        : isCompleted
-                        ? 'bg-[#264092] text-white'
-                        : 'bg-[#EEF2FB] text-[#64748B]'
-                    }`}
-                  >
-                    {step.number}
-                  </div>
+      {/* Phase list */}
+      <div className="space-y-1.5">
+        {LEARNING_PATH_STEPS.map((step) => {
+          const isActive = step.isActive;
+          const isCompleted = step.isCompleted;
+          const isLocked = !isActive && !isCompleted;
 
-                  {/* Title & Subtitle */}
-                  <div className="min-w-0">
-                    <div className="text-xs font-semibold text-[#1A2233] group-hover:text-[#F37023] transition-colors truncate">
-                      {step.title}
-                    </div>
-                    <div className="text-[10px] text-[#64748B] truncate">
-                      {step.subtitle}
-                    </div>
+          return (
+            <div
+              key={step.number}
+              onClick={() => !isLocked && onSelectStep(step.number)}
+              className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border transition-all duration-200 ${
+                isActive
+                  ? 'bg-[#FFF4EC] border-[#F37023]/35 cursor-pointer'
+                  : isCompleted
+                  ? 'bg-[#F5F2EB] border-[#E6DFD3] cursor-pointer'
+                  : 'bg-white border-[#F1F5F9] opacity-50 cursor-default'
+              }`}
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                {isCompleted ? (
+                  <CheckCircle2 className="w-4 h-4 text-[#264092] shrink-0" />
+                ) : isActive ? (
+                  <div className="w-4 h-4 rounded-full border-2 border-[#F37023] shrink-0 flex items-center justify-center">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#F37023]" />
                   </div>
+                ) : (
+                  <Circle className="w-4 h-4 text-[#CBD5E1] shrink-0" />
+                )}
+
+                <div className="min-w-0">
+                  <p className={`text-xs font-semibold truncate ${
+                    isActive ? 'text-[#F37023]' : isCompleted ? 'text-[#64748B]' : 'text-[#94A3B8]'
+                  }`}>
+                    {step.title}
+                  </p>
+                  <p className="text-[10px] text-[#94A3B8] truncate">{step.estimatedHours} · {step.modulesCount} modules</p>
                 </div>
-
-                <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8] group-hover:text-[#F37023] group-hover:translate-x-0.5 transition-all shrink-0" />
               </div>
-            );
-          })}
-        </div>
 
-        {/* Right Promo Card (approx 5 cols) */}
-        <div 
-          onClick={onContinueJourney}
-          className="sm:col-span-5 relative rounded-xl overflow-hidden p-4 flex flex-col justify-between text-white cursor-pointer group shadow-sm min-h-[220px]"
-        >
-          {/* Background image of foliage */}
-          <Image
-            src="/assets/foliage_banner.png"
-            alt="SSS Cadre Training Plan"
-            fill
-            className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-          />
-
-          {/* iGOT Royal Navy Blue gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#132252]/95 via-[#264092]/70 to-[#1A2F6E]/50" />
-
-          {/* Content */}
-          <div className="relative z-10 pt-2">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-[#FFA730] block mb-1">
-              Cadre Training Plan
-            </span>
-            <h4 className="text-xl sm:text-2xl font-editorial leading-tight text-white font-medium">
-              Subordinate<br />
-              Statistical<br />
-              Service<br />
-              Level 2.
-            </h4>
-          </div>
-
-          <div className="relative z-10 flex flex-col gap-2 pt-4">
-            <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm group-hover:bg-[#F37023] group-hover:text-white flex items-center justify-center text-white transition-all">
-              <ArrowRight className="w-4 h-4" />
+              {!isLocked && (
+                <ChevronRight className="w-3.5 h-3.5 text-[#CBD5E1] shrink-0" />
+              )}
             </div>
-            <span className="text-[11px] font-medium text-white/90 group-hover:text-white flex items-center gap-1">
-              Open Learning →
-            </span>
-          </div>
-        </div>
+          );
+        })}
       </div>
+
+      {/* Footer CTA */}
+      <button
+        onClick={onContinueJourney}
+        className="group w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold transition-colors shadow-xs"
+      >
+        <span>Resume Phase 2</span>
+        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+      </button>
     </div>
   );
 }

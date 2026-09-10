@@ -96,7 +96,7 @@ export default function VidyaDharaApp() {
 
               {/* Bottom Row */}
               <div className="px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                {/* Recommended for You (approx 8.5 cols) */}
+                {/* Recommended Courses */}
                 <div className="lg:col-span-8 xl:col-span-9">
                   <RecommendedCourses
                     onViewAll={() => setCurrentScreen('courses')}
@@ -104,10 +104,9 @@ export default function VidyaDharaApp() {
                   />
                 </div>
 
-                {/* Right Widgets: Next Action + Ask VidyaDhara (approx 3.5 cols) */}
-                <div className="lg:col-span-4 xl:col-span-3 flex flex-col justify-between gap-3">
+                {/* Right Widget: Next Action */}
+                <div className="lg:col-span-4 xl:col-span-3">
                   <NextActionCard onStartAssessment={() => setCurrentScreen('assessment')} />
-                  <AskCard onOpenAssistant={() => handleOpenAssistant()} />
                 </div>
               </div>
             </div>
