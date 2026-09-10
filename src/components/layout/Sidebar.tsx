@@ -3,26 +3,27 @@
 import React from 'react';
 import Image from 'next/image';
 import { 
-  Home, 
   Compass, 
-  BookOpen, 
+  Layers, 
   CheckSquare, 
-  BarChart2, 
-  Users, 
-  BookmarkCheck,
+  Route, 
+  BookOpen, 
+  ShieldCheck, 
+  TrendingUp, 
+  Sparkles,
+  Bot,
   Award
 } from 'lucide-react';
 
 export type NavScreen = 
   | 'home'
-  | 'constellation'
+  | 'competencies'
+  | 'assessment'
   | 'journey'
-  | 'learn'
-  | 'assess'
-  | 'pdflab'
-  | 'insights'
-  | 'community'
-  | 'resources';
+  | 'courses'
+  | 'evidence'
+  | 'progress'
+  | 'pdflab';
 
 interface SidebarProps {
   currentScreen: NavScreen;
@@ -31,20 +32,20 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant }: SidebarProps) {
-  const navItems: { id: NavScreen; label: string; icon: React.ReactNode }[] = [
-    { id: 'home', label: 'Home', icon: <Home className="w-4 h-4" strokeWidth={1.75} /> },
-    { id: 'journey', label: 'My Journey', icon: <Compass className="w-4 h-4" strokeWidth={1.75} /> },
-    { id: 'learn', label: 'Learn', icon: <BookOpen className="w-4 h-4" strokeWidth={1.75} /> },
-    { id: 'assess', label: 'Assess', icon: <CheckSquare className="w-4 h-4" strokeWidth={1.75} /> },
-    { id: 'insights', label: 'Insights', icon: <BarChart2 className="w-4 h-4" strokeWidth={1.75} /> },
-    { id: 'community', label: 'Community', icon: <Users className="w-4 h-4" strokeWidth={1.75} /> },
-    { id: 'resources', label: 'Resources', icon: <BookmarkCheck className="w-4 h-4" strokeWidth={1.75} /> },
+  const navItems: { id: NavScreen; label: string; icon: React.ReactNode; badge?: string }[] = [
+    { id: 'home', label: 'Overview', icon: <Compass className="w-4 h-4" strokeWidth={1.75} /> },
+    { id: 'competencies', label: 'My Competencies', icon: <Layers className="w-4 h-4" strokeWidth={1.75} /> },
+    { id: 'assessment', label: 'Diagnostic Assessment', icon: <CheckSquare className="w-4 h-4" strokeWidth={1.75} /> },
+    { id: 'journey', label: 'Learning Journey', icon: <Route className="w-4 h-4" strokeWidth={1.75} /> },
+    { id: 'courses', label: 'iGOT Courses', icon: <BookOpen className="w-4 h-4" strokeWidth={1.75} />, badge: 'iGOT' },
+    { id: 'evidence', label: 'Mastery & Evidence', icon: <ShieldCheck className="w-4 h-4" strokeWidth={1.75} /> },
+    { id: 'progress', label: 'Progress', icon: <TrendingUp className="w-4 h-4" strokeWidth={1.75} /> },
   ];
 
   return (
-    <aside className="w-60 min-w-[240px] h-screen sticky top-0 flex flex-col justify-between border-r border-[#E6DFD3] bg-[#F5F2EB] select-none z-30">
+    <aside className="w-64 min-w-[256px] h-screen sticky top-0 flex flex-col justify-between border-r border-[#E6DFD3] bg-[#F5F2EB] select-none z-30">
       {/* Top Branding Section */}
-      <div className="pt-6 px-6">
+      <div className="pt-6 px-5">
         <div 
           onClick={() => onSelectScreen('home')}
           className="flex flex-col items-center text-center cursor-pointer group"
@@ -81,15 +82,15 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
           </div>
         </div>
 
-        {/* Navigation Items */}
-        <nav className="mt-6 space-y-1">
+        {/* Navigation Items (Prioritized IA) */}
+        <nav className="mt-5 space-y-1">
           {navItems.map((item) => {
             const isActive = currentScreen === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => onSelectScreen(item.id)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 ${
                   isActive
                     ? 'bg-[#EEF2FB] text-[#264092] font-semibold shadow-xs border border-[#264092]/15'
                     : 'text-[#475569] hover:bg-[#EBE5D8] hover:text-[#1A2233]'
@@ -101,37 +102,56 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
                   </span>
                   <span>{item.label}</span>
                 </div>
-                {isActive && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F37023]" />
-                )}
+                <div className="flex items-center gap-1.5">
+                  {item.badge && (
+                    <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#FFF4EC] text-[#F37023] border border-[#F37023]/25">
+                      {item.badge}
+                    </span>
+                  )}
+                  {isActive && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#F37023]" />
+                  )}
+                </div>
               </button>
             );
           })}
         </nav>
 
-        {/* Special Quick Action: MCQ Laboratory & Constellation */}
-        <div className="mt-5 pt-3.5 border-t border-[#E6DFD3] space-y-1">
-          <button
-            onClick={() => onSelectScreen('constellation')}
-            className={`w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors ${
-              currentScreen === 'constellation'
-                ? 'bg-[#EEF2FB] text-[#264092] font-semibold'
-                : 'text-[#475569] hover:bg-[#EBE5D8] hover:text-[#1A2233]'
-            }`}
-          >
-            <span className="w-2 h-2 rounded-full bg-[#264092]" />
-            <span>Competency Radar</span>
-          </button>
+        {/* Embedded iGOT AI Intelligence Suite */}
+        <div className="mt-4 pt-3 border-t border-[#E6DFD3] space-y-1">
+          <div className="px-3 pb-1 flex items-center justify-between">
+            <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#94A3B8]">
+              iGOT AI Suite
+            </span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#138808]" />
+          </div>
+
           <button
             onClick={() => onSelectScreen('pdflab')}
-            className={`w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors ${
+            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
               currentScreen === 'pdflab'
-                ? 'bg-[#EEF2FB] text-[#264092] font-semibold'
+                ? 'bg-[#EEF2FB] text-[#264092] font-semibold border border-[#264092]/15'
                 : 'text-[#475569] hover:bg-[#EBE5D8] hover:text-[#1A2233]'
             }`}
           >
-            <span className="w-2 h-2 rounded-full bg-[#F37023]" />
-            <span>PDF → MCQ Lab</span>
+            <div className="flex items-center gap-2.5">
+              <Sparkles className="w-3.5 h-3.5 text-[#F37023]" />
+              <span>Assessment Lab</span>
+            </div>
+            <span className="text-[9px] font-mono text-[#64748B]">PDF→MCQ</span>
+          </button>
+
+          <button
+            onClick={onOpenAssistant}
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-[#475569] hover:bg-[#EEF2FB] hover:text-[#264092] transition-colors group"
+          >
+            <div className="flex items-center gap-2.5">
+              <Bot className="w-3.5 h-3.5 text-[#264092] group-hover:text-[#F37023] transition-colors" />
+              <span>Ask VidyaDhara</span>
+            </div>
+            <span className="text-[9px] uppercase font-bold text-[#F37023] bg-[#FFF4EC] px-1.5 py-0.5 rounded">
+              Copilot
+            </span>
           </button>
         </div>
       </div>

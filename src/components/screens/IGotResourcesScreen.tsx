@@ -99,14 +99,14 @@ export default function IGotResourcesScreen({ onBack, onSelectCourse }: IGotReso
           </button>
           <div className="flex items-center gap-3">
             <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#111827] tracking-tight">
-              iGOT Karmayogi Resources
+              iGOT Karmayogi Courses
             </h1>
             <span className="text-xs uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-[#EEF2FB] border border-[#264092]/30 text-[#264092]">
-              National Portal Sync Active
+              National Repository Sync
             </span>
           </div>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Accredited by National Statistical Systems Training Academy (NSSTA) &amp; Mission Karmayogi
+            Central repository accredited by National Statistical Systems Training Academy (NSSTA) &amp; Mission Karmayogi
           </p>
         </div>
 
@@ -117,6 +117,26 @@ export default function IGotResourcesScreen({ onBack, onSelectCourse }: IGotReso
             <p className="text-xs font-mono font-bold text-[#264092]">{MOCK_OFFICER.karmayogiId}</p>
           </div>
         </div>
+      </div>
+
+      {/* Institutional Architecture Positioning Banner */}
+      <div className="bg-[#EEF2FB]/60 rounded-2xl border border-[#264092]/20 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <div className="w-9 h-9 rounded-xl bg-[#264092] text-white flex items-center justify-center shrink-0 shadow-xs">
+            <ExternalLink className="w-4 h-4 text-[#FFA730]" />
+          </div>
+          <div className="space-y-0.5">
+            <h4 className="text-xs sm:text-sm font-bold text-[#1A2233]">
+              VidyaDhara is your Intelligence Layer, connecting to iGOT Karmayogi
+            </h4>
+            <p className="text-xs text-[#475569] leading-relaxed max-w-3xl">
+              Rather than maintaining a separate LMS, VidyaDhara diagnoses statistical competency gaps across the SSS/ISS cadre and maps targeted learning pathways to accredited courses in the national iGOT catalog. All course enrollments and credits automatically synchronize with your official profile.
+            </p>
+          </div>
+        </div>
+        <span className="text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-xl bg-white border border-[#264092]/20 text-[#264092] whitespace-nowrap self-start sm:self-center shadow-xs">
+          Automatic Credit Sync ✓
+        </span>
       </div>
 
       {/* Filters and Search Bar */}
@@ -171,15 +191,34 @@ export default function IGotResourcesScreen({ onBack, onSelectCourse }: IGotReso
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded font-bold uppercase tracking-wider bg-[#264092] text-white text-[10px] shadow-xs">
-                    {course.provider} Karmayogi
-                  </span>
+                  <div className="absolute top-3 left-3 flex items-center gap-1.5">
+                    <span className="px-2.5 py-1 rounded font-bold uppercase tracking-wider bg-[#264092] text-white text-[10px] shadow-xs">
+                      iGOT Karmayogi
+                    </span>
+                    {course.igotCourseId && (
+                      <span className="px-2 py-1 rounded font-mono font-bold bg-white/95 backdrop-blur-xs text-[#1A2233] text-[10px] shadow-xs">
+                        {course.igotCourseId}
+                      </span>
+                    )}
+                  </div>
+                  {course.karmaPoints && (
+                    <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full font-bold bg-[#FFF4EC] text-[#F37023] border border-[#F37023]/25 text-[10px] shadow-xs">
+                      +{course.karmaPoints} Karma Points
+                    </span>
+                  )}
                 </div>
 
                 {/* Body */}
                 <div className="p-4 space-y-2">
                   <div className="flex items-center justify-between text-[11px] text-[#64748B]">
-                    <span className="font-semibold text-[#264092]">{course.competency}</span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-semibold text-[#264092]">{course.competency}</span>
+                      {course.mappedCompetencyLevel && (
+                        <span className="text-[9px] bg-[#EEF2FB] text-[#264092] px-1.5 py-0.5 rounded font-bold">
+                          {course.mappedCompetencyLevel}
+                        </span>
+                      )}
+                    </div>
                     <div className="flex items-center gap-1 text-[#FFA730]">
                       <Star className="w-3 h-3 fill-current" />
                       <span className="font-bold text-[#111827]">{course.rating}</span>

@@ -44,15 +44,18 @@ export default function ConstellationScreen({
             <span>Back to Overview</span>
           </button>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] text-[#264092] text-[10px] font-bold uppercase tracking-wider">
-              iGOT Competency Framework
+            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold uppercase tracking-wider">
+              iGOT FRAC Competency Taxonomy
+            </span>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#FFF4EC] text-[#F37023] border border-[#F37023]/20 text-[10px] font-bold uppercase tracking-wider">
+              MoSPI SSS Cadre Matrix
             </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#1A2233] tracking-tight mt-1">
-            Competency Constellation &amp; Skill Matrix
+          <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#1A2233] tracking-tight mt-1.5">
+            My Competencies &amp; Skill Matrix
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            National Statistical Competency Framework (NSCF) · Subordinate Statistical Service (SSS)
+            Framework for Roles, Activities and Competencies (FRAC) · Benchmarked against national statistical cadre baselines
           </p>
         </div>
 

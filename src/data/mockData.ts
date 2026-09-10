@@ -42,6 +42,10 @@ export interface CourseItem {
   summary: string;
   enrolledCount: string;
   rating: number;
+  igotCourseId?: string;
+  karmaPoints?: number;
+  accreditation?: string;
+  mappedCompetencyLevel?: string;
 }
 
 export interface ThoughtItem {
@@ -229,8 +233,9 @@ export const LEARNING_PATH_STEPS: LearningStep[] = [
 export const RECOMMENDED_COURSES: CourseItem[] = [
   {
     id: "course-1",
+    igotCourseId: "iGOT-CRS-8841",
     title: "Sampling Techniques for Official Statistics",
-    provider: "iGOT",
+    provider: "iGOT Karmayogi",
     duration: "2.5 hrs",
     level: "Beginner",
     image: "/assets/course_sampling.png",
@@ -238,11 +243,15 @@ export const RECOMMENDED_COURSES: CourseItem[] = [
     summary: "Master unequal probability sampling, stratification schemes, and multistage clustering used in national sample surveys.",
     enrolledCount: "1,420 officers",
     rating: 4.9,
+    karmaPoints: 75,
+    accreditation: "MoSPI · NSSTA",
+    mappedCompetencyLevel: "FRAC Level 3",
   },
   {
     id: "course-2",
+    igotCourseId: "iGOT-CRS-9104",
     title: "Data Visualisation with Python",
-    provider: "iGOT",
+    provider: "iGOT Karmayogi",
     duration: "3 hrs",
     level: "Intermediate",
     image: "/assets/course_python.png",
@@ -250,11 +259,15 @@ export const RECOMMENDED_COURSES: CourseItem[] = [
     summary: "Create high-impact statistical figures, choropleth maps, and policy graphics using Matplotlib, Seaborn, and Plotly.",
     enrolledCount: "2,180 officers",
     rating: 4.8,
+    karmaPoints: 100,
+    accreditation: "DoPT · Mission Karmayogi",
+    mappedCompetencyLevel: "FRAC Level 2",
   },
   {
     id: "course-3",
+    igotCourseId: "iGOT-CRS-6420",
     title: "Data Quality Frameworks in NSS",
-    provider: "iGOT",
+    provider: "iGOT Karmayogi",
     duration: "2 hrs",
     level: "Beginner",
     image: "/assets/course_quality.png",
@@ -262,11 +275,15 @@ export const RECOMMENDED_COURSES: CourseItem[] = [
     summary: "Operationalize the UN National Quality Assurance Framework (UN-NQAF) across field enumeration and computerized editing.",
     enrolledCount: "980 officers",
     rating: 4.9,
+    karmaPoints: 60,
+    accreditation: "UN-NQAF · MoSPI",
+    mappedCompetencyLevel: "FRAC Level 3",
   },
   {
     id: "course-4",
+    igotCourseId: "iGOT-CRS-7552",
     title: "SDG Indicators and Monitoring",
-    provider: "iGOT",
+    provider: "iGOT Karmayogi",
     duration: "2.5 hrs",
     level: "Intermediate",
     image: "/assets/course_sdg.png",
@@ -274,6 +291,9 @@ export const RECOMMENDED_COURSES: CourseItem[] = [
     summary: "Deep dive into India's National Indicator Framework (NIF) for tracking 300+ Sustainable Development Goal indicators.",
     enrolledCount: "1,750 officers",
     rating: 4.7,
+    karmaPoints: 80,
+    accreditation: "NITI Aayog · MoSPI",
+    mappedCompetencyLevel: "FRAC Level 4",
   },
 ];
 
@@ -468,3 +488,195 @@ export const ZONAL_WORKFORCE: ZonalWorkforceData[] = [
     cadres: { sss: 380, iss: 90, fieldInvestigators: 510 }
   }
 ];
+
+export interface MasteryCompetency {
+  id: string;
+  name: string;
+  category: string;
+  currentLevel: number; // 1 to 5 (FRAC standard)
+  targetLevel: number;  // 1 to 5
+  levelTitle: string;
+  description: string;
+  verifiedDate: string;
+  verifiedBy: string;
+  demonstratedAbilities: string[];
+  pendingRequirements: string[];
+  linkedIgotCourseId?: string;
+}
+
+export interface ProctoredAssessmentEvidence {
+  id: string;
+  title: string;
+  assessmentDomain: string;
+  score: number;
+  proctoredDate: string;
+  proctorName: string;
+  verificationHash: string;
+  status: 'Verified' | 'Audited';
+  citation: string;
+  certificateId: string;
+  competencyImpact: string;
+}
+
+export interface FieldEvidenceRecord {
+  id: string;
+  title: string;
+  surveyRound: string;
+  division: string;
+  fieldLocation: string;
+  completionDate: string;
+  supervisorSignature: string;
+  status: 'Approved' | 'Audited';
+  metricsVerified: string;
+  artifactLinkText: string;
+}
+
+export const MOCK_MASTERY_ITEMS: MasteryCompetency[] = [
+  {
+    id: "m-1",
+    name: "Stratified & Multistage Sampling",
+    category: "Core Methodology",
+    currentLevel: 3,
+    targetLevel: 4,
+    levelTitle: "Level 3 · Autonomous Practitioner",
+    description: "Ability to calculate multi-stage sample sizes, compute design effects (DEFF), and allocate first-stage units (FSUs) with probability proportional to size (PPS).",
+    verifiedDate: "14 Feb 2025",
+    verifiedBy: "NSSTA Proctored Diagnostic Board",
+    demonstratedAbilities: [
+      "Independently derived inclusion probabilities W_ij for NSS 79th Round microdata.",
+      "Calculated intra-class correlation (roh) across urban enumeration blocks in Delhi FOD.",
+      "Calibrated variance estimation using Jackknife and Balanced Repeated Replication (BRR)."
+    ],
+    pendingRequirements: [
+      "Small Area Estimation (SAE) empirical Bayes modeling for district-level SDG indicators (Level 4)."
+    ],
+    linkedIgotCourseId: "iGOT-CRS-8841"
+  },
+  {
+    id: "m-2",
+    name: "Python Microdata Ingestion & Automation",
+    category: "Digital Transformation",
+    currentLevel: 2,
+    targetLevel: 3,
+    levelTitle: "Level 2 · Working Knowledge",
+    description: "Parses fixed-width raw files from PLFS and ASI; conducts vectorized cleaning and computes sub-sample aggregates.",
+    verifiedDate: "28 Jan 2025",
+    verifiedBy: "MoSPI Digital Automation Cell",
+    demonstratedAbilities: [
+      "Vectorized Pandas and Polars parsers for NSS Schedule 10.4 fixed-width microdata.",
+      "Automated multiplier division and sub-sample discrepancy checks using Python scripts."
+    ],
+    pendingRequirements: [
+      "CAPI automated validation rules engine integration using FastAPI/Streamlit microservices (Level 3)."
+    ],
+    linkedIgotCourseId: "iGOT-CRS-9104"
+  },
+  {
+    id: "m-3",
+    name: "UN-NQAF Statistical Quality Assurance",
+    category: "Governance & Quality",
+    currentLevel: 3,
+    targetLevel: 4,
+    levelTitle: "Level 3 · Certified Auditor",
+    description: "Conducts statistical confidentiality cell suppression (n < 3) and applies non-sampling error audits to field schedules.",
+    verifiedDate: "12 Jan 2025",
+    verifiedBy: "UN-NQAF National Working Group / NSC",
+    demonstratedAbilities: [
+      "Applied primary and secondary complementary suppression on district-level poverty counts.",
+      "Conducted field enumerator re-interview audit with zero critical deviation in NSS 80th Round listing."
+    ],
+    pendingRequirements: [
+      "National Data Quality Audit Certification for Annual Survey of Industries (ASI) (Level 4)."
+    ],
+    linkedIgotCourseId: "iGOT-CRS-6420"
+  },
+  {
+    id: "m-4",
+    name: "Macroeconomic Price Deflation (CPI & IIP)",
+    category: "Official Indicators",
+    currentLevel: 2,
+    targetLevel: 3,
+    levelTitle: "Level 2 · Working Knowledge",
+    description: "Understands elementary index aggregation, Dutot/Jevons formulas, and quality adjustment procedures.",
+    verifiedDate: "05 Dec 2024",
+    verifiedBy: "CSO Price Statistics Division",
+    demonstratedAbilities: [
+      "Computed elementary aggregates for CPI Rural/Urban/Combined across 28 states.",
+      "Verified web portal submissions from 1,114 price collection centers."
+    ],
+    pendingRequirements: [
+      "Double deflation formulation for GVA estimation under revised Base Year series (Level 3)."
+    ],
+    linkedIgotCourseId: "iGOT-CRS-7552"
+  }
+];
+
+export const MOCK_PROCTORED_EVIDENCE: ProctoredAssessmentEvidence[] = [
+  {
+    id: "ev-101",
+    title: "PLFS Urban Rotational Panel & WPR Estimation Diagnostic",
+    assessmentDomain: "Survey Design & Sampling",
+    score: 92,
+    proctoredDate: "14 Feb 2025 · 11:30 IST",
+    proctorName: "AI Proctor + NSSTA Remote Auditor #04",
+    verificationHash: "0x8f2a9c41b8e4e7d12a99c01f3e78bc91124d9e03",
+    status: "Verified",
+    citation: "MoSPI FOD Field Instructions PLFS Section 2.4",
+    certificateId: "NSSTA-EV-2025-0842-A",
+    competencyImpact: "+14% towards FRAC Level 4 Sampling Mastery"
+  },
+  {
+    id: "ev-102",
+    title: "NSS Multiplier Derivation & Variance Under Complex Design",
+    assessmentDomain: "Core Methodology",
+    score: 88,
+    proctoredDate: "28 Jan 2025 · 15:45 IST",
+    proctorName: "Mission Karmayogi Automated Diagnostic Engine",
+    verificationHash: "0x3d1e7b89f2a00c6114eb9104bc129e47aa831b20",
+    status: "Verified",
+    citation: "Estimation Procedure for Household Surveys (Section 6.2)",
+    certificateId: "NSSTA-EV-2025-0842-B",
+    competencyImpact: "+9% towards SSS-to-ISS Benchmark Target"
+  },
+  {
+    id: "ev-103",
+    title: "UN-NQAF Principle 4: Statistical Confidentiality & Cell Suppression",
+    assessmentDomain: "Governance & Quality",
+    score: 95,
+    proctoredDate: "12 Jan 2025 · 10:15 IST",
+    proctorName: "National Statistical Commission Assessment Panel",
+    verificationHash: "0x6e0144a2b914de8110ce291fbc554e7192aa04c8",
+    status: "Verified",
+    citation: "UN-NQAF & MoSPI Data Dissemination Policy 2024",
+    certificateId: "NSSTA-EV-2025-0842-C",
+    competencyImpact: "Certified Level 3 Quality Auditor Credential"
+  }
+];
+
+export const MOCK_FIELD_EVIDENCE: FieldEvidenceRecord[] = [
+  {
+    id: "fe-201",
+    title: "NSS 80th Round Urban Frame Listing Verification",
+    surveyRound: "NSS 80th Round (FOD Delhi Region)",
+    division: "Field Operations Division (NSSO)",
+    fieldLocation: "South-West Delhi District (8 FSU Blocks)",
+    completionDate: "18 Feb 2025",
+    supervisorSignature: "Signed by Joint Director (FOD Delhi RO)",
+    status: "Approved",
+    metricsVerified: "100% boundary match with satellite GIS maps; 640 households listed.",
+    artifactLinkText: "Download Field Listing Audit Log (PDF)"
+  },
+  {
+    id: "fe-202",
+    title: "CAPI Tablet Data Validation & Microdata Integrity Audit",
+    surveyRound: "PLFS Annual Enumeration 2024-25",
+    division: "Data Quality & Assurance Division",
+    fieldLocation: "Regional Office Computer Centre",
+    completionDate: "04 Jan 2025",
+    supervisorSignature: "Signed by Senior Statistical Officer (DQAD)",
+    status: "Audited",
+    metricsVerified: "Zero extreme wage rate anomalies detected; 100% time-stamp validity.",
+    artifactLinkText: "View CAPI Integrity Report (PDF)"
+  }
+];
+

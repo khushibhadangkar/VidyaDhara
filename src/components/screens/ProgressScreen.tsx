@@ -17,9 +17,10 @@ import { MOCK_OFFICER } from '@/data/mockData';
 
 interface ProgressScreenProps {
   onBack: () => void;
+  onViewEvidence?: () => void;
 }
 
-export default function ProgressScreen({ onBack }: ProgressScreenProps) {
+export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScreenProps) {
   const [showCertificateModal, setShowCertificateModal] = useState(false);
 
   const monthlyHistory = [
@@ -44,21 +45,37 @@ export default function ProgressScreen({ onBack }: ProgressScreenProps) {
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Dashboard</span>
           </button>
-          <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#111827] tracking-tight">
+          <div className="flex items-center gap-2">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold uppercase tracking-wider">
+              Cadre Progression &amp; Compliance
+            </span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#111827] tracking-tight mt-1.5">
             Progress &amp; Capability Growth
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Longitudinal competency analytics and official MoSPI capability verification
+            Longitudinal competency analytics, 15h continuous learning compliance &amp; SSS-to-ISS promotion trajectory
           </p>
         </div>
 
-        <button
-          onClick={() => setShowCertificateModal(true)}
-          className="px-4 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors self-start sm:self-auto"
-        >
-          <Award className="w-4 h-4 text-[#FFA730]" />
-          <span>View Verified Certificate</span>
-        </button>
+        <div className="flex items-center gap-2.5 self-start sm:self-auto flex-wrap">
+          {onViewEvidence && (
+            <button
+              onClick={onViewEvidence}
+              className="px-4 py-2.5 rounded-xl bg-[#EEF2FB] hover:bg-[#E2EAF8] text-[#264092] text-xs font-semibold flex items-center gap-2 border border-[#264092]/20 shadow-xs transition-colors"
+            >
+              <ShieldCheck className="w-4 h-4 text-[#264092]" />
+              <span>Mastery &amp; Evidence Log</span>
+            </button>
+          )}
+          <button
+            onClick={() => setShowCertificateModal(true)}
+            className="px-4 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors"
+          >
+            <Award className="w-4 h-4 text-[#FFA730]" />
+            <span>View Verified Certificate</span>
+          </button>
+        </div>
       </div>
 
       {/* Trajectory KPIs */}

@@ -18,6 +18,7 @@ import AssessmentScreen from '@/components/screens/AssessmentScreen';
 import PdfLabScreen from '@/components/screens/PdfLabScreen';
 import IGotResourcesScreen from '@/components/screens/IGotResourcesScreen';
 import ProgressScreen from '@/components/screens/ProgressScreen';
+import EvidenceScreen from '@/components/screens/EvidenceScreen';
 
 // AI Drawer
 import AskVidyaDharaDrawer from '@/components/assistant/AskVidyaDharaDrawer';
@@ -64,6 +65,7 @@ export default function VidyaDharaApp() {
               {/* Hero Section */}
               <HeroSection
                 onContinueJourney={() => setCurrentScreen('journey')}
+                onBrowseCourses={() => setCurrentScreen('courses')}
               />
 
               {/* Middle 3-Column Row */}
@@ -71,14 +73,14 @@ export default function VidyaDharaApp() {
                 {/* 1: Constellation Card (approx 4 cols) */}
                 <div className="md:col-span-4 flex flex-col">
                   <ConstellationCard
-                    onViewDetails={() => setCurrentScreen('constellation')}
+                    onViewDetails={() => setCurrentScreen('competencies')}
                   />
                 </div>
 
                 {/* 2: Top Growth Areas (approx 4 cols) */}
                 <div className="md:col-span-4 flex flex-col">
                   <GrowthAreasCard
-                    onExploreGrowthArea={() => setCurrentScreen('constellation')}
+                    onExploreGrowthArea={() => setCurrentScreen('competencies')}
                   />
                 </div>
 
@@ -96,7 +98,7 @@ export default function VidyaDharaApp() {
                 {/* Recommended for You (approx 8.5 cols) */}
                 <div className="lg:col-span-8 xl:col-span-9">
                   <RecommendedCourses
-                    onViewAll={() => setCurrentScreen('learn')}
+                    onViewAll={() => setCurrentScreen('courses')}
                     onSelectCourse={handleSelectCourse}
                   />
                 </div>
@@ -110,24 +112,48 @@ export default function VidyaDharaApp() {
             </div>
           )}
 
-          {currentScreen === 'constellation' && (
+          {currentScreen === 'competencies' && (
             <ConstellationScreen
               onBack={() => setCurrentScreen('home')}
-              onStartAssessment={() => setCurrentScreen('assess')}
-              onExploreCourse={() => setCurrentScreen('learn')}
+              onStartAssessment={() => setCurrentScreen('assessment')}
+              onExploreCourse={() => setCurrentScreen('courses')}
+            />
+          )}
+
+          {currentScreen === 'assessment' && (
+            <AssessmentScreen
+              onBack={() => setCurrentScreen('home')}
+              onViewEvidence={() => setCurrentScreen('evidence')}
             />
           )}
 
           {currentScreen === 'journey' && (
             <LearningJourneyScreen
               onBack={() => setCurrentScreen('home')}
-              onTakeAssessment={() => setCurrentScreen('assess')}
+              onTakeAssessment={() => setCurrentScreen('assessment')}
+              onExploreCourses={() => setCurrentScreen('courses')}
             />
           )}
 
-          {currentScreen === 'assess' && (
-            <AssessmentScreen
+          {currentScreen === 'courses' && (
+            <IGotResourcesScreen
               onBack={() => setCurrentScreen('home')}
+              onSelectCourse={handleSelectCourse}
+            />
+          )}
+
+          {currentScreen === 'evidence' && (
+            <EvidenceScreen
+              onBack={() => setCurrentScreen('home')}
+              onExploreCourse={() => setCurrentScreen('courses')}
+              onStartAssessment={() => setCurrentScreen('assessment')}
+            />
+          )}
+
+          {currentScreen === 'progress' && (
+            <ProgressScreen
+              onBack={() => setCurrentScreen('home')}
+              onViewEvidence={() => setCurrentScreen('evidence')}
             />
           )}
 
@@ -138,72 +164,7 @@ export default function VidyaDharaApp() {
             />
           )}
 
-          {currentScreen === 'learn' && (
-            <IGotResourcesScreen
-              onBack={() => setCurrentScreen('home')}
-              onSelectCourse={handleSelectCourse}
-            />
-          )}
-
-          {currentScreen === 'insights' && (
-            <ProgressScreen
-              onBack={() => setCurrentScreen('home')}
-            />
-          )}
-
-          {currentScreen === 'resources' && (
-            <IGotResourcesScreen
-              onBack={() => setCurrentScreen('home')}
-              onSelectCourse={handleSelectCourse}
-            />
-          )}
-
-          {currentScreen === 'community' && (
-            <div className="p-8 max-w-5xl mx-auto space-y-6">
-              <div className="pb-4 border-b border-[#E8E4DB]">
-                <h1 className="text-3xl font-bold font-editorial text-[#181816]">
-                  MoSPI Statistical Peer Community
-                </h1>
-                <p className="text-xs text-[#7A756C] mt-1">
-                  Collaborate across NSS Regional Offices, CSO, and Central Divisions.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-white p-5 rounded-2xl border border-[#E5E7EB] shadow-xs space-y-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#264092] bg-[#EEF2FB] px-2.5 py-0.5 rounded-full">
-                    Field Discussion Circle
-                  </span>
-                  <h3 className="text-base font-bold font-editorial text-[#111827]">
-                    NSS 80th Round Household Listing Best Practices
-                  </h3>
-                  <p className="text-xs text-[#475569] leading-relaxed">
-                    Senior Statistical Officers sharing field experiences on handling multi-storey residential complexes during Urban Frame Survey listing.
-                  </p>
-                  <div className="pt-2 text-xs text-[#64748B] flex justify-between">
-                    <span>42 Contributions</span>
-                    <span className="font-semibold text-[#111827]">Active 12m ago</span>
-                  </div>
-                </div>
-
-                <div className="bg-white p-5 rounded-2xl border border-[#E5E7EB] shadow-xs space-y-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#F37023] bg-[#FFF5EE] px-2.5 py-0.5 rounded-full">
-                    Microdata &amp; Code Lab
-                  </span>
-                  <h3 className="text-base font-bold font-editorial text-[#111827]">
-                    Python Scripts for Fixed-Width Periodic Labour Force Survey Microdata
-                  </h3>
-                  <p className="text-xs text-[#475569] leading-relaxed">
-                    Repository of open-source scripts verified by MoSPI Computer Centre for converting raw ASCII data into analytical DataFrames.
-                  </p>
-                  <div className="pt-2 text-xs text-[#64748B] flex justify-between">
-                    <span>68 Contributions</span>
-                    <span className="font-semibold text-[#111827]">Active 2h ago</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
+          {/* Screen rendering complete */}
         </main>
       </div>
 

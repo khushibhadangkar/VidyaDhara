@@ -16,6 +16,7 @@ import { MOCK_OFFICER } from '@/data/mockData';
 interface LearningJourneyScreenProps {
   onBack: () => void;
   onTakeAssessment: () => void;
+  onExploreCourses?: () => void;
 }
 
 interface PhaseModule {
@@ -40,6 +41,7 @@ interface Phase {
 export default function LearningJourneyScreen({
   onBack,
   onTakeAssessment,
+  onExploreCourses,
 }: LearningJourneyScreenProps) {
   const [phases, setPhases] = useState<Phase[]>([
     {
@@ -143,13 +145,24 @@ export default function LearningJourneyScreen({
           </p>
         </div>
 
-        <button
-          onClick={onTakeAssessment}
-          className="px-4 py-2 rounded-xl bg-[#F37023] hover:bg-[#D3540F] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors self-start sm:self-auto"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-[#FFA730]" />
-          <span>Verify Milestones (AI Assessment)</span>
-        </button>
+        <div className="flex items-center gap-2.5 self-start sm:self-auto flex-wrap">
+          {onExploreCourses && (
+            <button
+              onClick={onExploreCourses}
+              className="px-4 py-2 rounded-xl bg-[#EEF2FB] hover:bg-[#E2EAF8] text-[#264092] text-xs font-semibold flex items-center gap-2 border border-[#264092]/20 shadow-xs transition-colors"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Browse Mapped iGOT Courses</span>
+            </button>
+          )}
+          <button
+            onClick={onTakeAssessment}
+            className="px-4 py-2 rounded-xl bg-[#F37023] hover:bg-[#D3540F] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#FFA730]" />
+            <span>Verify Milestones (Diagnostic)</span>
+          </button>
+        </div>
       </div>
 
       {/* Overview Tracker */}

@@ -18,9 +18,10 @@ import { MOCK_ASSESSMENT_QUESTIONS, AssessmentQuestion } from '@/data/mockData';
 interface AssessmentScreenProps {
   onBack: () => void;
   onAssessmentCompleted?: (score: number) => void;
+  onViewEvidence?: () => void;
 }
 
-export default function AssessmentScreen({ onBack, onAssessmentCompleted }: AssessmentScreenProps) {
+export default function AssessmentScreen({ onBack, onAssessmentCompleted, onViewEvidence }: AssessmentScreenProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [confidence, setConfidence] = useState<number>(85);
@@ -77,11 +78,19 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted }: Asse
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Dashboard</span>
           </button>
-          <h1 className="text-3xl font-editorial font-bold text-[#111827] tracking-tight">
-            Adaptive AI Competency Assessment
+          <div className="flex items-center gap-2">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold uppercase tracking-wider">
+              iGOT Diagnostic Layer
+            </span>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#EBF7ED] text-[#0D6B3C] border border-[#138808]/20 text-[10px] font-bold uppercase tracking-wider">
+              Proctored Evaluation
+            </span>
+          </div>
+          <h1 className="text-3xl font-editorial font-bold text-[#111827] tracking-tight mt-1.5">
+            Diagnostic Assessment
           </h1>
           <p className="text-xs text-[#64748B] mt-1 font-sans">
-            Calibrated on MoSPI Field Operations Division (FOD) Guidelines &amp; UN-NQAF
+            Calibrated on MoSPI Field Operations Guidelines, NSS complex sampling schemes &amp; UN-NQAF
           </p>
         </div>
 
@@ -260,19 +269,28 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted }: Asse
             </div>
           </div>
 
-          <div className="flex items-center justify-center gap-4 pt-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
             <button
               onClick={handleRestart}
               className="px-4 py-2.5 rounded-xl border border-[#E5E7EB] hover:bg-[#EDE8DD] text-xs font-semibold text-[#111827] flex items-center gap-2 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>Retake Assessment</span>
+              <span>Retake Diagnostic</span>
             </button>
+            {onViewEvidence && (
+              <button
+                onClick={onViewEvidence}
+                className="px-5 py-2.5 rounded-xl bg-[#EEF2FB] hover:bg-[#E2EAF8] text-[#264092] text-xs font-semibold flex items-center gap-2 transition-colors border border-[#264092]/20"
+              >
+                <Award className="w-3.5 h-3.5 text-[#FFA730]" />
+                <span>View Logged Evidence</span>
+              </button>
+            )}
             <button
               onClick={onBack}
               className="px-6 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold transition-colors shadow-xs"
             >
-              Return to Competency Dashboard
+              Return to Overview
             </button>
           </div>
         </div>

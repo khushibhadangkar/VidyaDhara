@@ -6,9 +6,10 @@ import { MOCK_OFFICER } from '@/data/mockData';
 
 interface HeroSectionProps {
   onContinueJourney: () => void;
+  onBrowseCourses?: () => void;
 }
 
-export default function HeroSection({ onContinueJourney }: HeroSectionProps) {
+export default function HeroSection({ onContinueJourney, onBrowseCourses }: HeroSectionProps) {
   return (
     <section className="relative pt-6 pb-4 px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       {/* Left Column: Editorial Headline & Actions (5 cols) */}
@@ -35,18 +36,27 @@ export default function HeroSection({ onContinueJourney }: HeroSectionProps) {
           </p>
         </div>
 
-        <div className="mt-6 flex items-center">
+        <div className="mt-6 flex items-center gap-3 flex-wrap">
           <button
             onClick={onContinueJourney}
-            className="group flex items-center gap-3.5 pr-5 py-1.5 rounded-full hover:bg-[#EEF2FB]/80 transition-all duration-200"
+            className="group flex items-center gap-3 pr-4 py-1 rounded-full hover:bg-[#EEF2FB]/80 transition-all duration-200"
           >
             <div className="w-10 h-10 rounded-full bg-[#264092] group-hover:bg-[#F37023] flex items-center justify-center text-white transition-colors duration-200 shadow-sm">
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
             </div>
             <span className="text-sm font-semibold text-[#1A2233] tracking-tight group-hover:text-[#F37023] transition-colors">
-              Continue Your Journey
+              Continue Journey
             </span>
           </button>
+
+          {onBrowseCourses && (
+            <button
+              onClick={onBrowseCourses}
+              className="px-4 py-2.5 rounded-full border border-[#E6DFD3] hover:border-[#264092]/30 hover:bg-white text-xs font-semibold text-[#475569] hover:text-[#264092] transition-all shadow-xs"
+            >
+              iGOT Course Catalog
+            </button>
+          )}
         </div>
       </div>
 
