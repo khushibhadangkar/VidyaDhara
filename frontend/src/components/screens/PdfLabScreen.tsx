@@ -235,7 +235,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
   };
 
   return (
-    <div id="tour-ai-generator" data-tour="ai-generator" className="p-8 space-y-8 max-w-7xl mx-auto animate-in fade-in duration-300">
+    <div className="p-8 space-y-8 max-w-7xl mx-auto animate-in fade-in duration-300">
       {/* Top Admin Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E6DFD3]">
         <div>
@@ -272,7 +272,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
       </div>
 
       {/* Main 2-Column Layout: Left (Upload & Config), Right (Generated MCQs & Review Pipeline) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <div id="tour-ai-generator-card" data-tour="ai-generator-card" className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         
         {/* LEFT COLUMN: Upload Material & Configuration Panel (5 cols) */}
         <div className="lg:col-span-5 space-y-5">

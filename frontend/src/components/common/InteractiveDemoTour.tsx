@@ -160,7 +160,7 @@ export default function InteractiveDemoTour({
     {
       stepNumber: 6,
       screen: 'pdflab',
-      targetSelector: '#tour-ai-generator',
+      targetSelector: '#tour-ai-generator-card',
       title: '6. AI Question Generator',
       subtitle: 'Admin & Trainer Suite',
       description: 'Upload learning materials (PDF, Word, PPT) to auto-generate quizzes with an admin review pipeline.',

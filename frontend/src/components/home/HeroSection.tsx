@@ -15,7 +15,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
   const { t } = useLanguage();
 
   return (
-    <section id="tour-hero-overview" data-tour="hero-overview" className="relative pt-6 pb-4 px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <section className="relative pt-6 pb-4 px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       {/* Left Column: Editorial Headline & Actions (5 cols) */}
       <div className="lg:col-span-5 flex flex-col justify-between pr-2 xl:pr-6 z-10 py-2">
         <div>
@@ -72,7 +72,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
       </div>
 
       {/* Right Column: Executive Officer Competency Snapshot Card (7 cols) */}
-      <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E6DFD3] p-6 sm:p-7 shadow-editorial flex flex-col justify-between">
+      <div id="tour-hero-overview" data-tour="hero-overview" className="lg:col-span-7 bg-white rounded-2xl border border-[#E6DFD3] p-6 sm:p-7 shadow-editorial flex flex-col justify-between">
         {/* Officer Header */}
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#F1F5F9]">
           <div className="flex items-center gap-3.5">
