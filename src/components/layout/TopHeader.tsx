@@ -48,12 +48,21 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
 
   return (
     <header className="h-16 px-8 flex items-center justify-between border-b border-[#E6DFD3] bg-[#F5F2EB]/95 backdrop-blur-md sticky top-0 z-20">
-      {/* Top-Left Editorial Tagline */}
-      <div className="hidden lg:flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-[#F37023]" />
-        <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#64748B] font-sans">
-          MISSION KARMAYOGI · MoSPI COMPETENCY PORTAL
-        </p>
+      {/* Top-Left Institutional Tagline */}
+      <div className="hidden lg:flex items-center gap-2.5">
+        <div className="flex items-center gap-1">
+          <span className="w-2 h-2 rounded-full bg-[#F37023]" />
+          <span className="w-2 h-2 rounded-full bg-[#138808]" />
+        </div>
+        <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#475569] font-sans">
+          <span>MoSPI</span>
+          <span className="text-[#CBD5E1]">·</span>
+          <span className="text-[#264092]">Mission Karmayogi</span>
+          <span className="text-[#CBD5E1]">|</span>
+          <span className="text-[#F37023] font-bold tracking-normal normal-case font-editorial text-xs">
+            Better Data, Brighter Bharat
+          </span>
+        </div>
       </div>
 
       {/* Center Search Bar */}
@@ -64,7 +73,7 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search competencies, iGOT courses, or ask StatSaarthi..."
+            placeholder="Search competencies, iGOT courses, or ask VidyaDhara..."
             className="w-full pl-11 pr-4 py-2 text-xs md:text-sm bg-[#EEF2FB]/70 hover:bg-[#EEF2FB] focus:bg-white text-[#1A2233] placeholder-[#64748B] rounded-full border border-transparent focus:border-[#264092]/40 focus:outline-none transition-all duration-200 shadow-xs"
           />
         </form>

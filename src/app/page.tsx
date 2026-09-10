@@ -20,13 +20,13 @@ import IGotResourcesScreen from '@/components/screens/IGotResourcesScreen';
 import ProgressScreen from '@/components/screens/ProgressScreen';
 
 // AI Drawer
-import AskStatSaarthiDrawer from '@/components/assistant/AskStatSaarthiDrawer';
+import AskVidyaDharaDrawer from '@/components/assistant/AskVidyaDharaDrawer';
 
 import { CourseItem, RECOMMENDED_COURSES } from '@/data/mockData';
 import { X, Clock, BarChart, Bookmark, CheckCircle2 } from 'lucide-react';
 import Image from 'next/image';
 
-export default function StatSaarthiApp() {
+export default function VidyaDharaApp() {
   const [currentScreen, setCurrentScreen] = useState<NavScreen>('home');
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const [assistantInitialQuery, setAssistantInitialQuery] = useState<string | undefined>(undefined);
@@ -101,7 +101,7 @@ export default function StatSaarthiApp() {
                   />
                 </div>
 
-                {/* Right Widgets: Today's Thought + Ask StatSaarthi (approx 3.5 cols) */}
+                {/* Right Widgets: Today's Thought + Ask VidyaDhara (approx 3.5 cols) */}
                 <div className="lg:col-span-4 xl:col-span-3 flex flex-col justify-between gap-3">
                   <ThoughtCard />
                   <AskCard onOpenAssistant={() => handleOpenAssistant()} />
@@ -278,8 +278,8 @@ export default function StatSaarthiApp() {
         </div>
       )}
 
-      {/* Global Ask StatSaarthi Assistant Drawer */}
-      <AskStatSaarthiDrawer
+      {/* Global Ask VidyaDhara Assistant Drawer */}
+      <AskVidyaDharaDrawer
         isOpen={isAssistantOpen}
         onClose={() => setIsAssistantOpen(false)}
         initialQuery={assistantInitialQuery}

@@ -6,13 +6,16 @@
   --card: #FFFFFF;
   --card-foreground: #1A2233;
   
-  /* Official iGOT Karmayogi Palette with Warm Beige Canvas */
+  /* Official iGOT Karmayogi & Government of India Palette */
   --igot-primary: #264092;       /* iGOT signature deep royal navy */
   --igot-primary-dark: #1A2F6E;
   --igot-primary-light: #EEF2FB;
   --igot-orange: #F37023;        /* iGOT Karmayogi saffron/orange */
   --igot-orange-dark: #D3540F;
   --igot-orange-light: #FFF4EC;
+  --igot-green: #138808;         /* Institutional India green */
+  --igot-green-dark: #0D6B3C;
+  --igot-green-light: #EBF7ED;
   --igot-amber: #FFA730;         /* Karmayogi gold/amber */
   --igot-azure: #1D70B8;
   --border-subtle: #E6DFD3;
@@ -34,6 +37,9 @@
   --color-igot-orange: #F37023;
   --color-igot-orange-dark: #D3540F;
   --color-igot-orange-light: #FFF4EC;
+  --color-igot-green: #138808;
+  --color-igot-green-dark: #0D6B3C;
+  --color-igot-green-light: #EBF7ED;
   --color-igot-amber: #FFA730;
   --color-igot-azure: #1D70B8;
   --color-beige: #F5F2EB;

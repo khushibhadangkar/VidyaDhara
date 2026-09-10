@@ -15,8 +15,10 @@ export default function HeroSection({ onContinueJourney }: HeroSectionProps) {
       <div className="lg:col-span-5 flex flex-col justify-between pr-2 xl:pr-6 z-10 py-2">
         <div>
           <div className="inline-flex items-center gap-2 mb-3">
-            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold tracking-wider uppercase">
-              iGOT Karmayogi Competency Hub
+            <span className="px-3 py-1 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5 shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F37023]" />
+              VidyaDhara · iGOT Karmayogi Ecosystem
+              <span className="w-1.5 h-1.5 rounded-full bg-[#138808]" />
             </span>
           </div>
 
@@ -28,8 +30,8 @@ export default function HeroSection({ onContinueJourney }: HeroSectionProps) {
           </h1>
 
           <p className="mt-4 text-xs sm:text-sm leading-relaxed text-[#475569] max-w-md font-sans">
-            Build the skills to turn data into better decisions. Personalised learning
-            for a stronger Official Statistical System under Mission Karmayogi.
+            Build the competencies to turn data into sovereign decisions. Empowering India&apos;s
+            official statistical cadre for <span className="font-semibold text-[#1A2233]">“Better Data, Brighter Bharat”</span> under Mission Karmayogi.
           </p>
         </div>
 

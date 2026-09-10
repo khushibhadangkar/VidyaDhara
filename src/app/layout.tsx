@@ -16,8 +16,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "StatSaarthi | National Statistical Workforce Competency Platform",
-  description: "AI-powered competency and learning platform for India's official statistical workforce (MoSPI). Understand capability. Build capability. Measure impact.",
+  title: "VidyaDhara | National Statistical Competency & Learning Ecosystem",
+  description: "Official competency elevation, learning, and assessment ecosystem for India's official statistical workforce (MoSPI) under Mission Karmayogi. Better Data, Brighter Bharat.",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({

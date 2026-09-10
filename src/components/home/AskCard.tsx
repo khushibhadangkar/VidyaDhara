@@ -21,11 +21,12 @@ export default function AskCard({ onOpenAssistant }: AskCardProps) {
 
         {/* Text */}
         <div className="min-w-0">
-          <h4 className="text-sm font-bold text-[#1A2233] group-hover:text-[#264092] transition-colors font-editorial">
-            Ask StatSaarthi
+          <h4 className="text-sm font-bold text-[#1A2233] group-hover:text-[#264092] transition-colors font-editorial flex items-center gap-1.5">
+            Ask VidyaDhara
+            <span className="text-[9px] font-devanagari text-[#7C8BA1] font-normal">विद्याधारा</span>
           </h4>
           <p className="text-[11px] text-[#64748B] truncate mt-0.5 font-sans">
-            Your AI companion for learning, clarity and impact.
+            Official iGOT AI Statistical Copilot for Bharat.
           </p>
         </div>
       </div>

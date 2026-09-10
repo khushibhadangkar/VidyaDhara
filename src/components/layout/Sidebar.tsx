@@ -49,32 +49,40 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
           onClick={() => onSelectScreen('home')}
           className="flex flex-col items-center text-center cursor-pointer group"
         >
-          {/* Ashoka Pillar Lion Capital Emblem */}
-          <div className="relative w-12 h-14 mb-2 transition-transform duration-300 group-hover:scale-105">
+          {/* VidyaDhara Insignia */}
+          <div className="relative w-14 h-14 mb-2 rounded-2xl overflow-hidden shadow-xs border border-[#E6DFD3] bg-white p-1 transition-transform duration-300 group-hover:scale-105">
             <Image
-              src="/assets/emblem.png"
-              alt="National Emblem of India - MoSPI"
-              fill
-              className="object-contain"
+              src="/assets/logo.png"
+              alt="VidyaDhara - National Statistical Learning Ecosystem"
+              width={56}
+              height={56}
+              className="w-full h-full object-contain"
               priority
             />
           </div>
           <h1 className="text-xl font-bold tracking-tight text-[#1A2233] font-editorial">
-            StatSaarthi
+            VidyaDhara
           </h1>
-          <div className="flex items-center gap-1.5 mt-0.5">
-            <span className="text-[10px] tracking-[0.2em] font-semibold text-[#64748B] uppercase">
+          <p className="text-[11px] font-medium text-[#7C8BA1] font-devanagari tracking-wide -mt-0.5">
+            विद्याधारा
+          </p>
+          <div className="flex items-center gap-1.5 mt-1">
+            <span className="text-[9px] tracking-[0.18em] font-semibold text-[#64748B] uppercase">
               MoSPI
             </span>
             <span className="w-1 h-1 rounded-full bg-[#CBD5E1]" />
-            <span className="text-[10px] font-bold text-[#F37023] uppercase tracking-wider">
+            <span className="text-[9px] font-bold text-[#F37023] uppercase tracking-wider">
               iGOT
+            </span>
+            <span className="w-1 h-1 rounded-full bg-[#CBD5E1]" />
+            <span className="text-[9px] font-bold text-[#138808] uppercase tracking-wider">
+              Karmayogi
             </span>
           </div>
         </div>
 
         {/* Navigation Items */}
-        <nav className="mt-7 space-y-1">
+        <nav className="mt-6 space-y-1">
           {navItems.map((item) => {
             const isActive = currentScreen === item.id;
             return (
@@ -102,7 +110,7 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
         </nav>
 
         {/* Special Quick Action: MCQ Laboratory & Constellation */}
-        <div className="mt-6 pt-4 border-t border-[#E6DFD3] space-y-1">
+        <div className="mt-5 pt-3.5 border-t border-[#E6DFD3] space-y-1">
           <button
             onClick={() => onSelectScreen('constellation')}
             className={`w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors ${
@@ -128,24 +136,30 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
         </div>
       </div>
 
-      {/* Bottom Section: Slogan, iGOT Saffron + Navy Accent & Watermark */}
-      <div className="px-6 pb-6 relative overflow-hidden">
-        {/* Editorial Slogan */}
-        <div className="space-y-0.5 text-xs text-[#64748B] font-editorial italic text-left">
-          <p>Data</p>
-          <p>People</p>
-          <p>Progress</p>
-          <p className="font-semibold text-[#1A2233] not-italic">A Stronger India</p>
+      {/* Bottom Section: Slogan, iGOT Saffron + Navy + Green Accent & Watermark */}
+      <div className="px-6 pb-5 relative overflow-hidden">
+        {/* Editorial Slogan with Official Institutional Cues */}
+        <div className="space-y-0.5 text-left">
+          <p className="text-[10px] text-[#F37023] font-bold tracking-wider uppercase font-sans">
+            National Mission
+          </p>
+          <p className="text-xs font-bold text-[#1A2233] tracking-tight font-editorial">
+            Better Data, Brighter Bharat
+          </p>
+          <p className="text-[10px] text-[#64748B] font-devanagari">
+            बेटर डेटा, ब्राइटर भारत
+          </p>
         </div>
 
-        {/* Dual Bar (Karmayogi Saffron & iGOT Royal Blue) */}
-        <div className="flex items-center gap-1.5 mt-3 mb-4">
-          <div className="w-7 h-[3px] rounded-full bg-[#F37023]" />
-          <div className="w-7 h-[3px] rounded-full bg-[#264092]" />
+        {/* Tricolor Accent Indicator Bar (Saffron, Karmayogi Navy, Institutional Green) */}
+        <div className="flex items-center gap-1.5 mt-2.5 mb-2.5">
+          <div className="w-6 h-[3px] rounded-full bg-[#F37023]" />
+          <div className="w-6 h-[3px] rounded-full bg-[#264092]" />
+          <div className="w-6 h-[3px] rounded-full bg-[#138808]" />
         </div>
 
         {/* Watermark Illustration of Parliament / Rashtrapati Bhavan Dome */}
-        <div className="relative w-full h-24 opacity-45 pointer-events-none mt-2 mix-blend-multiply">
+        <div className="relative w-full h-20 opacity-35 pointer-events-none mt-1 mix-blend-multiply">
           <Image
             src="/assets/parliament_watermark.png"
             alt="National Architecture Watermark"
@@ -154,8 +168,8 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
           />
         </div>
 
-        <div className="text-[9px] tracking-[0.18em] text-[#64748B] uppercase text-center font-medium mt-1">
-          STATISTICS FOR A BRIGHTER BHARAT
+        <div className="text-[9px] tracking-[0.16em] text-[#64748B] uppercase text-center font-semibold mt-1">
+          Government of India · MoSPI
         </div>
       </div>
     </aside>

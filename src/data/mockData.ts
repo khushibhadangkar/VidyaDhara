@@ -279,19 +279,19 @@ export const RECOMMENDED_COURSES: CourseItem[] = [
 
 export const TODAY_THOUGHTS: ThoughtItem[] = [
   {
-    quote: "“Good statistics are the foundation of informed choices.”",
-    author: "C. R. Rao",
-    role: "Pioneering Indian-American Mathematician & Statistician (National Medal of Science)",
+    quote: "“Better Data, Brighter Bharat — In statistics, precision is integrity, and integrity is the bedrock of national progress.”",
+    author: "Prof. P. C. Mahalanobis",
+    role: "Architect of the Indian Statistical System · MoSPI Founder",
   },
   {
-    quote: "“Statistics is not merely a collection of facts, but a tool to reveal the truth of a nation.”",
-    author: "P. C. Mahalanobis",
-    role: "Architect of the Indian Statistical System & Founder of ISI",
+    quote: "“Good statistics are the foundation of informed choices, sovereign planning, and equitable national development.”",
+    author: "Prof. C. R. Rao",
+    role: "Pioneering Indian-American Mathematician & Statistician",
   },
   {
-    quote: "“Without data, you're just another person with an opinion. With trustworthy data, you shape a nation.”",
-    author: "V. K. R. V. Rao",
-    role: "Eminent Economist & Pioneer of National Income Accounting in India",
+    quote: "“Trustworthy statistical data is the lighthouse guiding public policy and socio-economic transformation across every district of Bharat.”",
+    author: "National Statistical Commission",
+    role: "Government of India Official Charter",
   },
 ];
 
