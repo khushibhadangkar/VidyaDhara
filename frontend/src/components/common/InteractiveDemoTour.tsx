@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { 
   Sparkles, 
   Play, 
@@ -13,7 +13,8 @@ import {
   Volume2, 
   VolumeX, 
   RotateCcw,
-  Compass
+  Compass,
+  Radio
 } from 'lucide-react';
 import { NavScreen } from '@/components/layout/Sidebar';
 import { AssessmentTab } from '@/components/screens/assessment/AssessmentHub';
@@ -51,17 +52,19 @@ export default function InteractiveDemoTour({
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
 
-  // Dynamic Target Spotlight Box State calculated from real DOM elements
+  // Dynamic Camera Lens Box State calculated in real-time on every frame
   const [boxRect, setBoxRect] = useState<{
     top: number;
     left: number;
     width: number;
     height: number;
+    found: boolean;
   }>({
     top: 100,
     left: 200,
     width: 600,
     height: 400,
+    found: false,
   });
 
   const steps: DemoStep[] = [
@@ -192,7 +195,7 @@ export default function InteractiveDemoTour({
 
   const currentStep = steps[currentStepIndex];
 
-  // Subtle Focus Chime Sound
+  // Subtle Focus Sound Chime
   const playFocusChime = () => {
     try {
       const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
@@ -201,8 +204,8 @@ export default function InteractiveDemoTour({
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(380, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(680, ctx.currentTime + 0.12);
+      osc.frequency.setValueAtTime(360, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(720, ctx.currentTime + 0.12);
       gain.gain.setValueAtTime(0.06, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
       osc.connect(gain);
@@ -229,70 +232,76 @@ export default function InteractiveDemoTour({
     }
   }, [isMuted]);
 
-  // Recalculate target DOM element position & smooth scroll
-  const updateTargetPosition = useCallback(() => {
-    if (typeof document === 'undefined') return;
+  // CONTINUOUS 60FPS PIXEL-PERFECT DOM ELEMENT TRACKING
+  useEffect(() => {
+    if (!isOpen) return;
 
-    const el = document.querySelector(currentStep.targetSelector);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
-      const rect = el.getBoundingClientRect();
-      const pad = 12;
+    let animId: number;
 
-      setBoxRect({
-        top: Math.max(8, rect.top - pad),
-        left: Math.max(8, rect.left - pad),
-        width: Math.min(window.innerWidth - 16, rect.width + pad * 2),
-        height: Math.min(window.innerHeight - 16, rect.height + pad * 2),
-      });
-    } else {
-      // Fallback center position
-      setBoxRect({
-        top: window.innerHeight * 0.22,
-        left: window.innerWidth * 0.2,
-        width: window.innerWidth * 0.6,
-        height: window.innerHeight * 0.5,
-      });
-    }
-  }, [currentStep.targetSelector]);
+    const trackFrame = () => {
+      const el = document.querySelector(currentStep.targetSelector);
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        const pad = 12;
 
-  // Handle step change
+        const top = Math.max(8, rect.top - pad);
+        const left = Math.max(8, rect.left - pad);
+        const width = Math.min(window.innerWidth - 16, rect.width + pad * 2);
+        const height = Math.min(window.innerHeight - 16, rect.height + pad * 2);
+
+        setBoxRect((prev) => {
+          if (
+            Math.abs(prev.top - top) < 0.5 &&
+            Math.abs(prev.left - left) < 0.5 &&
+            Math.abs(prev.width - width) < 0.5 &&
+            Math.abs(prev.height - height) < 0.5 &&
+            prev.found === true
+          ) {
+            return prev;
+          }
+          return { top, left, width, height, found: true };
+        });
+      } else {
+        setBoxRect({
+          top: window.innerHeight * 0.2,
+          left: window.innerWidth * 0.2,
+          width: window.innerWidth * 0.6,
+          height: window.innerHeight * 0.5,
+          found: false,
+        });
+      }
+      animId = requestAnimationFrame(trackFrame);
+    };
+
+    animId = requestAnimationFrame(trackFrame);
+    return () => cancelAnimationFrame(animId);
+  }, [isOpen, currentStep.targetSelector]);
+
+  // Step change trigger: switch screen & smooth scroll into view
   useEffect(() => {
     if (!isOpen) return;
 
     playFocusChime();
     onSelectScreen(currentStep.screen, currentStep.tab);
 
-    const t1 = setTimeout(() => {
-      updateTargetPosition();
+    const scrollTimer = setTimeout(() => {
+      const el = document.querySelector(currentStep.targetSelector);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+      }
     }, 120);
 
-    const t2 = setTimeout(() => {
-      updateTargetPosition();
+    const speechTimer = setTimeout(() => {
       speakNarration(currentStep.narrationText);
-    }, 350);
+    }, 400);
 
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
+      clearTimeout(scrollTimer);
+      clearTimeout(speechTimer);
     };
-  }, [currentStepIndex, isOpen, onSelectScreen, currentStep.screen, currentStep.tab, updateTargetPosition, speakNarration, currentStep.narrationText]);
+  }, [currentStepIndex, isOpen, onSelectScreen, currentStep.screen, currentStep.tab, currentStep.targetSelector, speakNarration, currentStep.narrationText]);
 
-  // Listen to window resize/scroll to update spotlight box position
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleScrollOrResize = () => updateTargetPosition();
-    window.addEventListener('resize', handleScrollOrResize);
-    window.addEventListener('scroll', handleScrollOrResize, true);
-
-    return () => {
-      window.removeEventListener('resize', handleScrollOrResize);
-      window.removeEventListener('scroll', handleScrollOrResize, true);
-    };
-  }, [isOpen, updateTargetPosition]);
-
-  // Auto-advance timer (8 seconds)
+  // Auto-advance timer (8.5 seconds)
   useEffect(() => {
     if (!isOpen || !isPlaying) return;
 
@@ -324,9 +333,9 @@ export default function InteractiveDemoTour({
   };
 
   return (
-    <div className="fixed inset-0 z-50 pointer-events-auto select-none overflow-hidden animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-50 pointer-events-auto select-none overflow-hidden animate-in fade-in duration-200">
       {/* SVG CUTOUT SPOTLIGHT MASK OVERLAY */}
-      <svg className="absolute inset-0 w-full h-full pointer-events-none z-10 transition-all duration-700 ease-out">
+      <svg className="absolute inset-0 w-full h-full pointer-events-none z-10 transition-all duration-300 ease-out">
         <defs>
           <mask id="spotlight-mask">
             <rect x="0" y="0" width="100%" height="100%" fill="white" />
@@ -335,10 +344,10 @@ export default function InteractiveDemoTour({
               y={boxRect.top}
               width={boxRect.width}
               height={boxRect.height}
-              rx="20"
-              ry="20"
+              rx="18"
+              ry="18"
               fill="black"
-              className="transition-all duration-700 ease-out"
+              className="transition-all duration-300 ease-out"
             />
           </mask>
         </defs>
@@ -347,14 +356,14 @@ export default function InteractiveDemoTour({
           y="0"
           width="100%"
           height="100%"
-          fill="rgba(15, 23, 42, 0.65)"
+          fill="rgba(15, 23, 42, 0.68)"
           mask="url(#spotlight-mask)"
         />
       </svg>
 
-      {/* GLOWING SPOTLIGHT BORDER FRAME */}
+      {/* PERFECTLY ACCURATE CAMERA SPOTLIGHT LENS BORDER */}
       <div
-        className="absolute rounded-2xl border-2 border-[#F37023] shadow-[0_0_40px_rgba(243,112,35,0.45)] pointer-events-none transition-all duration-700 ease-out z-20"
+        className="absolute rounded-2xl border-2 border-[#F37023] shadow-[0_0_45px_rgba(243,112,35,0.5)] pointer-events-none transition-all duration-300 ease-out z-20 overflow-visible"
         style={{
           top: `${boxRect.top}px`,
           left: `${boxRect.left}px`,
@@ -362,18 +371,32 @@ export default function InteractiveDemoTour({
           height: `${boxRect.height}px`,
         }}
       >
-        {/* Section Target Tag */}
-        <div className="absolute bottom-3 left-3 bg-[#1A2233]/90 text-[#FFA730] text-[10px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-lg border border-[#F37023]/30 backdrop-blur-xs shadow-md">
-          SECTION: {currentStep.spotlightTarget}
+        {/* Precision Lens Viewfinder Corner Brackets */}
+        <div className="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-[#FFA730]" />
+        <div className="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-[#FFA730]" />
+        <div className="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-[#FFA730]" />
+        <div className="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-[#FFA730]" />
+
+        {/* Center Target Reticle Ring */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center opacity-30 pointer-events-none">
+          <div className="w-12 h-12 border border-[#F37023] rounded-full flex items-center justify-center animate-ping">
+            <div className="w-2 h-2 bg-[#F37023] rounded-full" />
+          </div>
+        </div>
+
+        {/* Section Target Label Tag */}
+        <div className="absolute bottom-3 left-3 bg-[#1A2233]/95 text-[#FFA730] text-[10px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-lg border border-[#F37023]/40 backdrop-blur-xs shadow-md flex items-center gap-1.5">
+          <Radio className="w-3 h-3 text-[#F37023] animate-pulse" />
+          <span>FOCUSED: {currentStep.spotlightTarget}</span>
         </div>
       </div>
 
-      {/* TOP STATUS BAR */}
+      {/* TOP VIEWFINDER STATUS BAR */}
       <div className="absolute top-4 left-6 right-6 pointer-events-none flex items-center justify-between z-30">
         <div className="flex items-center gap-2">
           <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] font-bold text-[10px] tracking-wider uppercase shadow-xs">
             <Sparkles className="w-3.5 h-3.5 text-[#F37023]" />
-            FEATURE TOUR
+            GUIDED TOUR
           </span>
         </div>
 
@@ -392,7 +415,7 @@ export default function InteractiveDemoTour({
           <div className="flex items-center gap-2">
             <Compass className="w-4 h-4 text-[#F37023]" />
             <span className="text-xs font-bold uppercase tracking-wider text-amber-400 font-mono">
-              VidyaDhara Guided Tour
+              VidyaDhara Tour
             </span>
           </div>
 
