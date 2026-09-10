@@ -7,56 +7,90 @@ import {
   FileText, 
   Sparkles, 
   CheckCircle2, 
-  Layers, 
+  XCircle, 
+  Edit3, 
+  ShieldCheck, 
   Download, 
-  Share2, 
-  Play,
-  RotateCcw,
-  BookOpen
+  BookOpen,
+  Languages,
+  Target,
+  BarChart3,
+  Presentation,
+  FileCode,
+  Check,
+  X,
+  AlertCircle,
+  Sliders,
+  Send,
+  Eye
 } from 'lucide-react';
 import { SAMPLE_DOCUMENTS, SampleDoc } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
+import Badge from '@/components/common/Badge';
 
 interface PdfLabScreenProps {
   onBack: () => void;
   onOpenAssistant: (query: string) => void;
 }
 
-interface GeneratedMCQ {
+export interface GeneratedAiQuestion {
   id: number;
-  taxonomy: 'Recall' | 'Application' | 'Evaluation';
   question: string;
   options: string[];
   correctIndex: number;
+  explanation: string;
+  competency: string;
+  difficulty: 'Beginner (Level 1)' | 'Intermediate (Level 2)' | 'Advanced (Level 3)' | 'Master (Level 4)';
+  language: 'English' | 'हिन्दी' | 'मराठी';
   sourceReference: string;
-  rationale: string;
+  status: 'Pending Validation' | 'Validated' | 'Approved' | 'Rejected';
+  isEdited?: boolean;
 }
 
 export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenProps) {
   const { t } = useLanguage();
-  const [selectedDoc, setSelectedDoc] = useState<SampleDoc>(SAMPLE_DOCUMENTS[0]);
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [processStep, setProcessStep] = useState(0);
-  const [generatedQuestions, setGeneratedQuestions] = useState<GeneratedMCQ[] | null>(null);
-  const [userAnswers, setUserAnswers] = useState<{ [qId: number]: number }>({});
-  const [showResults, setShowResults] = useState(false);
 
-  const [questionCount, setQuestionCount] = useState<5 | 10 | 15>(5);
-  const [difficulty, setDifficulty] = useState<'Easy' | 'Medium' | 'Hard'>('Medium');
+  // Material & File Upload State
+  const [selectedDoc, setSelectedDoc] = useState<SampleDoc>(SAMPLE_DOCUMENTS[0]);
+  const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
+  const [fileType, setFileType] = useState<'pdf' | 'docx' | 'pptx'>('pdf');
+
+  // Generator Configurations (SIH26101 Specification)
+  const [competency, setCompetency] = useState<string>('Statistical Methods & Sampling');
+  const [difficulty, setDifficulty] = useState<'Beginner (Level 1)' | 'Intermediate (Level 2)' | 'Advanced (Level 3)' | 'Master (Level 4)'>('Intermediate (Level 2)');
+  const [language, setLanguage] = useState<'English' | 'हिन्दी' | 'मराठी'>('English');
+  const [questionCount, setQuestionCount] = useState<number>(5);
+  const [questionType, setQuestionType] = useState<'Standard MCQs' | 'Case Study MCQs' | 'Formula & Computation MCQs'>('Standard MCQs');
+
+  // Processing & Review States
+  const [isProcessing, setIsProcessing] = useState<boolean>(false);
+  const [processStep, setProcessStep] = useState<number>(0);
+  const [generatedQuestions, setGeneratedQuestions] = useState<GeneratedAiQuestion[] | null>(null);
+
+  // Edit Question Modal State
+  const [editingQuestion, setEditingQuestion] = useState<GeneratedAiQuestion | null>(null);
 
   const processingSteps = [
-    'Parsing document layout & statistical tables...',
-    'Extracting methodologies, formulas & sampling schemes...',
-    'Applying Bloom’s Taxonomy for public service assessment...',
-    'Synthesizing MCQs with explanatory answer keys...',
+    'Parsing document layout, tables & formulas...',
+    'Extracting MoSPI vector embeddings & manual citations...',
+    'Mapping FRAC competency matrix & Bloom taxonomy...',
+    'Synthesizing MCQs with distractor validation...',
   ];
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setUploadedFileName(file.name);
+      if (file.name.endsWith('.pptx')) setFileType('pptx');
+      else if (file.name.endsWith('.docx') || file.name.endsWith('.txt')) setFileType('docx');
+      else setFileType('pdf');
+    }
+  };
 
   const handleGenerate = () => {
     setIsProcessing(true);
     setProcessStep(0);
     setGeneratedQuestions(null);
-    setShowResults(false);
-    setUserAnswers({});
 
     const interval = setInterval(() => {
       setProcessStep((prev) => {
@@ -65,66 +99,145 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
         } else {
           clearInterval(interval);
           setIsProcessing(false);
-          // Set generated MCQs based on selectedDoc
-          setGeneratedQuestions([
+
+          // Populate SIH26101 generated MCQs matching selected options
+          const sourceDocName = uploadedFileName || selectedDoc.title;
+
+          const mockGenerated: GeneratedAiQuestion[] = [
             {
               id: 1,
-              taxonomy: 'Application',
-              question: `According to the ${selectedDoc.title}, how does the rotational panel scheme in urban areas maintain longitudinal consistency across successive survey quarters?`,
-              options: [
-                'Each selected urban household is interviewed exactly 4 times in 4 consecutive quarters before being rotated out.',
-                'The entire urban sample is replaced afresh every 30 days without overlap.',
-                'Only rural households are revisited while urban households are interviewed once.',
-                'Households that relocate during the quarter are replaced by their immediate neighbours without re-listing.'
+              question: language === 'हिन्दी' 
+                ? `सर्वेक्षण मैनुअल (${sourceDocName}) के अनुसार, प्रथम चरण इकाइयों (FSUs) में उच्च अंतःवर्ग सहसंबंध होने पर नमूना प्रसरण को कैसे न्यूनतम किया जाता है?`
+                : language === 'मराठी'
+                ? `सर्वेक्षण मार्गदर्शकानुसार (${sourceDocName}), प्रथम टप्पा युनिट्स (FSUs) मध्ये उच्च अंतर्गत सहसंबंध असताना नमुना तफावत कशी कमी केली जाते?`
+                : `According to ${sourceDocName}, when first-stage units (FSUs) exhibit high intra-cluster correlation, which sampling scheme minimizes the design variance of estimated totals?`,
+              options: language === 'हिन्दी' ? [
+                'प्रति FSU परिवारों की संख्या घटाएं और अधिक FSUs का नमूना लें।',
+                'शहरी ब्लॉकों में बिना स्तरीकरण के सरल यादृच्छिक नमूनाकरण लागू करें।',
+                'केवल ग्रामीण क्षेत्रों में नमूना आकार को दोगुना करें।',
+                'सभी गैर-प्रतिक्रिया परिवारों को प्रतिस्थापित किए बिना बाहर कर दें।'
+              ] : language === 'मराठी' ? [
+                'प्रत्येक FSU मधील कुटुंबांची संख्या कमी करा आणि अधिक FSUs चे नमुने घ्या.',
+                'नागरी ब्लॉक्समध्ये स्तरीकरणाशिवाय सोपे नमुने निवडा.',
+                'केवळ ग्रामीण भागात नमुना आकार दुप्पट करा.',
+                'सर्व प्रतिसाद न देणाऱ्या कुटुंबांना वगळा.'
+              ] : [
+                'Increase the number of sampled FSUs while reducing the number of ultimate households sampled per FSU.',
+                'Apply simple random sampling without stratification across all urban enumeration blocks.',
+                'Double the sampling fraction in rural sectors while keeping urban allocation constant.',
+                'Exclude all non-response units without post-stratification adjustment.'
               ],
               correctIndex: 0,
-              sourceReference: `${selectedDoc.title}, Page 18, Section 2.4: 25% Rotational Panel Design`,
-              rationale: 'In PLFS urban rotational scheme, an FSU is visited 4 times (first visit + 3 revisit quarters). 25% of the sample is replaced each quarter to enable precise measurement of quarter-on-quarter changes in labour force participation.'
+              explanation: 'When intra-cluster correlation (roh) is positive, units within the same cluster are homogeneous. Sampling more clusters (FSUs) with fewer households per cluster maximizes the effective sample size and minimizes Kish design variance (DEFF = 1 + (b - 1)ρ).',
+              competency: competency,
+              difficulty: difficulty,
+              language: language,
+              sourceReference: `${sourceDocName}, Section 2.4 (Page 28): Multistage Cluster Sampling & Kish DEFF Formulation`,
+              status: 'Pending Validation'
             },
             {
               id: 2,
-              taxonomy: 'Evaluation',
-              question: 'Which activity status criterion takes precedence when classifying an individual as employed under Usual Principal Activity Status (ps)?',
-              options: [
-                'Major time spent criterion: status of activity on which the person spent relatively long time during the 365 days preceding the date of survey.',
-                'The activity pursued for at least 1 hour on any single day of the reference week.',
-                'Whether the person registered on the national e-Shram portal within the last calendar year.',
-                'Any unpaid domestic chores carried out for less than 15 days in the reference year.'
+              question: language === 'हिन्दी'
+                ? `उपभोक्ता मूल्य सूचकांक (CPI 2012=100) संकलन में ग्रामीण बाजारों में मौसमी अप्राप्यता के लिए मानक आरोपण विधि क्या है?`
+                : language === 'मराठी'
+                ? `ग्राहक किंमत निर्देशांक (CPI 2012=100) संकलनात हंगामी अनुपलब्धतेसाठी मानक इम्पुटेशन पद्धत कोणती आहे?`
+                : `In Consumer Price Index (CPI 2012=100) compilation, what is the official MoSPI imputation rule for a missing price quotation of a seasonal produce item in rural markets?`,
+              options: language === 'हिन्दी' ? [
+                'पिछले महीने की कीमत को अनिश्चित काल तक आगे बढ़ाएं।',
+                'निकटवर्ती बाजार में समान उप-समूह के ज्यामितीय माध्य मूल्य परिवर्तन का उपयोग करके आरोपण करें।',
+                'प्रभावित महीने के लिए वस्तु का मूल्य सूचकांक शून्य पर सेट करें।',
+                'उस राज्य के लिए बास्केट भार से वस्तु को स्थायी रूप से हटा दें।'
+              ] : language === 'मराठी' ? [
+                'मागील महिन्याची किंमत अनिश्चित काळासाठी पुढे ठेवा.',
+                'लगतच्या बाजारातील समान उप-गटाच्या भूमितीय मध्याचा वापर करून नोंद करा.',
+                'बाधित अहवाल महिन्यासाठी वस्तूचा निर्देशांक शून्य वर सेट करा.',
+                'त्या राज्यासाठी बास्केट वजनातून ती वस्तू कायमची वगळा.'
+              ] : [
+                'Impute the missing quote using the geometric mean of price relatives observed in the same sub-group within adjacent markets.',
+                'Carry forward the price quotation from the preceding month indefinitely until the item reappears.',
+                'Set the price index for that commodity to 100 for the affected reporting month.',
+                'Exclude the commodity weight entirely from the state basket allocation.'
               ],
               correctIndex: 0,
-              sourceReference: `${selectedDoc.title}, Page 34, Concepts & Definitions (Usual Principal Status)`,
-              rationale: 'Usual Principal Activity Status (ps) determines the activity status on which a person spent relatively long time (major time criterion) during the 365 days preceding the survey.'
+              explanation: 'Carrying forward prices distorts inflation elasticity during price surges. Official MoSPI guidelines mandate imputation via geometric mean of price relatives from adjacent reporting centers.',
+              competency: 'Official Indicators & CPI Compilation',
+              difficulty: difficulty,
+              language: language,
+              sourceReference: `Manual on Consumer Price Index (Base 2012=100), Section 4.3: Imputation of Missing Quotes`,
+              status: 'Pending Validation'
             },
             {
               id: 3,
-              taxonomy: 'Recall',
-              question: 'What is the standard multiplier weight calculation applied to aggregate sample estimates to the national universe?',
+              question: `Under UN-NQAF Principle 4 (Statistical Confidentiality), what is the threshold cell suppression requirement before releasing NSS microdata tabular aggregates?`,
               options: [
-                'Multiplier is the inverse of the joint probability of selection of FSUs and households within strata.',
-                'Multiplier is the ratio of urban population to total registered civil servants.',
-                'Multiplier is always a fixed constant integer of 1,000 for every district.',
-                'Multiplier is derived by dividing GDP at market prices by sample size.'
+                'Cells with fewer than 3 reporting sample units must be suppressed (primary suppression) alongside secondary cell suppression.',
+                'Release raw unsuppressed sample counts provided respondent names are omitted.',
+                'Suppress cells only when requested in writing by state statistical bureaus.',
+                'Multiply all small sample frequencies by a random scalar integer.'
               ],
               correctIndex: 0,
-              sourceReference: `${selectedDoc.title}, Appendix B: Estimation Procedure and Multipliers`,
-              rationale: 'In MoSPI multi-stage sampling, the design weight or multiplier represents the reciprocal of the probability of inclusion, ensuring design-unbiased Horvitz-Thompson estimation.'
+              explanation: 'The threshold rule (n < 3) combined with complementary secondary suppression prevents mathematical re-identification of individual respondents from marginal totals.',
+              competency: 'Data Quality & UN-NQAF Framework',
+              difficulty: difficulty,
+              language: language,
+              sourceReference: `MoSPI Microdata Anonymization Protocols & NDSAP Sharing Charter (Section 6.1)`,
+              status: 'Pending Validation'
             }
-          ]);
+          ];
+
+          setGeneratedQuestions(mockGenerated);
           return prev;
         }
       });
-    }, 700);
+    }, 600);
   };
 
-  const handleSelectAnswer = (qId: number, optionIdx: number) => {
-    if (showResults) return;
-    setUserAnswers((prev) => ({ ...prev, [qId]: optionIdx }));
+  // Admin Review Handlers (Validate -> Edit -> Approve / Reject)
+  const handleValidateQuestion = (id: number) => {
+    setGeneratedQuestions((prev) =>
+      prev
+        ? prev.map((q) => (q.id === id ? { ...q, status: 'Validated' } : q))
+        : null
+    );
+  };
+
+  const handleApproveQuestion = (id: number) => {
+    setGeneratedQuestions((prev) =>
+      prev
+        ? prev.map((q) => (q.id === id ? { ...q, status: 'Approved' } : q))
+        : null
+    );
+  };
+
+  const handleRejectQuestion = (id: number) => {
+    setGeneratedQuestions((prev) =>
+      prev
+        ? prev.map((q) => (q.id === id ? { ...q, status: 'Rejected' } : q))
+        : null
+    );
+  };
+
+  const handleApproveAllValidated = () => {
+    setGeneratedQuestions((prev) =>
+      prev
+        ? prev.map((q) => (q.status !== 'Rejected' ? { ...q, status: 'Approved' } : q))
+        : null
+    );
+  };
+
+  const handleSaveEdit = (updated: GeneratedAiQuestion) => {
+    setGeneratedQuestions((prev) =>
+      prev
+        ? prev.map((q) => (q.id === updated.id ? { ...updated, isEdited: true, status: 'Validated' } : q))
+        : null
+    );
+    setEditingQuestion(null);
   };
 
   return (
-    <div className="p-8 space-y-8 max-w-6xl mx-auto">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E5E7EB]">
+    <div className="p-8 space-y-8 max-w-7xl mx-auto animate-in fade-in duration-300">
+      {/* Top Admin Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E6DFD3]">
         <div>
           <button
             onClick={onBack}
@@ -133,168 +246,266 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>{t.backToOverview}</span>
           </button>
-          <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#111827] tracking-tight">
-            {t.questionGenerator}
+          <div className="flex items-center gap-2">
+            <Badge variant="navy">SIH26101 Compliant</Badge>
+            <span className="text-xs text-[#138808] font-bold bg-[#EBF7ED] px-2 py-0.5 rounded border border-[#138808]/20">
+              Admin & Trainer Question Suite
+            </span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#1A2233] tracking-tight mt-1.5">
+            AI Question & Assessment Generator
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            {t.pdfLabSub}
+            Upload MoSPI publications (PDFs, Docs, PPTs), configure parameters, generate MCQs & validate via admin governance pipeline
           </p>
         </div>
 
-        <button
-          onClick={() => onOpenAssistant('Help me create an assessment blueprint for PLFS')}
-          className="px-4 py-2 rounded-xl border border-[#E5E7EB] hover:bg-white text-xs font-semibold flex items-center gap-2 transition-colors text-[#111827] shadow-xs self-start sm:self-auto"
-        >
-          <BookOpen className="w-3.5 h-3.5 text-[#264092]" />
-          <span>{t.askAssistant}</span>
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => onOpenAssistant('Help me design a balanced MCQ assessment blueprint for official statistics')}
+            className="px-4 py-2.5 rounded-xl border border-[#E6DFD3] hover:bg-white text-xs font-semibold flex items-center gap-2 transition-colors text-[#1A2233] shadow-xs"
+          >
+            <BookOpen className="w-4 h-4 text-[#264092]" />
+            <span>AI Assessment Blueprint</span>
+          </button>
+        </div>
       </div>
 
-      {/* Document Selector & Upload Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left: Pre-loaded Documents + Upload Dropzone (5 cols) */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs space-y-4">
-            <h3 className="text-sm font-bold text-[#111827] font-editorial uppercase tracking-wider">
-              Select Publication
+      {/* Main 2-Column Layout: Left (Upload & Config), Right (Generated MCQs & Review Pipeline) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        
+        {/* LEFT COLUMN: Upload Material & Configuration Panel (5 cols) */}
+        <div className="lg:col-span-5 space-y-5">
+          
+          {/* Section 1: Upload Learning Material */}
+          <div className="bg-white rounded-3xl border border-[#E6DFD3] p-6 shadow-editorial space-y-4">
+            <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-3">
+              <h3 className="text-sm font-bold text-[#111827] font-editorial uppercase tracking-wider">
+                1. Upload Learning Material
+              </h3>
+              <span className="text-[10px] font-mono text-[#64748B]">PDF · DOCX · PPTX</span>
+            </div>
+
+            {/* Custom Drag & Drop File Upload Box */}
+            <label className="p-6 border-2 border-dashed border-[#CBD5E1] rounded-2xl text-center bg-[#FAF8F5] hover:bg-[#EEF2FB]/50 hover:border-[#264092] transition-all cursor-pointer block group">
+              <input
+                type="file"
+                accept=".pdf,.docx,.txt,.pptx"
+                onChange={handleFileUpload}
+                className="hidden"
+              />
+              <UploadCloud className="w-9 h-9 mx-auto text-[#64748B] group-hover:text-[#264092] group-hover:scale-110 transition-all" />
+              <p className="text-xs font-bold text-[#1A2233] mt-2">
+                {uploadedFileName ? `Uploaded: ${uploadedFileName}` : 'Drag & drop or click to upload material'}
+              </p>
+              <p className="text-[10px] text-[#64748B] mt-1">
+                MoSPI Survey Manuals, Presentations (PPTX), or Microdata Guidelines up to 50MB
+              </p>
+            </label>
+
+            {/* MoSPI Publication Presets */}
+            <div className="space-y-2 pt-1">
+              <span className="text-[11px] font-bold text-[#64748B] uppercase tracking-wider block">
+                Or Select Official MoSPI Publication Preset:
+              </span>
+
+              <div className="space-y-2">
+                {SAMPLE_DOCUMENTS.map((doc) => {
+                  const isSelected = selectedDoc.id === doc.id && !uploadedFileName;
+                  return (
+                    <div
+                      key={doc.id}
+                      onClick={() => {
+                        setSelectedDoc(doc);
+                        setUploadedFileName(null);
+                      }}
+                      className={`p-3.5 rounded-2xl border transition-all duration-200 cursor-pointer flex items-start gap-3 ${
+                        isSelected
+                          ? 'bg-[#EEF2FB] border-[#264092] ring-1 ring-[#264092]'
+                          : 'bg-white border-[#E6DFD3] hover:border-[#264092]/40'
+                      }`}
+                    >
+                      <div className="p-2 rounded-xl bg-[#F5F2EB] border border-[#E6DFD3] shrink-0 mt-0.5">
+                        <FileText className="w-4 h-4 text-[#264092]" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] font-bold uppercase text-[#F37023]">
+                            {doc.category}
+                          </span>
+                          <span className="text-[10px] text-[#64748B] font-mono">{doc.pages} Pages</span>
+                        </div>
+                        <h4 className="text-xs font-bold text-[#111827] mt-0.5 line-clamp-1">
+                          {doc.title}
+                        </h4>
+                        <p className="text-[10px] text-[#64748B] mt-0.5">
+                          {doc.fileSize} · {doc.published}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Section 2: Generation Configurations (SIH26101) */}
+          <div className="bg-white rounded-3xl border border-[#E6DFD3] p-6 shadow-editorial space-y-4">
+            <h3 className="text-sm font-bold text-[#111827] font-editorial uppercase tracking-wider border-b border-[#F1F5F9] pb-3">
+              2. Generation Parameters
             </h3>
 
-            <div className="space-y-2.5">
-              {SAMPLE_DOCUMENTS.map((doc) => {
-                const isSelected = selectedDoc.id === doc.id;
-                return (
-                  <div
-                    key={doc.id}
-                    onClick={() => setSelectedDoc(doc)}
-                    className={`p-3.5 rounded-xl border transition-all duration-200 cursor-pointer flex items-start gap-3 ${
-                      isSelected
-                        ? 'bg-[#EEF2FB] border-[#264092] ring-1 ring-[#264092]'
-                        : 'bg-white border-[#E5E7EB] hover:border-[#264092]/40'
+            {/* Target Competency */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-[#1A2233] flex items-center gap-1.5">
+                <Target className="w-3.5 h-3.5 text-[#F37023]" />
+                <span>Target Competency</span>
+              </label>
+              <select
+                value={competency}
+                onChange={(e) => setCompetency(e.target.value)}
+                className="w-full p-2.5 rounded-xl border border-[#E6DFD3] text-xs font-medium text-[#111827] bg-[#FAF8F5] focus:outline-none focus:border-[#264092]"
+              >
+                <option value="Statistical Methods & Sampling">Statistical Methods & Sampling</option>
+                <option value="Data Quality & UN-NQAF Framework">Data Quality & UN-NQAF Framework</option>
+                <option value="Official Indicators & CPI Compilation">Official Indicators & CPI Compilation</option>
+                <option value="Python Microdata & Computing">Python Microdata & Computing</option>
+                <option value="Survey Design & Field Operations">Survey Design & Field Operations</option>
+                <option value="National Accounts & GVA Estimation">National Accounts & GVA Estimation</option>
+              </select>
+            </div>
+
+            {/* Difficulty Level */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-[#1A2233] flex items-center gap-1.5">
+                <BarChart3 className="w-3.5 h-3.5 text-[#264092]" />
+                <span>Difficulty Level (FRAC Competency Level)</span>
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {(['Beginner (Level 1)', 'Intermediate (Level 2)', 'Advanced (Level 3)', 'Master (Level 4)'] as const).map((lvl) => (
+                  <button
+                    key={lvl}
+                    type="button"
+                    onClick={() => setDifficulty(lvl)}
+                    className={`p-2 rounded-xl text-[11px] font-semibold transition-all border text-center ${
+                      difficulty === lvl
+                        ? 'bg-[#EEF2FB] border-[#264092] text-[#264092] font-bold shadow-xs'
+                        : 'bg-[#FAF8F5] border-[#E6DFD3] text-[#475569] hover:bg-white'
                     }`}
                   >
-                    <div className="p-2 rounded-lg bg-[#F5F2EB] border border-[#E6DFD3] shrink-0">
-                      <FileText className="w-5 h-5 text-[#264092]" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] uppercase font-bold text-[#64748B]">
-                          {doc.category}
-                        </span>
-                        <span className="text-[10px] text-[#94A3B8]">· {doc.pages} Pages</span>
-                      </div>
-                      <h4 className="text-xs font-bold text-[#111827] mt-0.5 leading-snug line-clamp-2">
-                        {doc.title}
-                      </h4>
-                      <p className="text-[10px] text-[#64748B] mt-1 line-clamp-1">
-                        {doc.fileSize} · Published {doc.published}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Drag and Drop Zone */}
-            <div className="p-5 border-2 border-dashed border-[#CBD5E1] rounded-xl text-center bg-[#F5F2EB]/50 hover:bg-[#F5F2EB] transition-colors cursor-pointer group">
-              <UploadCloud className="w-8 h-8 mx-auto text-[#64748B] group-hover:text-[#264092] transition-colors" />
-              <p className="text-xs font-semibold text-[#111827] mt-2">
-                Upload Material
-              </p>
-              <p className="text-[10px] text-[#64748B] mt-0.5">
-                PDF, DOCX, or XLSX up to 50MB
-              </p>
-            </div>
-
-            {/* Configuration */}
-            <div className="p-4 rounded-xl bg-[#F5F2EB] border border-[#E6DFD3] space-y-3">
-              <span className="text-[10px] uppercase font-bold text-[#64748B] tracking-wider">Configuration</span>
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#1A2233]">Questions</span>
-                <div className="flex items-center gap-1">
-                  {([5, 10, 15] as const).map((n) => (
-                    <button
-                      key={n}
-                      onClick={() => setQuestionCount(n)}
-                      className={`w-9 h-7 rounded-lg text-xs font-bold transition-all ${
-                        questionCount === n
-                          ? 'bg-[#264092] text-white shadow-xs'
-                          : 'bg-white border border-[#E6DFD3] text-[#475569] hover:border-[#264092]/40'
-                      }`}
-                    >
-                      {n}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#1A2233]">Difficulty</span>
-                <div className="flex items-center gap-1">
-                  {(['Easy', 'Medium', 'Hard'] as const).map((d) => (
-                    <button
-                      key={d}
-                      onClick={() => setDifficulty(d)}
-                      className={`px-2.5 h-7 rounded-lg text-xs font-bold transition-all ${
-                        difficulty === d
-                          ? d === 'Easy' ? 'bg-[#EBF7ED] text-[#138808] border border-[#138808]/30'
-                            : d === 'Hard' ? 'bg-[#FDEEEC] text-[#B02925] border border-[#B02925]/30'
-                            : 'bg-[#EEF2FB] text-[#264092] border border-[#264092]/30'
-                          : 'bg-white border border-[#E6DFD3] text-[#475569] hover:border-[#264092]/40'
-                      }`}
-                    >
-                      {d}
-                    </button>
-                  ))}
-                </div>
+                    {lvl.split(' ')[0]} ({lvl.split('(')[1]}
+                  </button>
+                ))}
               </div>
             </div>
 
-            {/* Generate Action Button */}
+            {/* Language Selector */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-[#1A2233] flex items-center gap-1.5">
+                <Languages className="w-3.5 h-3.5 text-[#138808]" />
+                <span>Language</span>
+              </label>
+              <div className="flex items-center gap-2">
+                {(['English', 'हिन्दी', 'मराठी'] as const).map((lang) => (
+                  <button
+                    key={lang}
+                    type="button"
+                    onClick={() => setLanguage(lang)}
+                    className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-all border text-center ${
+                      language === lang
+                        ? 'bg-[#264092] text-white border-[#264092] font-bold shadow-xs'
+                        : 'bg-[#FAF8F5] border-[#E6DFD3] text-[#475569] hover:bg-white'
+                    }`}
+                  >
+                    {lang}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Number of Questions */}
+            <div className="flex items-center justify-between pt-1">
+              <label className="text-xs font-bold text-[#1A2233]">Number of Questions</label>
+              <div className="flex items-center gap-1.5">
+                {[5, 10, 15, 20].map((num) => (
+                  <button
+                    key={num}
+                    type="button"
+                    onClick={() => setQuestionCount(num)}
+                    className={`w-9 h-8 rounded-xl text-xs font-bold transition-all border ${
+                      questionCount === num
+                        ? 'bg-[#264092] text-white border-[#264092]'
+                        : 'bg-[#FAF8F5] border-[#E6DFD3] text-[#64748B] hover:bg-white'
+                    }`}
+                  >
+                    {num}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Question Type */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-[#1A2233]">Question Type</label>
+              <select
+                value={questionType}
+                onChange={(e) => setQuestionType(e.target.value as any)}
+                className="w-full p-2.5 rounded-xl border border-[#E6DFD3] text-xs font-medium text-[#111827] bg-[#FAF8F5] focus:outline-none"
+              >
+                <option value="Standard MCQs">Standard Conceptual MCQs</option>
+                <option value="Case Study MCQs">Field Operations Case-Study MCQs</option>
+                <option value="Formula & Computation MCQs">Formula Derivation & Computation MCQs</option>
+              </select>
+            </div>
+
+            {/* Generate Action CTA Button */}
             <button
               disabled={isProcessing}
               onClick={handleGenerate}
-              className="w-full py-3 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] disabled:opacity-50 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition-colors"
+              className="w-full py-3.5 rounded-2xl bg-[#264092] hover:bg-[#1A2F6E] disabled:opacity-50 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-all hover:scale-[1.01]"
             >
               <Sparkles className="w-4 h-4 text-[#FFA730]" />
-              <span>{isProcessing ? 'Generating...' : 'Generate Questions'}</span>
+              <span>{isProcessing ? 'Generating Questions...' : 'Generate MCQs & Quizzes'}</span>
             </button>
           </div>
         </div>
 
-        {/* Right: Processing Status or Generated Questions (7 cols) */}
-        <div className="lg:col-span-7">
+        {/* RIGHT COLUMN: AI Generation Progress & Admin Review Pipeline (7 cols) */}
+        <div className="lg:col-span-7 space-y-5">
           {isProcessing ? (
-            <div className="bg-white rounded-2xl border border-[#E5E7EB] p-8 text-center shadow-xs space-y-6">
-              <div className="w-12 h-12 rounded-full bg-[#EEF2FB] text-[#264092] flex items-center justify-center mx-auto animate-pulse">
-                <Sparkles className="w-6 h-6" />
+            /* Loading State Animation */
+            <div className="bg-white rounded-3xl border border-[#E6DFD3] p-10 text-center shadow-editorial space-y-6">
+              <div className="w-14 h-14 rounded-2xl bg-[#EEF2FB] text-[#264092] flex items-center justify-center mx-auto border border-[#264092]/20 animate-bounce">
+                <Sparkles className="w-7 h-7 text-[#F37023]" />
               </div>
 
               <div className="space-y-2">
-                <h3 className="text-lg font-bold font-editorial text-[#111827]">
-                  Processing MoSPI Publication
+                <h3 className="text-xl font-bold font-editorial text-[#111827]">
+                  SIH26101 AI Question Engine Active
                 </h3>
                 <p className="text-xs text-[#64748B]">
                   {processingSteps[processStep]}
                 </p>
               </div>
 
-              <div className="w-full max-w-sm mx-auto h-2 bg-[#EEF2FB] rounded-full overflow-hidden">
+              <div className="w-full max-w-md mx-auto h-2.5 bg-[#EEF2FB] rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#264092] rounded-full transition-all duration-500"
+                  className="h-full bg-gradient-to-r from-[#264092] to-[#F37023] rounded-full transition-all duration-500"
                   style={{ width: `${((processStep + 1) / processingSteps.length) * 100}%` }}
                 />
               </div>
 
-              <div className="space-y-2 text-left max-w-sm mx-auto pt-4">
+              <div className="space-y-2 text-left max-w-md mx-auto pt-4 border-t border-[#F1F5F9]">
                 {processingSteps.map((step, idx) => (
-                  <div key={idx} className="flex items-center gap-2 text-xs">
+                  <div key={idx} className="flex items-center gap-2.5 text-xs">
                     {idx < processStep ? (
-                      <CheckCircle2 className="w-4 h-4 text-[#264092] shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-[#138808] shrink-0" />
                     ) : idx === processStep ? (
                       <span className="w-4 h-4 rounded-full border-2 border-[#264092] border-t-transparent animate-spin shrink-0" />
                     ) : (
                       <span className="w-4 h-4 rounded-full border border-[#CBD5E1] shrink-0" />
                     )}
-                    <span className={idx <= processStep ? 'text-[#111827] font-medium' : 'text-[#94A3B8]'}>
+                    <span className={idx <= processStep ? 'text-[#111827] font-semibold' : 'text-[#94A3B8]'}>
                       {step}
                     </span>
                   </div>
@@ -302,142 +513,302 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
               </div>
             </div>
           ) : generatedQuestions ? (
-            /* Generated MCQs Suite */
-            <div className="space-y-4">
-              <div className="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            /* Generated MCQs Suite with Admin Review (Validate -> Edit -> Approve/Reject) */
+            <div className="space-y-5">
+              {/* Header Action Bar */}
+              <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="text-[10px] uppercase tracking-wider font-bold text-[#264092] bg-[#EEF2FB] px-2.5 py-0.5 rounded-full">
-                    Generated Questions
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#264092] bg-[#EEF2FB] px-2.5 py-0.5 rounded-full">
+                      Admin Review Pipeline
+                    </span>
+                    <span className="text-xs text-[#138808] font-bold font-mono">
+                      {generatedQuestions.filter((q) => q.status === 'Approved').length} / {generatedQuestions.length} Approved
+                    </span>
+                  </div>
                   <h3 className="text-base font-bold font-editorial text-[#111827] mt-1">
-                    {selectedDoc.title}
+                    {uploadedFileName || selectedDoc.title}
                   </h3>
-                  <p className="text-xs text-[#64748B]">
-                    3 practice questions from document.
-                  </p>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => setShowResults(!showResults)}
-                    className="px-3 py-1.5 rounded-lg border border-[#E6DFD3] hover:bg-[#EDE8DD] text-xs font-semibold text-[#111827] transition-colors"
+                    onClick={handleApproveAllValidated}
+                    className="px-3.5 py-2 rounded-xl bg-[#EBF7ED] text-[#0D6B3C] border border-[#138808]/30 hover:bg-[#138808] hover:text-white text-xs font-semibold transition-all flex items-center gap-1.5"
                   >
-                    {showResults ? 'Hide Answers' : 'Check Answers'}
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>Approve All Validated</span>
                   </button>
+
                   <button
-                    onClick={() => alert('Exported questions.')}
-                    className="p-2 rounded-lg bg-[#F5F2EB] hover:bg-[#EEF2FB] text-[#264092] transition-colors"
-                    title="Export questions"
+                    onClick={() => alert('Published approved questions to MoSPI Assessment Center & Question Bank!')}
+                    className="px-4 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5"
                   >
-                    <Download className="w-4 h-4" />
+                    <Send className="w-3.5 h-3.5 text-[#FFA730]" />
+                    <span>Publish to Assessment</span>
                   </button>
                 </div>
               </div>
 
-              {/* Questions List */}
-              <div className="space-y-4">
-                {generatedQuestions.map((q, qIndex) => {
-                  const selected = userAnswers[q.id];
-                  const isCorrect = selected === q.correctIndex;
+              {/* Question Cards List */}
+              <div className="space-y-5">
+                {generatedQuestions.map((q, qIndex) => (
+                  <div
+                    key={q.id}
+                    className={`bg-white rounded-3xl border p-6 shadow-editorial space-y-4 transition-all ${
+                      q.status === 'Approved'
+                        ? 'border-[#138808]/40 bg-gradient-to-b from-[#EBF7ED]/20 to-white'
+                        : q.status === 'Rejected'
+                        ? 'border-[#DC2626]/30 opacity-60 bg-[#FEF2F2]/20'
+                        : 'border-[#E6DFD3]'
+                    }`}
+                  >
+                    {/* Question Header: Status Badge, Badges, Admin Actions */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F1F5F9] pb-3">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="w-6 h-6 rounded-full bg-[#264092] text-white flex items-center justify-center text-xs font-bold">
+                          {qIndex + 1}
+                        </span>
 
-                  return (
-                    <div
-                      key={q.id}
-                      className="bg-white rounded-2xl border border-[#E6DFD3] p-5 shadow-xs space-y-4"
-                    >
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <span className="w-6 h-6 rounded-full bg-[#264092] text-white flex items-center justify-center text-xs font-semibold">
-                            {qIndex + 1}
-                          </span>
-                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#F5F2EB] border border-[#E6DFD3] text-[#475569]">
-                            {q.taxonomy}
-                          </span>
-                        </div>
+                        {/* Status Badge */}
+                        <span
+                          className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full flex items-center gap-1 ${
+                            q.status === 'Approved'
+                              ? 'bg-[#EBF7ED] text-[#0D6B3C] border border-[#138808]/30'
+                              : q.status === 'Rejected'
+                              ? 'bg-[#FEF2F2] text-[#DC2626] border border-[#DC2626]/30'
+                              : q.status === 'Validated'
+                              ? 'bg-[#EEF2FB] text-[#264092] border border-[#264092]/30'
+                              : 'bg-[#FFF4EC] text-[#F37023] border border-[#F37023]/30'
+                          }`}
+                        >
+                          {q.status === 'Approved' && <CheckCircle2 className="w-3 h-3" />}
+                          {q.status === 'Rejected' && <XCircle className="w-3 h-3" />}
+                          {q.status}
+                        </span>
 
-                        {showResults && (
-                          <span
-                            className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#F5F2EB] text-[#475569]">
+                          {q.competency}
+                        </span>
+
+                        <span className="text-[10px] font-mono text-[#64748B]">
+                          {q.difficulty.split(' ')[0]}
+                        </span>
+                      </div>
+
+                      {/* Admin Workflow Action Buttons (Validate -> Edit -> Approve / Reject) */}
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {/* Validate Button */}
+                        <button
+                          onClick={() => handleValidateQuestion(q.id)}
+                          className="px-2.5 py-1 rounded-lg bg-[#FAF8F5] border border-[#E6DFD3] hover:bg-[#EEF2FB] hover:text-[#264092] text-[11px] font-semibold text-[#475569] transition-colors flex items-center gap-1"
+                          title="Validate question quality"
+                        >
+                          <ShieldCheck className="w-3.5 h-3.5 text-[#264092]" />
+                          <span>Validate</span>
+                        </button>
+
+                        {/* Edit Button */}
+                        <button
+                          onClick={() => setEditingQuestion(q)}
+                          className="px-2.5 py-1 rounded-lg bg-[#FAF8F5] border border-[#E6DFD3] hover:bg-[#FFF4EC] hover:text-[#F37023] text-[11px] font-semibold text-[#475569] transition-colors flex items-center gap-1"
+                          title="Edit Question details"
+                        >
+                          <Edit3 className="w-3.5 h-3.5 text-[#F37023]" />
+                          <span>Edit</span>
+                        </button>
+
+                        {/* Approve Button */}
+                        <button
+                          onClick={() => handleApproveQuestion(q.id)}
+                          className={`p-1.5 rounded-lg border transition-colors ${
+                            q.status === 'Approved'
+                              ? 'bg-[#138808] text-white border-[#138808]'
+                              : 'bg-white border-[#CBD5E1] text-[#64748B] hover:text-[#0D6B3C] hover:border-[#138808]'
+                          }`}
+                          title="Approve Question"
+                        >
+                          <Check className="w-3.5 h-3.5" />
+                        </button>
+
+                        {/* Reject Button */}
+                        <button
+                          onClick={() => handleRejectQuestion(q.id)}
+                          className={`p-1.5 rounded-lg border transition-colors ${
+                            q.status === 'Rejected'
+                              ? 'bg-[#DC2626] text-white border-[#DC2626]'
+                              : 'bg-white border-[#CBD5E1] text-[#64748B] hover:text-[#DC2626] hover:border-[#DC2626]'
+                          }`}
+                          title="Reject Question"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Question Text */}
+                    <h4 className="text-sm sm:text-base font-bold text-[#111827] leading-relaxed">
+                      {q.question}
+                    </h4>
+
+                    {/* Options List with Correct Answer Highlight */}
+                    <div className="space-y-2">
+                      {q.options.map((opt, optIdx) => {
+                        const isCorrect = optIdx === q.correctIndex;
+                        return (
+                          <div
+                            key={optIdx}
+                            className={`p-3 rounded-xl border text-xs flex items-center justify-between transition-all ${
                               isCorrect
-                                ? 'bg-[#EEF2FB] text-[#264092]'
-                                : 'bg-[#FDEEEC] text-[#E25A53]'
+                                ? 'bg-[#EBF7ED] border-[#138808] text-[#0D6B3C] font-semibold'
+                                : 'bg-[#FAF8F5] border-[#E6DFD3] text-[#475569]'
                             }`}
                           >
-                            {isCorrect ? 'Correct (+5 Pts)' : 'Needs Review'}
-                          </span>
-                        )}
-                      </div>
-
-                      <p className="text-xs sm:text-sm font-semibold text-[#111827] leading-snug">
-                        {q.question}
-                      </p>
-
-                      {/* Options */}
-                      <div className="space-y-2">
-                        {q.options.map((opt, optIdx) => {
-                          const isOptionSelected = selected === optIdx;
-                          const isOptionCorrect = optIdx === q.correctIndex;
-
-                          let style = 'bg-white border-[#E5E7EB] hover:border-[#264092]/40 text-[#111827]';
-                          if (isOptionSelected && !showResults) {
-                            style = 'bg-[#EEF2FB] border-[#264092] ring-1 ring-[#264092] font-semibold text-[#264092]';
-                          }
-                          if (showResults) {
-                            if (isOptionCorrect) {
-                              style = 'bg-[#EEF2FB] border-[#264092] text-[#264092] font-semibold';
-                            } else if (isOptionSelected && !isOptionCorrect) {
-                              style = 'bg-[#FDEEEC] border-[#E25A53] text-[#9E2A2B]';
-                            } else {
-                              style = 'bg-[#F5F2EB] border-[#E6DFD3] opacity-60';
-                            }
-                          }
-
-                          return (
-                            <button
-                              key={optIdx}
-                              onClick={() => handleSelectAnswer(q.id, optIdx)}
-                              className={`w-full p-3 rounded-xl border text-left text-xs transition-all flex items-start gap-2.5 ${style}`}
-                            >
-                              <span className="w-5 h-5 rounded-full border border-current flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">
-                                {String.fromCharCode(65 + optIdx)}
+                            <div className="flex items-center gap-2">
+                              <span className="font-bold">{String.fromCharCode(65 + optIdx)}.</span>
+                              <span>{opt}</span>
+                            </div>
+                            {isCorrect && (
+                              <span className="text-[10px] uppercase font-bold text-[#0D6B3C] bg-white px-2 py-0.5 rounded border border-[#138808]/30">
+                                Correct Answer
                               </span>
-                              <span className="flex-1">{opt}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-
-                      {/* Explanation if results shown */}
-                      {showResults && (
-                        <div className="p-3.5 rounded-xl bg-[#F5F2EB] border border-[#E6DFD3] text-xs space-y-1.5">
-                          <p className="font-semibold text-[#111827]">Explanation:</p>
-                          <p className="text-[#475569] leading-relaxed">{q.rationale}</p>
-                          <p className="text-[10px] text-[#264092] font-medium pt-1 border-t border-[#E6DFD3]">
-                            Source: {q.sourceReference}
-                          </p>
-                        </div>
-                      )}
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
-                  );
-                })}
+
+                    {/* Explanation & Source Reference */}
+                    <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6DFD3] space-y-2 text-xs">
+                      <div>
+                        <span className="font-bold text-[#111827] block mb-0.5">Explanation:</span>
+                        <p className="text-[#475569] leading-relaxed">{q.explanation}</p>
+                      </div>
+                      <div className="pt-2 border-t border-[#E6DFD3] flex items-center gap-1.5 text-[#264092] font-semibold text-[11px]">
+                        <BookOpen className="w-3.5 h-3.5 text-[#F37023]" />
+                        <span>Source Citation: {q.sourceReference}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           ) : (
             /* Idle Placeholder */
-            <div className="bg-white rounded-2xl border border-[#E6DFD3] p-8 text-center shadow-xs space-y-4">
-              <div className="w-12 h-12 rounded-full bg-[#F5F2EB] text-[#64748B] flex items-center justify-center mx-auto border border-[#E6DFD3]">
-                <Layers className="w-6 h-6" />
+            <div className="bg-white rounded-3xl border border-[#E6DFD3] p-10 text-center shadow-editorial space-y-4">
+              <div className="w-14 h-14 rounded-2xl bg-[#FAF8F5] text-[#64748B] flex items-center justify-center mx-auto border border-[#E6DFD3]">
+                <Sparkles className="w-7 h-7 text-[#264092]" />
               </div>
-              <h3 className="text-base font-bold font-editorial text-[#111827]">
-                Generate Questions
+              <h3 className="text-lg font-bold font-editorial text-[#111827]">
+                SIH26101 Question & Quiz Generator
               </h3>
-              <p className="text-xs text-[#64748B] max-w-sm mx-auto">
-                Select a publication on the left or upload a file to generate practice questions.
+              <p className="text-xs text-[#64748B] max-w-md mx-auto leading-relaxed">
+                Select or upload learning material on the left, configure competency parameters, and click "Generate MCQs & Quizzes" to initiate the AI generation & admin validation pipeline.
               </p>
             </div>
           )}
         </div>
       </div>
+
+      {/* EDIT QUESTION MODAL (Admin Workflow: Validate -> Edit -> Approve) */}
+      {editingQuestion && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-white rounded-3xl border border-[#E6DFD3] max-w-2xl w-full p-7 shadow-2xl space-y-5 relative max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-4">
+              <div className="flex items-center gap-2">
+                <Edit3 className="w-5 h-5 text-[#F37023]" />
+                <h3 className="text-lg font-editorial font-bold text-[#111827]">
+                  Edit Generated Question # {editingQuestion.id}
+                </h3>
+              </div>
+              <button
+                onClick={() => setEditingQuestion(null)}
+                className="w-8 h-8 rounded-full bg-[#F5F2EB] hover:bg-[#EEF2FB] text-[#64748B] flex items-center justify-center transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Edit Question Form Fields */}
+            <div className="space-y-4">
+              {/* Question Text */}
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-[#1A2233]">Question Text</label>
+                <textarea
+                  rows={3}
+                  value={editingQuestion.question}
+                  onChange={(e) => setEditingQuestion({ ...editingQuestion, question: e.target.value })}
+                  className="w-full p-3 rounded-xl border border-[#E6DFD3] text-xs text-[#111827] focus:outline-none focus:border-[#264092]"
+                />
+              </div>
+
+              {/* Options Editing */}
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-[#1A2233]">Options (Select radio for Correct Answer)</label>
+                {editingQuestion.options.map((opt, idx) => (
+                  <div key={idx} className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      name="correctOption"
+                      checked={editingQuestion.correctIndex === idx}
+                      onChange={() => setEditingQuestion({ ...editingQuestion, correctIndex: idx })}
+                      className="w-4 h-4 text-[#264092]"
+                    />
+                    <input
+                      type="text"
+                      value={opt}
+                      onChange={(e) => {
+                        const newOpts = [...editingQuestion.options];
+                        newOpts[idx] = e.target.value;
+                        setEditingQuestion({ ...editingQuestion, options: newOpts });
+                      }}
+                      className="flex-1 p-2.5 rounded-xl border border-[#E6DFD3] text-xs text-[#111827] focus:outline-none"
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {/* Explanation */}
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-[#1A2233]">Explanation & Rationale</label>
+                <textarea
+                  rows={2}
+                  value={editingQuestion.explanation}
+                  onChange={(e) => setEditingQuestion({ ...editingQuestion, explanation: e.target.value })}
+                  className="w-full p-3 rounded-xl border border-[#E6DFD3] text-xs text-[#111827] focus:outline-none"
+                />
+              </div>
+
+              {/* Source Citation */}
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-[#1A2233]">Source Citation Reference</label>
+                <input
+                  type="text"
+                  value={editingQuestion.sourceReference}
+                  onChange={(e) => setEditingQuestion({ ...editingQuestion, sourceReference: e.target.value })}
+                  className="w-full p-2.5 rounded-xl border border-[#E6DFD3] text-xs text-[#111827] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            {/* Modal Actions */}
+            <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-end gap-3">
+              <button
+                onClick={() => setEditingQuestion(null)}
+                className="px-4 py-2 rounded-xl border border-[#E6DFD3] text-xs font-semibold text-[#475569] hover:bg-[#F5F2EB]"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => handleSaveEdit(editingQuestion)}
+                className="px-5 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs"
+              >
+                Save & Validate Question
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

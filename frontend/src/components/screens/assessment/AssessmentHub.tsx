@@ -377,7 +377,7 @@ export default function AssessmentHub({
               </div>
 
               <h2 className="text-2xl font-editorial font-bold text-[#111827]">
-                Overall Competency Profile
+                Overall Competency Profile & Automated Skill-Gap Analysis
               </h2>
 
               <p className="text-xs text-[#475569] leading-relaxed">
@@ -402,10 +402,78 @@ export default function AssessmentHub({
             </div>
           </div>
 
+          {/* Before → Training → After Progression Card */}
+          <div className="bg-white rounded-3xl border border-[#E6DFD3] p-7 shadow-editorial space-y-5">
+            <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-4">
+              <div className="space-y-0.5">
+                <div className="flex items-center gap-2">
+                  <TrendingUp className="w-4 h-4 text-[#F37023]" />
+                  <h3 className="text-base font-editorial font-bold text-[#111827]">
+                    Competency Growth Timeline (Before → Training → After)
+                  </h3>
+                </div>
+                <p className="text-xs text-[#64748B]">
+                  Longitudinal competency uplift achieved through completed training & proctored reassessment
+                </p>
+              </div>
+
+              {/* Reassess Action */}
+              <button
+                onClick={onStartReassessment}
+                className="px-4 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs flex items-center gap-1.5 transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5 text-[#FFA730]" />
+                <span>Reassess Now</span>
+              </button>
+            </div>
+
+            {/* 3-Step Visual Progression */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+              {/* Step 1: BEFORE */}
+              <div className="p-5 rounded-2xl bg-[#F5F2EB] border border-[#E6DFD3] space-y-2 text-center">
+                <span className="text-[10px] uppercase tracking-wider font-bold text-[#64748B] block">
+                  1. Baseline Evaluation (Before)
+                </span>
+                <span className="text-3xl font-editorial font-bold text-[#64748B]">48%</span>
+                <p className="text-[11px] text-[#64748B]">Initial Diagnostic Score (Level 1)</p>
+                <span className="inline-block px-2.5 py-0.5 rounded text-[10px] font-semibold bg-white text-[#64748B] border border-[#CBD5E1]">
+                  Pre-Learning
+                </span>
+              </div>
+
+              {/* Step 2: TRAINING */}
+              <div className="p-5 rounded-2xl bg-[#FFF4EC] border border-[#F37023]/30 space-y-2 text-center">
+                <span className="text-[10px] uppercase tracking-wider font-bold text-[#F37023] block">
+                  2. Active Training (iGOT & TPAC)
+                </span>
+                <div className="flex items-center justify-center gap-2 my-1">
+                  <GraduationCap className="w-5 h-5 text-[#F37023]" />
+                  <span className="text-base font-bold text-[#111827]">3 Modules Completed</span>
+                </div>
+                <p className="text-[11px] text-[#475569]">iGOT Sampling + NSSTA TPAC Workshop</p>
+                <span className="inline-block px-2.5 py-0.5 rounded text-[10px] font-semibold bg-white text-[#F37023] border border-[#F37023]/30">
+                  Targeted Learning
+                </span>
+              </div>
+
+              {/* Step 3: AFTER */}
+              <div className="p-5 rounded-2xl bg-[#EBF7ED] border border-[#138808]/30 space-y-2 text-center">
+                <span className="text-[10px] uppercase tracking-wider font-bold text-[#0D6B3C] block">
+                  3. Re-Evaluated Score (After)
+                </span>
+                <span className="text-3xl font-editorial font-bold text-[#0D6B3C]">81%</span>
+                <p className="text-[11px] text-[#0D6B3C] font-bold">+33% Skill Uplift (Level 3 Practitioner)</p>
+                <span className="inline-block px-2.5 py-0.5 rounded text-[10px] font-bold bg-white text-[#0D6B3C] border border-[#138808]/30">
+                  Verified Mastery
+                </span>
+              </div>
+            </div>
+          </div>
+
           {/* Competency-Wise Scores */}
           <div className="space-y-3">
             <h3 className="text-xs uppercase tracking-wider font-bold text-[#64748B]">
-              Competency-Wise Scores Breakdown
+              Competency-Wise Scores & Target Benchmarks
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {COMPETENCY_AXES.map((axis) => (
@@ -430,49 +498,146 @@ export default function AssessmentHub({
             </div>
           </div>
 
-          {/* Skill Gaps & Strengths */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Skill Gaps */}
-            <div className="bg-white rounded-2xl border border-[#E6DFD3] p-6 shadow-xs space-y-4">
-              <div className="flex items-center gap-2">
-                <Target className="w-4 h-4 text-[#F37023]" />
-                <h3 className="text-sm font-bold text-[#111827] uppercase tracking-wider font-editorial">
-                  Identified Skill Gaps
-                </h3>
-              </div>
-              <div className="space-y-2.5">
-                <div className="p-3.5 rounded-xl bg-[#FFF4EC] border border-[#F37023]/20 text-xs text-[#1A2233]">
-                  <p className="font-bold text-[#F37023]">Small Area Estimation (SAE)</p>
-                  <p className="text-[11px] text-[#64748B] mt-0.5">Empirical Bayes regression modeling for district-level SDG indicators.</p>
-                </div>
-                <div className="p-3.5 rounded-xl bg-[#FFF4EC] border border-[#F37023]/20 text-xs text-[#1A2233]">
-                  <p className="font-bold text-[#F37023]">Python Microdata Ingestion</p>
-                  <p className="text-[11px] text-[#64748B] mt-0.5">Fixed-width record layout parsing & automated multiplier division.</p>
-                </div>
-              </div>
+          {/* Strengths Section */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <Award className="w-4 h-4 text-[#138808]" />
+              <h3 className="text-base font-editorial font-bold text-[#111827]">
+                Verified Strengths & Demonstrated Mastery
+              </h3>
             </div>
 
-            {/* Strengths */}
-            <div className="bg-white rounded-2xl border border-[#E6DFD3] p-6 shadow-xs space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {MOCK_MASTERY_ITEMS.slice(0, 2).map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-white rounded-2xl border border-[#138808]/30 p-5 shadow-xs space-y-2 bg-gradient-to-r from-[#EBF7ED]/40 to-white"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-[#0D6B3C]">{item.name}</span>
+                    <span className="text-[10px] font-bold uppercase bg-[#EBF7ED] text-[#0D6B3C] px-2 py-0.5 rounded border border-[#138808]/20">
+                      {item.levelTitle ? (item.levelTitle.includes('·') ? item.levelTitle.split('·')[1] : item.levelTitle) : 'Practitioner'}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#475569] leading-relaxed">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Weak Skills & Automated Skill-Gap Analysis Centerpiece */}
+          <div className="space-y-5">
+            <div className="border-b border-[#E6DFD3] pb-3">
               <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-[#138808]" />
-                <h3 className="text-sm font-bold text-[#111827] uppercase tracking-wider font-editorial">
-                  Verified Strengths & Mastery
+                <Target className="w-5 h-5 text-[#F37023]" />
+                <h3 className="text-lg font-editorial font-bold text-[#111827]">
+                  Weak Skills & Automated Skill-Gap Analysis
                 </h3>
               </div>
-              <div className="space-y-2.5">
-                {MOCK_MASTERY_ITEMS.slice(0, 2).map((item) => (
-                  <div key={item.id} className="p-3.5 rounded-xl bg-[#EBF7ED] border border-[#138808]/20 text-xs text-[#1A2233]">
-                    <div className="flex items-center justify-between">
-                      <p className="font-bold text-[#0D6B3C]">{item.name}</p>
-                      <span className="text-[10px] font-bold uppercase bg-white px-2 py-0.5 rounded text-[#0D6B3C]">
-                        {item.levelTitle ? (item.levelTitle.includes('·') ? item.levelTitle.split('·')[1] : item.levelTitle) : 'Practitioner'}
+              <p className="text-xs text-[#64748B] mt-0.5">
+                Every identified gap is analyzed for specific weakness and linked directly to iGOT Course Modules or NSSTA TPAC Programmes.
+              </p>
+            </div>
+
+            {/* Gap Analysis Cards */}
+            <div className="space-y-5">
+              {MOCK_DETAILED_SKILL_GAPS.map((gap) => (
+                <div
+                  key={gap.id}
+                  className="bg-white rounded-3xl border border-[#E6DFD3] p-6 shadow-editorial space-y-5 hover:border-[#264092]/30 transition-all"
+                >
+                  {/* Gap Header: Name, Current vs Target Level */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F1F5F9] pb-4">
+                    <div className="space-y-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#F37023] bg-[#FFF4EC] px-2.5 py-0.5 rounded border border-[#F37023]/25">
+                        {gap.competencyCategory}
                       </span>
+                      <h4 className="text-lg font-bold text-[#111827] mt-1">{gap.skillName}</h4>
                     </div>
-                    <p className="text-[11px] text-[#475569] mt-0.5">{item.description}</p>
+
+                    {/* Score comparison pill */}
+                    <div className="flex items-center gap-3 bg-[#FAF8F5] px-4 py-2 rounded-2xl border border-[#E6DFD3]">
+                      <div>
+                        <span className="text-[10px] text-[#64748B] block uppercase font-bold">Current</span>
+                        <span className="text-sm font-bold text-[#F37023] font-editorial">{gap.currentScore}% ({gap.currentLevelTitle.split('·')[0]})</span>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-[#94A3B8]" />
+                      <div>
+                        <span className="text-[10px] text-[#264092] block uppercase font-bold">Target</span>
+                        <span className="text-sm font-bold text-[#264092] font-editorial">{gap.targetBenchmark}% ({gap.targetLevelTitle.split('·')[0]})</span>
+                      </div>
+                    </div>
                   </div>
-                ))}
-              </div>
+
+                  {/* Explanation: What Needs Improvement */}
+                  <div className="p-4 rounded-2xl bg-[#FFF4EC]/60 border border-[#F37023]/20 space-y-1">
+                    <span className="text-xs font-bold text-[#F37023] flex items-center gap-1.5">
+                      <Target className="w-3.5 h-3.5" />
+                      What Needs Improvement:
+                    </span>
+                    <p className="text-xs text-[#1A2233] leading-relaxed font-sans">
+                      {gap.explanationWhatNeedsImprovement}
+                    </p>
+                  </div>
+
+                  {/* Connected Recommended Training: iGOT Modules & NSSTA TPAC */}
+                  <div className="space-y-3 pt-1">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#64748B] block">
+                      Recommended Direct Training Pathways:
+                    </span>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {/* Linked iGOT Course Module */}
+                      {gap.linkedIgotModule && (
+                        <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6DFD3] flex flex-col justify-between space-y-3 hover:bg-[#EEF2FB]/50 transition-colors">
+                          <div className="space-y-1">
+                            <div className="flex items-center justify-between">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-[#264092] bg-[#EEF2FB] px-2 py-0.5 rounded">
+                                iGOT Module
+                              </span>
+                              <span className="text-[11px] font-mono text-[#64748B]">{gap.linkedIgotModule.durationMinutes} mins</span>
+                            </div>
+                            <h5 className="text-xs font-bold text-[#111827]">{gap.linkedIgotModule.moduleTitle}</h5>
+                            <p className="text-[11px] text-[#64748B]">{gap.linkedIgotModule.courseTitle}</p>
+                          </div>
+
+                          <button
+                            onClick={() => alert(`Launching ${gap.linkedIgotModule?.moduleTitle}`)}
+                            className="w-full py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+                          >
+                            <GraduationCap className="w-3.5 h-3.5 text-[#FFA730]" />
+                            <span>Start iGOT Module</span>
+                          </button>
+                        </div>
+                      )}
+
+                      {/* Linked NSSTA TPAC Programme */}
+                      {gap.linkedTpacProgramme && (
+                        <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6DFD3] flex flex-col justify-between space-y-3 hover:bg-[#EEF2FB]/50 transition-colors">
+                          <div className="space-y-1">
+                            <div className="flex items-center justify-between">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-[#F37023] bg-[#FFF4EC] px-2 py-0.5 rounded">
+                                NSSTA TPAC Programme
+                              </span>
+                              <span className="text-[11px] font-mono text-[#64748B]">{gap.linkedTpacProgramme.code}</span>
+                            </div>
+                            <h5 className="text-xs font-bold text-[#111827]">{gap.linkedTpacProgramme.title}</h5>
+                            <p className="text-[11px] text-[#64748B]">{gap.linkedTpacProgramme.category} · {gap.linkedTpacProgramme.venue}</p>
+                          </div>
+
+                          <button
+                            onClick={() => alert(`Applied for ${gap.linkedTpacProgramme?.title}`)}
+                            className="w-full py-2 rounded-xl border border-[#264092] text-[#264092] hover:bg-[#264092] hover:text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+                          >
+                            <Building2 className="w-3.5 h-3.5" />
+                            <span>Apply for TPAC Cohort</span>
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
