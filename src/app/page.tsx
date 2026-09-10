@@ -4,8 +4,12 @@ import React, { useState } from 'react';
 import Sidebar, { NavScreen } from '@/components/layout/Sidebar';
 import TopHeader from '@/components/layout/TopHeader';
 import HeroSection from '@/components/home/HeroSection';
-import CompetencyIntelligenceStage from '@/components/home/CompetencyIntelligenceStage';
-import MasteryProofSection from '@/components/home/MasteryProofSection';
+import ConstellationCard from '@/components/home/ConstellationCard';
+import GrowthAreasCard from '@/components/home/GrowthAreasCard';
+import LearningPathCard from '@/components/home/LearningPathCard';
+import RecommendedCourses from '@/components/home/RecommendedCourses';
+import ThoughtCard from '@/components/home/ThoughtCard';
+import AskCard from '@/components/home/AskCard';
 
 // Dedicated Screens
 import ConstellationScreen from '@/components/screens/ConstellationScreen';
@@ -57,38 +61,54 @@ export default function VidyaDharaApp() {
         {/* Dynamic Screen Rendering */}
         <main className="flex-1 pb-16">
           {currentScreen === 'home' && (
-            <div className="space-y-4 max-w-[1536px] mx-auto">
-              {/* 1. The Hero Experience: 4-Stage Sovereign Competency Lifecycle */}
+            <div className="space-y-6 max-w-[1536px] mx-auto">
+              {/* Hero Section */}
               <HeroSection
-                onStartAssessment={() => setCurrentScreen('assessment')}
-                onViewCompetencies={() => setCurrentScreen('competencies')}
-                onViewEvidence={() => setCurrentScreen('evidence')}
+                onContinueJourney={() => setCurrentScreen('journey')}
                 onBrowseCourses={() => setCurrentScreen('courses')}
               />
 
-              {/* 2. Competency Intelligence Centerpiece: Before/After Progression & Live Diagnostic Inspector */}
-              <CompetencyIntelligenceStage
-                onViewCompetencies={() => setCurrentScreen('competencies')}
-                onStartAssessment={() => setCurrentScreen('assessment')}
-                onExploreCourse={(courseId) => {
-                  const found = RECOMMENDED_COURSES.find(
-                    (c) => c.igotCourseId === courseId || c.id === courseId
-                  );
-                  if (found) {
-                    handleSelectCourse(found);
-                  } else {
-                    setCurrentScreen('courses');
-                  }
-                }}
-              />
+              {/* Middle 3-Column Row */}
+              <div className="px-8 grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+                {/* 1: Constellation Card (approx 4 cols) */}
+                <div className="md:col-span-4 flex flex-col">
+                  <ConstellationCard
+                    onViewDetails={() => setCurrentScreen('competencies')}
+                  />
+                </div>
 
-              {/* 3. Mastery Proof & Targeted Remediation */}
-              <MasteryProofSection
-                onViewEvidence={() => setCurrentScreen('evidence')}
-                onSelectCourse={handleSelectCourse}
-                onBrowseCourses={() => setCurrentScreen('courses')}
-                onOpenAssistant={handleOpenAssistant}
-              />
+                {/* 2: Top Growth Areas (approx 4 cols) */}
+                <div className="md:col-span-4 flex flex-col">
+                  <GrowthAreasCard
+                    onExploreGrowthArea={() => setCurrentScreen('competencies')}
+                  />
+                </div>
+
+                {/* 3: Your Learning Path with Foliage Card (approx 4 cols) */}
+                <div className="md:col-span-4 flex flex-col">
+                  <LearningPathCard
+                    onContinueJourney={() => setCurrentScreen('journey')}
+                    onSelectStep={() => setCurrentScreen('journey')}
+                  />
+                </div>
+              </div>
+
+              {/* Bottom Row */}
+              <div className="px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                {/* Recommended for You (approx 8.5 cols) */}
+                <div className="lg:col-span-8 xl:col-span-9">
+                  <RecommendedCourses
+                    onViewAll={() => setCurrentScreen('courses')}
+                    onSelectCourse={handleSelectCourse}
+                  />
+                </div>
+
+                {/* Right Widgets: Today's Thought + Ask VidyaDhara (approx 3.5 cols) */}
+                <div className="lg:col-span-4 xl:col-span-3 flex flex-col justify-between gap-3">
+                  <ThoughtCard />
+                  <AskCard onOpenAssistant={() => handleOpenAssistant()} />
+                </div>
+              </div>
             </div>
           )}
 
