@@ -391,8 +391,8 @@ export default function AssessmentHub({
                     />
                   </div>
                   <div className="flex justify-between text-[10px] text-[#64748B]">
-                    <span>Cadre: {axis.cadreBenchmark}%</span>
-                    <span>Target: {axis.issTarget}%</span>
+                    <span>Current: {axis.score}%</span>
+                    <span>Target: {axis.cadreBenchmark}%</span>
                   </div>
                 </div>
               ))}

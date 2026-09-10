@@ -28,7 +28,6 @@ export default function ConstellationScreen({
   onExploreCourse,
 }: ConstellationScreenProps) {
   const { t } = useLanguage();
-  const [benchmarkMode, setBenchmarkMode] = useState<'sss' | 'iss'>('sss');
   const [selectedAxisKey, setSelectedAxisKey] = useState<string>('computing');
 
   const selectedAxis =
@@ -60,29 +59,6 @@ export default function ConstellationScreen({
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center p-1 bg-[#EEF2FB] rounded-xl text-xs font-semibold">
-            <button
-              onClick={() => setBenchmarkMode('sss')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                benchmarkMode === 'sss'
-                  ? 'bg-white text-[#264092] shadow-xs font-bold'
-                  : 'text-[#64748B] hover:text-[#1A2233]'
-              }`}
-            >
-              SSS Benchmark
-            </button>
-            <button
-              onClick={() => setBenchmarkMode('iss')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                benchmarkMode === 'iss'
-                  ? 'bg-white text-[#264092] shadow-xs font-bold'
-                  : 'text-[#64748B] hover:text-[#1A2233]'
-              }`}
-            >
-              ISS Benchmark
-            </button>
-          </div>
-
           <button
             onClick={() => {
               const link = document.createElement('a');
@@ -150,7 +126,7 @@ export default function ConstellationScreen({
           <div className="divide-y divide-[#F1F5F9]">
             {COMPETENCY_AXES.map((axis) => {
               const isSelected = selectedAxisKey === axis.key;
-              const target = benchmarkMode === 'sss' ? axis.cadreBenchmark : axis.issTarget;
+              const target = axis.cadreBenchmark;
 
               return (
                 <div
