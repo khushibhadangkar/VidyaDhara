@@ -62,7 +62,7 @@ export default function InteractiveDemoTour({
     found: boolean;
   }>({
     top: 100,
-    left: 200,
+    left: 280,
     width: 600,
     height: 400,
     found: false,
@@ -251,7 +251,7 @@ export default function InteractiveDemoTour({
     }
   }, [isMuted]);
 
-  // CONTINUOUS 60FPS PIXEL-PERFECT DOM ELEMENT TRACKING
+  // CONTINUOUS 60FPS PIXEL-PERFECT DOM ELEMENT TRACKING WITH STRICT LAYOUT BOUNDS
   useEffect(() => {
     if (!isOpen) return;
 
@@ -263,29 +263,63 @@ export default function InteractiveDemoTour({
         const rect = el.getBoundingClientRect();
         const pad = 12;
 
-        const top = Math.max(8, rect.top - pad);
-        const left = Math.max(8, rect.left - pad);
-        const width = Math.min(window.innerWidth - 16, Math.max(76, rect.width + pad * 2));
-        const height = Math.min(window.innerHeight - 16, Math.max(76, rect.height + pad * 2));
+        const isAssistantFab = currentStep.targetSelector === '#tour-assistant-trigger';
 
-        setBoxRect((prev) => {
-          if (
-            Math.abs(prev.top - top) < 0.5 &&
-            Math.abs(prev.left - left) < 0.5 &&
-            Math.abs(prev.width - width) < 0.5 &&
-            Math.abs(prev.height - height) < 0.5 &&
-            prev.found === true
-          ) {
-            return prev;
-          }
-          return { top, left, width, height, found: true };
-        });
+        if (isAssistantFab) {
+          // Special tight bounds for floating assistant button at bottom-right
+          const top = Math.max(76, rect.top - pad);
+          const left = Math.max(200, rect.left - pad);
+          const width = rect.width + pad * 2;
+          const height = rect.height + pad * 2;
+
+          setBoxRect((prev) => {
+            if (
+              Math.abs(prev.top - top) < 0.5 &&
+              Math.abs(prev.left - left) < 0.5 &&
+              Math.abs(prev.width - width) < 0.5 &&
+              Math.abs(prev.height - height) < 0.5 &&
+              prev.found === true
+            ) {
+              return prev;
+            }
+            return { top, left, width, height, found: true };
+          });
+        } else {
+          // Strict main page layout bounds: stay below TopHeader (76px), right of Sidebar (268px), and above Deck Card
+          const minTop = 76;
+          const minLeft = 268;
+          const maxBottom = Math.max(minTop + 100, window.innerHeight - 210);
+
+          const rawTop = rect.top - pad;
+          const rawLeft = rect.left - pad;
+          const rawWidth = rect.width + pad * 2;
+          const rawHeight = rect.height + pad * 2;
+
+          const top = Math.max(minTop, Math.min(rawTop, window.innerHeight - 220));
+          const left = Math.max(minLeft, rawLeft);
+          const width = Math.min(window.innerWidth - left - 16, Math.max(100, rawWidth));
+          const availableHeight = Math.max(100, maxBottom - top);
+          const height = Math.min(availableHeight, Math.max(100, rawHeight));
+
+          setBoxRect((prev) => {
+            if (
+              Math.abs(prev.top - top) < 0.5 &&
+              Math.abs(prev.left - left) < 0.5 &&
+              Math.abs(prev.width - width) < 0.5 &&
+              Math.abs(prev.height - height) < 0.5 &&
+              prev.found === true
+            ) {
+              return prev;
+            }
+            return { top, left, width, height, found: true };
+          });
+        }
       } else {
         setBoxRect({
-          top: window.innerHeight * 0.2,
-          left: window.innerWidth * 0.2,
-          width: window.innerWidth * 0.6,
-          height: window.innerHeight * 0.5,
+          top: 80,
+          left: 270,
+          width: window.innerWidth - 290,
+          height: window.innerHeight - 300,
           found: false,
         });
       }
@@ -512,7 +546,7 @@ export default function InteractiveDemoTour({
         </div>
 
         {/* Highlights */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 border-t border-white/10 text-xs text-stone-200">
+        <div className="flex flex-wrap items-[#111827] gap-x-4 gap-y-1.5 pt-2 border-t border-white/10 text-xs text-stone-200">
           {currentStep.keyHighlights.map((hl, idx) => (
             <div key={idx} className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
