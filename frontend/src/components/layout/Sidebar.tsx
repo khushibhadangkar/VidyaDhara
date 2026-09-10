@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { 
   Compass, 
@@ -12,7 +12,8 @@ import {
   TrendingUp, 
   Sparkles,
   Bot,
-  Award
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 
 export type NavScreen = 
@@ -29,9 +30,22 @@ interface SidebarProps {
   currentScreen: NavScreen;
   onSelectScreen: (screen: NavScreen) => void;
   onOpenAssistant: () => void;
+  isCollapsed?: boolean;
+  onToggleCollapse?: () => void;
 }
 
-export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant }: SidebarProps) {
+export default function Sidebar({ 
+  currentScreen, 
+  onSelectScreen, 
+  onOpenAssistant,
+  isCollapsed: controlledIsCollapsed,
+  onToggleCollapse
+}: SidebarProps) {
+  const [internalIsCollapsed, setInternalIsCollapsed] = useState(false);
+  
+  const isCollapsed = controlledIsCollapsed !== undefined ? controlledIsCollapsed : internalIsCollapsed;
+  const toggleCollapse = onToggleCollapse || (() => setInternalIsCollapsed(!internalIsCollapsed));
+
   const navItems: { id: NavScreen; label: string; icon: React.ReactNode; badge?: string }[] = [
     { id: 'home', label: 'Overview', icon: <Compass className="w-4 h-4" strokeWidth={1.75} /> },
     { id: 'competencies', label: 'My Competencies', icon: <Layers className="w-4 h-4" strokeWidth={1.75} /> },
@@ -43,159 +57,243 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
   ];
 
   return (
-    <aside className="w-64 min-w-[256px] h-screen sticky top-0 flex flex-col justify-between border-r border-[#E6DFD3] bg-[#F5F2EB] select-none z-30">
+    <aside 
+      className={`h-screen sticky top-0 flex flex-col justify-between border-r border-[#E6DFD3] bg-[#F5F2EB] select-none z-30 transition-all duration-300 ease-in-out relative ${
+        isCollapsed ? 'w-20 min-w-[80px]' : 'w-64 min-w-[256px]'
+      }`}
+    >
+      {/* Collapse/Expand Toggle Button on Sidebar Border */}
+      <button
+        onClick={toggleCollapse}
+        title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        className="absolute -right-3.5 top-7 bg-white hover:bg-[#EEF2FB] text-[#475569] hover:text-[#264092] p-1.5 rounded-full border border-[#E6DFD3] shadow-md transition-all duration-200 hover:scale-110 z-40 focus:outline-none"
+      >
+        {isCollapsed ? (
+          <ChevronRight className="w-3.5 h-3.5 text-[#264092]" />
+        ) : (
+          <ChevronLeft className="w-3.5 h-3.5 text-[#264092]" />
+        )}
+      </button>
+
       {/* Top Branding Section */}
-      <div className="pt-6 px-5">
+      <div className={`pt-6 ${isCollapsed ? 'px-3' : 'px-5'}`}>
         <div 
           onClick={() => onSelectScreen('home')}
           className="flex flex-col items-center text-center cursor-pointer group"
         >
           {/* VidyaDhara Insignia */}
-          <div className="relative w-14 h-14 mb-2 rounded-2xl overflow-hidden shadow-xs border border-[#E6DFD3] bg-white p-1 transition-transform duration-300 group-hover:scale-105">
+          <div className={`relative rounded-2xl overflow-hidden shadow-xs border border-[#E6DFD3] bg-white p-1 transition-all duration-300 group-hover:scale-105 ${
+            isCollapsed ? 'w-10 h-10 mb-1' : 'w-14 h-14 mb-2'
+          }`}>
             <Image
               src="/assets/logo.png"
-              alt="VidyaDhara - National Statistical Learning Ecosystem"
+              alt="VidyaDhara"
               width={56}
               height={56}
               className="w-full h-full object-contain"
               priority
             />
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-[#1A2233] font-editorial">
-            VidyaDhara
-          </h1>
-          <p className="text-[11px] font-medium text-[#7C8BA1] font-devanagari tracking-wide -mt-0.5">
-            विद्याधारा
-          </p>
-          <div className="flex items-center gap-1.5 mt-1">
-            <span className="text-[9px] tracking-[0.18em] font-semibold text-[#64748B] uppercase">
-              MoSPI
-            </span>
-            <span className="w-1 h-1 rounded-full bg-[#CBD5E1]" />
-            <span className="text-[9px] font-bold text-[#F37023] uppercase tracking-wider">
-              iGOT
-            </span>
-            <span className="w-1 h-1 rounded-full bg-[#CBD5E1]" />
-            <span className="text-[9px] font-bold text-[#138808] uppercase tracking-wider">
-              Karmayogi
-            </span>
-          </div>
+
+          {!isCollapsed && (
+            <>
+              <h1 className="text-xl font-bold tracking-tight text-[#1A2233] font-editorial">
+                VidyaDhara
+              </h1>
+              <p className="text-[11px] font-medium text-[#7C8BA1] font-devanagari tracking-wide -mt-0.5">
+                विद्याधारा
+              </p>
+              <div className="flex items-center gap-1.5 mt-1">
+                <span className="text-[9px] tracking-[0.18em] font-semibold text-[#64748B] uppercase">
+                  MoSPI
+                </span>
+                <span className="w-1 h-1 rounded-full bg-[#CBD5E1]" />
+                <span className="text-[9px] font-bold text-[#F37023] uppercase tracking-wider">
+                  iGOT
+                </span>
+                <span className="w-1 h-1 rounded-full bg-[#CBD5E1]" />
+                <span className="text-[9px] font-bold text-[#138808] uppercase tracking-wider">
+                  Karmayogi
+                </span>
+              </div>
+            </>
+          )}
         </div>
 
         {/* Navigation Items (Prioritized IA) */}
-        <nav className="mt-5 space-y-1">
+        <nav className={`space-y-1 ${isCollapsed ? 'mt-6' : 'mt-5'}`}>
           {navItems.map((item) => {
             const isActive = currentScreen === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => onSelectScreen(item.id)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 ${
+                title={isCollapsed ? item.label : undefined}
+                className={`w-full flex items-center rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 relative group ${
+                  isCollapsed ? 'justify-center p-2.5' : 'justify-between px-3.5 py-2.5'
+                } ${
                   isActive
                     ? 'bg-[#EEF2FB] text-[#264092] font-semibold shadow-xs border border-[#264092]/15'
                     : 'text-[#475569] hover:bg-[#EBE5D8] hover:text-[#1A2233]'
                 }`}
               >
-                <div className="flex items-center gap-3">
+                <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'gap-3'}`}>
                   <span className={isActive ? 'text-[#264092]' : 'text-[#64748B]'}>
                     {item.icon}
                   </span>
-                  <span>{item.label}</span>
+                  {!isCollapsed && <span>{item.label}</span>}
                 </div>
-                <div className="flex items-center gap-1.5">
-                  {item.badge && (
-                    <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#FFF4EC] text-[#F37023] border border-[#F37023]/25">
-                      {item.badge}
-                    </span>
-                  )}
-                  {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#F37023]" />
-                  )}
-                </div>
+
+                {!isCollapsed && (
+                  <div className="flex items-center gap-1.5">
+                    {item.badge && (
+                      <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#FFF4EC] text-[#F37023] border border-[#F37023]/25">
+                        {item.badge}
+                      </span>
+                    )}
+                    {isActive && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#F37023]" />
+                    )}
+                  </div>
+                )}
+
+                {/* Floating Tooltip when Collapsed */}
+                {isCollapsed && (
+                  <div className="absolute left-full ml-3 px-2.5 py-1.5 bg-[#1A2233] text-white text-xs font-medium rounded-lg shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-50 whitespace-nowrap flex items-center gap-2">
+                    <span>{item.label}</span>
+                    {item.badge && (
+                      <span className="text-[9px] font-bold uppercase px-1 py-0.2 rounded bg-[#F37023] text-white">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                )}
               </button>
             );
           })}
         </nav>
 
         {/* Embedded AI Tools */}
-        <div className="mt-4 pt-3 border-t border-[#E6DFD3] space-y-1">
-          <div className="px-3 pb-1 flex items-center justify-between">
-            <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#94A3B8]">
-              AI Tools
-            </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#138808]" />
-          </div>
+        <div className={`mt-4 pt-3 border-t border-[#E6DFD3] space-y-1`}>
+          {!isCollapsed && (
+            <div className="px-3 pb-1 flex items-center justify-between">
+              <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#94A3B8]">
+                AI Tools
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#138808]" />
+            </div>
+          )}
 
           <button
             onClick={() => onSelectScreen('pdflab')}
-            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+            title={isCollapsed ? 'Question Generator' : undefined}
+            className={`w-full flex items-center rounded-xl text-xs font-medium transition-all relative group ${
+              isCollapsed ? 'justify-center p-2.5' : 'justify-between px-3 py-2'
+            } ${
               currentScreen === 'pdflab'
                 ? 'bg-[#EEF2FB] text-[#264092] font-semibold border border-[#264092]/15'
                 : 'text-[#475569] hover:bg-[#EBE5D8] hover:text-[#1A2233]'
             }`}
           >
-            <div className="flex items-center gap-2.5">
+            <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'gap-2.5'}`}>
               <Sparkles className="w-3.5 h-3.5 text-[#F37023]" />
-              <span>Question Generator</span>
+              {!isCollapsed && <span>Question Generator</span>}
             </div>
+
+            {isCollapsed && (
+              <div className="absolute left-full ml-3 px-2.5 py-1.5 bg-[#1A2233] text-white text-xs font-medium rounded-lg shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-50 whitespace-nowrap">
+                Question Generator
+              </div>
+            )}
           </button>
 
           <button
             onClick={onOpenAssistant}
-            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-[#475569] hover:bg-[#EEF2FB] hover:text-[#264092] transition-colors group"
+            title={isCollapsed ? 'Ask VidyaDhara' : undefined}
+            className={`w-full flex items-center rounded-xl text-xs font-medium text-[#475569] hover:bg-[#EEF2FB] hover:text-[#264092] transition-colors group relative ${
+              isCollapsed ? 'justify-center p-2.5' : 'justify-between px-3 py-2'
+            }`}
           >
-            <div className="flex items-center gap-2.5">
+            <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'gap-2.5'}`}>
               <Bot className="w-3.5 h-3.5 text-[#264092] group-hover:text-[#F37023] transition-colors" />
-              <span>Ask VidyaDhara</span>
+              {!isCollapsed && <span>Ask VidyaDhara</span>}
             </div>
+
+            {isCollapsed && (
+              <div className="absolute left-full ml-3 px-2.5 py-1.5 bg-[#1A2233] text-white text-xs font-medium rounded-lg shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-50 whitespace-nowrap">
+                Ask VidyaDhara
+              </div>
+            )}
           </button>
         </div>
       </div>
 
       {/* Bottom Section: India Image + Slogan + Accent */}
-      <div className="px-6 pb-5 relative overflow-hidden">
-        {/* India Image */}
-        <div className="relative w-full h-36 mb-4 rounded-xl overflow-hidden">
-          <Image
-            src="/assets/indiaimage.png"
-            alt="India"
-            fill
-            className="object-cover object-center"
-            sizes="220px"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#FAF8F5]/60 to-transparent" />
-        </div>
+      <div className={`pb-5 relative overflow-hidden ${isCollapsed ? 'px-2' : 'px-6'}`}>
+        {!isCollapsed ? (
+          <>
+            {/* India Image */}
+            <div className="relative w-full h-36 mb-4 rounded-xl overflow-hidden">
+              <Image
+                src="/assets/indiaimage.png"
+                alt="India"
+                fill
+                className="object-cover object-center"
+                sizes="220px"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#FAF8F5]/60 to-transparent" />
+            </div>
 
-        {/* Editorial Slogan with Official Institutional Cues */}
-        <div className="space-y-0.5 text-left">
-          <p className="text-[10px] text-[#F37023] font-bold tracking-wider uppercase font-sans">
-            National Mission
-          </p>
-          <p className="text-xs font-bold text-[#1A2233] tracking-tight font-editorial">
-            Better Data, Brighter Bharat
-          </p>
-          <p className="text-[10px] text-[#64748B] font-devanagari">
-            बेटर डेटा, ब्राइटर भारत
-          </p>
-        </div>
+            {/* Editorial Slogan with Official Institutional Cues */}
+            <div className="space-y-0.5 text-left">
+              <p className="text-[10px] text-[#F37023] font-bold tracking-wider uppercase font-sans">
+                National Mission
+              </p>
+              <p className="text-xs font-bold text-[#1A2233] tracking-tight font-editorial">
+                Better Data, Brighter Bharat
+              </p>
+              <p className="text-[10px] text-[#64748B] font-devanagari">
+                बेटर डेटा, ब्राइटर भारत
+              </p>
+            </div>
 
-        {/* Tricolor Accent Indicator Bar (Saffron, Karmayogi Navy, Institutional Green) */}
-        <div className="flex items-center gap-1.5 mt-2.5 mb-2.5">
-          <div className="w-6 h-[3px] rounded-full bg-[#F37023]" />
-          <div className="w-6 h-[3px] rounded-full bg-[#264092]" />
-          <div className="w-6 h-[3px] rounded-full bg-[#138808]" />
-        </div>
+            {/* Tricolor Accent Indicator Bar */}
+            <div className="flex items-center gap-1.5 mt-2.5 mb-2.5">
+              <div className="w-6 h-[3px] rounded-full bg-[#F37023]" />
+              <div className="w-6 h-[3px] rounded-full bg-[#264092]" />
+              <div className="w-6 h-[3px] rounded-full bg-[#138808]" />
+            </div>
 
+            <div className="mt-2 pt-2 border-t border-[#E6DFD3] space-y-1">
+              <div className="text-[9px] tracking-[0.16em] text-[#64748B] uppercase text-center font-semibold">
+                Government of India · MoSPI
+              </div>
+              <div className="text-center">
+                <span className="text-[10px] font-mono font-bold text-[#264092]">KMY-GOV-992147</span>
+              </div>
+            </div>
+          </>
+        ) : (
+          /* Collapsed Bottom View */
+          <div className="flex flex-col items-center space-y-3 relative group">
+            {/* Small Tricolor Bar */}
+            <div className="flex items-center gap-1">
+              <div className="w-2.5 h-[3px] rounded-full bg-[#F37023]" />
+              <div className="w-2.5 h-[3px] rounded-full bg-[#264092]" />
+              <div className="w-2.5 h-[3px] rounded-full bg-[#138808]" />
+            </div>
+            <div className="text-[9px] font-mono font-bold text-[#264092]">MoSPI</div>
 
-        <div className="mt-2 pt-2 border-t border-[#E6DFD3] space-y-1">
-          <div className="text-[9px] tracking-[0.16em] text-[#64748B] uppercase text-center font-semibold">
-            Government of India · MoSPI
+            {/* Hover tooltip for collapsed bottom */}
+            <div className="absolute left-full ml-3 bottom-0 px-3 py-2 bg-[#1A2233] text-white text-xs font-medium rounded-lg shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-50 whitespace-nowrap space-y-0.5">
+              <div className="text-[#F37023] font-bold text-[10px] uppercase">National Mission</div>
+              <div>Better Data, Brighter Bharat</div>
+              <div className="text-[10px] text-[#94A3B8]">Government of India · MoSPI</div>
+            </div>
           </div>
-          <div className="text-center">
-            <span className="text-[10px] font-mono font-bold text-[#264092]">KMY-GOV-992147</span>
-          </div>
-        </div>
+        )}
       </div>
     </aside>
   );
 }
+
