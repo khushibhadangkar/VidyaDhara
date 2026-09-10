@@ -218,7 +218,7 @@ export default function AssessmentResultsView({
                   </h3>
                 </div>
                 <p className="text-xs text-[#64748B]">
-                  Longitudinal competency uplift achieved through completed training & proctored reassessment
+                  Skill improvement achieved after completing recommended training modules
                 </p>
               </div>
 

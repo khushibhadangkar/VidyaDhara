@@ -44,8 +44,8 @@ const GENERAL_TOUR_STEPS: DemoStep[] = [
     screen: 'home',
     targetSelector: '#tour-hero-overview',
     title: 'Dashboard Overview',
-    description: 'View your overall proficiency score, national cadre rank, and active learning modules in one central place.',
-    narrationText: 'Welcome to VidyaDhara. This is your main dashboard where you can see your profile, overall score, national rank, and active courses.',
+    description: 'View your overall skill score, national rank, and active courses in one simple place.',
+    narrationText: 'Welcome to VidyaDhara. Here you can see your profile, skill score, national rank, and current courses.',
     spotlightTarget: 'Dashboard Overview',
     actionLabel: 'Explore Dashboard'
   },
@@ -53,19 +53,19 @@ const GENERAL_TOUR_STEPS: DemoStep[] = [
     stepNumber: 2,
     screen: 'home',
     targetSelector: '#tour-competencies-matrix',
-    title: 'Competency Radar Matrix',
-    description: 'Interactive radar chart comparing your statistical skills against official target cadre benchmarks.',
-    narrationText: 'This radar chart shows your skill levels in statistics, survey design, data quality, and computing compared to target goals.',
-    spotlightTarget: 'Competency Matrix',
-    actionLabel: 'View Matrix'
+    title: 'Skill Matrix Chart',
+    description: 'A clear radar chart comparing your skills against official job targets.',
+    narrationText: 'This radar chart compares your skills in statistics, survey design, and data analysis with your target goals.',
+    spotlightTarget: 'Skill Matrix',
+    actionLabel: 'View Skills'
   },
   {
     stepNumber: 3,
     screen: 'pdflab',
     targetSelector: '#tour-ai-generator-card',
     title: 'Statistical Document Lab',
-    description: 'Upload learning materials (PDF, Word, PPT) to auto-generate verified quizzes and training summaries.',
-    narrationText: 'Upload official statistical manuals or PDFs to automatically extract knowledge and generate practice questions.',
+    description: 'Upload materials (PDF, Word, PPT) to create practice quizzes and study summaries.',
+    narrationText: 'Upload documents or manuals to automatically create practice questions and study summaries.',
     spotlightTarget: 'Document Lab',
     actionLabel: 'Explore Lab'
   },
@@ -74,8 +74,8 @@ const GENERAL_TOUR_STEPS: DemoStep[] = [
     screen: 'home',
     targetSelector: '#tour-assistant-trigger',
     title: 'VidyaDhara AI Assistant',
-    description: 'Ask questions anytime to get instant statistical guidance based on official MoSPI manuals.',
-    narrationText: 'Ask the AI assistant any question to get quick, clear answers based on official MoSPI manuals.',
+    description: 'Ask questions anytime to get quick, clear answers based on official manuals.',
+    narrationText: 'Ask the AI assistant any question to get quick, reliable help based on official manuals.',
     spotlightTarget: 'AI Assistant',
     onAction: () => {},
     actionLabel: 'Ask AI Assistant'
@@ -89,8 +89,8 @@ const ASSESSMENT_TOUR_STEPS: DemoStep[] = [
     tab: 'take-assessment',
     targetSelector: '#tour-take-assessment',
     title: '1. Take Adaptive Assessment',
-    description: 'Take adaptive tests with live auto-saving, zero-data-loss protection, and dynamic difficulty adjustment.',
-    narrationText: 'In the Assessment Center, officers take adaptive tests that dynamically adjust difficulty with live auto-saving and zero data loss.',
+    description: 'Take adaptive tests with live auto-saving and automatic draft protection.',
+    narrationText: 'In the Assessment Center, you take adaptive tests that adjust difficulty as you go, with automatic saving.',
     spotlightTarget: 'Adaptive Assessment',
     actionLabel: 'Start Test'
   },
@@ -99,10 +99,10 @@ const ASSESSMENT_TOUR_STEPS: DemoStep[] = [
     screen: 'assessment',
     tab: 'my-results',
     targetSelector: '#tour-score-card',
-    title: '2. Scoring & Instant "Teach Me Why"',
-    description: 'Instant automated scoring paired with "Teach Me Why" deep-dives featuring formulas, misconceptions, and memory aids.',
-    narrationText: 'When tests are submitted, officers receive automated scores and can click Teach Me Why to see exact mathematical formulas and official citations.',
-    spotlightTarget: 'Scoring & Teach Me Why',
+    title: '2. Scoring & "Teach Me Why"',
+    description: 'Instant scores with "Teach Me Why" breakdowns showing formulas, common mistakes, and tips.',
+    narrationText: 'See instant test scores and click Teach Me Why to understand formulas and explanations for any question.',
+    spotlightTarget: 'Scoring & Explanations',
     actionLabel: 'Explore Teach Me Why'
   },
   {
@@ -110,10 +110,10 @@ const ASSESSMENT_TOUR_STEPS: DemoStep[] = [
     screen: 'assessment',
     tab: 'my-results',
     targetSelector: '#tour-skill-gaps',
-    title: '3. Precision Skill-Gap Diagnosis',
-    description: 'Automated gap analysis pinpoints exact sub-skill weaknesses against official target benchmarks.',
-    narrationText: 'VidyaDhara automatically analyzes your performance to diagnose exact skill gaps like variance estimation and small area estimation.',
-    spotlightTarget: 'Skill-Gap Diagnosis',
+    title: '3. Skill Gap Diagnosis',
+    description: 'Automatic skill analysis pinpoints areas for improvement compared to target benchmarks.',
+    narrationText: 'VidyaDhara automatically analyzes your results to find exact topics where you need more practice.',
+    spotlightTarget: 'Skill Gaps',
     actionLabel: 'View Skill Gaps'
   },
   {
@@ -121,9 +121,9 @@ const ASSESSMENT_TOUR_STEPS: DemoStep[] = [
     screen: 'assessment',
     tab: 'my-results',
     targetSelector: '#tour-recommended-courses-gap',
-    title: '4. AI-Recommended iGOT Courses',
-    description: 'Direct 1-click pathways to assigned iGOT Karmayogi modules mapped specifically to close identified gaps.',
-    narrationText: 'Targeted iGOT Karmayogi courses and TPAC training are recommended to directly address your specific weaknesses.',
+    title: '4. Recommended iGOT Courses',
+    description: 'Direct 1-click links to iGOT Karmayogi courses picked specifically to help you improve.',
+    narrationText: 'Get recommended iGOT courses picked to help you improve on your specific weak topics.',
     spotlightTarget: 'iGOT Courses',
     actionLabel: 'View Courses'
   },
@@ -132,11 +132,11 @@ const ASSESSMENT_TOUR_STEPS: DemoStep[] = [
     screen: 'assessment',
     tab: 'progress',
     targetSelector: '#tour-progress-timeline',
-    title: '5. Reassessment Closes the Gap',
-    description: 'Measure before vs after skill growth (+36% gain) through post-learning reassessments that close the competency loop.',
-    narrationText: 'After completing training, post-learning reassessments measure your score improvements and verify that the competency gap is closed.',
-    spotlightTarget: 'Closed-Loop Growth',
-    actionLabel: 'See Reassessment'
+    title: '5. Retake Test & Close Gaps',
+    description: 'See your skill growth (+36% gain) by retaking tests after finishing recommended courses.',
+    narrationText: 'After completing courses, retake the test to see your score improve and verify you have mastered the skill.',
+    spotlightTarget: 'Skill Improvement',
+    actionLabel: 'See Progress'
   }
 ];
 

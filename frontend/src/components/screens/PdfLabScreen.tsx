@@ -77,10 +77,10 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
   };
 
   const processingSteps = [
-    'Parsing document layout, tables & formulas...',
-    'Extracting MoSPI vector embeddings & manual citations...',
-    'Mapping FRAC competency matrix & Bloom taxonomy...',
-    'Synthesizing MCQs with distractor validation...',
+    'Reading document text, tables, and formulas...',
+    'Finding key statistical concepts and official definitions...',
+    'Matching difficulty levels and topics...',
+    'Creating practice questions with verified explanations...',
   ];
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -261,26 +261,28 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
             <span>{t.backToOverview}</span>
           </button>
           <div className="flex items-center gap-2">
-            <Badge variant="navy">SIH26101 Compliant</Badge>
+            <span className="text-xs text-[#264092] font-bold bg-[#EEF2FB] px-2.5 py-0.5 rounded-full border border-[#264092]/20">
+              Practice Generator
+            </span>
             <span className="text-xs text-[#138808] font-bold bg-[#EBF7ED] px-2 py-0.5 rounded border border-[#138808]/20">
-              Admin & Trainer Question Suite
+              MoSPI Manuals & Documents
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#1A2233] tracking-tight mt-1.5">
-            AI Question & Assessment Generator
+            Statistical Document Lab
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Upload MoSPI publications (PDFs, Docs, PPTs), configure parameters, generate MCQs & validate via admin governance pipeline
+            Upload learning materials (PDF, Word, PPT) to generate practice questions and summaries
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <button
-            onClick={() => onOpenAssistant('Help me design a balanced MCQ assessment blueprint for official statistics')}
+            onClick={() => onOpenAssistant('Help me create practice questions for official statistics')}
             className="px-4 py-2.5 rounded-xl border border-[#E6DFD3] hover:bg-white text-xs font-semibold flex items-center gap-2 transition-colors text-[#1A2233] shadow-xs"
           >
             <BookOpen className="w-4 h-4 text-[#264092]" />
-            <span>AI Assessment Blueprint</span>
+            <span>Ask AI for Help</span>
           </button>
         </div>
       </div>
