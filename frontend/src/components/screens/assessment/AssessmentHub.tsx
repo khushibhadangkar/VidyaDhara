@@ -146,16 +146,6 @@ export default function AssessmentHub({
             Adaptive evaluations, competency analytics, and targeted training recommendations
           </p>
         </div>
-
-        {onViewEvidence && (
-          <button
-            onClick={onViewEvidence}
-            className="px-3.5 py-2 rounded-xl bg-white border border-[#E6DFD3] hover:border-[#264092]/30 text-xs font-semibold text-[#264092] flex items-center gap-1.5 shadow-xs transition-colors self-start sm:self-center"
-          >
-            <ShieldCheck className="w-4 h-4 text-[#264092]" />
-            <span>View Transcript</span>
-          </button>
-        )}
       </div>
 
       {/* Primary 4-Tab Navigation Bar */}
