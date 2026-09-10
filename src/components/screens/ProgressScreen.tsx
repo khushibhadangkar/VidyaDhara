@@ -51,10 +51,10 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#111827] tracking-tight mt-1.5">
-            Progress &amp; Capability Growth
+            Competency Progress
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Longitudinal competency analytics, 15h continuous learning compliance &amp; SSS-to-ISS promotion trajectory
+            Longitudinal competency analytics, 15h continuous learning compliance &amp; SSS cadre records
           </p>
         </div>
 
@@ -65,7 +65,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
               className="px-4 py-2.5 rounded-xl bg-[#EEF2FB] hover:bg-[#E2EAF8] text-[#264092] text-xs font-semibold flex items-center gap-2 border border-[#264092]/20 shadow-xs transition-colors"
             >
               <ShieldCheck className="w-4 h-4 text-[#264092]" />
-              <span>Mastery &amp; Evidence Log</span>
+              <span>Assessment Results</span>
             </button>
           )}
           <button
@@ -82,7 +82,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white p-5 rounded-2xl border border-[#E5E7EB] shadow-xs">
           <span className="text-xs uppercase tracking-wider font-semibold text-[#64748B]">
-            Quarterly Competency Velocity
+            Quarterly Score Progress
           </span>
           <div className="flex items-baseline gap-2 mt-2">
             <span className="text-4xl font-editorial font-bold text-[#264092]">
@@ -133,7 +133,7 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-base font-bold font-editorial text-[#111827]">
-              12-Month Capability Elevation Curve
+              12-Month Competency Progress
             </h3>
             <p className="text-xs text-[#64748B]">
               Progress plotted against Subordinate Statistical Service entry baseline (40%) and ISS threshold (80%).

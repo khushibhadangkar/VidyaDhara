@@ -187,9 +187,9 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted, onView
                 className="w-full accent-[#264092] cursor-pointer"
               />
               <div className="flex justify-between text-[10px] text-[#94A3B8]">
-                <span>50% (Educated Guess)</span>
-                <span>75% (Reasonable Certainty)</span>
-                <span>100% (Absolute Mastery)</span>
+                <span>50% (Tentative)</span>
+                <span>75% (Moderate Confidence)</span>
+                <span>100% (Confident)</span>
               </div>
             </div>
           )}
@@ -199,7 +199,7 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted, onView
             <div className="p-5 rounded-2xl bg-[#F5F2EB] border border-[#E6DFD3] space-y-3 animate-in fade-in duration-300">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#264092]">
                 <Sparkles className="w-4 h-4 text-[#264092]" />
-                <span>Pedagogical Analysis &amp; Rationale</span>
+                <span>Official Methodology &amp; Solution</span>
               </div>
               <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
                 {currentQ.pedagogicalRationale}
@@ -275,7 +275,7 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted, onView
               className="px-4 py-2.5 rounded-xl border border-[#E5E7EB] hover:bg-[#EDE8DD] text-xs font-semibold text-[#111827] flex items-center gap-2 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>Retake Diagnostic</span>
+              <span>Retake Assessment</span>
             </button>
             {onViewEvidence && (
               <button
@@ -283,7 +283,7 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted, onView
                 className="px-5 py-2.5 rounded-xl bg-[#EEF2FB] hover:bg-[#E2EAF8] text-[#264092] text-xs font-semibold flex items-center gap-2 transition-colors border border-[#264092]/20"
               >
                 <Award className="w-3.5 h-3.5 text-[#FFA730]" />
-                <span>View Logged Evidence</span>
+                <span>View Assessment Results</span>
               </button>
             )}
             <button

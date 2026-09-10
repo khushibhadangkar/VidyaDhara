@@ -16,10 +16,10 @@ export default function LearningPathCard({ onContinueJourney, onSelectStep }: Le
       {/* Header */}
       <div>
         <h3 className="text-base font-bold text-[#1A2233] tracking-tight font-editorial">
-          Your Learning Path
+          My Learning
         </h3>
         <p className="text-xs text-[#64748B] mt-0.5 font-sans">
-          A personalised journey, not just courses.
+          Prescribed training modules for your cadre.
         </p>
       </div>
 
@@ -80,7 +80,7 @@ export default function LearningPathCard({ onContinueJourney, onSelectStep }: Le
           {/* Background image of foliage */}
           <Image
             src="/assets/foliage_banner.png"
-            alt="Small Steps, Bigger Impact"
+            alt="SSS Cadre Training Plan"
             fill
             className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
           />
@@ -90,11 +90,14 @@ export default function LearningPathCard({ onContinueJourney, onSelectStep }: Le
 
           {/* Content */}
           <div className="relative z-10 pt-2">
+            <span className="text-[10px] uppercase font-bold tracking-wider text-[#FFA730] block mb-1">
+              Cadre Training Plan
+            </span>
             <h4 className="text-xl sm:text-2xl font-editorial leading-tight text-white font-medium">
-              Small<br />
-              Steps.<br />
-              Bigger<br />
-              Impact.
+              Subordinate<br />
+              Statistical<br />
+              Service<br />
+              Level 2.
             </h4>
           </div>
 
@@ -103,7 +106,7 @@ export default function LearningPathCard({ onContinueJourney, onSelectStep }: Le
               <ArrowRight className="w-4 h-4" />
             </div>
             <span className="text-[11px] font-medium text-white/90 group-hover:text-white flex items-center gap-1">
-              Continue Learning →
+              Open My Learning →
             </span>
           </div>
         </div>

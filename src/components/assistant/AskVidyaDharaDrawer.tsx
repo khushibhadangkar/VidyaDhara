@@ -30,7 +30,7 @@ export default function AskVidyaDharaDrawer({
   const [messages, setMessages] = useState<Message[]>([
     {
       sender: 'assistant',
-      text: 'Namaste, Statistical Officer. I am VidyaDhara (विद्याधारा), your official AI copilot in the iGOT Karmayogi ecosystem, purpose-built for India\'s Official Statistical System. Aligned with “Better Data, Brighter Bharat”, you can consult me on sampling mathematics, MoSPI manuals, UN-NQAF validation, or Python automation pipelines.',
+      text: 'Namaste, Statistical Officer. I am VidyaDhara (विद्याधारा), your statistical assistant in the iGOT Karmayogi ecosystem. You can query official MoSPI manuals, sampling formulas, survey methodologies, or Python data validation procedures.',
     },
   ]);
   const [isTyping, setIsTyping] = useState(false);

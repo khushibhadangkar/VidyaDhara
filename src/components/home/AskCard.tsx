@@ -26,7 +26,7 @@ export default function AskCard({ onOpenAssistant }: AskCardProps) {
             <span className="text-[9px] font-devanagari text-[#7C8BA1] font-normal">विद्याधारा</span>
           </h4>
           <p className="text-[11px] text-[#64748B] truncate mt-0.5 font-sans">
-            Official iGOT AI Statistical Copilot for Bharat.
+            Statistical reference and query assistant for officers.
           </p>
         </div>
       </div>

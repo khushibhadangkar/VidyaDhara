@@ -7,9 +7,7 @@ import {
   Circle, 
   Clock, 
   BookOpen, 
-  Award, 
-  ChevronRight, 
-  Sparkles
+  ChevronRight
 } from 'lucide-react';
 import { MOCK_OFFICER } from '@/data/mockData';
 
@@ -46,62 +44,62 @@ export default function LearningJourneyScreen({
   const [phases, setPhases] = useState<Phase[]>([
     {
       number: 1,
-      title: 'Phase 1: Foundational Statistical Rigour',
-      subtitle: 'Sampling Theory & Classical Inference',
+      title: 'Phase 1: Sampling Methods',
+      subtitle: 'Sampling Theory & Survey Design',
       status: 'completed',
       progress: 100,
       totalHours: '12 hrs',
-      description: 'Unequal probability sampling, Horvitz-Thompson estimator, stratification schemes, and Neyman optimum allocation.',
+      description: 'Probability proportional to size (PPS) sampling, Horvitz-Thompson estimator, stratification schemes, and sample size allocation.',
       modules: [
         { id: 'm-1-1', title: 'Probability Proportional to Size (PPS) Selection in FSUs', duration: '2.5 hrs', type: 'theory', isCompleted: true },
         { id: 'm-1-2', title: 'Variance Estimation & Standard Error Formulas in NSS', duration: '3.0 hrs', type: 'theory', isCompleted: true },
-        { id: 'm-1-3', title: 'Calculating Design Effects (DEFF & DEFT) on Field Data', duration: '3.5 hrs', type: 'lab', isCompleted: true },
-        { id: 'm-1-4', title: 'Foundations Assessment: 25 Proctored Questions', duration: '3.0 hrs', type: 'quiz', isCompleted: true },
+        { id: 'm-1-3', title: 'Calculating Design Effects (DEFF & DEFT) on Survey Data', duration: '3.5 hrs', type: 'lab', isCompleted: true },
+        { id: 'm-1-4', title: 'Module Assessment: 25 Questions', duration: '3.0 hrs', type: 'quiz', isCompleted: true },
       ],
     },
     {
       number: 2,
-      title: 'Phase 2: Python for Official Statistics',
-      subtitle: 'Modernizing Microdata Processing & CAPI Automation',
+      title: 'Phase 2: Python Data Processing',
+      subtitle: 'Survey Microdata & CAPI Validation',
       status: 'active',
       progress: 41,
       totalHours: '18 hrs',
-      description: 'Transitioning from manual tabulations to vectorized Python data pipelines. Parsing fixed-width files and generating automated validation flags.',
+      description: 'Tabulation and validation with Pandas and Polars. Reading fixed-width survey files and writing automated data validation rules.',
       modules: [
-        { id: 'm-2-1', title: 'Pandas & Polars for Multi-Gigabyte Survey Datasets', duration: '4.0 hrs', type: 'lab', isCompleted: true },
+        { id: 'm-2-1', title: 'Pandas & Polars for Survey Datasets', duration: '4.0 hrs', type: 'lab', isCompleted: true },
         { id: 'm-2-2', title: 'Parsing NSS Fixed-Width Microdata with Layout Files', duration: '4.5 hrs', type: 'lab', isCompleted: true },
-        { id: 'm-2-3', title: 'Automated Logic Checks & Cross-Item Consistency Validation', duration: '5.0 hrs', type: 'lab', isCompleted: false },
-        { id: 'm-2-4', title: 'Hands-on Lab: Replicating PLFS Activity Rates in Python', duration: '4.5 hrs', type: 'case_study', isCompleted: false },
+        { id: 'm-2-3', title: 'Automated Data Validation and Consistency Checks', duration: '5.0 hrs', type: 'lab', isCompleted: false },
+        { id: 'm-2-4', title: 'Practical Exercise: Calculating PLFS Indicators in Python', duration: '4.5 hrs', type: 'case_study', isCompleted: false },
       ],
     },
     {
       number: 3,
-      title: 'Phase 3: Field Operations & NSS Methodologies',
-      subtitle: 'CAPI Implementation, Listing & Supervision Protocols',
+      title: 'Phase 3: Field Operations',
+      subtitle: 'CAPI Protocols, Listing & Field Supervision',
       status: 'locked',
       progress: 0,
       totalHours: '14 hrs',
-      description: 'Mastering Computer Assisted Personal Interviewing (CAPI) tablets, GPS boundary validation of Census Enumeration Blocks, and field audit standards.',
+      description: 'Computer Assisted Personal Interviewing (CAPI) tablets, boundary verification of enumeration blocks, and field inspection guidelines.',
       modules: [
         { id: 'm-3-1', title: 'Urban Frame Survey (UFS) Digital Block Mapping', duration: '3.5 hrs', type: 'theory', isCompleted: false },
-        { id: 'm-3-2', title: 'Non-sampling Error Mitigation & Interviewer Bias Audit', duration: '3.5 hrs', type: 'theory', isCompleted: false },
-        { id: 'm-3-3', title: 'Field Operations Division (FOD) Supervision Checklist', duration: '3.5 hrs', type: 'case_study', isCompleted: false },
-        { id: 'm-3-4', title: 'Simulated Household Field Interview in CAPI Environment', duration: '3.5 hrs', type: 'lab', isCompleted: false },
+        { id: 'm-3-2', title: 'Non-Sampling Errors & Field Audit Protocols', duration: '3.5 hrs', type: 'theory', isCompleted: false },
+        { id: 'm-3-3', title: 'Field Operations Division (FOD) Supervision Guidelines', duration: '3.5 hrs', type: 'case_study', isCompleted: false },
+        { id: 'm-3-4', title: 'CAPI Household Survey Practice', duration: '3.5 hrs', type: 'lab', isCompleted: false },
       ],
     },
     {
       number: 4,
-      title: 'Phase 4: National Accounts & Macro Indicators',
-      subtitle: 'GVA, CPI, IIP & Sustainable Development Goals',
+      title: 'Phase 4: Official Economic Statistics',
+      subtitle: 'National Accounts, CPI & IIP Compilation',
       status: 'locked',
       progress: 0,
       totalHours: '16 hrs',
-      description: 'National Income Accounting under SNA 2008, Supply and Use Tables (SUT), double deflation methodologies, and SDG monitoring.',
+      description: 'National accounts compilation under SNA 2008, Consumer Price Index (CPI), and Index of Industrial Production (IIP).',
       modules: [
         { id: 'm-4-1', title: 'Compilation of Consumer Price Index (Base 2012=100)', duration: '4.0 hrs', type: 'theory', isCompleted: false },
-        { id: 'm-4-2', title: 'Index of Industrial Production (IIP) Weighting Scheme', duration: '4.0 hrs', type: 'theory', isCompleted: false },
+        { id: 'm-4-2', title: 'Index of Industrial Production (IIP) Weighting System', duration: '4.0 hrs', type: 'theory', isCompleted: false },
         { id: 'm-4-3', title: 'Gross Value Added (GVA) by Economic Activity', duration: '4.5 hrs', type: 'case_study', isCompleted: false },
-        { id: 'm-4-4', title: 'Final Comprehensive Cadre Capstone Examination', duration: '3.5 hrs', type: 'quiz', isCompleted: false },
+        { id: 'm-4-4', title: 'Final Cadre Assessment', duration: '3.5 hrs', type: 'quiz', isCompleted: false },
       ],
     },
   ]);
@@ -120,6 +118,34 @@ export default function LearningJourneyScreen({
     });
   };
 
+  const getModuleTypeLabel = (type: PhaseModule['type']) => {
+    switch (type) {
+      case 'theory':
+        return 'Theory';
+      case 'lab':
+        return 'Practical Exercise';
+      case 'case_study':
+        return 'Case Study';
+      case 'quiz':
+        return 'Assessment';
+      default:
+        return type;
+    }
+  };
+
+  const getStatusLabel = (status: Phase['status']) => {
+    switch (status) {
+      case 'completed':
+        return 'Completed';
+      case 'active':
+        return 'In Progress';
+      case 'locked':
+        return 'Upcoming';
+      default:
+        return status;
+    }
+  };
+
   return (
     <div className="p-8 space-y-8 max-w-6xl mx-auto">
       {/* Header */}
@@ -134,14 +160,14 @@ export default function LearningJourneyScreen({
           </button>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] text-[#264092] text-[10px] font-bold uppercase tracking-wider">
-              Mission Karmayogi Roadmap
+              iGOT Training Plan
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#1A2233] tracking-tight mt-1">
-            Personalised Learning Journey
+            My Learning
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Institutional curriculum tailored for {MOCK_OFFICER.name} · {MOCK_OFFICER.cadre}
+            Prescribed training modules and assessments for {MOCK_OFFICER.name} · {MOCK_OFFICER.cadre}
           </p>
         </div>
 
@@ -152,15 +178,15 @@ export default function LearningJourneyScreen({
               className="px-4 py-2 rounded-xl bg-[#EEF2FB] hover:bg-[#E2EAF8] text-[#264092] text-xs font-semibold flex items-center gap-2 border border-[#264092]/20 shadow-xs transition-colors"
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>Browse Mapped iGOT Courses</span>
+              <span>View iGOT Courses</span>
             </button>
           )}
           <button
             onClick={onTakeAssessment}
             className="px-4 py-2 rounded-xl bg-[#F37023] hover:bg-[#D3540F] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#FFA730]" />
-            <span>Verify Milestones (Diagnostic)</span>
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            <span>Take Assessment</span>
           </button>
         </div>
       </div>
@@ -169,19 +195,19 @@ export default function LearningJourneyScreen({
       <div className="bg-white p-6 rounded-2xl border border-[#E2E8F0] shadow-editorial flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-1 text-center md:text-left">
           <span className="text-xs uppercase tracking-wider font-semibold text-[#64748B]">
-            iGOT Curriculum Status
+            Training Status
           </span>
           <h3 className="text-xl font-bold font-editorial text-[#1A2233]">
-            Phase 2 of 4 Active · 14 of 32 Karmayogi Credits Acquired
+            Phase 2 of 4 Active · 14 of 32 Credits Completed
           </h3>
           <p className="text-xs text-[#64748B]">
-            Estimated 24 hours remaining to complete Subordinate Statistical Service Level 2 Certification.
+            Estimated 24 hours remaining to complete Level 2 Requirements.
           </p>
         </div>
 
         <div className="w-full md:w-64 space-y-2">
           <div className="flex justify-between text-xs font-semibold text-[#1A2233]">
-            <span>Overall Roadmap Progress</span>
+            <span>Overall Training Progress</span>
             <span className="text-[#264092]">48%</span>
           </div>
           <div className="w-full h-2.5 bg-[#EEF2F6] rounded-full overflow-hidden">
@@ -231,7 +257,7 @@ export default function LearningJourneyScreen({
                             : 'bg-[#EEF2F6] text-[#64748B]'
                         }`}
                       >
-                        {phase.status.toUpperCase()}
+                        {getStatusLabel(phase.status)}
                       </span>
                       <span className="text-xs text-[#64748B] flex items-center gap-1">
                         <Clock className="w-3 h-3 text-[#94A3B8]" /> {phase.totalHours}
@@ -300,8 +326,8 @@ export default function LearningJourneyScreen({
                           >
                             {m.title}
                           </p>
-                          <span className="text-[10px] text-[#94A3B8] uppercase font-semibold">
-                            {m.type} · {m.duration}
+                          <span className="text-[10px] text-[#94A3B8] font-semibold">
+                            {getModuleTypeLabel(m.type)} · {m.duration}
                           </span>
                         </div>
                       </div>

@@ -87,8 +87,8 @@ export default function ConstellationScreen({
             onClick={onStartAssessment}
             className="px-4 py-2 rounded-xl bg-[#F37023] hover:bg-[#D3540F] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#FFA730]" />
-            <span>Take AI Assessment</span>
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            <span>Take Assessment</span>
           </button>
         </div>
       </div>

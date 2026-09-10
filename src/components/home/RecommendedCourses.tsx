@@ -32,17 +32,17 @@ export default function RecommendedCourses({ onViewAll, onSelectCourse }: Recomm
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="text-base font-bold text-[#1A2233] tracking-tight font-editorial">
-            Recommended for You
+            Recommended Learning
           </h3>
           <p className="text-xs text-[#64748B] mt-0.5 font-sans">
-            Curated from iGOT Karmayogi and aligned to your goals.
+            iGOT Karmayogi courses aligned with your cadre training requirements.
           </p>
         </div>
         <button
           onClick={onViewAll}
           className="group inline-flex items-center gap-1 text-xs font-semibold text-[#1A2233] hover:text-[#F37023] transition-colors"
         >
-          <span>View All</span>
+          <span>View All Courses</span>
           <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1 text-[#64748B] group-hover:text-[#F37023]" />
         </button>
       </div>

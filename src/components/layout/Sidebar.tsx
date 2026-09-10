@@ -36,9 +36,9 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
     { id: 'home', label: 'Overview', icon: <Compass className="w-4 h-4" strokeWidth={1.75} /> },
     { id: 'competencies', label: 'My Competencies', icon: <Layers className="w-4 h-4" strokeWidth={1.75} /> },
     { id: 'assessment', label: 'Diagnostic Assessment', icon: <CheckSquare className="w-4 h-4" strokeWidth={1.75} /> },
-    { id: 'journey', label: 'Learning Journey', icon: <Route className="w-4 h-4" strokeWidth={1.75} /> },
+    { id: 'journey', label: 'My Learning', icon: <Route className="w-4 h-4" strokeWidth={1.75} /> },
     { id: 'courses', label: 'iGOT Courses', icon: <BookOpen className="w-4 h-4" strokeWidth={1.75} />, badge: 'iGOT' },
-    { id: 'evidence', label: 'Mastery & Evidence', icon: <ShieldCheck className="w-4 h-4" strokeWidth={1.75} /> },
+    { id: 'evidence', label: 'Assessment Results', icon: <ShieldCheck className="w-4 h-4" strokeWidth={1.75} /> },
     { id: 'progress', label: 'Progress', icon: <TrendingUp className="w-4 h-4" strokeWidth={1.75} /> },
   ];
 
@@ -138,7 +138,7 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
               <Sparkles className="w-3.5 h-3.5 text-[#F37023]" />
               <span>Assessment Lab</span>
             </div>
-            <span className="text-[9px] font-mono text-[#64748B]">PDF→MCQ</span>
+            <span className="text-[9px] font-sans font-medium text-[#64748B]">Generator</span>
           </button>
 
           <button
@@ -149,8 +149,8 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
               <Bot className="w-3.5 h-3.5 text-[#264092] group-hover:text-[#F37023] transition-colors" />
               <span>Ask VidyaDhara</span>
             </div>
-            <span className="text-[9px] uppercase font-bold text-[#F37023] bg-[#FFF4EC] px-1.5 py-0.5 rounded">
-              Copilot
+            <span className="text-[9px] uppercase font-bold text-[#264092] bg-[#EEF2FB] px-1.5 py-0.5 rounded">
+              Assistant
             </span>
           </button>
         </div>
