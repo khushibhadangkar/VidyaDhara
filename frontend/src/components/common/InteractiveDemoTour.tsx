@@ -265,8 +265,8 @@ export default function InteractiveDemoTour({
 
         const top = Math.max(8, rect.top - pad);
         const left = Math.max(8, rect.left - pad);
-        const width = Math.min(window.innerWidth - 16, rect.width + pad * 2);
-        const height = Math.min(window.innerHeight - 16, rect.height + pad * 2);
+        const width = Math.min(window.innerWidth - 16, Math.max(76, rect.width + pad * 2));
+        const height = Math.min(window.innerHeight - 16, Math.max(76, rect.height + pad * 2));
 
         setBoxRect((prev) => {
           if (
@@ -397,12 +397,6 @@ export default function InteractiveDemoTour({
         <div className="absolute -top-1.5 -right-1.5 w-5 h-5 border-t-3 border-r-3 border-[#FFA730] rounded-tr" />
         <div className="absolute -bottom-1.5 -left-1.5 w-5 h-5 border-b-3 border-l-3 border-[#FFA730] rounded-bl" />
         <div className="absolute -bottom-1.5 -right-1.5 w-5 h-5 border-b-3 border-r-3 border-[#FFA730] rounded-br" />
-
-        {/* Section Tag */}
-        <div className="absolute bottom-3 left-3 bg-[#1A2233]/95 text-[#FFA730] text-[10px] font-mono font-bold uppercase tracking-wider px-3.5 py-1 rounded-lg border border-[#F37023]/40 backdrop-blur-md shadow-lg flex items-center gap-2">
-          <Radio className="w-3.5 h-3.5 text-[#F37023] animate-pulse" />
-          <span>HIGHLIGHTING: {currentStep.spotlightTarget}</span>
-        </div>
       </div>
 
       {/* TOP STATUS BAR */}
@@ -411,6 +405,10 @@ export default function InteractiveDemoTour({
           <span className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1A2233] border border-white/20 text-white font-bold text-xs tracking-wider uppercase shadow-md backdrop-blur-md">
             <Sparkles className="w-4 h-4 text-[#F37023] animate-pulse" />
             VIDYADHARA GUIDED TOUR
+          </span>
+          <span className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A2233]/90 border border-white/15 text-amber-300 text-xs font-semibold backdrop-blur-md shadow-md">
+            <Radio className="w-3 h-3 text-[#F37023] animate-pulse" />
+            <span>SECTION: {currentStep.spotlightTarget}</span>
           </span>
         </div>
 
@@ -440,10 +438,10 @@ export default function InteractiveDemoTour({
             </div>
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-amber-400 font-mono block">
-                VidyaDhara Portal Tour
+                SECTION: {currentStep.spotlightTarget}
               </span>
               <span className="text-[10px] text-stone-400 block font-sans">
-                Interactive Feature Guide
+                Interactive Guided Feature Tour
               </span>
             </div>
           </div>
