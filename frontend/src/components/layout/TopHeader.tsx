@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { Search, Globe, Bell, ChevronDown, CheckCircle2, FileText, AlertCircle, Award, Camera } from 'lucide-react';
+import { Search, Globe, Bell, ChevronDown, CheckCircle2, FileText, AlertCircle, Award, Compass } from 'lucide-react';
 import { MOCK_OFFICER } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
 import { Language } from '@/data/translations';
@@ -92,16 +92,16 @@ export default function TopHeader({ onOpenAssistant, onOpenDemoTour }: TopHeader
 
       {/* Right Controls: Camera Demo, Language Selector, Notifications & Profile */}
       <div className="flex items-center gap-3 relative">
-        {/* Camera Demo Walkthrough Button */}
+        {/* Guided Tour Walkthrough Button */}
         {onOpenDemoTour && (
           <button
             type="button"
             onClick={onOpenDemoTour}
             className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFF4EC] hover:bg-[#FFE8D6] text-[#F37023] border border-[#F37023]/30 transition-all text-xs font-bold shadow-xs hover:scale-105"
-            title="Take Camera Style Feature Walkthrough"
+            title="Start Guided Feature Tour"
           >
-            <Camera className="w-4 h-4 text-[#F37023] animate-pulse" />
-            <span>Camera Demo</span>
+            <Compass className="w-4 h-4 text-[#F37023]" />
+            <span>Guided Tour</span>
           </button>
         )}
 

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { 
-  Camera, 
+  Sparkles, 
   Play, 
   Pause, 
   SkipForward, 
@@ -12,7 +12,8 @@ import {
   ArrowRight, 
   Volume2, 
   VolumeX, 
-  RotateCcw
+  RotateCcw,
+  Compass
 } from 'lucide-react';
 import { NavScreen } from '@/components/layout/Sidebar';
 import { AssessmentTab } from '@/components/screens/assessment/AssessmentHub';
@@ -50,7 +51,7 @@ export default function InteractiveDemoTour({
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
 
-  // Dynamic Camera Spotlight Box State calculated from real DOM elements
+  // Dynamic Target Spotlight Box State calculated from real DOM elements
   const [boxRect, setBoxRect] = useState<{
     top: number;
     left: number;
@@ -69,9 +70,9 @@ export default function InteractiveDemoTour({
       screen: 'home',
       targetSelector: '#tour-hero-overview',
       title: '1. Dashboard Overview',
-      subtitle: 'Officer Profile & Key Metrics',
+      subtitle: 'Officer Profile & Core Metrics',
       description: 'View your overall proficiency score, national cadre rank, and active learning modules in one central place.',
-      narrationText: 'Here is your main overview dashboard showing your overall score and cadre rank.',
+      narrationText: 'Here is your dashboard overview showing your overall proficiency score, cadre rank, and active learning modules.',
       keyHighlights: [
         'Overall Proficiency: 78%',
         'National Cadre Rank: Top 18%',
@@ -88,13 +89,13 @@ export default function InteractiveDemoTour({
       title: '2. Competency Radar Matrix',
       subtitle: 'FRAC Skill Framework',
       description: 'Interactive radar chart comparing your statistical skills against target cadre benchmarks.',
-      narrationText: 'This radar chart displays your skills across statistical methods, data quality, and computing.',
+      narrationText: 'This radar matrix compares your statistical skills against official cadre benchmarks across core domains.',
       keyHighlights: [
         'Interactive 6-Axis Radar Chart',
         'Cadre & Target Benchmarks',
         'Sub-Skill Level Meters'
       ],
-      spotlightTarget: 'Competency Radar',
+      spotlightTarget: 'Competency Radar Matrix',
       badge: 'Competencies',
       actionLabel: 'View Competencies'
     },
@@ -105,15 +106,15 @@ export default function InteractiveDemoTour({
       targetSelector: '#tour-take-assessment',
       title: '3. Proctored Assessments',
       subtitle: 'Adaptive Engine & Languages',
-      description: 'Take adaptive assessments with dynamic difficulty in English, Hindi, or Marathi.',
-      narrationText: 'Here you can take assessments with adaptive difficulty and language options.',
+      description: 'Take proctored assessments with dynamic difficulty in English, Hindi, or Marathi.',
+      narrationText: 'In Proctored Assessments, you can select question sources, adaptive difficulty, and languages.',
       keyHighlights: [
         'AI or Question Bank Selector',
         'Real-time Adaptive Difficulty',
         'English, हिन्दी, Marathi Support'
       ],
-      spotlightTarget: 'Take Assessment',
-      badge: 'Assessment',
+      spotlightTarget: 'Proctored Assessments',
+      badge: 'Assessments',
       actionLabel: 'Start Assessment'
     },
     {
@@ -124,7 +125,7 @@ export default function InteractiveDemoTour({
       title: '4. Skill-Gap Analysis',
       subtitle: 'Automated Training Recommendations',
       description: 'Automated gap analysis showing what needs improvement with direct links to iGOT and TPAC courses.',
-      narrationText: 'This section identifies your skill gaps and links directly to recommended iGOT and TPAC courses.',
+      narrationText: 'Automated Skill Gap Analysis identifies weak areas and connects them directly to iGOT and TPAC courses.',
       keyHighlights: [
         'Automated Gap Detection',
         'Clear "What Needs Improvement" Guide',
@@ -142,13 +143,13 @@ export default function InteractiveDemoTour({
       title: '5. Progress & Reassessment',
       subtitle: 'Before → Training → After Uplift',
       description: 'Track your growth from baseline entry score to verified post-training mastery.',
-      narrationText: 'Track your progress from before to after training, and click Reassess Now to update your score.',
+      narrationText: 'Track your progress from baseline to mastery, and launch reassessments anytime.',
       keyHighlights: [
         'Before → Training → After Timeline',
         'Reassess Now Action Button',
         '+33% Measured Skill Uplift'
       ],
-      spotlightTarget: 'Progress Timeline',
+      spotlightTarget: 'Progress & Reassessment',
       badge: 'Progress',
       actionLabel: 'Reassess Now'
     },
@@ -159,7 +160,7 @@ export default function InteractiveDemoTour({
       title: '6. AI Question Generator',
       subtitle: 'Admin & Trainer Suite',
       description: 'Upload learning materials (PDF, Word, PPT) to auto-generate quizzes with an admin review pipeline.',
-      narrationText: 'Upload documents here to generate questions with a validate, edit, and approve review workflow.',
+      narrationText: 'Upload learning material here to generate questions with a validate, edit, and approve review workflow.',
       keyHighlights: [
         'PDF, Word & PPT File Uploads',
         'Competency & Difficulty Parameters',
@@ -176,13 +177,13 @@ export default function InteractiveDemoTour({
       title: '7. VidyaDhara AI Assistant',
       subtitle: '24/7 Statistical Mentor',
       description: 'Ask questions anytime to get instant answers based on official MoSPI manuals and guidelines.',
-      narrationText: 'Use the AI assistant to ask any statistical question and get quick answers.',
+      narrationText: 'Use VidyaDhara AI Assistant for instant statistical guidance grounded in MoSPI manuals.',
       keyHighlights: [
         'Instant Statistical Answers',
         'MoSPI Survey Manual Grounding',
         'Multilingual Query Support'
       ],
-      spotlightTarget: 'AI Assistant',
+      spotlightTarget: 'VidyaDhara AI Assistant',
       badge: 'AI Assistant',
       onAction: () => onOpenAssistant('Explain NSS stratified sampling methods'),
       actionLabel: 'Ask Assistant'
@@ -191,8 +192,8 @@ export default function InteractiveDemoTour({
 
   const currentStep = steps[currentStepIndex];
 
-  // Subtle Audio Focus Chime
-  const playCameraChime = () => {
+  // Subtle Focus Chime Sound
+  const playFocusChime = () => {
     try {
       const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
       if (!AudioCtx) return;
@@ -200,9 +201,9 @@ export default function InteractiveDemoTour({
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(350, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(650, ctx.currentTime + 0.12);
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      osc.frequency.setValueAtTime(380, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(680, ctx.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.06, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -259,7 +260,7 @@ export default function InteractiveDemoTour({
   useEffect(() => {
     if (!isOpen) return;
 
-    playCameraChime();
+    playFocusChime();
     onSelectScreen(currentStep.screen, currentStep.tab);
 
     const t1 = setTimeout(() => {
@@ -297,7 +298,7 @@ export default function InteractiveDemoTour({
 
     const timer = setInterval(() => {
       setCurrentStepIndex((prev) => (prev + 1) % steps.length);
-    }, 8000);
+    }, 8500);
 
     return () => clearInterval(timer);
   }, [isOpen, isPlaying, steps.length]);
@@ -323,13 +324,37 @@ export default function InteractiveDemoTour({
   };
 
   return (
-    <div className="fixed inset-0 z-50 pointer-events-auto select-none overflow-hidden animate-in fade-in duration-200">
-      {/* Semi-Transparent Dim Backdrop */}
-      <div className="absolute inset-0 bg-black/55 backdrop-blur-[1px] transition-all duration-500" />
+    <div className="fixed inset-0 z-50 pointer-events-auto select-none overflow-hidden animate-in fade-in duration-300">
+      {/* SVG CUTOUT SPOTLIGHT MASK OVERLAY */}
+      <svg className="absolute inset-0 w-full h-full pointer-events-none z-10 transition-all duration-700 ease-out">
+        <defs>
+          <mask id="spotlight-mask">
+            <rect x="0" y="0" width="100%" height="100%" fill="white" />
+            <rect
+              x={boxRect.left}
+              y={boxRect.top}
+              width={boxRect.width}
+              height={boxRect.height}
+              rx="20"
+              ry="20"
+              fill="black"
+              className="transition-all duration-700 ease-out"
+            />
+          </mask>
+        </defs>
+        <rect
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          fill="rgba(15, 23, 42, 0.65)"
+          mask="url(#spotlight-mask)"
+        />
+      </svg>
 
-      {/* MOVING CAMERA SPOTLIGHT LENS */}
+      {/* GLOWING SPOTLIGHT BORDER FRAME */}
       <div
-        className="absolute rounded-2xl border-2 border-[#F37023] shadow-[0_0_50px_rgba(243,112,35,0.4)] pointer-events-none transition-all duration-500 ease-in-out z-10 overflow-hidden"
+        className="absolute rounded-2xl border-2 border-[#F37023] shadow-[0_0_40px_rgba(243,112,35,0.45)] pointer-events-none transition-all duration-700 ease-out z-20"
         style={{
           top: `${boxRect.top}px`,
           left: `${boxRect.left}px`,
@@ -337,40 +362,37 @@ export default function InteractiveDemoTour({
           height: `${boxRect.height}px`,
         }}
       >
-        {/* Subtle Scanner Line */}
-        <div className="w-full h-0.5 bg-gradient-to-r from-transparent via-[#F37023] to-transparent absolute top-0 animate-pulse" />
-
-        {/* Clean Target Tag */}
-        <div className="absolute bottom-2.5 left-2.5 bg-[#1A2233]/90 text-[#FFA730] text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded border border-[#F37023]/30 backdrop-blur-xs">
-          FOCUS: {currentStep.spotlightTarget}
+        {/* Section Target Tag */}
+        <div className="absolute bottom-3 left-3 bg-[#1A2233]/90 text-[#FFA730] text-[10px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-lg border border-[#F37023]/30 backdrop-blur-xs shadow-md">
+          SECTION: {currentStep.spotlightTarget}
         </div>
       </div>
 
-      {/* TOP VIEWFINDER HUD STATUS BAR */}
-      <div className="absolute top-4 left-6 right-6 pointer-events-none flex items-center justify-between z-20">
+      {/* TOP STATUS BAR */}
+      <div className="absolute top-4 left-6 right-6 pointer-events-none flex items-center justify-between z-30">
         <div className="flex items-center gap-2">
-          <span className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-red-600/90 text-white font-bold text-[10px] tracking-wider uppercase shadow-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
-            REC 🔴 CAMERA TOUR
+          <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] font-bold text-[10px] tracking-wider uppercase shadow-xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#F37023]" />
+            FEATURE TOUR
           </span>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="px-2.5 py-1 rounded bg-white/10 text-white text-[11px] font-mono border border-white/20">
+          <span className="px-3 py-1 rounded-full bg-white/10 text-white text-[11px] font-mono border border-white/20 backdrop-blur-xs">
             STEP {currentStepIndex + 1} / {steps.length}
           </span>
         </div>
       </div>
 
       {/* FLOATING CONTROL CARD AT BOTTOM */}
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 max-w-xl w-[92%] bg-[#1A2233]/95 text-white rounded-2xl border border-white/15 p-5 shadow-2xl backdrop-blur-md space-y-3 z-30 animate-in slide-in-from-bottom-4 duration-300">
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 max-w-xl w-[92%] bg-[#1A2233]/95 text-white rounded-3xl border border-white/15 p-5 shadow-2xl backdrop-blur-md space-y-3 z-30 animate-in slide-in-from-bottom-4 duration-300">
         
         {/* Card Header & Controls */}
         <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
           <div className="flex items-center gap-2">
-            <Camera className="w-4 h-4 text-[#F37023]" />
+            <Compass className="w-4 h-4 text-[#F37023]" />
             <span className="text-xs font-bold uppercase tracking-wider text-amber-400 font-mono">
-              VidyaDhara Tour
+              VidyaDhara Guided Tour
             </span>
           </div>
 
@@ -378,7 +400,7 @@ export default function InteractiveDemoTour({
             {/* Replay Speech */}
             <button
               onClick={() => speakNarration(currentStep.narrationText)}
-              className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-stone-300 hover:text-white transition-colors"
+              className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-stone-300 hover:text-white transition-colors"
               title="Replay Voice Narration"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -392,7 +414,7 @@ export default function InteractiveDemoTour({
                   window.speechSynthesis.cancel();
                 }
               }}
-              className={`p-1.5 rounded-lg transition-colors ${
+              className={`p-1.5 rounded-xl transition-colors ${
                 !isMuted ? 'bg-[#F37023] text-white' : 'bg-white/10 text-stone-400 hover:text-white'
               }`}
               title={isMuted ? 'Unmute Voice' : 'Mute Voice'}
@@ -403,7 +425,7 @@ export default function InteractiveDemoTour({
             {/* Play/Pause */}
             <button
               onClick={() => setIsPlaying(!isPlaying)}
-              className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
+              className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
               title={isPlaying ? 'Pause Tour' : 'Play Tour'}
             >
               {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -412,7 +434,7 @@ export default function InteractiveDemoTour({
             {/* Exit */}
             <button
               onClick={handleClose}
-              className="p-1.5 rounded-lg bg-white/10 hover:bg-red-500 text-white transition-colors"
+              className="p-1.5 rounded-xl bg-white/10 hover:bg-red-500 text-white transition-colors"
               title="Close Tour"
             >
               <X className="w-3.5 h-3.5" />
@@ -423,7 +445,7 @@ export default function InteractiveDemoTour({
         {/* Step Title & Simple Description */}
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.2 rounded bg-[#F37023] text-white text-[9px] font-bold uppercase tracking-wider">
+            <span className="px-2 py-0.5 rounded-full bg-[#F37023] text-white text-[9px] font-bold uppercase tracking-wider">
               {currentStep.badge}
             </span>
             <span className="text-[11px] text-stone-400 font-sans">{currentStep.subtitle}</span>
@@ -453,7 +475,7 @@ export default function InteractiveDemoTour({
           <div className="flex items-center gap-1.5">
             <button
               onClick={handlePrev}
-              className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center gap-1 transition-colors"
+              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center gap-1 transition-colors"
             >
               <SkipBack className="w-3 h-3" />
               <span>Prev</span>
@@ -475,7 +497,7 @@ export default function InteractiveDemoTour({
 
             <button
               onClick={handleNext}
-              className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center gap-1 transition-colors"
+              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center gap-1 transition-colors"
             >
               <span>Next</span>
               <SkipForward className="w-3 h-3" />
@@ -484,7 +506,7 @@ export default function InteractiveDemoTour({
 
           <button
             onClick={handleAction}
-            className="px-4 py-1.5 rounded-lg bg-[#F37023] hover:bg-[#D95F17] text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 hover:scale-105"
+            className="px-4 py-1.5 rounded-xl bg-[#F37023] hover:bg-[#D95F17] text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 hover:scale-105"
           >
             <span>{currentStep.actionLabel}</span>
             <ArrowRight className="w-3.5 h-3.5" />

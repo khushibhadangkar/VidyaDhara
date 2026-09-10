@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ArrowRight, CheckCircle2, TrendingUp, Award, Clock, Camera } from 'lucide-react';
+import { ArrowRight, CheckCircle2, TrendingUp, Award, Clock, Compass } from 'lucide-react';
 import { MOCK_OFFICER } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -64,8 +64,8 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
               onClick={onOpenDemoTour}
               className="px-4 py-2.5 rounded-full bg-[#FFF4EC] hover:bg-[#FFE8D6] text-[#F37023] border border-[#F37023]/30 text-xs font-bold transition-all shadow-xs flex items-center gap-2 hover:scale-105"
             >
-              <Camera className="w-4 h-4 text-[#F37023] animate-pulse" />
-              <span>Take Camera Demo</span>
+              <Compass className="w-4 h-4 text-[#F37023]" />
+              <span>Guided Tour</span>
             </button>
           )}
         </div>
