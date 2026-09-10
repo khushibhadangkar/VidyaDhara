@@ -20,19 +20,29 @@ import IGotResourcesScreen from '@/components/screens/IGotResourcesScreen';
 import ProgressScreen from '@/components/screens/ProgressScreen';
 import EvidenceScreen from '@/components/screens/EvidenceScreen';
 
-// AI Drawer
+// AI Drawer & Tour
 import AskVidyaDharaDrawer from '@/components/assistant/AskVidyaDharaDrawer';
 import FloatingVidyaDhara from '@/components/assistant/FloatingVidyaDhara';
+import InteractiveDemoTour from '@/components/common/InteractiveDemoTour';
 
 import { CourseItem, RECOMMENDED_COURSES } from '@/data/mockData';
 import { X, Clock, BarChart, Bookmark, CheckCircle2 } from 'lucide-react';
 import Image from 'next/image';
 
+import { AssessmentTab } from '@/components/screens/assessment/AssessmentHub';
+
 export default function VidyaDharaApp() {
   const [currentScreen, setCurrentScreen] = useState<NavScreen>('home');
+  const [assessmentTab, setAssessmentTab] = useState<AssessmentTab | undefined>('take-assessment');
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
+  const [isDemoTourOpen, setIsDemoTourOpen] = useState(false);
   const [assistantInitialQuery, setAssistantInitialQuery] = useState<string | undefined>(undefined);
   const [selectedCourseModal, setSelectedCourseModal] = useState<CourseItem | null>(null);
+
+  const handleNavigate = (screen: NavScreen, tab?: AssessmentTab) => {
+    if (tab) setAssessmentTab(tab);
+    setCurrentScreen(screen);
+  };
 
   const handleOpenAssistant = (query?: string) => {
     setAssistantInitialQuery(query);
@@ -57,6 +67,7 @@ export default function VidyaDharaApp() {
         {/* Top Header */}
         <TopHeader
           onOpenAssistant={(q) => handleOpenAssistant(q)}
+          onOpenDemoTour={() => setIsDemoTourOpen(true)}
         />
 
         {/* Dynamic Screen Rendering */}
@@ -67,6 +78,7 @@ export default function VidyaDharaApp() {
               <HeroSection
                 onContinueJourney={() => setCurrentScreen('journey')}
                 onBrowseCourses={() => setCurrentScreen('courses')}
+                onOpenDemoTour={() => setIsDemoTourOpen(true)}
               />
 
               {/* Middle 3-Column Row */}
@@ -123,6 +135,7 @@ export default function VidyaDharaApp() {
           {currentScreen === 'assessment' && (
             <AssessmentScreen
               onBack={() => setCurrentScreen('home')}
+              activeTab={assessmentTab}
               onViewEvidence={() => setCurrentScreen('evidence')}
               onExploreCourses={() => setCurrentScreen('courses')}
             />
@@ -249,6 +262,14 @@ export default function VidyaDharaApp() {
 
       {/* Always-visible 3D Floating Assistant Button */}
       <FloatingVidyaDhara onOpen={() => handleOpenAssistant()} />
+
+      {/* Interactive Camera Style Guided Feature Walkthrough Demo */}
+      <InteractiveDemoTour
+        isOpen={isDemoTourOpen}
+        onClose={() => setIsDemoTourOpen(false)}
+        onSelectScreen={handleNavigate}
+        onOpenAssistant={(q) => handleOpenAssistant(q)}
+      />
     </div>
   );
 }

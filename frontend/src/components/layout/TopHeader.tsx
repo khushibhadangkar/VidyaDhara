@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { Search, Globe, Bell, ChevronDown, CheckCircle2, FileText, AlertCircle, Award } from 'lucide-react';
+import { Search, Globe, Bell, ChevronDown, CheckCircle2, FileText, AlertCircle, Award, Compass } from 'lucide-react';
 import { MOCK_OFFICER } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
 import { Language } from '@/data/translations';
@@ -10,9 +10,10 @@ import { Language } from '@/data/translations';
 interface TopHeaderProps {
   onOpenAssistant: (query?: string) => void;
   onOpenSearch?: () => void;
+  onOpenDemoTour?: () => void;
 }
 
-export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
+export default function TopHeader({ onOpenAssistant, onOpenDemoTour }: TopHeaderProps) {
   const { language, setLanguage, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [showNotifications, setShowNotifications] = useState(false);
@@ -89,8 +90,21 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
         </form>
       </div>
 
-      {/* Right Controls: Language Selector, Notifications & Profile */}
+      {/* Right Controls: Camera Demo, Language Selector, Notifications & Profile */}
       <div className="flex items-center gap-3 relative">
+        {/* Guided Tour Walkthrough Button */}
+        {onOpenDemoTour && (
+          <button
+            type="button"
+            onClick={onOpenDemoTour}
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFF4EC] hover:bg-[#FFE8D6] text-[#F37023] border border-[#F37023]/30 transition-all text-xs font-bold shadow-xs hover:scale-105"
+            title="Start Guided Feature Tour"
+          >
+            <Compass className="w-4 h-4 text-[#F37023]" />
+            <span>Guided Tour</span>
+          </button>
+        )}
+
         {/* Language Selector Dropdown */}
         <div className="relative">
           <button

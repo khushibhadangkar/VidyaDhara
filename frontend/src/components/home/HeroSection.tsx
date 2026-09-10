@@ -1,20 +1,21 @@
 'use client';
 
 import React from 'react';
-import { ArrowRight, CheckCircle2, TrendingUp, Award, Clock } from 'lucide-react';
+import { ArrowRight, CheckCircle2, TrendingUp, Award, Clock, Compass } from 'lucide-react';
 import { MOCK_OFFICER } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface HeroSectionProps {
   onContinueJourney: () => void;
   onBrowseCourses?: () => void;
+  onOpenDemoTour?: () => void;
 }
 
-export default function HeroSection({ onContinueJourney, onBrowseCourses }: HeroSectionProps) {
+export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpenDemoTour }: HeroSectionProps) {
   const { t } = useLanguage();
 
   return (
-    <section className="relative pt-6 pb-4 px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <section id="tour-hero-overview" data-tour="hero-overview" className="relative pt-6 pb-4 px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       {/* Left Column: Editorial Headline & Actions (5 cols) */}
       <div className="lg:col-span-5 flex flex-col justify-between pr-2 xl:pr-6 z-10 py-2">
         <div>
@@ -55,6 +56,16 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses }: Hero
               className="px-4 py-2.5 rounded-full border border-[#E6DFD3] hover:border-[#264092]/30 hover:bg-white text-xs font-semibold text-[#475569] hover:text-[#264092] transition-all shadow-xs"
             >
               {t.igotCourses}
+            </button>
+          )}
+
+          {onOpenDemoTour && (
+            <button
+              onClick={onOpenDemoTour}
+              className="px-4 py-2.5 rounded-full bg-[#FFF4EC] hover:bg-[#FFE8D6] text-[#F37023] border border-[#F37023]/30 text-xs font-bold transition-all shadow-xs flex items-center gap-2 hover:scale-105"
+            >
+              <Compass className="w-4 h-4 text-[#F37023]" />
+              <span>Guided Tour</span>
             </button>
           )}
         </div>

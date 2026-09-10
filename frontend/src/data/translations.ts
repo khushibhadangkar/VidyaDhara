@@ -85,9 +85,25 @@ export interface Translations {
   typeMessage: string;
   askAssistant: string;
 
-  // Assessments Screen
+  // Assessments Screen Architecture
   assessmentCenter: string;
   assessmentCenterSub: string;
+  takeAssessmentTab: string;
+  myResultsTab: string;
+  recommendedTrainingTab: string;
+  progressTab: string;
+  aiQuestionSource: string;
+  adaptiveAssessment: string;
+  instantEvaluation: string;
+  explanationsFeedback: string;
+  overallCompetencyScore: string;
+  competencyWiseScores: string;
+  skillGaps: string;
+  strengths: string;
+  igotCourseModules: string;
+  nsstaTpacProgrammes: string;
+  beforeVsAfter: string;
+  reassessmentCTA: string;
   question: string;
   of: string;
   timeRemaining: string;
@@ -213,6 +229,22 @@ export const TRANSLATIONS: Record<Language, Translations> = {
 
     assessmentCenter: "Assessments & Skill Verification",
     assessmentCenterSub: "Proctored statistical evaluations for cadre advancement",
+    takeAssessmentTab: "Take Assessment",
+    myResultsTab: "My Results",
+    recommendedTrainingTab: "Recommended Training",
+    progressTab: "Progress",
+    aiQuestionSource: "AI-generated / Existing Questions",
+    adaptiveAssessment: "Adaptive Assessment",
+    instantEvaluation: "Instant Evaluation",
+    explanationsFeedback: "Explanations + Feedback",
+    overallCompetencyScore: "Overall Competency Score",
+    competencyWiseScores: "Competency-wise Scores",
+    skillGaps: "Skill Gaps",
+    strengths: "Strengths",
+    igotCourseModules: "iGOT Course Modules",
+    nsstaTpacProgrammes: "NSSTA TPAC Programmes",
+    beforeVsAfter: "Before vs After",
+    reassessmentCTA: "Take Reassessment",
     question: "Question",
     of: "of",
     timeRemaining: "Time Remaining",
@@ -332,6 +364,22 @@ export const TRANSLATIONS: Record<Language, Translations> = {
 
     assessmentCenter: "मूल्यांकन और कौशल सत्यापन",
     assessmentCenterSub: "कैडर उन्नति के लिए प्रोक्टर्ड सांख्यिकीय मूल्यांकन",
+    takeAssessmentTab: "मूल्यांकन दें",
+    myResultsTab: "मेरे परिणाम",
+    recommendedTrainingTab: "अनुशंसित प्रशिक्षण",
+    progressTab: "प्रगति",
+    aiQuestionSource: "एआई-जनरेटेड / मौजूदा प्रश्न",
+    adaptiveAssessment: "अनुकूली मूल्यांकन",
+    instantEvaluation: "तत्काल मूल्यांकन",
+    explanationsFeedback: "स्पष्टीकरण + प्रतिक्रिया",
+    overallCompetencyScore: "समग्र दक्षता अंक",
+    competencyWiseScores: "क्षमता-वार अंक",
+    skillGaps: "कौशल अंतराल",
+    strengths: "सामर्थ्य और शक्तियां",
+    igotCourseModules: "iGOT पाठ्यकम मॉड्यूल",
+    nsstaTpacProgrammes: "NSSTA TPAC कार्यक्रम",
+    beforeVsAfter: "पहले बनाम बाद में",
+    reassessmentCTA: "पुनः मूल्यांकन दें",
     question: "प्रश्न",
     of: "का",
     timeRemaining: "शेष समय",
@@ -451,6 +499,22 @@ export const TRANSLATIONS: Record<Language, Translations> = {
 
     assessmentCenter: "मूल्यमापन आणि कौशल्य पडताळणी",
     assessmentCenterSub: "कॅडर पदोन्नतीसाठी प्रोक्टर्ड सांख्यिकी मूल्यमापन",
+    takeAssessmentTab: "मूल्यमापन द्या",
+    myResultsTab: "माझे निकाल",
+    recommendedTrainingTab: "शिफारस केलेले प्रशिक्षण",
+    progressTab: "प्रगती",
+    aiQuestionSource: "एआय-निर्मित / हयात असलेले प्रश्न",
+    adaptiveAssessment: "अनुकूल मूल्यमापन",
+    instantEvaluation: "त्वरित मूल्यांकन",
+    explanationsFeedback: "स्पष्टीकरण + अभिप्राय",
+    overallCompetencyScore: "एकूण कौशल्य गुण",
+    competencyWiseScores: "कौशल्यनिहाय निकाल",
+    skillGaps: "कौशल्य तफावत",
+    strengths: "कौशल्य सामर्थ्य",
+    igotCourseModules: "iGOT अभ्यासक्रम मॉड्यूल",
+    nsstaTpacProgrammes: "NSSTA TPAC कार्यक्रम",
+    beforeVsAfter: "पूर्वी विरुद्ध नंतर",
+    reassessmentCTA: "पुन्हा मूल्यमापन द्या",
     question: "प्रश्न",
     of: "पैकी",
     timeRemaining: "उरलेला वेळ",

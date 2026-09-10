@@ -34,7 +34,7 @@ export default function ConstellationCard({ onViewDetails }: ConstellationCardPr
   const rings = [0.35, 0.65, 1.0];
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-editorial flex flex-col justify-between hover:shadow-editorial-hover transition-all duration-300">
+    <div id="tour-competencies-matrix" data-tour="competency-card" className="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-editorial flex flex-col justify-between hover:shadow-editorial-hover transition-all duration-300">
       {/* Header */}
       <div>
         <h3 className="text-base font-bold text-[#1A2233] tracking-tight font-editorial">
