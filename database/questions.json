@@ -14,8 +14,13 @@
         "Double the sampling fraction in rural sectors to offset urban cluster variance."
       ],
       "correct_answer": 1,
-      "correct_index": 1,
       "explanation": "When intra-cluster correlation ρ > 0, households within the same FSU are relatively homogeneous. Therefore, sampling more clusters (FSUs) with fewer households per cluster maximizes the effective sample size and minimizes cluster variance.",
+      "where_went_wrong": {
+        "0": "Option A increases households per FSU. In clusters with positive intra-class correlation (roh), this redundancy inflates Kish's Design Effect (DEFF = 1 + (m-1)roh) and increases variance.",
+        "2": "Option C suggests simple random sampling without stratification, which fails to capture geographic heterogeneity and violates NSS multi-stage area sampling requirements.",
+        "3": "Option D suggests doubling the rural sampling fraction, which misallocates resources without addressing the urban cluster correlation problem."
+      },
+      "code_snippet": "import numpy as np\n\ndef calc_deff(cluster_size, roh):\n    \"\"\"Kish's Design Effect formula: DEFF = 1 + (b - 1) * roh\"\"\"\n    return 1.0 + (cluster_size - 1) * roh\n\nroh = 0.25\n# Plan A: fewer FSUs, more households per FSU (m=16)\ndeff_A = calc_deff(16, roh)  # DEFF = 4.75 (high variance)\n# Plan B: more FSUs, fewer households per FSU (m=4)\ndeff_B = calc_deff(4, roh)   # DEFF = 1.75 (63% variance reduction!)\nprint(f'Variance reduction factor: {deff_A / deff_B:.2f}x')",
       "official_citation": "MoSPI Technical Advisory Committee Report on Sampling Design & Kish's Design Effect Formulation (DEFF = 1 + (b - 1)ρ).",
       "pedagogical_rationale": "When intra-cluster correlation ρ > 0, households within the same FSU are relatively homogeneous. Therefore, sampling more clusters (FSUs) with fewer households per cluster maximizes the effective sample size and minimizes cluster variance.",
       "competency_impact": "+6.4% in Sampling & Survey Methods",

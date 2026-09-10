@@ -54,6 +54,8 @@ export interface AssessmentQuestion {
   officialCitation?: string;
   pedagogicalRationale?: string;
   competencyImpact?: string;
+  codeSnippet?: string;
+  whereWentWrong?: Record<number, string> | string;
 }
 
 export interface ProctoredAssessmentEvidence {

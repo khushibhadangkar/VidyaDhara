@@ -18,6 +18,7 @@ export interface CourseItem {
   isBookmarked?: boolean;
   competency: string;
   summary: string;
+  description?: string;
   enrolledCount: string;
   rating: number;
   igotCourseId?: string;

@@ -73,7 +73,12 @@ interface AssessmentHubProps {
   onViewResultHistory: (record: AssessmentHistoryRecord) => void;
   onViewEvidence?: () => void;
   onExploreCourses?: (courseId?: string) => void;
+<<<<<<< HEAD
   onOpenDemoTour?: () => void;
+=======
+  isGenerating?: boolean;
+  sessionError?: string | null;
+>>>>>>> 02140cd (yash changes backend and ai with gemini)
 }
 
 export default function AssessmentHub({

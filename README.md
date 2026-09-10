@@ -1,37 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VidyaDhara (विद्याधारा)
+### AI-Powered Competency Intelligence & Continuous Learning Platform for Official Statistics (MoSPI / Mission Karmayogi)
 
-## Getting Started
+---
 
-First, run the development server:
+## 🏛️ System Architecture Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+VidyaDhara connects cadre assessments, statistical competency tracking, diagnostic mistake analysis, and iGOT course recommendations into a single continuous learning-to-performance lifecycle.
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│                        Next.js Frontend (Port 3000)                    │
+│   • Assessment Hub (Proctored Tests & Instant Pedagogical Review)       │
+│   • Competency Constellation & Evidence Passport                        │
+│   • Ask VidyaDhara AI Assistant (Dual-Row Q&A Guide & Knowledge Base)  │
+│   • PDF Microdata Lab (Upload manuals & extract targeted MCQs)          │
+└────────────────────────────────────┬───────────────────────────────────┘
+                                     │ HTTP (REST)
+                                     ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│                      FastAPI Backend (Port 8000)                       │
+│   • User Profile & Competency Aggregation                              │
+│   • Assessment Sessions & Scoring Engine                               │
+│   • iGOT Course Recommender & Longitudinal Growth Tracking             │
+│   • Microdata Evidence Logging                                         │
+└────────────────────────────────────┬───────────────────────────────────┘
+                                     │ HTTP (Internal Microservice)
+                                     ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│                     VidyaDhara AI Engine (Port 8001)                   │
+│   • Google Gemini API Integration (`gemini-3.6-flash`)                 │
+│   • Grounded RAG Question Generator (Pedagogy, Citations & Python Code)│
+│   • Mistake DNA Diagnostic Agent & Misconception Profiler             │
+│   • Real-World Branching Missions & Rubric Evaluator                   │
+└────────────────────────────────────────────────────────────────────────┘
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔑 Where to Place the Gemini API Key
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Configure your Gemini API key inside the **`ai_engine/.env`** file:
 
-## Learn More
+### File Location:
+`c:\SIH 26\VidyaDhara\ai_engine\.env`
 
-To learn more about Next.js, take a look at the following resources:
+### Required Content:
+```ini
+# Google Gemini API Configuration
+AI_PROVIDER=gemini
+GEMINI_API_KEY=your_actual_gemini_api_key_here
+GEMINI_MODEL=gemini-3.6-flash
+MODEL_GENERATION=gemini-3.6-flash
+MODEL_EVALUATION=gemini-3.6-flash
+PORT=8001
+HOST=127.0.0.1
+```
+*(You can also place it in the project root `.env` as a fallback: `GEMINI_API_KEY=...`)*
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🚀 How to Run the Project (3 Terminals)
 
-## Deploy on Vercel
+Open **3 separate terminals** in the project root (`c:\SIH 26\VidyaDhara`):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 🟢 Terminal 1: AI Engine (Microservice)
+Runs the Google Gemini RAG assessment generator and Mistake DNA analyzer on port **8001**.
+```bash
+cd "ai_engine"
+uvicorn main:app --reload --port 8001
+```
+*Health Check:* `http://127.0.0.1:8001/health`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# EduIndia
+---
+
+### 🔵 Terminal 2: FastAPI Backend
+Handles scoring, assessment sessions, evidence records, and data persistence on port **8000**.
+```bash
+cd "backend"
+uvicorn app.main:app --reload --port 8000
+```
+*Swagger API Docs:* `http://127.0.0.1:8000/docs`
+
+---
+
+### 🟠 Terminal 3: Next.js Frontend
+Runs the responsive, interactive UI on port **3000**.
+```bash
+cd "frontend"
+npm run dev
+```
+*Application UI:* `http://localhost:3000`
+
+---
+
+## 📋 Key Platform Capabilities
+
+1. **Proctored Cadre Assessments & Review**:
+   - 5 core tests covering official statistical domains: *Stratified & Multi-Stage Sampling*, *Consumer Price Index Compilation*, *Python Survey Microdata Processing*, *UN-NQAF Statistical Quality Assurance*, and *Index of Industrial Production Compilation*.
+   - Instant post-test review with **"Where You Went Wrong" root cause diagnostics**, **Pedagogical rationales**, official cadre citations, and **executable Python verification scripts** with one-click copy.
+
+2. **Ask VidyaDhara Interactive Assistant**:
+   - At-a-glance 10-question FAQ grid (5 top, 5 bottom) with a **Shuffle** feature.
+   - Click-to-ask functionality pulling verified answers directly from the official knowledge base.
+
+3. **Evidence-Based Competency Passport**:
+   - Longitudinal progress tracking (Before → Training → After).
+   - Direct integration with verified iGOT Karmayogi course modules.
