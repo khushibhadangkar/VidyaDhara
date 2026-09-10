@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 };
 
 import { LanguageProvider } from "@/context/LanguageContext";
+import { AccessibilityProvider } from "@/context/AccessibilityContext";
 
 export default function RootLayout({
   children,
@@ -33,11 +34,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${merriweather.variable} ${inter.variable} h-full antialiased`}>
+    <html lang="en" data-font-size="normal" data-contrast="normal" className={`${merriweather.variable} ${inter.variable} h-full antialiased`}>
       <body className="min-h-full bg-[#F5F2EB] text-[#1A2233] font-sans antialiased selection:bg-[#FFF4EC] selection:text-[#D3540F]">
-        <LanguageProvider>
-          {children}
-        </LanguageProvider>
+        <AccessibilityProvider>
+          <LanguageProvider>
+            {children}
+          </LanguageProvider>
+        </AccessibilityProvider>
       </body>
     </html>
   );

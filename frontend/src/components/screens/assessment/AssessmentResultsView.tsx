@@ -16,7 +16,8 @@ import {
   GraduationCap,
   Building2,
   TrendingUp,
-  BarChart3
+  BarChart3,
+  Printer
 } from 'lucide-react';
 import { AssessmentHistoryRecord, AssessmentQuestion, DetailedSkillGap } from '@/types';
 import { 
@@ -61,15 +62,28 @@ export default function AssessmentResultsView({
 
   return (
     <div className="p-8 space-y-8 max-w-6xl mx-auto animate-in fade-in duration-300 relative">
+      {/* Official Government Print Header (Shown only when printing) */}
+      <div className="hidden print:block mb-6 pb-4 border-b-2 border-[#1A2233] text-center space-y-1">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#264092]">
+          Government of India · Ministry of Statistics and Programme Implementation (MoSPI)
+        </p>
+        <h1 className="text-lg font-bold font-editorial text-black">
+          Official Cadre Competency Evaluation Transcript & Record
+        </h1>
+        <p className="text-[10px] text-stone-600">
+          Mission Karmayogi ID: KY-2024-8841 · Cadre: Indian Statistical Service (ISS) · Issued: {new Date().toLocaleDateString('en-IN')}
+        </p>
+      </div>
+
       {/* Toast Feedback Notification */}
       {activeNotification && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#1A2233] text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-in slide-in-from-bottom-3 duration-200 border border-white/10">
+        <div className="fixed bottom-6 right-6 z-50 bg-[#1A2233] text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-in slide-in-from-bottom-3 duration-200 border border-white/10 no-print">
           <CheckCircle2 className="w-4 h-4 text-[#138808]" />
           <span>{activeNotification}</span>
         </div>
       )}
       {/* Top Navigation & Action Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[#E6DFD3]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[#E6DFD3] no-print">
         <button
           onClick={onBackToHub}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748B] hover:text-[#264092] transition-colors"
@@ -79,6 +93,16 @@ export default function AssessmentResultsView({
         </button>
 
         <div className="flex items-center gap-3">
+          {/* Print / PDF Export Button */}
+          <button
+            onClick={() => window.print()}
+            className="px-4 py-2.5 rounded-xl bg-white border border-[#E6DFD3] hover:border-[#264092]/30 text-xs font-semibold text-[#1A2233] flex items-center gap-1.5 transition-colors shadow-xs"
+            title="Print or Save as Official PDF Report"
+          >
+            <Printer className="w-4 h-4 text-[#F37023]" />
+            <span>Print / Export PDF</span>
+          </button>
+
           {/* Reassess Action Button */}
           <button
             onClick={onRetake}

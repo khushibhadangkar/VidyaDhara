@@ -3,6 +3,9 @@
 import React, { useState } from 'react';
 import Sidebar, { NavScreen } from '@/components/layout/Sidebar';
 import TopHeader from '@/components/layout/TopHeader';
+import GovAccessibilityBar from '@/components/layout/GovAccessibilityBar';
+import GovFooter from '@/components/layout/GovFooter';
+import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import HeroSection from '@/components/home/HeroSection';
 import ConstellationCard from '@/components/home/ConstellationCard';
 import GrowthAreasCard from '@/components/home/GrowthAreasCard';
@@ -60,133 +63,145 @@ export default function VidyaDharaApp() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F2EB] text-[#111827] flex flex-row antialiased selection:bg-[#EEF2FB] selection:text-[#264092]">
-      {/* Left Sidebar (Matches reference image pixel-for-pixel) */}
-      <Sidebar
-        currentScreen={currentScreen}
-        onSelectScreen={(screen) => setCurrentScreen(screen)}
-        onOpenAssistant={() => handleOpenAssistant()}
-      />
+    <div className="min-h-screen bg-[#F5F2EB] text-[#111827] flex flex-col antialiased selection:bg-[#EEF2FB] selection:text-[#264092]">
+      {/* Top Mandatory GIGW 3.0 Government Accessibility & Identity Bar */}
+      <GovAccessibilityBar />
 
-      {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 bg-[#F5F2EB]">
-        {/* Top Header */}
-        <TopHeader
-          onOpenAssistant={(q) => handleOpenAssistant(q)}
-          onOpenDemoTour={() => setIsDemoTourOpen(true)}
+      <div className="flex-1 flex flex-row min-w-0">
+        {/* Left Sidebar */}
+        <Sidebar
+          currentScreen={currentScreen}
+          onSelectScreen={(screen) => setCurrentScreen(screen)}
+          onOpenAssistant={() => handleOpenAssistant()}
         />
 
-        {/* Dynamic Screen Rendering */}
-        <main className="flex-1 pb-16">
-          {currentScreen === 'home' && (
-            <div className="space-y-6 max-w-[1536px] mx-auto">
-              {/* Hero Section */}
-              <HeroSection
-                onContinueJourney={() => setCurrentScreen('journey')}
-                onBrowseCourses={() => setCurrentScreen('courses')}
-                onOpenDemoTour={() => setIsDemoTourOpen(true)}
+        {/* Main Content Area */}
+        <div className="flex-1 flex flex-col min-w-0 bg-[#F5F2EB]">
+          {/* Top Header */}
+          <TopHeader
+            onOpenAssistant={(q) => handleOpenAssistant(q)}
+            onOpenDemoTour={() => setIsDemoTourOpen(true)}
+          />
+
+          {/* Institutional Breadcrumb Trail */}
+          <Breadcrumbs
+            currentScreen={currentScreen}
+            onNavigateHome={() => setCurrentScreen('home')}
+          />
+
+          {/* Dynamic Screen Rendering */}
+          <main id="main-content" tabIndex={-1} className="flex-1 pb-16 outline-none">
+            {currentScreen === 'home' && (
+              <div className="space-y-6 max-w-[1536px] mx-auto">
+                {/* Hero Section */}
+                <HeroSection
+                  onContinueJourney={() => setCurrentScreen('journey')}
+                  onBrowseCourses={() => setCurrentScreen('courses')}
+                  onOpenDemoTour={() => setIsDemoTourOpen(true)}
+                />
+
+                {/* Middle 3-Column Row */}
+                <div className="px-8 grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+                  {/* 1: Constellation Card (approx 4 cols) */}
+                  <div className="md:col-span-4 flex flex-col">
+                    <ConstellationCard
+                      onViewDetails={() => setCurrentScreen('competencies')}
+                    />
+                  </div>
+
+                  {/* 2: Top Growth Areas (approx 4 cols) */}
+                  <div className="md:col-span-4 flex flex-col">
+                    <GrowthAreasCard
+                      onExploreGrowthArea={() => setCurrentScreen('competencies')}
+                    />
+                  </div>
+
+                  {/* 3: Your Learning Path with Foliage Card (approx 4 cols) */}
+                  <div className="md:col-span-4 flex flex-col">
+                    <LearningPathCard
+                      onContinueJourney={() => setCurrentScreen('journey')}
+                      onSelectStep={() => setCurrentScreen('journey')}
+                    />
+                  </div>
+                </div>
+
+                {/* Bottom Row */}
+                <div className="px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                  {/* Recommended Courses */}
+                  <div className="lg:col-span-8 xl:col-span-9">
+                    <RecommendedCourses
+                      onViewAll={() => setCurrentScreen('courses')}
+                      onSelectCourse={handleSelectCourse}
+                    />
+                  </div>
+
+                  {/* Right Widget: Next Action */}
+                  <div className="lg:col-span-4 xl:col-span-3">
+                    <NextActionCard onStartAssessment={() => setCurrentScreen('assessment')} />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {currentScreen === 'competencies' && (
+              <ConstellationScreen
+                onBack={() => setCurrentScreen('home')}
+                onStartAssessment={() => setCurrentScreen('assessment')}
+                onExploreCourse={() => setCurrentScreen('courses')}
               />
+            )}
 
-              {/* Middle 3-Column Row */}
-              <div className="px-8 grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
-                {/* 1: Constellation Card (approx 4 cols) */}
-                <div className="md:col-span-4 flex flex-col">
-                  <ConstellationCard
-                    onViewDetails={() => setCurrentScreen('competencies')}
-                  />
-                </div>
+            {currentScreen === 'assessment' && (
+              <AssessmentScreen
+                onBack={() => setCurrentScreen('home')}
+                activeTab={assessmentTab}
+                onSelectTab={(tab) => setAssessmentTab(tab)}
+                onViewEvidence={() => setCurrentScreen('evidence')}
+                onExploreCourses={() => setCurrentScreen('courses')}
+              />
+            )}
 
-                {/* 2: Top Growth Areas (approx 4 cols) */}
-                <div className="md:col-span-4 flex flex-col">
-                  <GrowthAreasCard
-                    onExploreGrowthArea={() => setCurrentScreen('competencies')}
-                  />
-                </div>
+            {currentScreen === 'journey' && (
+              <LearningJourneyScreen
+                onBack={() => setCurrentScreen('home')}
+                onTakeAssessment={() => setCurrentScreen('assessment')}
+                onExploreCourses={() => setCurrentScreen('courses')}
+              />
+            )}
 
-                {/* 3: Your Learning Path with Foliage Card (approx 4 cols) */}
-                <div className="md:col-span-4 flex flex-col">
-                  <LearningPathCard
-                    onContinueJourney={() => setCurrentScreen('journey')}
-                    onSelectStep={() => setCurrentScreen('journey')}
-                  />
-                </div>
-              </div>
+            {currentScreen === 'courses' && (
+              <IGotResourcesScreen
+                onBack={() => setCurrentScreen('home')}
+                onSelectCourse={handleSelectCourse}
+              />
+            )}
 
-              {/* Bottom Row */}
-              <div className="px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                {/* Recommended Courses */}
-                <div className="lg:col-span-8 xl:col-span-9">
-                  <RecommendedCourses
-                    onViewAll={() => setCurrentScreen('courses')}
-                    onSelectCourse={handleSelectCourse}
-                  />
-                </div>
+            {currentScreen === 'evidence' && (
+              <EvidenceScreen
+                onBack={() => setCurrentScreen('home')}
+                onExploreCourse={() => setCurrentScreen('courses')}
+                onStartAssessment={() => setCurrentScreen('assessment')}
+              />
+            )}
 
-                {/* Right Widget: Next Action */}
-                <div className="lg:col-span-4 xl:col-span-3">
-                  <NextActionCard onStartAssessment={() => setCurrentScreen('assessment')} />
-                </div>
-              </div>
-            </div>
-          )}
+            {currentScreen === 'progress' && (
+              <ProgressScreen
+                onBack={() => setCurrentScreen('home')}
+                onViewEvidence={() => setCurrentScreen('evidence')}
+              />
+            )}
 
-          {currentScreen === 'competencies' && (
-            <ConstellationScreen
-              onBack={() => setCurrentScreen('home')}
-              onStartAssessment={() => setCurrentScreen('assessment')}
-              onExploreCourse={() => setCurrentScreen('courses')}
-            />
-          )}
+            {currentScreen === 'pdflab' && (
+              <PdfLabScreen
+                onBack={() => setCurrentScreen('home')}
+                onOpenAssistant={(q) => handleOpenAssistant(q)}
+              />
+            )}
+          </main>
 
-          {currentScreen === 'assessment' && (
-            <AssessmentScreen
-              onBack={() => setCurrentScreen('home')}
-              activeTab={assessmentTab}
-              onSelectTab={(tab) => setAssessmentTab(tab)}
-              onViewEvidence={() => setCurrentScreen('evidence')}
-              onExploreCourses={() => setCurrentScreen('courses')}
-            />
-          )}
-
-          {currentScreen === 'journey' && (
-            <LearningJourneyScreen
-              onBack={() => setCurrentScreen('home')}
-              onTakeAssessment={() => setCurrentScreen('assessment')}
-              onExploreCourses={() => setCurrentScreen('courses')}
-            />
-          )}
-
-          {currentScreen === 'courses' && (
-            <IGotResourcesScreen
-              onBack={() => setCurrentScreen('home')}
-              onSelectCourse={handleSelectCourse}
-            />
-          )}
-
-          {currentScreen === 'evidence' && (
-            <EvidenceScreen
-              onBack={() => setCurrentScreen('home')}
-              onExploreCourse={() => setCurrentScreen('courses')}
-              onStartAssessment={() => setCurrentScreen('assessment')}
-            />
-          )}
-
-          {currentScreen === 'progress' && (
-            <ProgressScreen
-              onBack={() => setCurrentScreen('home')}
-              onViewEvidence={() => setCurrentScreen('evidence')}
-            />
-          )}
-
-          {currentScreen === 'pdflab' && (
-            <PdfLabScreen
-              onBack={() => setCurrentScreen('home')}
-              onOpenAssistant={(q) => handleOpenAssistant(q)}
-            />
-          )}
-
-          {/* Screen rendering complete */}
-        </main>
+          {/* GIGW 3.0 Statutory Government Footer */}
+          <GovFooter />
+        </div>
       </div>
 
       {/* Course Detail Modal */}

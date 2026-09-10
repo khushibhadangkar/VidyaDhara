@@ -65,6 +65,9 @@ interface AssessmentHubProps {
   onSetLanguage: (lang: 'en' | 'hi' | 'mr') => void;
   beforeAfterScores: BeforeAfterCompetencyProgress[];
   reassessmentCount: number;
+  hasSavedDraft?: boolean;
+  onResumeDraft?: () => void;
+  onDiscardDraft?: () => void;
   onStartAssessment: (item: AssessmentItem) => void;
   onStartReassessment: () => void;
   onViewResultHistory: (record: AssessmentHistoryRecord) => void;
@@ -84,6 +87,9 @@ export default function AssessmentHub({
   onSetLanguage,
   beforeAfterScores,
   reassessmentCount,
+  hasSavedDraft,
+  onResumeDraft,
+  onDiscardDraft,
   onStartAssessment,
   onStartReassessment,
   onViewResultHistory,
@@ -201,6 +207,39 @@ export default function AssessmentHub({
       {/* ========================================================================= */}
       {activeTab === 'take-assessment' && (
         <div className="space-y-6 animate-in fade-in duration-200">
+          {/* Unfinished Draft Resume Banner */}
+          {hasSavedDraft && (
+            <div className="bg-[#FFF4EC] border border-[#F37023]/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs animate-in slide-in-from-top-2 duration-200">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-[#F37023] text-white flex items-center justify-center shrink-0">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-[#1A2233]">
+                    Resume In-Progress Assessment Draft
+                  </h4>
+                  <p className="text-[11px] text-[#64748B]">
+                    You have an unfinished assessment auto-saved locally. Continue where you left off with zero data loss.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  onClick={onDiscardDraft}
+                  className="px-3 py-1.5 rounded-xl border border-[#E2E8F0] text-xs font-semibold text-[#64748B] hover:bg-white transition-colors"
+                >
+                  Discard Draft
+                </button>
+                <button
+                  onClick={onResumeDraft}
+                  className="px-4 py-1.5 rounded-xl bg-[#F37023] hover:bg-[#D3540F] text-white text-xs font-semibold shadow-xs transition-colors"
+                >
+                  Resume Test
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* Today's Recommended Assessment Hero */}
           <div id="tour-take-assessment" data-tour="take-assessment-card" className="bg-white rounded-2xl border border-[#E6DFD3] p-6 shadow-sm hover:border-[#264092]/30 transition-all flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="space-y-2 max-w-2xl">

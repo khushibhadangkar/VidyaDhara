@@ -44,10 +44,18 @@ export default function AssessmentScreen({
     setAssessmentLanguage,
     reassessmentCount,
     beforeAfterScores,
+    lastAutoSavedAt,
+    hasSavedDraft,
+    isExitGuardOpen,
     handleStartAssessment,
+    handleResumeDraft,
+    handleDiscardDraft,
     handleStartReassessment,
     handleSelectOption,
     handleToggleFlag,
+    handleRequestExit,
+    handleConfirmExit,
+    handleCancelExit,
     handleSubmitAssessment,
   } = useAssessmentPlayer();
 
@@ -79,6 +87,9 @@ export default function AssessmentScreen({
         onSetLanguage={setAssessmentLanguage}
         beforeAfterScores={beforeAfterScores}
         reassessmentCount={reassessmentCount}
+        hasSavedDraft={hasSavedDraft}
+        onResumeDraft={handleResumeDraft}
+        onDiscardDraft={handleDiscardDraft}
         onStartAssessment={handleStartAssessment}
         onStartReassessment={handleStartReassessment}
         onViewResultHistory={(record) => {
@@ -101,12 +112,16 @@ export default function AssessmentScreen({
         flaggedQuestions={flaggedQuestions}
         assessmentLanguage={assessmentLanguage}
         isAdaptiveMode={isAdaptiveMode}
+        lastAutoSavedAt={lastAutoSavedAt}
+        isExitGuardOpen={isExitGuardOpen}
         onSetLanguage={setAssessmentLanguage}
         onSelectOption={handleSelectOption}
         onToggleFlag={handleToggleFlag}
         onNavigateIndex={setCurrentIndex}
         onSubmit={handleSubmitAssessment}
-        onExit={() => setCurrentView('hub')}
+        onExit={handleRequestExit}
+        onConfirmExit={handleConfirmExit}
+        onCancelExit={handleCancelExit}
       />
     );
   }

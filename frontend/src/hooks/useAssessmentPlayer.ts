@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import confetti from 'canvas-confetti';
 import { 
   AssessmentItem, 
@@ -19,6 +19,14 @@ export type AssessmentTab =
   | 'recommended-training'
   | 'progress';
 
+interface SavedDraft {
+  assessment: AssessmentItem;
+  currentIndex: number;
+  selectedAnswers: Record<number, number>;
+  flaggedQuestions: number[];
+  timestamp: string;
+}
+
 export function useAssessmentPlayer() {
   const [activeTab, setActiveTab] = useState<AssessmentTab>('take-assessment');
   const [currentView, setCurrentView] = useState<'hub' | 'player' | 'results'>('hub');
@@ -36,12 +44,77 @@ export function useAssessmentPlayer() {
   const [reassessmentCount, setReassessmentCount] = useState<number>(1);
   const [beforeAfterScores, setBeforeAfterScores] = useState<BeforeAfterCompetencyProgress[]>(BEFORE_AFTER_PROGRESS_DATA);
 
+  // Field-Resilience State: Auto-save & Exit Guard
+  const [lastAutoSavedAt, setLastAutoSavedAt] = useState<string | null>(null);
+  const [hasSavedDraft, setHasSavedDraft] = useState<boolean>(false);
+  const [isExitGuardOpen, setIsExitGuardOpen] = useState<boolean>(false);
+
+  // Check for existing draft on initial mount
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('vidyadhara_assessment_draft');
+      if (saved) {
+        const parsed: SavedDraft = JSON.parse(saved);
+        if (parsed && parsed.assessment && Object.keys(parsed.selectedAnswers || {}).length > 0) {
+          setHasSavedDraft(true);
+        }
+      }
+    } catch {
+      // Ignore parse error
+    }
+  }, []);
+
+  // Auto-save draft on user interaction during test
+  useEffect(() => {
+    if (currentView === 'player' && Object.keys(selectedAnswers).length > 0) {
+      try {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const draft: SavedDraft = {
+          assessment: activeAssessment,
+          currentIndex,
+          selectedAnswers,
+          flaggedQuestions: Array.from(flaggedQuestions),
+          timestamp: timeStr,
+        };
+        localStorage.setItem('vidyadhara_assessment_draft', JSON.stringify(draft));
+        setLastAutoSavedAt(timeStr);
+        setHasSavedDraft(true);
+      } catch {
+        // Storage quota or private mode fallback
+      }
+    }
+  }, [selectedAnswers, currentIndex, flaggedQuestions, currentView, activeAssessment]);
+
   const handleStartAssessment = (item: AssessmentItem) => {
     setActiveAssessment(item);
     setCurrentIndex(0);
     setSelectedAnswers({});
     setFlaggedQuestions(new Set());
+    setLastAutoSavedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
     setCurrentView('player');
+  };
+
+  const handleResumeDraft = () => {
+    try {
+      const saved = localStorage.getItem('vidyadhara_assessment_draft');
+      if (saved) {
+        const parsed: SavedDraft = JSON.parse(saved);
+        if (parsed.assessment) setActiveAssessment(parsed.assessment);
+        if (typeof parsed.currentIndex === 'number') setCurrentIndex(parsed.currentIndex);
+        if (parsed.selectedAnswers) setSelectedAnswers(parsed.selectedAnswers);
+        if (parsed.flaggedQuestions) setFlaggedQuestions(new Set(parsed.flaggedQuestions));
+        setLastAutoSavedAt(parsed.timestamp || 'Recently');
+        setCurrentView('player');
+      }
+    } catch {
+      // Fallback
+    }
+  };
+
+  const handleDiscardDraft = () => {
+    localStorage.removeItem('vidyadhara_assessment_draft');
+    setHasSavedDraft(false);
   };
 
   const handleStartReassessment = () => {
@@ -75,6 +148,23 @@ export function useAssessmentPlayer() {
       }
       return next;
     });
+  };
+
+  const handleRequestExit = () => {
+    if (Object.keys(selectedAnswers).length > 0) {
+      setIsExitGuardOpen(true);
+    } else {
+      setCurrentView('hub');
+    }
+  };
+
+  const handleConfirmExit = () => {
+    setIsExitGuardOpen(false);
+    setCurrentView('hub');
+  };
+
+  const handleCancelExit = () => {
+    setIsExitGuardOpen(false);
   };
 
   const handleSubmitAssessment = () => {
@@ -124,6 +214,10 @@ export function useAssessmentPlayer() {
       }))
     );
 
+    // Clear saved draft once completed
+    localStorage.removeItem('vidyadhara_assessment_draft');
+    setHasSavedDraft(false);
+
     setCurrentView('results');
 
     // Trigger celebration confetti
@@ -160,10 +254,18 @@ export function useAssessmentPlayer() {
     setAssessmentLanguage,
     reassessmentCount,
     beforeAfterScores,
+    lastAutoSavedAt,
+    hasSavedDraft,
+    isExitGuardOpen,
     handleStartAssessment,
+    handleResumeDraft,
+    handleDiscardDraft,
     handleStartReassessment,
     handleSelectOption,
     handleToggleFlag,
+    handleRequestExit,
+    handleConfirmExit,
+    handleCancelExit,
     handleSubmitAssessment,
   };
 }
