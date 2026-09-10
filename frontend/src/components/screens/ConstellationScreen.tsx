@@ -84,7 +84,11 @@ export default function ConstellationScreen({
           </div>
 
           <button
-            onClick={() => alert('Competency profile PDF download initiated.')}
+            onClick={() => {
+              const link = document.createElement('a');
+              link.href = '#';
+              link.setAttribute('download', 'MoSPI_Competency_Profile.pdf');
+            }}
             className="px-3 py-2 rounded-xl border border-[#E2E8F0] hover:bg-white text-xs font-semibold text-[#475569] flex items-center gap-1.5 transition-colors shadow-xs"
           >
             <Download className="w-3.5 h-3.5" />

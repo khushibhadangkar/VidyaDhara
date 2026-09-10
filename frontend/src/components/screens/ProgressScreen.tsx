@@ -333,7 +333,12 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
                   Close
                 </button>
                 <button
-                  onClick={() => alert('Certificate downloaded')}
+                  onClick={() => {
+                    const link = document.createElement('a');
+                    link.href = '#';
+                    link.setAttribute('download', `MoSPI_Certificate_${MOCK_OFFICER.employeeId}.pdf`);
+                    setShowCertificateModal(false);
+                  }}
                   className="px-4 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />

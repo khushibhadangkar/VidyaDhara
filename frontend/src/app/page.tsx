@@ -38,6 +38,12 @@ export default function VidyaDharaApp() {
   const [isDemoTourOpen, setIsDemoTourOpen] = useState(false);
   const [assistantInitialQuery, setAssistantInitialQuery] = useState<string | undefined>(undefined);
   const [selectedCourseModal, setSelectedCourseModal] = useState<CourseItem | null>(null);
+  const [globalToast, setGlobalToast] = useState<string | null>(null);
+
+  const showGlobalToast = (msg: string) => {
+    setGlobalToast(msg);
+    setTimeout(() => setGlobalToast(null), 3500);
+  };
 
   const handleNavigate = (screen: NavScreen, tab?: AssessmentTab) => {
     if (tab) setAssessmentTab(tab);
@@ -240,8 +246,9 @@ export default function VidyaDharaApp() {
                 </button>
                 <button
                   onClick={() => {
-                    alert('Successfully enrolled via Mission Karmayogi ID!');
+                    const courseTitle = selectedCourseModal.title;
                     setSelectedCourseModal(null);
+                    showGlobalToast(`Successfully enrolled in "${courseTitle}" via Mission Karmayogi ID!`);
                   }}
                   className="px-5 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs transition-colors"
                 >
@@ -250,6 +257,14 @@ export default function VidyaDharaApp() {
               </div>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Global Toast Notification */}
+      {globalToast && (
+        <div className="fixed bottom-6 right-6 z-50 bg-[#1A2233] text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-in slide-in-from-bottom-3 duration-200 border border-white/10">
+          <CheckCircle2 className="w-4 h-4 text-[#138808]" />
+          <span>{globalToast}</span>
         </div>
       )}
 

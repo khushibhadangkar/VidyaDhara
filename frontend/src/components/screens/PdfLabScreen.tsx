@@ -69,6 +69,12 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
 
   // Edit Question Modal State
   const [editingQuestion, setEditingQuestion] = useState<GeneratedAiQuestion | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3500);
+  };
 
   const processingSteps = [
     'Parsing document layout, tables & formulas...',
@@ -235,7 +241,15 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
   };
 
   return (
-    <div className="p-8 space-y-8 max-w-7xl mx-auto animate-in fade-in duration-300">
+    <div className="p-8 space-y-8 max-w-7xl mx-auto animate-in fade-in duration-300 relative">
+      {/* Toast Feedback Notification Banner */}
+      {toastMessage && (
+        <div className="fixed bottom-6 right-6 z-50 bg-[#1A2233] text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-in slide-in-from-bottom-3 duration-200 border border-white/10">
+          <CheckCircle2 className="w-4 h-4 text-[#138808]" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
       {/* Top Admin Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E6DFD3]">
         <div>
@@ -541,7 +555,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
                   </button>
 
                   <button
-                    onClick={() => alert('Published approved questions to MoSPI Assessment Center & Question Bank!')}
+                    onClick={() => showToast('Successfully published approved questions to MoSPI Assessment Center & Cadre Question Bank!')}
                     className="px-4 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5"
                   >
                     <Send className="w-3.5 h-3.5 text-[#FFA730]" />

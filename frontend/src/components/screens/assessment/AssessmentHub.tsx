@@ -92,9 +92,36 @@ export default function AssessmentHub({
 }: AssessmentHubProps) {
   const { t } = useLanguage();
   const [trainingFilter, setTrainingFilter] = useState<'all' | 'igot' | 'tpac'>('all');
+  const [appliedCohorts, setAppliedCohorts] = useState<Record<string, boolean>>({});
+  const [activeNotification, setActiveNotification] = useState<string | null>(null);
+
+  const showFeedback = (msg: string) => {
+    setActiveNotification(msg);
+    setTimeout(() => setActiveNotification(null), 3500);
+  };
+
+  const handleApplyTpac = (title: string, id: string) => {
+    setAppliedCohorts(prev => ({ ...prev, [id]: true }));
+    showFeedback(`Nomination submitted for "${title}". Cadre review pending.`);
+  };
+
+  const handleStartModule = (moduleTitle: string, courseId?: string) => {
+    showFeedback(`Launching "${moduleTitle}" via iGOT Karmayogi...`);
+    if (onExploreCourses) {
+      setTimeout(() => onExploreCourses(courseId), 800);
+    }
+  };
 
   return (
-    <div className="p-6 sm:p-8 space-y-6 max-w-6xl mx-auto animate-in fade-in duration-300">
+    <div className="p-6 sm:p-8 space-y-6 max-w-6xl mx-auto animate-in fade-in duration-300 relative">
+      {/* Toast Feedback Notification Banner */}
+      {activeNotification && (
+        <div className="fixed bottom-6 right-6 z-50 bg-[#1A2233] text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-in slide-in-from-bottom-3 duration-200 border border-white/10">
+          <CheckCircle2 className="w-4 h-4 text-[#138808]" />
+          <span>{activeNotification}</span>
+        </div>
+      )}
+
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E6DFD3]">
         <div className="space-y-1">
@@ -492,7 +519,7 @@ export default function AssessmentHub({
                           <p className="text-xs font-semibold text-[#111827] line-clamp-1">{gap.linkedIgotModule.moduleTitle}</p>
                         </div>
                         <button
-                          onClick={() => alert(`Launching ${gap.linkedIgotModule?.moduleTitle}`)}
+                          onClick={() => handleStartModule(gap.linkedIgotModule!.moduleTitle, gap.linkedIgotModule?.courseTitle)}
                           className="px-3 py-1.5 rounded-lg bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold transition-colors shrink-0"
                         >
                           Start
@@ -507,10 +534,14 @@ export default function AssessmentHub({
                           <p className="text-xs font-semibold text-[#111827] line-clamp-1">{gap.linkedTpacProgramme.title}</p>
                         </div>
                         <button
-                          onClick={() => alert(`Applied for ${gap.linkedTpacProgramme?.title}`)}
-                          className="px-3 py-1.5 rounded-lg border border-[#264092] text-[#264092] hover:bg-[#264092] hover:text-white text-xs font-semibold transition-colors shrink-0"
+                          onClick={() => handleApplyTpac(gap.linkedTpacProgramme!.title, gap.linkedTpacProgramme!.id)}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 ${
+                            appliedCohorts[gap.linkedTpacProgramme.id]
+                              ? 'bg-[#EBF7ED] text-[#138808] border border-[#138808]/30 font-bold'
+                              : 'border border-[#264092] text-[#264092] hover:bg-[#264092] hover:text-white'
+                          }`}
                         >
-                          Apply
+                          {appliedCohorts[gap.linkedTpacProgramme.id] ? 'Applied' : 'Apply'}
                         </button>
                       </div>
                     )}
@@ -598,7 +629,13 @@ export default function AssessmentHub({
                     <div className="pt-2 border-t border-[#F1F5F9] flex items-center justify-between text-xs">
                       <span className="text-[#64748B] font-medium">{course.provider}</span>
                       <button
-                        onClick={() => onExploreCourses && onExploreCourses(course.id)}
+                        onClick={() => {
+                          if (onExploreCourses) {
+                            onExploreCourses(course.id);
+                          } else {
+                            showFeedback(`Enrolled in "${course.title}". Added to active courses.`);
+                          }
+                        }}
                         className="px-3 py-1.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold transition-colors"
                       >
                         Enroll Now
@@ -638,10 +675,14 @@ export default function AssessmentHub({
                           {prog.seatsRemaining} seats left
                         </span>
                         <button
-                          onClick={() => alert(`Applied for ${prog.title}!`)}
-                          className="px-3.5 py-1.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold transition-colors"
+                          onClick={() => handleApplyTpac(prog.title, prog.id)}
+                          className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
+                            appliedCohorts[prog.id]
+                              ? 'bg-[#EBF7ED] text-[#138808] border border-[#138808]/30 font-bold'
+                              : 'bg-[#264092] hover:bg-[#1A2F6E] text-white'
+                          }`}
                         >
-                          Apply Cohort
+                          {appliedCohorts[prog.id] ? 'Nomination Submitted' : 'Apply Cohort'}
                         </button>
                       </div>
                     </div>

@@ -49,10 +49,25 @@ export default function AssessmentResultsView({
 }: AssessmentResultsViewProps) {
   const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<'gap-analysis' | 'explanations'>('gap-analysis');
+  const [appliedCohorts, setAppliedCohorts] = useState<Record<string, boolean>>({});
+  const [activeNotification, setActiveNotification] = useState<string | null>(null);
+
+  const showFeedback = (msg: string) => {
+    setActiveNotification(msg);
+    setTimeout(() => setActiveNotification(null), 3500);
+  };
+
   const isPassed = result.score >= 70;
 
   return (
-    <div className="p-8 space-y-8 max-w-6xl mx-auto animate-in fade-in duration-300">
+    <div className="p-8 space-y-8 max-w-6xl mx-auto animate-in fade-in duration-300 relative">
+      {/* Toast Feedback Notification */}
+      {activeNotification && (
+        <div className="fixed bottom-6 right-6 z-50 bg-[#1A2233] text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-in slide-in-from-bottom-3 duration-200 border border-white/10">
+          <CheckCircle2 className="w-4 h-4 text-[#138808]" />
+          <span>{activeNotification}</span>
+        </div>
+      )}
       {/* Top Navigation & Action Bar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[#E6DFD3]">
         <button
@@ -379,7 +394,12 @@ export default function AssessmentResultsView({
                           </div>
 
                           <button
-                            onClick={() => alert(`Launching ${gap.linkedIgotModule?.moduleTitle}`)}
+                            onClick={() => {
+                              showFeedback(`Launching "${gap.linkedIgotModule?.moduleTitle}" on iGOT Karmayogi...`);
+                              if (onExploreCourse) {
+                                setTimeout(() => onExploreCourse('course-sampling-101'), 800);
+                              }
+                            }}
                             className="w-full py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
                           >
                             <GraduationCap className="w-3.5 h-3.5 text-[#FFA730]" />
@@ -403,11 +423,18 @@ export default function AssessmentResultsView({
                           </div>
 
                           <button
-                            onClick={() => alert(`Applied for ${gap.linkedTpacProgramme?.title}`)}
-                            className="w-full py-2 rounded-xl border border-[#264092] text-[#264092] hover:bg-[#264092] hover:text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+                            onClick={() => {
+                              setAppliedCohorts(prev => ({ ...prev, [gap.linkedTpacProgramme!.id]: true }));
+                              showFeedback(`Nomination submitted for "${gap.linkedTpacProgramme?.title}".`);
+                            }}
+                            className={`w-full py-2 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 ${
+                              appliedCohorts[gap.linkedTpacProgramme.id]
+                                ? 'bg-[#EBF7ED] text-[#138808] border border-[#138808]/30 font-bold'
+                                : 'border border-[#264092] text-[#264092] hover:bg-[#264092] hover:text-white'
+                            }`}
                           >
                             <Building2 className="w-3.5 h-3.5" />
-                            <span>Apply for TPAC Cohort</span>
+                            <span>{appliedCohorts[gap.linkedTpacProgramme.id] ? 'Nomination Submitted' : 'Apply for TPAC Cohort'}</span>
                           </button>
                         </div>
                       )}
