@@ -22,7 +22,7 @@ export default function ThoughtCard() {
       {/* Header with Carousel Controls */}
       <div className="flex items-center justify-between">
         <h4 className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
-          Today&apos;s Thought
+          Statistical Principle
         </h4>
         <div className="flex items-center gap-1">
           <button

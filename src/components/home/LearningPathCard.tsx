@@ -106,7 +106,7 @@ export default function LearningPathCard({ onContinueJourney, onSelectStep }: Le
               <ArrowRight className="w-4 h-4" />
             </div>
             <span className="text-[11px] font-medium text-white/90 group-hover:text-white flex items-center gap-1">
-              Open My Learning →
+              Open Learning →
             </span>
           </div>
         </div>

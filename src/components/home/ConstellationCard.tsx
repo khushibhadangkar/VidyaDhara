@@ -36,10 +36,10 @@ export default function ConstellationCard({ onViewDetails }: ConstellationCardPr
       {/* Header */}
       <div>
         <h3 className="text-base font-bold text-[#1A2233] tracking-tight font-editorial">
-          Your Competency Constellation
+          Competency Overview
         </h3>
         <p className="text-xs text-[#64748B] mt-0.5 font-sans">
-          A snapshot of where you stand and where you can grow.
+          Proficiency across 6 cadre competencies.
         </p>
       </div>
 
@@ -249,7 +249,7 @@ export default function ConstellationCard({ onViewDetails }: ConstellationCardPr
           onClick={onViewDetails}
           className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A2233] hover:text-[#F37023] transition-colors"
         >
-          <span>View Detailed Analysis</span>
+          <span>View Competencies</span>
           <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[#64748B] group-hover:text-[#F37023]" />
         </button>
       </div>

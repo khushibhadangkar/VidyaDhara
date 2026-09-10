@@ -156,18 +156,18 @@ export default function LearningJourneyScreen({
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748B] hover:text-[#264092] mb-2 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Overview</span>
+            <span>Back</span>
           </button>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] text-[#264092] text-[10px] font-bold uppercase tracking-wider">
-              iGOT Training Plan
+              Training Plan
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#1A2233] tracking-tight mt-1">
             My Learning
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Prescribed training modules and assessments for {MOCK_OFFICER.name} · {MOCK_OFFICER.cadre}
+            Prescribed training modules for your cadre.
           </p>
         </div>
 
@@ -178,7 +178,7 @@ export default function LearningJourneyScreen({
               className="px-4 py-2 rounded-xl bg-[#EEF2FB] hover:bg-[#E2EAF8] text-[#264092] text-xs font-semibold flex items-center gap-2 border border-[#264092]/20 shadow-xs transition-colors"
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>View iGOT Courses</span>
+              <span>Browse Courses</span>
             </button>
           )}
           <button
@@ -186,7 +186,7 @@ export default function LearningJourneyScreen({
             className="px-4 py-2 rounded-xl bg-[#F37023] hover:bg-[#D3540F] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors"
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>Take Assessment</span>
+            <span>Start Assessment</span>
           </button>
         </div>
       </div>
@@ -198,16 +198,16 @@ export default function LearningJourneyScreen({
             Training Status
           </span>
           <h3 className="text-xl font-bold font-editorial text-[#1A2233]">
-            Phase 2 of 4 Active · 14 of 32 Credits Completed
+            Phase 2 of 4 · 14 of 32 Credits
           </h3>
           <p className="text-xs text-[#64748B]">
-            Estimated 24 hours remaining to complete Level 2 Requirements.
+            24 hours remaining to complete Level 2.
           </p>
         </div>
 
         <div className="w-full md:w-64 space-y-2">
           <div className="flex justify-between text-xs font-semibold text-[#1A2233]">
-            <span>Overall Training Progress</span>
+            <span>Progress</span>
             <span className="text-[#264092]">48%</span>
           </div>
           <div className="w-full h-2.5 bg-[#EEF2F6] rounded-full overflow-hidden">
@@ -274,7 +274,7 @@ export default function LearningJourneyScreen({
                 {/* Progress bar */}
                 <div className="sm:text-right w-full sm:w-40 space-y-1">
                   <span className="text-xs font-semibold text-[#1A2233]">
-                    {phase.progress}% Completed
+                    {phase.progress}%
                   </span>
                   <div className="w-full h-1.5 bg-[#EEF2F6] rounded-full overflow-hidden">
                     <div

@@ -18,21 +18,19 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses }: Hero
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="px-3 py-1 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5 shadow-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-[#F37023]" />
-              VidyaDhara · iGOT Karmayogi Ecosystem
+              VidyaDhara · Mission Karmayogi
               <span className="w-1.5 h-1.5 rounded-full bg-[#138808]" />
             </span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl xl:text-[56px] leading-[1.06] tracking-[-0.02em] font-editorial text-[#1A2233]">
-            Official<br />
             Statistical<br />
-            Learning &amp;<br />
-            Competencies.
+            Competency &amp;<br />
+            Learning.
           </h1>
 
           <p className="mt-4 text-xs sm:text-sm leading-relaxed text-[#475569] max-w-md font-sans">
-            Prescribed training modules, proctored assessments, and competency tracking for India&apos;s
-            official statistical cadre under Mission Karmayogi.
+            Official competency tracking, training modules, and proctored assessments under Mission Karmayogi.
           </p>
         </div>
 
@@ -54,7 +52,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses }: Hero
               onClick={onBrowseCourses}
               className="px-4 py-2.5 rounded-full border border-[#E6DFD3] hover:border-[#264092]/30 hover:bg-white text-xs font-semibold text-[#475569] hover:text-[#264092] transition-all shadow-xs"
             >
-              iGOT Course Catalog
+              Browse Courses
             </button>
           )}
         </div>
@@ -108,7 +106,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses }: Hero
                 +14%
               </span>
             </div>
-            <span className="text-[10px] text-[#94A3B8] block">vs national cadre baseline</span>
+            <span className="text-[10px] text-[#94A3B8] block">Cadre baseline: 53%</span>
           </div>
 
           <div className="space-y-1">
@@ -122,7 +120,7 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses }: Hero
               </span>
               <span className="text-xs text-[#64748B]">tests</span>
             </div>
-            <span className="text-[10px] text-[#264092] font-semibold block">100% Proctored Verified</span>
+            <span className="text-[10px] text-[#264092] font-semibold block">Proctored Verified</span>
           </div>
 
           <div className="space-y-1">

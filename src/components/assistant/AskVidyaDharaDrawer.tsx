@@ -30,7 +30,7 @@ export default function AskVidyaDharaDrawer({
   const [messages, setMessages] = useState<Message[]>([
     {
       sender: 'assistant',
-      text: 'Namaste, Statistical Officer. I am VidyaDhara (विद्याधारा), your statistical assistant in the iGOT Karmayogi ecosystem. You can query official MoSPI manuals, sampling formulas, survey methodologies, or Python data validation procedures.',
+      text: 'Namaste. I am VidyaDhara, your statistical assistant. Ask questions on MoSPI manuals, sampling formulas, survey methods, or Python data validation.',
     },
   ]);
   const [isTyping, setIsTyping] = useState(false);
@@ -86,7 +86,7 @@ export default function AskVidyaDharaDrawer({
       } else {
         aiResponse = {
           sender: 'assistant',
-          text: `Based on MoSPI national statistical guidelines, "${q}" is an essential dimension of India's statistical infrastructure. Capability development in this area directly feeds into the Subordinate Statistical Service (SSS) competency matrix and NSSO field operations standard operating procedures under “Better Data, Brighter Bharat”.`,
+          text: `Based on MoSPI guidelines, "${q}" is covered in official statistical training manuals. Review relevant NSSO field manuals and iGOT courses for detailed procedures.`,
           citation: 'MoSPI National Statistical Commission Advisory Bulletin',
         };
       }
@@ -117,11 +117,11 @@ export default function AskVidyaDharaDrawer({
                 Ask VidyaDhara
                 <span className="text-[10px] font-devanagari text-[#7C8BA1] font-normal">विद्याधारा</span>
                 <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#FFF4EC] text-[#F37023] border border-[#F37023]/20">
-                  iGOT AI
+                  Assistant
                 </span>
               </h3>
               <p className="text-xs text-[#64748B] font-sans">
-                Official Statistical Intelligence Companion · Better Data, Brighter Bharat
+                Statistical assistant for MoSPI manuals and guidelines.
               </p>
             </div>
           </div>
@@ -193,7 +193,7 @@ export default function AskVidyaDharaDrawer({
               <span className="w-2 h-2 rounded-full bg-[#264092] animate-bounce" />
               <span className="w-2 h-2 rounded-full bg-[#264092] animate-bounce [animation-delay:0.2s]" />
               <span className="w-2 h-2 rounded-full bg-[#264092] animate-bounce [animation-delay:0.4s]" />
-              <span>Consulting MoSPI repository &amp; VidyaDhara AI...</span>
+              <span>Searching guidelines...</span>
             </div>
           )}
         </div>
@@ -225,13 +225,13 @@ export default function AskVidyaDharaDrawer({
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask a technical or methodological question..."
+              placeholder="Ask a question on formulas, manuals, or surveys..."
               className="flex-1 px-4 py-2.5 text-xs sm:text-sm bg-[#F5F2EB] border border-[#E6DFD3] rounded-xl focus:outline-none focus:border-[#264092] transition-colors"
             />
             <button
               type="submit"
               disabled={!input.trim()}
-              aria-label="Send question to VidyaDhara AI"
+              aria-label="Send question"
               className="w-10 h-10 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] disabled:opacity-40 text-white flex items-center justify-center transition-colors shadow-xs shrink-0"
             >
               <CornerDownLeft className="w-4 h-4" />

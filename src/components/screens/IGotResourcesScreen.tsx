@@ -99,43 +99,38 @@ export default function IGotResourcesScreen({ onBack, onSelectCourse }: IGotReso
           </button>
           <div className="flex items-center gap-3">
             <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#111827] tracking-tight">
-              iGOT Karmayogi Courses
+              iGOT Courses
             </h1>
             <span className="text-xs uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-[#EEF2FB] border border-[#264092]/30 text-[#264092]">
-              National Repository Sync
+              Sync Active
             </span>
           </div>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Central repository accredited by National Statistical Systems Training Academy (NSSTA) &amp; Mission Karmayogi
+            Accredited courses mapped to statistical cadre competencies.
           </p>
         </div>
 
         <div className="p-3 bg-white rounded-xl border border-[#E5E7EB] shadow-xs flex items-center gap-3 self-start sm:self-auto">
           <Award className="w-5 h-5 text-[#F37023]" />
           <div className="text-left">
-            <p className="text-[10px] text-[#64748B] font-semibold uppercase">Linked Karmayogi ID</p>
+            <p className="text-[10px] text-[#64748B] font-semibold uppercase">Karmayogi ID</p>
             <p className="text-xs font-mono font-bold text-[#264092]">{MOCK_OFFICER.karmayogiId}</p>
           </div>
         </div>
       </div>
 
-      {/* Institutional Architecture Positioning Banner */}
-      <div className="bg-[#EEF2FB]/60 rounded-2xl border border-[#264092]/20 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[#264092] text-white flex items-center justify-center shrink-0 shadow-xs">
+      {/* Synchronization Banner */}
+      <div className="bg-[#EEF2FB]/60 rounded-2xl border border-[#264092]/20 p-4 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-xl bg-[#264092] text-white flex items-center justify-center shrink-0 shadow-xs">
             <ExternalLink className="w-4 h-4 text-[#FFA730]" />
           </div>
-          <div className="space-y-0.5">
-            <h4 className="text-xs sm:text-sm font-bold text-[#1A2233]">
-              VidyaDhara is your Intelligence Layer, connecting to iGOT Karmayogi
-            </h4>
-            <p className="text-xs text-[#475569] leading-relaxed max-w-3xl">
-              Rather than maintaining a separate LMS, VidyaDhara diagnoses statistical competency gaps across the SSS/ISS cadre and maps targeted learning pathways to accredited courses in the national iGOT catalog. All course enrollments and credits automatically synchronize with your official profile.
-            </p>
-          </div>
+          <p className="text-xs text-[#334155]">
+            Course completions synchronize automatically with your official iGOT Karmayogi profile.
+          </p>
         </div>
-        <span className="text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-xl bg-white border border-[#264092]/20 text-[#264092] whitespace-nowrap self-start sm:self-center shadow-xs">
-          Automatic Credit Sync ✓
+        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-white border border-[#264092]/20 text-[#264092] shrink-0 shadow-xs">
+          Automatic Sync
         </span>
       </div>
 
@@ -257,7 +252,7 @@ export default function IGotResourcesScreen({ onBack, onSelectCourse }: IGotReso
                       : 'bg-[#F37023] hover:bg-[#E05D10] text-white shadow-xs'
                   }`}
                 >
-                  {isEnrolled ? 'Enrolled ✓' : 'Enroll Now'}
+                  {isEnrolled ? 'Enrolled' : 'Enroll'}
                 </button>
               </div>
             </div>

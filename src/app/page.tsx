@@ -186,7 +186,7 @@ export default function VidyaDharaApp() {
                 <X className="w-4 h-4" />
               </button>
               <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#264092] font-mono shadow-xs">
-                {selectedCourseModal.provider} Karmayogi
+                {selectedCourseModal.provider}
               </span>
             </div>
 
@@ -213,7 +213,7 @@ export default function VidyaDharaApp() {
                   <BarChart className="w-3.5 h-3.5" />
                   {selectedCourseModal.level}
                 </span>
-                <span>⭐ {selectedCourseModal.rating} Rating</span>
+                <span>⭐ {selectedCourseModal.rating}</span>
                 <span>{selectedCourseModal.enrolledCount}</span>
               </div>
 
@@ -231,7 +231,7 @@ export default function VidyaDharaApp() {
                   }}
                   className="px-5 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs transition-colors"
                 >
-                  Enroll with Karmayogi ID
+                  Enroll
                 </button>
               </div>
             </div>

@@ -618,12 +618,12 @@ export const MOCK_PROCTORED_EVIDENCE: ProctoredAssessmentEvidence[] = [
     assessmentDomain: "Survey Design & Sampling",
     score: 92,
     proctoredDate: "14 Feb 2025 · 11:30 IST",
-    proctorName: "AI Proctor + NSSTA Remote Auditor #04",
+    proctorName: "NSSTA Remote Auditor #04",
     verificationHash: "0x8f2a9c41b8e4e7d12a99c01f3e78bc91124d9e03",
     status: "Verified",
     citation: "MoSPI FOD Field Instructions PLFS Section 2.4",
     certificateId: "NSSTA-EV-2025-0842-A",
-    competencyImpact: "+14% towards FRAC Level 4 Sampling Mastery"
+    competencyImpact: "+14% towards Level 4 Sampling"
   },
   {
     id: "ev-102",
@@ -631,12 +631,12 @@ export const MOCK_PROCTORED_EVIDENCE: ProctoredAssessmentEvidence[] = [
     assessmentDomain: "Core Methodology",
     score: 88,
     proctoredDate: "28 Jan 2025 · 15:45 IST",
-    proctorName: "Mission Karmayogi Automated Diagnostic Engine",
+    proctorName: "iGOT Proctored System",
     verificationHash: "0x3d1e7b89f2a00c6114eb9104bc129e47aa831b20",
     status: "Verified",
     citation: "Estimation Procedure for Household Surveys (Section 6.2)",
     certificateId: "NSSTA-EV-2025-0842-B",
-    competencyImpact: "+9% towards SSS-to-ISS Benchmark Target"
+    competencyImpact: "+9% towards Benchmark"
   },
   {
     id: "ev-103",
@@ -649,7 +649,7 @@ export const MOCK_PROCTORED_EVIDENCE: ProctoredAssessmentEvidence[] = [
     status: "Verified",
     citation: "UN-NQAF & MoSPI Data Dissemination Policy 2024",
     certificateId: "NSSTA-EV-2025-0842-C",
-    competencyImpact: "Certified Level 3 Quality Auditor Credential"
+    competencyImpact: "Level 3 Quality Certification"
   }
 ];
 

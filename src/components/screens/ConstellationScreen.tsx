@@ -45,17 +45,14 @@ export default function ConstellationScreen({
           </button>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold uppercase tracking-wider">
-              iGOT FRAC Competency Taxonomy
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#FFF4EC] text-[#F37023] border border-[#F37023]/20 text-[10px] font-bold uppercase tracking-wider">
-              MoSPI SSS Cadre Matrix
+              FRAC Framework
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#1A2233] tracking-tight mt-1.5">
-            My Competencies &amp; Skill Matrix
+            My Competencies
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Framework for Roles, Activities and Competencies (FRAC) · Benchmarked against national statistical cadre baselines
+            Competency levels benchmarked against cadre standards.
           </p>
         </div>
 
@@ -69,7 +66,7 @@ export default function ConstellationScreen({
                   : 'text-[#64748B] hover:text-[#1A2233]'
               }`}
             >
-              SSS Cadre Benchmark
+              SSS Benchmark
             </button>
             <button
               onClick={() => setBenchmarkMode('iss')}
@@ -79,7 +76,7 @@ export default function ConstellationScreen({
                   : 'text-[#64748B] hover:text-[#1A2233]'
               }`}
             >
-              ISS Target Benchmark
+              ISS Benchmark
             </button>
           </div>
 
@@ -88,7 +85,7 @@ export default function ConstellationScreen({
             className="px-4 py-2 rounded-xl bg-[#F37023] hover:bg-[#D3540F] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors"
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>Take Assessment</span>
+            <span>Start Assessment</span>
           </button>
         </div>
       </div>
@@ -97,7 +94,7 @@ export default function ConstellationScreen({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-editorial">
           <span className="text-xs uppercase tracking-wider font-semibold text-[#64748B]">
-            Verified Overall Proficiency
+            Overall Proficiency
           </span>
           <div className="flex items-baseline gap-2 mt-2">
             <span className="text-4xl font-editorial font-bold text-[#1A2233]">
@@ -108,13 +105,13 @@ export default function ConstellationScreen({
             </span>
           </div>
           <p className="text-xs text-[#64748B] mt-2">
-            Evaluated across 6 technical pillars and 18 sub-competencies.
+            Evaluated across 6 technical competency areas.
           </p>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-editorial">
           <span className="text-xs uppercase tracking-wider font-semibold text-[#64748B]">
-            Cadre Standing &amp; Rank
+            Cadre Standing
           </span>
           <div className="flex items-baseline gap-2 mt-2">
             <span className="text-4xl font-editorial font-bold text-[#1A2233]">
@@ -125,22 +122,22 @@ export default function ConstellationScreen({
             </span>
           </div>
           <p className="text-xs text-[#64748B] mt-2">
-            Ranked 2nd in New Delhi Regional Office for Survey Design methodologies.
+            Ranked in top quartile for Survey Design.
           </p>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-editorial">
           <span className="text-xs uppercase tracking-wider font-semibold text-[#64748B]">
-            ISS Promotion Readiness
+            Promotion Readiness
           </span>
           <div className="flex items-baseline gap-2 mt-2">
             <span className="text-4xl font-editorial font-bold text-[#F37023]">
               78%
             </span>
-            <span className="text-xs text-[#64748B]">Ready for Promotion Board</span>
+            <span className="text-xs text-[#64748B]">Ready for Board Review</span>
           </div>
           <p className="text-xs text-[#64748B] mt-2">
-            Primary gating gap: Python Microdata Pipeline automation.
+            Remaining target: Python data processing.
           </p>
         </div>
       </div>
@@ -150,7 +147,7 @@ export default function ConstellationScreen({
         {/* Left: 6 Pillar Selector Cards (7 cols) */}
         <div className="lg:col-span-7 space-y-3">
           <h2 className="text-lg font-bold text-[#1A2233] font-editorial">
-            Core Statistical Competency Pillars
+            Competency Areas
           </h2>
 
           <div className="space-y-2.5">
@@ -235,7 +232,7 @@ export default function ConstellationScreen({
           {/* Sub-skills Breakdown */}
           <div className="my-5 space-y-4">
             <h4 className="text-xs uppercase font-semibold tracking-wider text-[#475569]">
-              Sub-competency Diagnostics
+              Detailed Breakdown
             </h4>
 
             {selectedAxis.subskills.map((sub, i) => (
@@ -275,16 +272,16 @@ export default function ConstellationScreen({
             ))}
           </div>
 
-          {/* Institutional Action Plan */}
+          {/* Action Plan */}
           <div className="pt-4 border-t border-[#E6DFD3] space-y-3">
             <div className="p-3 rounded-xl bg-[#F5F2EB] border border-[#E6DFD3] text-xs text-[#475569] flex items-start gap-2.5">
               <ShieldCheck className="w-4 h-4 text-[#264092] shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold text-[#1A2233]">
-                  Recommended Action by MoSPI Training Board
+                  Recommended Training
                 </p>
                 <p className="text-[11px] text-[#64748B] mt-0.5">
-                  Complete module 2.2 on NSS microdata parsing to bridge the gap from 41% to the 70% target.
+                  Complete module 2.2 on NSS microdata parsing to reach the 70% target.
                 </p>
               </div>
             </div>
@@ -293,7 +290,7 @@ export default function ConstellationScreen({
               onClick={() => onExploreCourse(selectedAxis.label)}
               className="w-full py-2.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors shadow-xs"
             >
-              <span>Explore Curated iGOT Courses</span>
+              <span>View Recommended Courses</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>

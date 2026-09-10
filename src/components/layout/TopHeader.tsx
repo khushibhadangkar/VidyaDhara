@@ -73,7 +73,7 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search competencies, iGOT courses, or ask VidyaDhara..."
+            placeholder="Search competencies, courses, or topics..."
             className="w-full pl-11 pr-4 py-2 text-xs md:text-sm bg-[#EEF2FB]/70 hover:bg-[#EEF2FB] focus:bg-white text-[#1A2233] placeholder-[#64748B] rounded-full border border-transparent focus:border-[#264092]/40 focus:outline-none transition-all duration-200 shadow-xs"
           />
         </form>
@@ -86,7 +86,7 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
           type="button"
           aria-label="Toggle display lighting"
           className="w-9 h-9 rounded-full flex items-center justify-center bg-[#EEF2FB]/80 hover:bg-[#E2EAF8] text-[#475569] hover:text-[#264092] transition-colors"
-          title="iGOT Day Mode"
+          title="Day Mode"
         >
           <Sun className="w-4 h-4 text-[#F37023]" />
         </button>
@@ -111,7 +111,7 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
             <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl border border-[#E6DFD3] shadow-editorial p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#E6DFD3] px-1">
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
-                  iGOT Official Notices
+                  Notifications
                 </span>
                 <span className="text-[10px] text-[#F37023] font-semibold cursor-pointer hover:underline">
                   Mark all read

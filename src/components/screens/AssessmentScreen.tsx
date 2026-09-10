@@ -76,28 +76,28 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted, onView
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748B] hover:text-[#264092] mb-2 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Dashboard</span>
+            <span>Back</span>
           </button>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold uppercase tracking-wider">
-              iGOT Diagnostic Layer
+              Diagnostic
             </span>
             <span className="px-2.5 py-0.5 rounded-full bg-[#EBF7ED] text-[#0D6B3C] border border-[#138808]/20 text-[10px] font-bold uppercase tracking-wider">
-              Proctored Evaluation
+              Proctored
             </span>
           </div>
           <h1 className="text-3xl font-editorial font-bold text-[#111827] tracking-tight mt-1.5">
             Diagnostic Assessment
           </h1>
           <p className="text-xs text-[#64748B] mt-1 font-sans">
-            Calibrated on MoSPI Field Operations Guidelines, NSS complex sampling schemes &amp; UN-NQAF
+            Evaluates field operations and sampling methodologies.
           </p>
         </div>
 
         {!isFinished && (
           <div className="text-right">
             <span className="text-xs uppercase tracking-wider font-semibold text-[#64748B]">
-              Question Progress
+              Question
             </span>
             <div className="text-xl font-bold font-editorial text-[#264092]">
               {currentIndex + 1} / {MOCK_ASSESSMENT_QUESTIONS.length}
@@ -113,13 +113,13 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted, onView
             <span className="px-3 py-1 rounded-full bg-[#EEF2FB] text-[#264092] text-xs font-bold uppercase tracking-wider">
               {currentQ.domain}
             </span>
-            <span className="text-xs text-[#64748B]">Official Question ID #MOSPI-2025-{currentQ.id}</span>
+            <span className="text-xs text-[#64748B]">Question #{currentQ.id}</span>
           </div>
 
           {/* Context Card */}
           <div className="p-4 rounded-xl bg-[#F5F2EB] border border-[#E6DFD3] text-xs sm:text-sm text-[#334155] leading-relaxed">
             <span className="font-bold text-[#111827] uppercase text-[11px] block mb-1">
-              Field Scenario Context:
+              Scenario:
             </span>
             {currentQ.context}
           </div>
@@ -175,7 +175,7 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted, onView
           {!isSubmitted && (
             <div className="pt-4 border-t border-[#F1F5F9] space-y-2">
               <div className="flex justify-between text-xs font-semibold text-[#475569]">
-                <span>Self-Assessed Confidence Level</span>
+                <span>Confidence Level</span>
                 <span className="text-[#264092] font-bold">{confidence}%</span>
               </div>
               <input
@@ -187,9 +187,9 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted, onView
                 className="w-full accent-[#264092] cursor-pointer"
               />
               <div className="flex justify-between text-[10px] text-[#94A3B8]">
-                <span>50% (Tentative)</span>
-                <span>75% (Moderate Confidence)</span>
-                <span>100% (Confident)</span>
+                <span>50%</span>
+                <span>75%</span>
+                <span>100%</span>
               </div>
             </div>
           )}
@@ -199,7 +199,7 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted, onView
             <div className="p-5 rounded-2xl bg-[#F5F2EB] border border-[#E6DFD3] space-y-3 animate-in fade-in duration-300">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#264092]">
                 <Sparkles className="w-4 h-4 text-[#264092]" />
-                <span>Official Methodology &amp; Solution</span>
+                <span>Explanation</span>
               </div>
               <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
                 {currentQ.pedagogicalRationale}
@@ -225,7 +225,7 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted, onView
                 onClick={handleSubmit}
                 className="px-6 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] disabled:opacity-40 text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs"
               >
-                Submit Answer &amp; Verify
+                Submit Answer
               </button>
             ) : (
               <button
@@ -247,25 +247,25 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted, onView
 
           <div className="space-y-2">
             <h2 className="text-2xl sm:text-3xl font-bold font-editorial text-[#111827]">
-              Assessment Completed Successfully!
+              Assessment Complete
             </h2>
             <p className="text-xs sm:text-sm text-[#64748B] max-w-md mx-auto">
-              You scored {score} out of {MOCK_ASSESSMENT_QUESTIONS.length} correctly. Your competency profile has been updated on the national leaderboard.
+              Score: {score} of {MOCK_ASSESSMENT_QUESTIONS.length}. Results recorded to your profile.
             </p>
           </div>
 
           <div className="max-w-md mx-auto p-4 rounded-xl bg-[#F5F2EB] border border-[#E6DFD3] space-y-2 text-left text-xs text-[#334155]">
             <div className="flex justify-between py-1 border-b border-[#E6DFD3]">
               <span>Sampling &amp; Survey Methods</span>
-              <span className="font-bold text-[#264092]">+6.4% Verified</span>
+              <span className="font-bold text-[#264092]">+6.4%</span>
             </div>
             <div className="flex justify-between py-1 border-b border-[#E6DFD3]">
               <span>Consumer Price Index Compilation</span>
-              <span className="font-bold text-[#264092]">+5.8% Verified</span>
+              <span className="font-bold text-[#264092]">+5.8%</span>
             </div>
             <div className="flex justify-between py-1">
               <span>UN-NQAF Data Confidentiality</span>
-              <span className="font-bold text-[#264092]">+4.9% Verified</span>
+              <span className="font-bold text-[#264092]">+4.9%</span>
             </div>
           </div>
 
@@ -283,14 +283,14 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted, onView
                 className="px-5 py-2.5 rounded-xl bg-[#EEF2FB] hover:bg-[#E2EAF8] text-[#264092] text-xs font-semibold flex items-center gap-2 transition-colors border border-[#264092]/20"
               >
                 <Award className="w-3.5 h-3.5 text-[#FFA730]" />
-                <span>View Assessment Results</span>
+                <span>Assessment Results</span>
               </button>
             )}
             <button
               onClick={onBack}
               className="px-6 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold transition-colors shadow-xs"
             >
-              Return to Overview
+              Overview
             </button>
           </div>
         </div>

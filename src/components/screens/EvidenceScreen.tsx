@@ -57,22 +57,22 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748B] hover:text-[#264092] mb-2 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Dashboard</span>
+            <span>Back</span>
           </button>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] border border-[#264092]/20 text-[#264092] text-[10px] font-bold uppercase tracking-wider">
-              iGOT Karmayogi Competency Repository
+              Competency Repository
             </span>
             <span className="px-2.5 py-0.5 rounded-full bg-[#EBF7ED] border border-[#138808]/25 text-[#0D6B3C] text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
               <ShieldCheck className="w-3 h-3 text-[#138808]" />
-              DoPT &amp; MoSPI Verified
+              Verified
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#1A2233] tracking-tight mt-1.5">
-            Competency Progress &amp; Assessment Results
+            Assessment Results
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Verified competency levels, proctored assessment records, and field evaluations under Mission Karmayogi
+            Verified competency levels and proctored assessment records.
           </p>
         </div>
 
@@ -82,7 +82,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
             className="px-4 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors"
           >
             <Award className="w-4 h-4 text-[#FFA730]" />
-            <span>National Competency Record</span>
+            <span>Competency Record</span>
           </button>
         </div>
       </div>
@@ -111,7 +111,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
                 </h2>
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#EBF7ED] text-[#0D6B3C] border border-[#138808]/20 flex items-center gap-1">
                   <CheckCircle2 className="w-2.5 h-2.5" />
-                  Verified Officer
+                  Verified
                 </span>
               </div>
               <p className="text-xs text-[#64748B]">
@@ -138,31 +138,31 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
                 Level 3
               </p>
               <p className="text-[10px] text-[#0D6B3C] font-semibold">
-                Qualified Level 3
+                Qualified
               </p>
             </div>
 
             <div className="space-y-0.5">
               <span className="text-[10px] uppercase font-bold tracking-wider text-[#64748B] block">
-                Verified Assessments
+                Assessments
               </span>
               <p className="text-2xl font-bold font-editorial text-[#1A2233]">
                 {MOCK_PROCTORED_EVIDENCE.length}
               </p>
               <p className="text-[10px] text-[#264092] font-semibold">
-                MoSPI &amp; DoPT Verified
+                Recorded
               </p>
             </div>
 
             <div className="space-y-0.5">
               <span className="text-[10px] uppercase font-bold tracking-wider text-[#64748B] block">
-                Monthly Training
+                Training Hours
               </span>
               <p className="text-2xl font-bold font-editorial text-[#F37023]">
                 18.5h
               </p>
               <p className="text-[10px] text-[#0D6B3C] font-semibold">
-                Exceeds 15h Mandate
+                Target: 15h
               </p>
             </div>
           </div>
@@ -181,7 +181,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
-            <span>Competency Progress ({MOCK_MASTERY_ITEMS.length})</span>
+            <span>Competencies ({MOCK_MASTERY_ITEMS.length})</span>
           </button>
 
           <button
@@ -198,7 +198,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
         </div>
 
         <span className="text-[11px] text-[#64748B] hidden sm:inline">
-          Aligned with National Statistical Commission (NSC) Framework
+          NSC Framework
         </span>
       </div>
 
@@ -227,7 +227,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
 
                     <div className="text-right shrink-0">
                       <span className="text-[10px] text-[#94A3B8] uppercase font-bold block">
-                        FRAC Target
+                        Target
                       </span>
                       <span className="text-xs font-bold text-[#264092]">
                         Level {item.currentLevel} / {item.targetLevel}
@@ -242,9 +242,9 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
                   {/* Visual Level Progress Bar (5 Steps) */}
                   <div className="my-3 space-y-1">
                     <div className="flex items-center justify-between text-[10px] text-[#64748B]">
-                      <span>Level 1: Novice</span>
-                      <span>Level 3: Practitioner</span>
-                      <span>Level 5: Expert</span>
+                      <span>Level 1</span>
+                      <span>Level 3</span>
+                      <span>Level 5</span>
                     </div>
                     <div className="grid grid-cols-5 gap-1.5">
                       {[1, 2, 3, 4, 5].map((lvl) => (
@@ -265,7 +265,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
                   {/* Demonstrated Abilities */}
                   <div className="mt-4 space-y-1.5">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-[#1A2233]">
-                      Verified Demonstrated Abilities:
+                      Demonstrated Abilities:
                     </p>
                     {item.demonstratedAbilities.map((ab, idx) => (
                       <div key={idx} className="flex items-start gap-2 text-xs text-[#475569]">
@@ -278,7 +278,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
                   {/* Pending Requirement to Reach Next Level */}
                   <div className="mt-3 p-3 rounded-xl bg-[#FFF9F5] border border-[#F37023]/20">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-[#F37023]">
-                      Next Level Advancement Requirement:
+                      Next Level Requirement:
                     </p>
                     <p className="text-xs text-[#475569] mt-0.5">
                       {item.pendingRequirements[0]}
@@ -305,7 +305,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
                       onClick={onStartAssessment}
                       className="px-3 py-1.5 rounded-lg bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold transition-colors"
                     >
-                      Diagnostic Re-Check
+                      Start Assessment
                     </button>
                   </div>
                 </div>
@@ -323,13 +323,13 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-bold text-[#1A2233] font-editorial flex items-center gap-2">
-                  <span>Proctored Assessment Results</span>
+                  <span>Proctored Assessments</span>
                   <span className="text-xs font-mono font-bold text-[#264092] bg-[#EEF2FB] px-2 py-0.5 rounded-full">
                     {MOCK_PROCTORED_EVIDENCE.length} Records
                   </span>
                 </h3>
                 <p className="text-xs text-[#64748B]">
-                  Each assessment is timestamped and verified with SHA-256 integrity hashes on the national portal.
+                  Timestamped assessments verified by proctors.
                 </p>
               </div>
             </div>
@@ -361,7 +361,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
 
                     {/* Cryptographic Hash Badge with One-Click Copy */}
                     <div className="flex items-center gap-2 pt-1">
-                      <span className="text-[10px] uppercase font-bold text-[#94A3B8]">Audit Hash:</span>
+                      <span className="text-[10px] uppercase font-bold text-[#94A3B8]">Hash:</span>
                       <code className="text-[11px] font-mono bg-[#F5F2EB] px-2 py-0.5 rounded text-[#475569] border border-[#E6DFD3]">
                         {rec.verificationHash}
                       </code>
@@ -387,7 +387,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
                         {rec.score}%
                       </span>
                       <span className="text-[10px] font-semibold text-[#0D6B3C] mt-1 block">
-                        Verified Score
+                        Score
                       </span>
                     </div>
 
@@ -399,7 +399,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
                       className="px-3.5 py-2 rounded-xl bg-[#EEF2FB] hover:bg-[#264092] text-[#264092] hover:text-white text-xs font-semibold transition-all duration-200 border border-[#264092]/20 flex items-center gap-1.5"
                     >
                       <Award className="w-3.5 h-3.5" />
-                      <span>View Seal</span>
+                      <span>View Record</span>
                     </button>
                   </div>
                 </div>
@@ -411,13 +411,13 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
           <div className="space-y-4 pt-4 border-t border-[#E6DFD3]">
             <div>
               <h3 className="text-lg font-bold text-[#1A2233] font-editorial flex items-center gap-2">
-                <span>Field Evaluation Records</span>
+                <span>Field Evaluations</span>
                 <span className="text-xs font-mono font-bold text-[#F37023] bg-[#FFF4EC] px-2 py-0.5 rounded-full">
                   Field Operations
                 </span>
               </h3>
               <p className="text-xs text-[#64748B]">
-                Physical and digital fieldwork audits signed off by regional supervisory officers.
+                Field audits verified by supervisory officers.
               </p>
             </div>
 
@@ -451,7 +451,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
                       onClick={() => alert(`Downloading verified record: ${field.title}`)}
                       className="text-[#264092] font-semibold hover:underline flex items-center gap-1"
                     >
-                      <span>Audit PDF</span>
+                      <span>PDF</span>
                       <Download className="w-3 h-3" />
                     </button>
                   </div>
@@ -491,17 +491,14 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
                 Government of India · Ministry of Statistics &amp; P.I.
               </p>
               <h3 className="text-2xl font-bold font-editorial text-[#1A2233]">
-                National Statistical Competency Passport
+                Competency Record
               </h3>
-              <p className="text-xs text-[#F37023] font-semibold font-devanagari">
-                मिशन कर्मयोगी · राष्ट्रीय सांख्यिकी योग्यता प्रमाणपत्र
-              </p>
             </div>
 
             {/* Certificate Body */}
             <div className="py-6 text-center space-y-3 relative z-10">
               <p className="text-xs text-[#64748B] uppercase tracking-wider">
-                This certifies that the public servant
+                Issued to:
               </p>
               <h4 className="text-xl font-bold font-editorial text-[#264092]">
                 {MOCK_OFFICER.name}
@@ -512,7 +509,7 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
                 Karmayogi ID: <span className="font-mono font-bold text-[#1A2233]">{MOCK_OFFICER.karmayogiId}</span>
               </p>
               <p className="text-xs text-[#475569] max-w-md mx-auto leading-relaxed pt-2">
-                Has successfully demonstrated Level 3 Autonomous Competence in Stratified &amp; Multistage Sampling, Survey Design, and UN-NQAF Quality Assurance with a cumulative verified score of <strong>67%</strong>.
+                Demonstrated Level 3 competence in Sampling, Survey Design, and Quality Assurance with a cumulative score of <strong>67%</strong>.
               </p>
             </div>
 
@@ -547,13 +544,13 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
               </button>
               <button
                 onClick={() => {
-                  alert('Competency Passport downloaded as PDF with cryptographic signature!');
+                  alert('Competency Record downloaded as PDF');
                   setShowCertificateModal(false);
                 }}
                 className="px-5 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Download Signed PDF</span>
+                <span>Download PDF</span>
               </button>
             </div>
           </div>

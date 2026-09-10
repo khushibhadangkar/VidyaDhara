@@ -129,10 +129,10 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
             <span>Back to Overview</span>
           </button>
           <h1 className="text-3xl sm:text-4xl font-editorial font-bold text-[#111827] tracking-tight">
-            PDF → AI MCQ Laboratory
+            Question Generator
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-            Transform official MoSPI publications, survey manuals, and policy documents into rigorous assessments.
+            Generate practice questions from official reports and manuals.
           </p>
         </div>
 
@@ -141,7 +141,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
           className="px-4 py-2 rounded-xl border border-[#E5E7EB] hover:bg-white text-xs font-semibold flex items-center gap-2 transition-colors text-[#111827] shadow-xs self-start sm:self-auto"
         >
           <BookOpen className="w-3.5 h-3.5 text-[#264092]" />
-          <span>Ask Assistant on Methodology</span>
+          <span>Ask Assistant</span>
         </button>
       </div>
 
@@ -151,7 +151,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
         <div className="lg:col-span-5 space-y-4">
           <div className="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs space-y-4">
             <h3 className="text-sm font-bold text-[#111827] font-editorial uppercase tracking-wider">
-              Select Official Publication
+              Select Publication
             </h3>
 
             <div className="space-y-2.5">
@@ -193,10 +193,10 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
             <div className="p-5 border-2 border-dashed border-[#CBD5E1] rounded-xl text-center bg-[#F5F2EB]/50 hover:bg-[#F5F2EB] transition-colors cursor-pointer group">
               <UploadCloud className="w-8 h-8 mx-auto text-[#64748B] group-hover:text-[#264092] transition-colors" />
               <p className="text-xs font-semibold text-[#111827] mt-2">
-                Drop custom PDF report here
+                Upload Material
               </p>
               <p className="text-[10px] text-[#64748B] mt-0.5">
-                Supports PDF, DOCX, XLSX up to 50MB (MoSPI Internal)
+                PDF, DOCX, or XLSX up to 50MB
               </p>
             </div>
 
@@ -207,7 +207,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
               className="w-full py-3 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] disabled:opacity-50 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition-colors"
             >
               <Sparkles className="w-4 h-4 text-[#FFA730]" />
-              <span>{isProcessing ? 'Generating Questions...' : 'Generate AI MCQs from Selected PDF'}</span>
+              <span>{isProcessing ? 'Generating...' : 'Generate Questions'}</span>
             </button>
           </div>
         </div>
@@ -259,13 +259,13 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
               <div className="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span className="text-[10px] uppercase tracking-wider font-bold text-[#264092] bg-[#EEF2FB] px-2.5 py-0.5 rounded-full">
-                    Generated Laboratory Suite
+                    Generated Questions
                   </span>
                   <h3 className="text-base font-bold font-editorial text-[#111827] mt-1">
                     {selectedDoc.title}
                   </h3>
                   <p className="text-xs text-[#64748B]">
-                    3 MCQs synthesized with Bloom&apos;s Taxonomy &amp; official citations.
+                    3 practice questions from document.
                   </p>
                 </div>
 
@@ -274,12 +274,12 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
                     onClick={() => setShowResults(!showResults)}
                     className="px-3 py-1.5 rounded-lg border border-[#E6DFD3] hover:bg-[#EDE8DD] text-xs font-semibold text-[#111827] transition-colors"
                   >
-                    {showResults ? 'Hide Explanations' : 'Check Answers & Score'}
+                    {showResults ? 'Hide Answers' : 'Check Answers'}
                   </button>
                   <button
-                    onClick={() => alert('Exported to SCORM / iGOT Karmayogi format!')}
+                    onClick={() => alert('Exported questions.')}
                     className="p-2 rounded-lg bg-[#F5F2EB] hover:bg-[#EEF2FB] text-[#264092] transition-colors"
-                    title="Export to iGOT Karmayogi package"
+                    title="Export questions"
                   >
                     <Download className="w-4 h-4" />
                   </button>
@@ -303,7 +303,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
                             {qIndex + 1}
                           </span>
                           <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#F5F2EB] border border-[#E6DFD3] text-[#475569]">
-                            Taxonomy: {q.taxonomy}
+                            {q.taxonomy}
                           </span>
                         </div>
 
@@ -362,7 +362,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
                       {/* Explanation if results shown */}
                       {showResults && (
                         <div className="p-3.5 rounded-xl bg-[#F5F2EB] border border-[#E6DFD3] text-xs space-y-1.5">
-                          <p className="font-semibold text-[#111827]">Pedagogical Justification:</p>
+                          <p className="font-semibold text-[#111827]">Explanation:</p>
                           <p className="text-[#475569] leading-relaxed">{q.rationale}</p>
                           <p className="text-[10px] text-[#264092] font-medium pt-1 border-t border-[#E6DFD3]">
                             Source: {q.sourceReference}
@@ -381,10 +381,10 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
                 <Layers className="w-6 h-6" />
               </div>
               <h3 className="text-base font-bold font-editorial text-[#111827]">
-                Ready to Generate National Assessments
+                Generate Questions
               </h3>
               <p className="text-xs text-[#64748B] max-w-sm mx-auto">
-                Select one of the official MoSPI manuals on the left or drop an internal circular to generate high-yield MCQs aligned with the Karmayogi competency framework.
+                Select a publication on the left or upload a file to generate practice questions.
               </p>
             </div>
           )}

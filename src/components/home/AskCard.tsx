@@ -26,7 +26,7 @@ export default function AskCard({ onOpenAssistant }: AskCardProps) {
             <span className="text-[9px] font-devanagari text-[#7C8BA1] font-normal">विद्याधारा</span>
           </h4>
           <p className="text-[11px] text-[#64748B] truncate mt-0.5 font-sans">
-            Statistical reference and query assistant for officers.
+            Ask questions on manuals, formulas, and survey methods.
           </p>
         </div>
       </div>

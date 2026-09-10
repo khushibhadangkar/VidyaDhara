@@ -117,11 +117,11 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
           })}
         </nav>
 
-        {/* Embedded iGOT AI Intelligence Suite */}
+        {/* Embedded AI Tools */}
         <div className="mt-4 pt-3 border-t border-[#E6DFD3] space-y-1">
           <div className="px-3 pb-1 flex items-center justify-between">
             <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#94A3B8]">
-              iGOT AI Suite
+              AI Tools
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-[#138808]" />
           </div>
@@ -136,9 +136,8 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
           >
             <div className="flex items-center gap-2.5">
               <Sparkles className="w-3.5 h-3.5 text-[#F37023]" />
-              <span>Assessment Lab</span>
+              <span>Question Generator</span>
             </div>
-            <span className="text-[9px] font-sans font-medium text-[#64748B]">Generator</span>
           </button>
 
           <button
@@ -149,9 +148,6 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
               <Bot className="w-3.5 h-3.5 text-[#264092] group-hover:text-[#F37023] transition-colors" />
               <span>Ask VidyaDhara</span>
             </div>
-            <span className="text-[9px] uppercase font-bold text-[#264092] bg-[#EEF2FB] px-1.5 py-0.5 rounded">
-              Assistant
-            </span>
           </button>
         </div>
       </div>
