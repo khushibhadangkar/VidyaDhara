@@ -1,0 +1,528 @@
+'use client';
+
+import React, { useState } from 'react';
+import { 
+  ArrowLeft, 
+  CheckCircle2, 
+  XCircle, 
+  RotateCcw, 
+  ShieldCheck, 
+  BookOpen, 
+  ArrowRight,
+  HelpCircle,
+  Award,
+  Sparkles,
+  Target,
+  GraduationCap,
+  Building2,
+  TrendingUp,
+  BarChart3
+} from 'lucide-react';
+import { AssessmentHistoryRecord, AssessmentQuestion, DetailedSkillGap } from '@/types';
+import { 
+  MOCK_ASSESSMENT_QUESTIONS, 
+  COMPETENCY_AXES, 
+  MOCK_MASTERY_ITEMS, 
+  MOCK_DETAILED_SKILL_GAPS 
+} from '@/data/mockData';
+import { useLanguage } from '@/context/LanguageContext';
+import Badge from '@/components/common/Badge';
+
+interface AssessmentResultsViewProps {
+  result: AssessmentHistoryRecord;
+  questions?: AssessmentQuestion[];
+  selectedAnswers?: Record<number, number>;
+  onBackToHub: () => void;
+  onRetake: () => void;
+  onViewEvidence?: () => void;
+  onExploreCourse?: (courseId: string) => void;
+}
+
+export default function AssessmentResultsView({
+  result,
+  questions = MOCK_ASSESSMENT_QUESTIONS,
+  selectedAnswers = { 0: 1, 1: 1, 2: 0, 3: 1, 4: 1 },
+  onBackToHub,
+  onRetake,
+  onViewEvidence,
+  onExploreCourse,
+}: AssessmentResultsViewProps) {
+  const { t } = useLanguage();
+  const [activeTab, setActiveTab] = useState<'gap-analysis' | 'explanations'>('gap-analysis');
+  const isPassed = result.score >= 70;
+
+  return (
+    <div className="p-8 space-y-8 max-w-6xl mx-auto animate-in fade-in duration-300">
+      {/* Top Navigation & Action Bar */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[#E6DFD3]">
+        <button
+          onClick={onBackToHub}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748B] hover:text-[#264092] transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Back to Assessment Hub</span>
+        </button>
+
+        <div className="flex items-center gap-3">
+          {/* Reassess Action Button */}
+          <button
+            onClick={onRetake}
+            className="px-5 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-all hover:scale-105"
+          >
+            <RotateCcw className="w-3.5 h-3.5 text-[#FFA730]" />
+            <span>Reassess Now (Measure Improvement)</span>
+          </button>
+
+          {onViewEvidence && (
+            <button
+              onClick={onViewEvidence}
+              className="px-4 py-2.5 rounded-xl bg-white border border-[#E6DFD3] hover:border-[#264092]/30 text-xs font-semibold text-[#264092] flex items-center gap-1.5 transition-colors"
+            >
+              <ShieldCheck className="w-4 h-4 text-[#264092]" />
+              <span>Download Transcript</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Main Overall Score & Evaluation Banner */}
+      <div className="bg-white rounded-3xl border border-[#E6DFD3] p-7 shadow-editorial relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="space-y-3 text-center md:text-left">
+          <div className="flex items-center gap-2 justify-center md:justify-start">
+            <Badge variant={isPassed ? 'green' : 'saffron'}>
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              Automated Skill Evaluation: {isPassed ? 'Passed (Verified)' : 'Action Required'}
+            </Badge>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] text-[#264092] text-[10px] font-bold uppercase tracking-wider">
+              MoSPI FRAC Matrix
+            </span>
+          </div>
+
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-editorial font-bold text-[#111827]">
+              {result.title}
+            </h2>
+            <p className="text-xs sm:text-sm text-[#64748B] mt-1 max-w-lg leading-relaxed">
+              Automated evaluation complete. Competency levels registered on your Karmayogi officer transcript.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-4 text-xs font-semibold text-[#64748B] pt-1 justify-center md:justify-start">
+            <span>Audit Hash: <code className="font-mono text-[10px] text-[#264092]">0x8f2a9c41...</code></span>
+            <span>·</span>
+            <span>Cadre Percentile: <strong className="text-[#1A2233]">Top 18%</strong></span>
+          </div>
+        </div>
+
+        {/* Big Circular Overall Score Display */}
+        <div className="flex flex-col items-center justify-center p-6 rounded-2xl bg-[#FAF8F5] border border-[#E6DFD3] min-w-[180px] shadow-xs">
+          <span className="text-5xl font-editorial font-bold text-[#264092]">
+            {result.score}%
+          </span>
+          <span className="text-[10px] uppercase font-bold text-[#64748B] mt-1 tracking-wider">
+            Overall Competency Score
+          </span>
+          <span className="text-[10px] text-[#138808] font-bold mt-1 bg-[#EBF7ED] px-2 py-0.5 rounded">
+            FRAC Level 3 Practitioner
+          </span>
+        </div>
+      </div>
+
+      {/* Sub-Navigation Tabs */}
+      <div className="flex items-center gap-2 border-b border-[#E6DFD3]">
+        <button
+          onClick={() => setActiveTab('gap-analysis')}
+          className={`pb-3 px-5 text-xs sm:text-sm font-semibold border-b-2 transition-all flex items-center gap-2 ${
+            activeTab === 'gap-analysis'
+              ? 'border-[#264092] text-[#264092] font-bold'
+              : 'border-transparent text-[#64748B] hover:text-[#1A2233]'
+          }`}
+        >
+          <Target className="w-4 h-4 text-[#F37023]" />
+          <span>Skill-Gap Analysis & Recommended Training</span>
+        </button>
+        <button
+          onClick={() => setActiveTab('explanations')}
+          className={`pb-3 px-5 text-xs sm:text-sm font-semibold border-b-2 transition-all flex items-center gap-2 ${
+            activeTab === 'explanations'
+              ? 'border-[#264092] text-[#264092] font-bold'
+              : 'border-transparent text-[#64748B] hover:text-[#1A2233]'
+          }`}
+        >
+          <HelpCircle className="w-4 h-4 text-[#264092]" />
+          <span>Question Explanations & Citations ({questions.length})</span>
+        </button>
+      </div>
+
+      {/* TAB 1: AUTOMATED SKILL-GAP ANALYSIS & TRAINING RECOMMENDATIONS */}
+      {activeTab === 'gap-analysis' && (
+        <div className="space-y-8 animate-in fade-in duration-200">
+          {/* SECTION 1: Before → Training → After Competency Improvement Workflow */}
+          <div className="bg-white rounded-3xl border border-[#E6DFD3] p-7 shadow-editorial space-y-5">
+            <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-4">
+              <div className="space-y-0.5">
+                <div className="flex items-center gap-2">
+                  <TrendingUp className="w-4 h-4 text-[#F37023]" />
+                  <h3 className="text-base font-editorial font-bold text-[#111827]">
+                    Competency Growth Timeline (Before → Training → After)
+                  </h3>
+                </div>
+                <p className="text-xs text-[#64748B]">
+                  Longitudinal competency uplift achieved through completed training & proctored reassessment
+                </p>
+              </div>
+
+              {/* Reassess Action */}
+              <button
+                onClick={onRetake}
+                className="px-4 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs flex items-center gap-1.5 transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5 text-[#FFA730]" />
+                <span>Reassess Now</span>
+              </button>
+            </div>
+
+            {/* 3-Step Visual Progression Card */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+              {/* Step 1: BEFORE */}
+              <div className="p-5 rounded-2xl bg-[#F5F2EB] border border-[#E6DFD3] space-y-2 text-center">
+                <span className="text-[10px] uppercase tracking-wider font-bold text-[#64748B] block">
+                  1. Baseline Evaluation (Before)
+                </span>
+                <span className="text-3xl font-editorial font-bold text-[#64748B]">48%</span>
+                <p className="text-[11px] text-[#64748B]">Initial Diagnostic Score (Level 1)</p>
+                <span className="inline-block px-2.5 py-0.5 rounded text-[10px] font-semibold bg-white text-[#64748B] border border-[#CBD5E1]">
+                  Pre-Learning
+                </span>
+              </div>
+
+              {/* Step 2: TRAINING */}
+              <div className="p-5 rounded-2xl bg-[#FFF4EC] border border-[#F37023]/30 space-y-2 text-center relative">
+                <span className="text-[10px] uppercase tracking-wider font-bold text-[#F37023] block">
+                  2. Active Training (iGOT & TPAC)
+                </span>
+                <div className="flex items-center justify-center gap-2 my-1">
+                  <GraduationCap className="w-5 h-5 text-[#F37023]" />
+                  <span className="text-base font-bold text-[#111827]">3 Modules Completed</span>
+                </div>
+                <p className="text-[11px] text-[#475569]">iGOT Sampling + NSSTA TPAC Workshop</p>
+                <span className="inline-block px-2.5 py-0.5 rounded text-[10px] font-semibold bg-white text-[#F37023] border border-[#F37023]/30">
+                  Targeted Learning
+                </span>
+              </div>
+
+              {/* Step 3: AFTER */}
+              <div className="p-5 rounded-2xl bg-[#EBF7ED] border border-[#138808]/30 space-y-2 text-center">
+                <span className="text-[10px] uppercase tracking-wider font-bold text-[#0D6B3C] block">
+                  3. Re-Evaluated Score (After)
+                </span>
+                <span className="text-3xl font-editorial font-bold text-[#0D6B3C]">81%</span>
+                <p className="text-[11px] text-[#0D6B3C] font-bold">+33% Skill Uplift (Level 3 Practitioner)</p>
+                <span className="inline-block px-2.5 py-0.5 rounded text-[10px] font-bold bg-white text-[#0D6B3C] border border-[#138808]/30">
+                  Verified Mastery
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION 2: Competency-Wise Scores vs Target Levels */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-editorial font-bold text-[#111827]">
+                Competency-Wise Scores & Target Benchmarks
+              </h3>
+              <span className="text-xs text-[#64748B]">Mapped to MoSPI SSS Cadre Rules</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {COMPETENCY_AXES.map((axis) => {
+                const isMeetingTarget = axis.score >= axis.cadreBenchmark;
+                return (
+                  <div
+                    key={axis.key}
+                    className="bg-white rounded-2xl border border-[#E6DFD3] p-5 shadow-xs space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+                        {axis.category}
+                      </span>
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded ${
+                        isMeetingTarget ? 'bg-[#EBF7ED] text-[#0D6B3C]' : 'bg-[#FFF4EC] text-[#F37023]'
+                      }`}>
+                        {isMeetingTarget ? 'Meeting Target' : 'Gap Identified'}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h4 className="text-sm font-bold text-[#111827]">{axis.label}</h4>
+                      <div className="flex items-baseline justify-between mt-1">
+                        <span className="text-xl font-editorial font-bold text-[#264092]">{axis.score}%</span>
+                        <span className="text-xs text-[#64748B]">Target: {axis.cadreBenchmark}%</span>
+                      </div>
+                    </div>
+
+                    <div className="w-full h-2.5 bg-[#F1F5F9] rounded-full overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${
+                          isMeetingTarget ? 'bg-[#264092]' : 'bg-[#F37023]'
+                        }`}
+                        style={{ width: `${axis.score}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* SECTION 3: Strengths & Mastered Competencies */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <Award className="w-4 h-4 text-[#138808]" />
+              <h3 className="text-base font-editorial font-bold text-[#111827]">
+                Verified Strengths & Demonstrated Mastery
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {MOCK_MASTERY_ITEMS.slice(0, 2).map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-white rounded-2xl border border-[#138808]/30 p-5 shadow-xs space-y-2 bg-gradient-to-r from-[#EBF7ED]/40 to-white"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-[#0D6B3C]">{item.name}</span>
+                    <span className="text-[10px] font-bold uppercase bg-[#EBF7ED] text-[#0D6B3C] px-2 py-0.5 rounded border border-[#138808]/20">
+                      {item.levelTitle ? (item.levelTitle.includes('·') ? item.levelTitle.split('·')[1] : item.levelTitle) : 'Practitioner'}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#475569] leading-relaxed">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* SECTION 4: CENTERPIECE - Weak Skills & Automated Skill-Gap Analysis */}
+          <div className="space-y-5">
+            <div className="border-b border-[#E6DFD3] pb-3">
+              <div className="flex items-center gap-2">
+                <Target className="w-5 h-5 text-[#F37023]" />
+                <h3 className="text-lg font-editorial font-bold text-[#111827]">
+                  Automated Skill-Gap Analysis & Direct Training Pathways
+                </h3>
+              </div>
+              <p className="text-xs text-[#64748B] mt-0.5">
+                Every identified gap is analyzed for specific weakness and linked directly to iGOT Course Modules or NSSTA TPAC Programmes.
+              </p>
+            </div>
+
+            {/* Gap Analysis Cards */}
+            <div className="space-y-5">
+              {MOCK_DETAILED_SKILL_GAPS.map((gap) => (
+                <div
+                  key={gap.id}
+                  className="bg-white rounded-3xl border border-[#E6DFD3] p-6 shadow-editorial space-y-5 hover:border-[#264092]/30 transition-all"
+                >
+                  {/* Gap Header: Name, Current vs Target Level */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F1F5F9] pb-4">
+                    <div className="space-y-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#F37023] bg-[#FFF4EC] px-2.5 py-0.5 rounded border border-[#F37023]/25">
+                        {gap.competencyCategory}
+                      </span>
+                      <h4 className="text-lg font-bold text-[#111827] mt-1">{gap.skillName}</h4>
+                    </div>
+
+                    {/* Score comparison pill */}
+                    <div className="flex items-center gap-3 bg-[#FAF8F5] px-4 py-2 rounded-2xl border border-[#E6DFD3]">
+                      <div>
+                        <span className="text-[10px] text-[#64748B] block uppercase font-bold">Current</span>
+                        <span className="text-sm font-bold text-[#F37023] font-editorial">{gap.currentScore}% ({gap.currentLevelTitle.split('·')[0]})</span>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-[#94A3B8]" />
+                      <div>
+                        <span className="text-[10px] text-[#264092] block uppercase font-bold">Target</span>
+                        <span className="text-sm font-bold text-[#264092] font-editorial">{gap.targetBenchmark}% ({gap.targetLevelTitle.split('·')[0]})</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Explanation: What Needs Improvement */}
+                  <div className="p-4 rounded-2xl bg-[#FFF4EC]/60 border border-[#F37023]/20 space-y-1">
+                    <span className="text-xs font-bold text-[#F37023] flex items-center gap-1.5">
+                      <Target className="w-3.5 h-3.5" />
+                      What Needs Improvement:
+                    </span>
+                    <p className="text-xs text-[#1A2233] leading-relaxed font-sans">
+                      {gap.explanationWhatNeedsImprovement}
+                    </p>
+                  </div>
+
+                  {/* Connected Recommended Training: iGOT Modules & NSSTA TPAC */}
+                  <div className="space-y-3 pt-1">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#64748B] block">
+                      Recommended Direct Training Pathways:
+                    </span>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {/* Linked iGOT Course Module */}
+                      {gap.linkedIgotModule && (
+                        <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6DFD3] flex flex-col justify-between space-y-3 hover:bg-[#EEF2FB]/50 transition-colors">
+                          <div className="space-y-1">
+                            <div className="flex items-center justify-between">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-[#264092] bg-[#EEF2FB] px-2 py-0.5 rounded">
+                                iGOT Module
+                              </span>
+                              <span className="text-[11px] font-mono text-[#64748B]">{gap.linkedIgotModule.durationMinutes} mins</span>
+                            </div>
+                            <h5 className="text-xs font-bold text-[#111827]">{gap.linkedIgotModule.moduleTitle}</h5>
+                            <p className="text-[11px] text-[#64748B]">{gap.linkedIgotModule.courseTitle}</p>
+                          </div>
+
+                          <button
+                            onClick={() => alert(`Launching ${gap.linkedIgotModule?.moduleTitle}`)}
+                            className="w-full py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+                          >
+                            <GraduationCap className="w-3.5 h-3.5 text-[#FFA730]" />
+                            <span>Start iGOT Module</span>
+                          </button>
+                        </div>
+                      )}
+
+                      {/* Linked NSSTA TPAC Programme */}
+                      {gap.linkedTpacProgramme && (
+                        <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6DFD3] flex flex-col justify-between space-y-3 hover:bg-[#EEF2FB]/50 transition-colors">
+                          <div className="space-y-1">
+                            <div className="flex items-center justify-between">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-[#F37023] bg-[#FFF4EC] px-2 py-0.5 rounded">
+                                NSSTA TPAC Programme
+                              </span>
+                              <span className="text-[11px] font-mono text-[#64748B]">{gap.linkedTpacProgramme.code}</span>
+                            </div>
+                            <h5 className="text-xs font-bold text-[#111827]">{gap.linkedTpacProgramme.title}</h5>
+                            <p className="text-[11px] text-[#64748B]">{gap.linkedTpacProgramme.category} · {gap.linkedTpacProgramme.venue}</p>
+                          </div>
+
+                          <button
+                            onClick={() => alert(`Applied for ${gap.linkedTpacProgramme?.title}`)}
+                            className="w-full py-2 rounded-xl border border-[#264092] text-[#264092] hover:bg-[#264092] hover:text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+                          >
+                            <Building2 className="w-3.5 h-3.5" />
+                            <span>Apply for TPAC Cohort</span>
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: QUESTION EXPLANATIONS & CITATIONS */}
+      {activeTab === 'explanations' && (
+        <div className="space-y-6 animate-in fade-in duration-200">
+          {questions.map((q, idx) => {
+            const userAns = selectedAnswers[idx];
+            const isCorrect = userAns === q.correctIndex;
+
+            return (
+              <div
+                key={q.id}
+                className={`bg-white rounded-2xl border p-6 shadow-xs space-y-4 transition-all ${
+                  isCorrect ? 'border-[#138808]/30 bg-white' : 'border-[#DC2626]/20 bg-[#FFF5F5]/30'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+                        Question {idx + 1} · {q.domain}
+                      </span>
+                      {isCorrect ? (
+                        <span className="px-2 py-0.5 rounded-full bg-[#EBF7ED] text-[#0D6B3C] text-[10px] font-bold flex items-center gap-1">
+                          <CheckCircle2 className="w-3 h-3" /> Correct
+                        </span>
+                      ) : (
+                        <span className="px-2 py-0.5 rounded-full bg-[#FEF2F2] text-[#DC2626] text-[10px] font-bold flex items-center gap-1">
+                          <XCircle className="w-3 h-3" /> Incorrect
+                        </span>
+                      )}
+                    </div>
+                    <h4 className="text-sm sm:text-base font-bold text-[#111827]">
+                      {q.text || q.question}
+                    </h4>
+                  </div>
+                  {q.competencyImpact && (
+                    <span className="text-xs font-bold text-[#264092] bg-[#EEF2FB] px-2.5 py-1 rounded-lg shrink-0">
+                      {q.competencyImpact}
+                    </span>
+                  )}
+                </div>
+
+                {/* Options Review */}
+                <div className="grid grid-cols-1 gap-2">
+                  {q.options.map((opt: string, optIdx: number) => {
+                    const isUserChoice = userAns === optIdx;
+                    const isRightChoice = q.correctIndex === optIdx;
+
+                    let bgClass = 'bg-[#F5F2EB]/50 border-[#E6DFD3] text-[#475569]';
+                    if (isRightChoice) {
+                      bgClass = 'bg-[#EBF7ED] border-[#138808] text-[#0D6B3C] font-semibold';
+                    } else if (isUserChoice && !isRightChoice) {
+                      bgClass = 'bg-[#FEF2F2] border-[#DC2626] text-[#DC2626] font-semibold';
+                    }
+
+                    return (
+                      <div
+                        key={optIdx}
+                        className={`p-3 rounded-xl border text-xs flex items-center justify-between ${bgClass}`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold">{String.fromCharCode(65 + optIdx)}.</span>
+                          <span>{opt}</span>
+                        </div>
+                        {isRightChoice && (
+                          <span className="text-[10px] uppercase font-bold text-[#0D6B3C] bg-white px-2 py-0.5 rounded border border-[#138808]/30">
+                            Correct Answer
+                          </span>
+                        )}
+                        {isUserChoice && !isRightChoice && (
+                          <span className="text-[10px] uppercase font-bold text-[#DC2626] bg-white px-2 py-0.5 rounded border border-[#DC2626]/30">
+                            Your Choice
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Pedagogical Rationale & Official Citation */}
+                <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3] space-y-2 text-xs">
+                  {q.pedagogicalRationale && (
+                    <div>
+                      <span className="font-bold text-[#111827] block mb-0.5">
+                        Pedagogical Rationale & Feedback:
+                      </span>
+                      <p className="text-[#475569] leading-relaxed">
+                        {q.pedagogicalRationale}
+                      </p>
+                    </div>
+                  )}
+
+                  {q.officialCitation && (
+                    <div className="pt-2 border-t border-[#E6DFD3] flex items-center gap-1.5 text-[#264092] font-semibold text-[11px]">
+                      <BookOpen className="w-3.5 h-3.5 text-[#F37023]" />
+                      <span>Official Citation: {q.officialCitation}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

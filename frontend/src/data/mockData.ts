@@ -1,58 +1,46 @@
-export interface CompetencyAxis {
-  label: string;
-  key: string;
-  score: number; // percentage
-  cadreBenchmark: number;
-  issTarget: number;
-  category: string;
-  description: string;
-  subskills: { name: string; score: number; status: 'proficient' | 'in-progress' | 'growth' }[];
-}
+import {
+  CompetencyAxis,
+  GrowthArea,
+  LearningStep,
+  CourseItem,
+  ThoughtItem,
+  AssessmentItem,
+  AssessmentHistoryRecord,
+  AssessmentQuestion,
+  SampleDoc,
+  ZonalWorkforceData,
+  MasteryCompetency,
+  ProctoredAssessmentEvidence,
+  FieldEvidenceRecord,
+  OfficerProfile,
+  NsstaTpacProgramme,
+  IgotCourseModule,
+  BeforeAfterCompetencyProgress,
+  MultilingualQuestionText,
+  DetailedSkillGap
+} from '@/types';
 
-export interface GrowthArea {
-  id: string;
-  title: string;
-  category: string;
-  current: number;
-  target: number;
-  iconType: 'sampling' | 'python' | 'quality';
-  color: string;
-  bgLight: string;
-}
-
-export interface LearningStep {
-  number: number;
-  title: string;
-  subtitle: string;
-  isCompleted: boolean;
-  isActive: boolean;
-  estimatedHours: string;
-  modulesCount: number;
-}
-
-export interface CourseItem {
-  id: string;
-  title: string;
-  provider: string;
-  duration: string;
-  level: 'Beginner' | 'Intermediate' | 'Advanced';
-  image: string;
-  isBookmarked?: boolean;
-  competency: string;
-  summary: string;
-  enrolledCount: string;
-  rating: number;
-  igotCourseId?: string;
-  karmaPoints?: number;
-  accreditation?: string;
-  mappedCompetencyLevel?: string;
-}
-
-export interface ThoughtItem {
-  quote: string;
-  author: string;
-  role: string;
-}
+export type {
+  CompetencyAxis,
+  GrowthArea,
+  LearningStep,
+  CourseItem,
+  ThoughtItem,
+  AssessmentItem,
+  AssessmentHistoryRecord,
+  AssessmentQuestion,
+  SampleDoc,
+  ZonalWorkforceData,
+  MasteryCompetency,
+  ProctoredAssessmentEvidence,
+  FieldEvidenceRecord,
+  OfficerProfile,
+  NsstaTpacProgramme,
+  IgotCourseModule,
+  BeforeAfterCompetencyProgress,
+  MultilingualQuestionText,
+  DetailedSkillGap
+};
 
 export const MOCK_OFFICER = {
   name: "Ananya Sharma",
@@ -315,44 +303,7 @@ export const TODAY_THOUGHTS: ThoughtItem[] = [
   },
 ];
 
-export interface AssessmentItem {
-  id: string;
-  title: string;
-  reason?: string;
-  domain: string;
-  questionsCount: number;
-  durationMinutes: number;
-  skills: string[];
-  status: 'recommended' | 'available' | 'in-progress' | 'completed';
-  lastScore?: number;
-  lastDate?: string;
-}
 
-export interface AssessmentHistoryRecord {
-  id: string;
-  assessmentId: string;
-  title: string;
-  date: string;
-  score: number;
-  previousScore?: number;
-  status: 'Verified' | 'Proctored';
-  skillPerformance: { skill: string; score: number }[];
-  areasNeedingImprovement: string[];
-  recommendedCourses: { id: string; title: string; duration: string; provider: string }[];
-}
-
-export interface AssessmentQuestion {
-  id: number;
-  domain: string;
-  skill: string;
-  context: string;
-  question: string;
-  options: string[];
-  correctIndex: number;
-  officialCitation: string;
-  pedagogicalRationale: string;
-  competencyImpact: string;
-}
 
 export const RECOMMENDED_ASSESSMENT: AssessmentItem = {
   id: "asmt-sampling",
@@ -569,17 +520,6 @@ export const MOCK_ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
   }
 ];
 
-export interface SampleDoc {
-  id: string;
-  title: string;
-  category: string;
-  pages: number;
-  published: string;
-  fileSize: string;
-  description: string;
-  extractedConcepts: string[];
-}
-
 export const SAMPLE_DOCUMENTS: SampleDoc[] = [
   {
     id: "plfs-2025",
@@ -612,16 +552,6 @@ export const SAMPLE_DOCUMENTS: SampleDoc[] = [
     extractedConcepts: ["Laspeyres Formulation", "Dutot vs Jevons Index", "Quality Adjustment (Hedonics)", "Geometric Mean of Price Relatives"]
   }
 ];
-
-export interface ZonalWorkforceData {
-  zone: string;
-  headquarters: string;
-  officersCount: number;
-  averageProficiency: number;
-  criticalShortageArea: string;
-  activeAssessmentsCompleted: number;
-  cadres: { sss: number; iss: number; fieldInvestigators: number };
-}
 
 export const ZONAL_WORKFORCE: ZonalWorkforceData[] = [
   {
@@ -679,48 +609,6 @@ export const ZONAL_WORKFORCE: ZonalWorkforceData[] = [
     cadres: { sss: 380, iss: 90, fieldInvestigators: 510 }
   }
 ];
-
-export interface MasteryCompetency {
-  id: string;
-  name: string;
-  category: string;
-  currentLevel: number; // 1 to 5 (FRAC standard)
-  targetLevel: number;  // 1 to 5
-  levelTitle: string;
-  description: string;
-  verifiedDate: string;
-  verifiedBy: string;
-  demonstratedAbilities: string[];
-  pendingRequirements: string[];
-  linkedIgotCourseId?: string;
-}
-
-export interface ProctoredAssessmentEvidence {
-  id: string;
-  title: string;
-  assessmentDomain: string;
-  score: number;
-  proctoredDate: string;
-  proctorName: string;
-  verificationHash: string;
-  status: 'Verified' | 'Audited';
-  citation: string;
-  certificateId: string;
-  competencyImpact: string;
-}
-
-export interface FieldEvidenceRecord {
-  id: string;
-  title: string;
-  surveyRound: string;
-  division: string;
-  fieldLocation: string;
-  completionDate: string;
-  supervisorSignature: string;
-  status: 'Approved' | 'Audited';
-  metricsVerified: string;
-  artifactLinkText: string;
-}
 
 export const MOCK_MASTERY_ITEMS: MasteryCompetency[] = [
   {
@@ -870,4 +758,338 @@ export const MOCK_FIELD_EVIDENCE: FieldEvidenceRecord[] = [
     artifactLinkText: "View CAPI Integrity Report (PDF)"
   }
 ];
+
+export const NSSTA_TPAC_PROGRAMMES: NsstaTpacProgramme[] = [
+  {
+    id: "tpac-2026-01",
+    title: "NSSTA TPAC 2026: Official Statistics & Data Analytics Masterclass",
+    code: "TPAC-MOSPI-2026-ADV",
+    category: "Residency",
+    duration: "5 Days (Residential)",
+    venue: "NSSTA Campus, Greater Noida, UP",
+    targetCadre: "Subordinate Statistical Service (SSS) & ISS Officers",
+    prerequisiteCompetency: "FRAC Level 2 in Sampling & Survey Design",
+    seatsRemaining: 8,
+    nextCohortDate: "14 April 2026",
+    summary: "Intensive 5-day residential training approved by the Training Program Advisory Committee (TPAC) covering multi-stage survey design, variance estimation, and Python microdata pipelines.",
+    keyTopics: [
+      "Kish Design Effect (DEFF) calculation for complex sample designs",
+      "Fay-Herriot empirical Bayes Small Area Estimation (SAE)",
+      "UN-NQAF Principle 4 cell suppression & microdata anonymization",
+      "Automated CAPI survey validation using Python & FastAPI"
+    ]
+  },
+  {
+    id: "tpac-2026-02",
+    title: "NSSTA TPAC Workshop: Macroeconomic Indicators & CPI Compilation",
+    code: "TPAC-MOSPI-2026-CPI",
+    category: "Blended Masterclass",
+    duration: "3 Days (Hybrid)",
+    venue: "NSSTA Regional Centre, Kolkata / Online",
+    targetCadre: "Statistical Officers (Price Statistics Division)",
+    prerequisiteCompetency: "FRAC Level 2 in Official Indicators",
+    seatsRemaining: 15,
+    nextCohortDate: "28 May 2026",
+    summary: "Hands-on formulation of elementary price aggregates (Dutot/Jevons), geometric mean imputation for missing quotes, and quality adjustment algorithms.",
+    keyTopics: [
+      "Consumer Price Index (Base 2012=100) compilation rules",
+      "Dutot vs Jevons elementary aggregate index formulas",
+      "Imputation of seasonal non-availability in rural markets",
+      "Hedonic regression quality adjustments for high-tech durables"
+    ]
+  },
+  {
+    id: "tpac-2026-03",
+    title: "NSSTA TPAC Executive Seminar: AI & Geospatial Frame Analytics",
+    code: "TPAC-MOSPI-2026-GIS",
+    category: "Executive Workshop",
+    duration: "2 Days (Online)",
+    venue: "iGOT Karmayogi Digital Campus",
+    targetCadre: "Senior Statistical Officers & Deputy Directors",
+    prerequisiteCompetency: "FRAC Level 3 in Survey Methodology",
+    seatsRemaining: 30,
+    nextCohortDate: "10 June 2026",
+    summary: "Focuses on incorporating remote sensing satellite imagery, Urban Frame Survey (UFS) GIS layers, and AI pre-enumeration cluster boundaries.",
+    keyTopics: [
+      "GIS shapefile integration with NSS Urban Frame Survey",
+      "Satellite night-light data as auxiliary covariates in SAE",
+      "Machine learning quality audit for field enumerator trajectories"
+    ]
+  }
+];
+
+export const IGOT_COURSE_MODULES: IgotCourseModule[] = [
+  {
+    id: "mod-101",
+    courseId: "course-1",
+    courseTitle: "Sampling Techniques for Official Statistics",
+    moduleNumber: 1,
+    title: "Stratified Random Sampling & Allocation Schemes",
+    durationMinutes: 35,
+    learningTarget: "Neyman vs Proportional allocation under fixed variance constraints",
+    status: "Completed",
+    karmaPoints: 20
+  },
+  {
+    id: "mod-102",
+    courseId: "course-1",
+    courseTitle: "Sampling Techniques for Official Statistics",
+    moduleNumber: 2,
+    title: "Multi-Stage Cluster Sampling & FSU Selection",
+    durationMinutes: 45,
+    learningTarget: "Probability Proportional to Size (PPS) with replacement and systematic selection",
+    status: "Completed",
+    karmaPoints: 25
+  },
+  {
+    id: "mod-103",
+    courseId: "course-1",
+    courseTitle: "Sampling Techniques for Official Statistics",
+    moduleNumber: 3,
+    title: "Variance Estimation & Kish Design Effect (DEFF)",
+    durationMinutes: 40,
+    learningTarget: "Linearization (Taylor series), Jackknife, and BRR methods",
+    status: "In Progress",
+    karmaPoints: 30
+  },
+  {
+    id: "mod-201",
+    courseId: "course-3",
+    courseTitle: "Data Quality Frameworks in NSS",
+    moduleNumber: 1,
+    title: "UN-NQAF Core Pillars & Institutional Quality",
+    durationMinutes: 30,
+    learningTarget: "Prerequisites of quality, transparency, and statistical confidentiality",
+    status: "Completed",
+    karmaPoints: 15
+  },
+  {
+    id: "mod-202",
+    courseId: "course-3",
+    courseTitle: "Data Quality Frameworks in NSS",
+    moduleNumber: 2,
+    title: "Microdata Anonymization & Threshold Cell Suppression (n < 3)",
+    durationMinutes: 45,
+    learningTarget: "Primary and secondary complementary suppression in multi-dimensional tables",
+    status: "Completed",
+    karmaPoints: 25
+  },
+  {
+    id: "mod-301",
+    courseId: "course-2",
+    courseTitle: "Data Visualisation with Python",
+    moduleNumber: 1,
+    title: "Fixed-Width Microdata Ingestion with Pandas",
+    durationMinutes: 50,
+    learningTarget: "Parsing NSS Schedule layout spec files and chunked processing",
+    status: "Not Started",
+    karmaPoints: 35
+  }
+];
+
+export const BEFORE_AFTER_PROGRESS_DATA: BeforeAfterCompetencyProgress[] = [
+  {
+    competencyKey: "methods",
+    competencyName: "Statistical Methods & Sampling",
+    beforeScore: 48,
+    afterScore: 78,
+    cadreBenchmark: 65,
+    targetBenchmark: 85,
+    delta: +30
+  },
+  {
+    competencyKey: "quality",
+    competencyName: "Data Quality & UN-NQAF",
+    beforeScore: 60,
+    afterScore: 92,
+    cadreBenchmark: 58,
+    targetBenchmark: 80,
+    delta: +32
+  },
+  {
+    competencyKey: "analysis",
+    competencyName: "Data Analysis & CPI",
+    beforeScore: 52,
+    afterScore: 76,
+    cadreBenchmark: 60,
+    targetBenchmark: 80,
+    delta: +24
+  },
+  {
+    competencyKey: "computing",
+    competencyName: "Python Microdata & Computing",
+    beforeScore: 28,
+    afterScore: 58,
+    cadreBenchmark: 38,
+    targetBenchmark: 70,
+    delta: +30
+  },
+  {
+    competencyKey: "design",
+    competencyName: "Survey Design & Field Ops",
+    beforeScore: 62,
+    afterScore: 84,
+    cadreBenchmark: 64,
+    targetBenchmark: 85,
+    delta: +22
+  },
+  {
+    competencyKey: "visualisation",
+    competencyName: "Statistical Visualisation",
+    beforeScore: 42,
+    afterScore: 65,
+    cadreBenchmark: 52,
+    targetBenchmark: 75,
+    delta: +23
+  }
+];
+
+export const MULTILINGUAL_QUESTIONS: Record<number, MultilingualQuestionText> = {
+  1: {
+    context: {
+      en: "In the Periodic Labour Force Survey (PLFS), an urban stratum exhibits high intra-class correlation (roh) within First Stage Units (Census Enumeration Blocks).",
+      hi: "आवधिक श्रम बल सर्वेक्षण (PLFS) में, शहरी स्तर प्रथम चरण इकाइयों (जनगणना गणना ब्लॉक) के भीतर उच्च अंतःवर्ग सहसंबंध (roh) प्रदर्शित करता है।",
+      mr: "नियतकालिक कामगार बल पाहणी (PLFS) मध्ये, नागरी स्तर प्रथम टप्पा युनिट्स (जनगणना गणना ब्लॉक) मध्ये उच्च अंतर्गत-वर्ग सहसंबंध (roh) दर्शवतो."
+    },
+    question: {
+      en: "When fixing the sample allocation between FSUs and Ultimate Stage Units (Households) under a fixed survey budget, which modification minimizes the variance of the estimated Worker Population Ratio (WPR)?",
+      hi: "एक निश्चित सर्वेक्षण बजट के तहत FSUs और अंतिम चरण इकाइयों (परिवारों) के बीच नमूना आवंटन तय करते समय, कौन सा संशोधन अनुमानित कार्यकर्ता जनसंख्या अनुपात (WPR) के प्रसरण को न्यूनतम करता है?",
+      mr: "निश्चित सर्वेक्षण बजेट अंतर्गत FSUs आणि अंतिम टप्प्यातील युनिट्स (कुटुंबे) मधील नमुना वाटप निश्चित करताना, कोणता बदल अंदाज वर्तवलेल्या कामगार लोकसंख्या गुणोत्तराची (WPR) तफावत कमी करतो?"
+    },
+    options: {
+      en: [
+        "Increase the number of households sampled per FSU while decreasing the total number of FSUs.",
+        "Increase the number of sampled FSUs while decreasing the number of households interviewed per FSU.",
+        "Adopt simple random sampling without stratification across all urban enumeration blocks.",
+        "Double the sampling fraction in rural sectors to offset urban cluster variance."
+      ],
+      hi: [
+        "प्रति FSU नमूनाबद्ध परिवारों की संख्या बढ़ाएं और कुल FSUs की संख्या घटाएं।",
+        "नमूनाबद्ध FSUs की संख्या बढ़ाएं और प्रति FSU साक्षात्कार किए गए परिवारों की संख्या घटाएं।",
+        "सभी शहरी गणना ब्लॉकों में बिना स्तरीकरण के सरल यादृच्छिक नमूनाकरण अपनाएं।",
+        "शहरी क्लस्टर प्रसरण की भरपाई के लिए ग्रामीण क्षेत्रों में नमूना अंश को दोगुना करें।"
+      ],
+      mr: [
+        "प्रत्येक FSU मधील नमुना कुटुंबांची संख्या वाढवा आणि एकूण FSUs ची संख्या कमी करा.",
+        "नमुना FSUs ची संख्या वाढवा आणि प्रत्येक FSU मधील मुलाखत घेतलेल्या कुटुंबांची संख्या कमी करा.",
+        "सर्व नागरी गणना ब्लॉक्समध्ये स्तरीकरणाशिवाय सोपे यादृच्छिक नमुने निवडा.",
+        "नागरी क्लस्टर तफावत भरून काढण्यासाठी ग्रामीण भागातील नमुना प्रमाण दुप्पट करा."
+      ]
+    },
+    explanation: {
+      en: "Sampling more clusters (FSUs) with fewer households per cluster minimizes variance when intra-cluster correlation is high.",
+      hi: "जब क्लस्टर के भीतर सहसंबंध उच्च होता है, तो प्रति क्लस्टर कम परिवारों के साथ अधिक क्लस्टरों (FSUs) का नमूना लेने से प्रसरण न्यूनतम होता है।",
+      mr: "जेव्हा क्लस्टर अंतर्गत सहसंबंध जास्त असतो, तेव्हा प्रति क्लस्टर कमी कुटुंबांसह अधिक क्लस्टर्स (FSUs) चे नमुने घेतल्यास तफावत कमी होते."
+    },
+    pedagogicalRationale: {
+      en: "When intra-cluster correlation ρ > 0, households within the same FSU are relatively homogeneous. Therefore, sampling more clusters (FSUs) with fewer households per cluster maximizes the effective sample size and minimizes cluster variance.",
+      hi: "जब अंतः-क्लस्टर सहसंबंध ρ > 0 होता है, तो एक ही FSU के भीतर के परिवार अपेक्षाकृत समरूप होते हैं। इसलिए, प्रति क्लस्टर कम परिवारों के साथ अधिक क्लस्टरों (FSUs) का नमूना लेने से प्रभावी नमूना आकार अधिकतम होता है और क्लस्टर प्रसरण न्यूनतम होता है।",
+      mr: "जेव्हा अंतः-क्लस्टर सहसंबंध ρ > 0 असतो, तेव्हा एकाच FSU मधील कुटुंबे समान असतात. म्हणून, प्रति क्लस्टर कमी कुटुंबांसह अधिक क्लस्टर्स (FSUs) चे नमुने घेतल्याने नमुना आकार जास्तीत जास्त होतो आणि क्लस्टर तफावत कमी होते."
+    }
+  },
+  2: {
+    context: {
+      en: "MoSPI compiles the Consumer Price Index (CPI) with base year 2012=100. During periods of rapid commodity price fluctuations, price collectors encounter seasonal non-availability of fresh produce.",
+      hi: "MoSPI आधार वर्ष 2012=100 के साथ उपभोक्ता मूल्य सूचकांक (CPI) संकलित करता है। वस्तु की कीमतों में तेजी से उतार-चढ़ाव की अवधि के दौरान, मूल्य संग्राहकों को ताजी उपज की मौसमी अप्राप्यता का सामना करना पड़ता है।",
+      mr: "MoSPI २०१२=१०० या पायाभूत वर्षासह ग्राहक किंमत निर्देशांक (CPI) संकलित करते. वस्तूंच्या किमतीत वेगाने चढ-उतार होत असताना, किंमत संकलकांना ताज्या उत्पादनांची हंगामी अनुपलब्धता आढळते."
+    },
+    question: {
+      en: "According to official MoSPI CPI compilation guidelines, what is the standard imputation methodology for a missing price quotation in a rural market?",
+      hi: "आधिकारिक MoSPI CPI संकलन दिशानिर्देशों के अनुसार, ग्रामीण बाजार में लापता मूल्य उद्धरण के लिए मानक आरोपण कार्यप्रणाली क्या है?",
+      mr: "अधिकृत MoSPI CPI संकलन मार्गदर्शक तत्त्वांनुसार, ग्रामीण बाजारपेठेत गहाळ झालेली किंमत नोंदवण्यासाठी मानक इम्पुटेशन पद्धत कोणती आहे?"
+    },
+    options: {
+      en: [
+        "Carry forward the price from the preceding month indefinitely until the item reappears.",
+        "Impute the price using the average price change observed in the same sub-group within the adjacent geographical market.",
+        "Set the price index for that commodity to 100 for the affected reporting month.",
+        "Exclude the commodity entirely from the basket weight for that state."
+      ],
+      hi: [
+        "वस्तु के पुनः प्रकट होने तक पिछले महीने की कीमत को अनिश्चित काल के लिए आगे बढ़ाएं।",
+        "निकटवर्ती भौगोलिक बाजार के भीतर समान उप-समूह में देखी गई औसत मूल्य परिवर्तन का उपयोग करके कीमत का आरोपण करें।",
+        "प्रभावित रिपोर्टिंग माह के लिए उस वस्तु का मूल्य सूचकांक 100 पर सेट करें।",
+        "उस राज्य के लिए टोकरी वजन से वस्तु को पूरी तरह से बाहर निकालें।"
+      ],
+      mr: [
+        "वस्तू पुन्हा उपलब्ध होईपर्यंत मागील महिन्याची किंमत अनिश्चित काळासाठी पुढे ठेवा.",
+        "लगतच्या भौगोलिक बाजारातील समान उप-गटात पाहिलेल्या सरासरी किंमत बदलाचा वापर करून किमतीची नोंद करा.",
+        "बाधित अहवाल महिन्यासाठी त्या वस्तूचा किंमत निर्देशांक १०० वर सेट करा.",
+        "त्या राज्यासाठी बास्केट वजनातून ती वस्तू पूर्णपणे वगळा."
+      ]
+    },
+    explanation: {
+      en: "Imputation using the geometric mean of relatives from adjacent markets or closely related sub-group items preserves true price elasticity.",
+      hi: "निकटवर्ती बाजारों या निकट से संबंधित उप-समूह वस्तुओं के संबंधियों के ज्यामितीय माध्य का उपयोग करके आरोपण वास्तविक मूल्य लोच को बनाए रखता है।",
+      mr: "लगतच्या बाजारांमधील किंवा संबंधित उप-गटातील किमतींच्या भूमितीय मध्याचा वापर करून नोंद केल्यास वास्तविक किंमत लवचिकता टिकून राहते."
+    },
+    pedagogicalRationale: {
+      en: "Carrying forward prices distorts inflation trends during inflationary surges. Imputation using the geometric mean of relatives from adjacent markets or closely related sub-group items preserves true price elasticity.",
+      hi: "कीमतों को आगे बढ़ाना मुद्रास्फीति में वृद्धि के दौरान मुद्रास्फीति के रुझान को बिगाड़ता है। निकटवर्ती बाजारों या निकट से संबंधित उप-समूह मदों के संबंधियों के ज्यामितीय माध्य का उपयोग करके आरोपण वास्तविक मूल्य लोच को संरक्षित करता है।",
+      mr: "मागील किमती पुढे ठेवल्याने महागाईच्या काळात महागाईचे प्रमाण बिघडते. लगतच्या बाजारांमधील किंवा संबंधित उप-गटातील किमतींच्या भूमितीय मध्याचा वापर केल्यास खरी महागाई दिसून येते."
+    }
+  }
+};
+
+export const MOCK_DETAILED_SKILL_GAPS: DetailedSkillGap[] = [
+  {
+    id: "gap-1",
+    skillName: "Small Area Estimation (SAE)",
+    competencyCategory: "Statistical Methods & Sampling",
+    currentScore: 58,
+    targetBenchmark: 85,
+    currentLevelTitle: "Level 2 · Working Knowledge",
+    targetLevelTitle: "Level 4 · Expert Practitioner",
+    explanationWhatNeedsImprovement: "Fay-Herriot empirical Bayes regression modeling requires integration of auxiliary administrative and satellite data to produce reliable district-level SDG estimates.",
+    linkedIgotModule: {
+      id: "mod-103",
+      courseId: "course-1",
+      moduleTitle: "Module 3: Variance Estimation & Kish Design Effect (DEFF)",
+      courseTitle: "Sampling Techniques for Official Statistics",
+      durationMinutes: 40
+    },
+    linkedTpacProgramme: {
+      id: "tpac-2026-01",
+      code: "TPAC-MOSPI-2026-ADV",
+      title: "NSSTA TPAC 2026: Official Statistics & Data Analytics Masterclass",
+      category: "Residency",
+      venue: "NSSTA Campus, Greater Noida"
+    }
+  },
+  {
+    id: "gap-2",
+    skillName: "Python Microdata Ingestion & Automation",
+    competencyCategory: "Digital Transformation & Computing",
+    currentScore: 45,
+    targetBenchmark: 70,
+    currentLevelTitle: "Level 1 · Fundamental Awareness",
+    targetLevelTitle: "Level 3 · Autonomous Practitioner",
+    explanationWhatNeedsImprovement: "Parsing raw fixed-width record layout files from NSS Schedule 10.4; needs automated chunked Pandas ingestion and vectorised multiplier scaling.",
+    linkedIgotModule: {
+      id: "mod-301",
+      courseId: "course-2",
+      moduleTitle: "Module 1: Fixed-Width Microdata Ingestion with Pandas",
+      courseTitle: "Data Visualisation with Python",
+      durationMinutes: 50
+    }
+  },
+  {
+    id: "gap-3",
+    skillName: "Imputation of Missing Quotes in CPI",
+    competencyCategory: "Official Indicators & Macro Statistics",
+    currentScore: 62,
+    targetBenchmark: 80,
+    currentLevelTitle: "Level 2 · Working Knowledge",
+    targetLevelTitle: "Level 3 · Certified Specialist",
+    explanationWhatNeedsImprovement: "Geometric mean relatives for seasonal produce non-availability in rural markets; replacing simple carry-forward with sub-group price index relatives.",
+    linkedTpacProgramme: {
+      id: "tpac-2026-02",
+      code: "TPAC-MOSPI-2026-CPI",
+      title: "NSSTA TPAC Workshop: Macroeconomic Indicators & CPI Compilation",
+      category: "Blended Masterclass",
+      venue: "NSSTA Regional Centre, Kolkata / Online"
+    }
+  }
+];
+
 
