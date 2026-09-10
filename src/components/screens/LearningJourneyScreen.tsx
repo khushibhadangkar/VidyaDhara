@@ -193,7 +193,7 @@ export default function LearningJourneyScreen({
               }`}
             >
               {/* Phase Header */}
-              <div className="p-6 border-b border-[#F1F5F9] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F8F9FB]/60">
+              <div className="p-6 border-b border-[#F1F5F9] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F5F2EB]/60">
                 <div className="flex items-start sm:items-center gap-3">
                   <div
                     className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm shrink-0 ${
@@ -262,7 +262,7 @@ export default function LearningJourneyScreen({
                       onClick={() => toggleModule(pIdx, m.id)}
                       className={`p-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer group ${
                         m.isCompleted
-                          ? 'bg-[#F8F9FB] border-[#E2E8F0]'
+                          ? 'bg-[#F5F2EB] border-[#E6DFD3]'
                           : 'bg-white border-[#F1F5F9] hover:border-[#CBD5E1]'
                       }`}
                     >

@@ -55,7 +55,7 @@ export default function RecommendedCourses({ onViewAll, onSelectCourse }: Recomm
             <div
               key={course.id}
               onClick={() => onSelectCourse(course)}
-              className="group bg-[#F8F9FB]/70 hover:bg-[#F8F9FB] rounded-xl border border-[#E2E8F0] overflow-hidden flex flex-col justify-between transition-all duration-200 cursor-pointer hover:border-[#264092]/40"
+              className="group bg-[#F5F2EB]/70 hover:bg-[#F5F2EB] rounded-xl border border-[#E6DFD3] overflow-hidden flex flex-col justify-between transition-all duration-200 cursor-pointer hover:border-[#264092]/40"
             >
               {/* Thumbnail Image */}
               <div className="relative w-full h-24 overflow-hidden bg-[#EEF2FB]">

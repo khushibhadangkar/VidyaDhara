@@ -82,12 +82,12 @@ export default function GrowthAreasCard({ onExploreGrowthArea }: GrowthAreasCard
       {/* Bottom Editorial Callout Strip */}
       <div 
         onClick={() => onExploreGrowthArea('growth-1')}
-        className="p-3 rounded-xl bg-[#F8F9FB] border border-[#E2E8F0] flex items-center justify-between gap-3 cursor-pointer group hover:bg-[#EEF2FB] transition-colors"
+        className="p-3 rounded-xl bg-[#F5F2EB] border border-[#E6DFD3] flex items-center justify-between gap-3 cursor-pointer group hover:bg-[#EEF2FB] transition-colors"
       >
         <p className="text-xs font-editorial italic text-[#334155] leading-snug">
           “The more you learn, the more clearly India is measured.”
         </p>
-        <div className="w-7 h-7 rounded-full bg-white group-hover:bg-[#264092] group-hover:text-white flex items-center justify-center text-[#64748B] transition-colors shadow-xs shrink-0 border border-[#E2E8F0]">
+        <div className="w-7 h-7 rounded-full bg-white group-hover:bg-[#264092] group-hover:text-white flex items-center justify-center text-[#64748B] transition-colors shadow-xs shrink-0 border border-[#E6DFD3]">
           <ArrowRight className="w-3.5 h-3.5" />
         </div>
       </div>

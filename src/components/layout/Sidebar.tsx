@@ -42,7 +42,7 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
   ];
 
   return (
-    <aside className="w-60 min-w-[240px] h-screen sticky top-0 flex flex-col justify-between border-r border-[#E2E8F0] bg-[#F8F9FB] select-none z-30">
+    <aside className="w-60 min-w-[240px] h-screen sticky top-0 flex flex-col justify-between border-r border-[#E6DFD3] bg-[#F5F2EB] select-none z-30">
       {/* Top Branding Section */}
       <div className="pt-6 px-6">
         <div 
@@ -84,7 +84,7 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
                   isActive
                     ? 'bg-[#EEF2FB] text-[#264092] font-semibold shadow-xs border border-[#264092]/15'
-                    : 'text-[#475569] hover:bg-[#F1F4F9] hover:text-[#1A2233]'
+                    : 'text-[#475569] hover:bg-[#EBE5D8] hover:text-[#1A2233]'
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -102,13 +102,13 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
         </nav>
 
         {/* Special Quick Action: MCQ Laboratory & Constellation */}
-        <div className="mt-6 pt-4 border-t border-[#E2E8F0] space-y-1">
+        <div className="mt-6 pt-4 border-t border-[#E6DFD3] space-y-1">
           <button
             onClick={() => onSelectScreen('constellation')}
             className={`w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors ${
               currentScreen === 'constellation'
                 ? 'bg-[#EEF2FB] text-[#264092] font-semibold'
-                : 'text-[#475569] hover:bg-[#F1F4F9] hover:text-[#1A2233]'
+                : 'text-[#475569] hover:bg-[#EBE5D8] hover:text-[#1A2233]'
             }`}
           >
             <span className="w-2 h-2 rounded-full bg-[#264092]" />
@@ -119,7 +119,7 @@ export default function Sidebar({ currentScreen, onSelectScreen, onOpenAssistant
             className={`w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors ${
               currentScreen === 'pdflab'
                 ? 'bg-[#EEF2FB] text-[#264092] font-semibold'
-                : 'text-[#475569] hover:bg-[#F1F4F9] hover:text-[#1A2233]'
+                : 'text-[#475569] hover:bg-[#EBE5D8] hover:text-[#1A2233]'
             }`}
           >
             <span className="w-2 h-2 rounded-full bg-[#F37023]" />

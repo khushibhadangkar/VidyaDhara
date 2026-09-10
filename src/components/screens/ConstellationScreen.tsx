@@ -273,8 +273,8 @@ export default function ConstellationScreen({
           </div>
 
           {/* Institutional Action Plan */}
-          <div className="pt-4 border-t border-[#E2E8F0] space-y-3">
-            <div className="p-3 rounded-xl bg-[#F8F9FB] border border-[#E2E8F0] text-xs text-[#475569] flex items-start gap-2.5">
+          <div className="pt-4 border-t border-[#E6DFD3] space-y-3">
+            <div className="p-3 rounded-xl bg-[#F5F2EB] border border-[#E6DFD3] text-xs text-[#475569] flex items-start gap-2.5">
               <ShieldCheck className="w-4 h-4 text-[#264092] shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold text-[#1A2233]">

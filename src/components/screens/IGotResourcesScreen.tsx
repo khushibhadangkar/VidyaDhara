@@ -130,7 +130,7 @@ export default function IGotResourcesScreen({ onBack, onSelectCourse }: IGotReso
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                 selectedFilter === f
                   ? 'bg-[#264092] text-white shadow-xs'
-                  : 'bg-white border border-[#E5E7EB] text-[#475569] hover:bg-[#F8F9FB]'
+                  : 'bg-white border border-[#E6DFD3] text-[#475569] hover:bg-[#F5F2EB]'
               }`}
             >
               {f}

@@ -27,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${dmSerif.variable} ${inter.variable} h-full antialiased`}>
-      <body className="min-h-full bg-[#F8F9FB] text-[#1A2233] font-sans antialiased selection:bg-[#FFF4EC] selection:text-[#D3540F]">
+      <body className="min-h-full bg-[#F5F2EB] text-[#1A2233] font-sans antialiased selection:bg-[#FFF4EC] selection:text-[#D3540F]">
         {children}
       </body>
     </html>

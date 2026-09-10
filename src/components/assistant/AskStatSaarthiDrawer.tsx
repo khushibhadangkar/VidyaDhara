@@ -98,7 +98,7 @@ export default function AskStatSaarthiDrawer({
     <div className="fixed inset-0 z-50 flex justify-end bg-black/35 backdrop-blur-xs transition-opacity duration-300">
       <div className="w-full max-w-lg bg-white h-full shadow-2xl flex flex-col justify-between border-l border-[#E2E8F0] animate-in slide-in-from-right duration-300">
         {/* Header */}
-        <div className="p-5 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F8F9FB]">
+        <div className="p-5 border-b border-[#E6DFD3] flex items-center justify-between bg-[#F5F2EB]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-[#264092] flex items-center justify-center text-white shadow-xs">
               <Sparkles className="w-5 h-5 text-[#FFA730]" />
@@ -126,7 +126,7 @@ export default function AskStatSaarthiDrawer({
         </div>
 
         {/* Chat Messages */}
-        <div className="flex-1 p-5 overflow-y-auto space-y-4 bg-[#F8F9FB]/50">
+        <div className="flex-1 p-5 overflow-y-auto space-y-4 bg-[#F5F2EB]/50">
           {messages.map((m, idx) => {
             const isUser = m.sender === 'user';
             return (
@@ -196,7 +196,7 @@ export default function AskStatSaarthiDrawer({
               <button
                 key={i}
                 onClick={() => handleSend(p)}
-                className="text-[11px] px-2.5 py-1 rounded-full bg-[#F8F9FB] hover:bg-[#EEF2FB] text-[#475569] hover:text-[#264092] whitespace-nowrap transition-colors shrink-0 border border-[#E2E8F0]"
+                className="text-[11px] px-2.5 py-1 rounded-full bg-[#F5F2EB] hover:bg-[#EEF2FB] text-[#475569] hover:text-[#264092] whitespace-nowrap transition-colors shrink-0 border border-[#E6DFD3]"
               >
                 {p}
               </button>
@@ -216,7 +216,7 @@ export default function AskStatSaarthiDrawer({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask a technical or methodological question..."
-              className="flex-1 px-4 py-2.5 text-xs sm:text-sm bg-[#F8F9FB] border border-[#E2E8F0] rounded-xl focus:outline-none focus:border-[#264092] transition-colors"
+              className="flex-1 px-4 py-2.5 text-xs sm:text-sm bg-[#F5F2EB] border border-[#E6DFD3] rounded-xl focus:outline-none focus:border-[#264092] transition-colors"
             />
             <button
               type="submit"

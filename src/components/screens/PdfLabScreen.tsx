@@ -167,7 +167,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
                         : 'bg-white border-[#E5E7EB] hover:border-[#264092]/40'
                     }`}
                   >
-                    <div className="p-2 rounded-lg bg-[#F8F9FB] border border-[#E5E7EB] shrink-0">
+                    <div className="p-2 rounded-lg bg-[#F5F2EB] border border-[#E6DFD3] shrink-0">
                       <FileText className="w-5 h-5 text-[#264092]" />
                     </div>
                     <div className="min-w-0">
@@ -190,7 +190,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
             </div>
 
             {/* Drag and Drop Zone */}
-            <div className="p-5 border-2 border-dashed border-[#CBD5E1] rounded-xl text-center bg-[#F8F9FB]/50 hover:bg-[#F8F9FB] transition-colors cursor-pointer group">
+            <div className="p-5 border-2 border-dashed border-[#CBD5E1] rounded-xl text-center bg-[#F5F2EB]/50 hover:bg-[#F5F2EB] transition-colors cursor-pointer group">
               <UploadCloud className="w-8 h-8 mx-auto text-[#64748B] group-hover:text-[#264092] transition-colors" />
               <p className="text-xs font-semibold text-[#111827] mt-2">
                 Drop custom PDF report here
@@ -272,13 +272,13 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setShowResults(!showResults)}
-                    className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] hover:bg-[#F8F9FB] text-xs font-semibold text-[#111827] transition-colors"
+                    className="px-3 py-1.5 rounded-lg border border-[#E6DFD3] hover:bg-[#EDE8DD] text-xs font-semibold text-[#111827] transition-colors"
                   >
                     {showResults ? 'Hide Explanations' : 'Check Answers & Score'}
                   </button>
                   <button
                     onClick={() => alert('Exported to SCORM / iGOT Karmayogi format!')}
-                    className="p-2 rounded-lg bg-[#F8F9FB] hover:bg-[#EEF2FB] text-[#264092] transition-colors"
+                    className="p-2 rounded-lg bg-[#F5F2EB] hover:bg-[#EEF2FB] text-[#264092] transition-colors"
                     title="Export to iGOT Karmayogi package"
                   >
                     <Download className="w-4 h-4" />
@@ -295,14 +295,14 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
                   return (
                     <div
                       key={q.id}
-                      className="bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-xs space-y-4"
+                      className="bg-white rounded-2xl border border-[#E6DFD3] p-5 shadow-xs space-y-4"
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <span className="w-6 h-6 rounded-full bg-[#264092] text-white flex items-center justify-center text-xs font-semibold">
                             {qIndex + 1}
                           </span>
-                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#F8F9FB] border border-[#E5E7EB] text-[#475569]">
+                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#F5F2EB] border border-[#E6DFD3] text-[#475569]">
                             Taxonomy: {q.taxonomy}
                           </span>
                         </div>
@@ -340,7 +340,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
                             } else if (isOptionSelected && !isOptionCorrect) {
                               style = 'bg-[#FDEEEC] border-[#E25A53] text-[#9E2A2B]';
                             } else {
-                              style = 'bg-[#F8F9FB] border-[#E5E7EB] opacity-60';
+                              style = 'bg-[#F5F2EB] border-[#E6DFD3] opacity-60';
                             }
                           }
 
@@ -361,10 +361,10 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
 
                       {/* Explanation if results shown */}
                       {showResults && (
-                        <div className="p-3.5 rounded-xl bg-[#F8F9FB] border border-[#E5E7EB] text-xs space-y-1.5">
+                        <div className="p-3.5 rounded-xl bg-[#F5F2EB] border border-[#E6DFD3] text-xs space-y-1.5">
                           <p className="font-semibold text-[#111827]">Pedagogical Justification:</p>
                           <p className="text-[#475569] leading-relaxed">{q.rationale}</p>
-                          <p className="text-[10px] text-[#264092] font-medium pt-1 border-t border-[#E5E7EB]">
+                          <p className="text-[10px] text-[#264092] font-medium pt-1 border-t border-[#E6DFD3]">
                             Source: {q.sourceReference}
                           </p>
                         </div>
@@ -376,8 +376,8 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
             </div>
           ) : (
             /* Idle Placeholder */
-            <div className="bg-white rounded-2xl border border-[#E5E7EB] p-8 text-center shadow-xs space-y-4">
-              <div className="w-12 h-12 rounded-full bg-[#F8F9FB] text-[#64748B] flex items-center justify-center mx-auto border border-[#E5E7EB]">
+            <div className="bg-white rounded-2xl border border-[#E6DFD3] p-8 text-center shadow-xs space-y-4">
+              <div className="w-12 h-12 rounded-full bg-[#F5F2EB] text-[#64748B] flex items-center justify-center mx-auto border border-[#E6DFD3]">
                 <Layers className="w-6 h-6" />
               </div>
               <h3 className="text-base font-bold font-editorial text-[#111827]">

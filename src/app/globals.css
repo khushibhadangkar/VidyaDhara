@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F8F9FB;
+  --background: #F5F2EB;
   --foreground: #1A2233;
   --card: #FFFFFF;
   --card-foreground: #1A2233;
   
-  /* Official iGOT Karmayogi Palette */
+  /* Official iGOT Karmayogi Palette with Warm Beige Canvas */
   --igot-primary: #264092;       /* iGOT signature deep royal navy */
   --igot-primary-dark: #1A2F6E;
   --igot-primary-light: #EEF2FB;
@@ -15,7 +15,7 @@
   --igot-orange-light: #FFF4EC;
   --igot-amber: #FFA730;         /* Karmayogi gold/amber */
   --igot-azure: #1D70B8;
-  --border-subtle: #E2E8F0;
+  --border-subtle: #E6DFD3;
   --border-hairline: rgba(38, 64, 146, 0.08);
   --muted-slate: #64748B;
   --ink: #1A2233;
@@ -25,7 +25,7 @@
 @theme {
   --font-serif: var(--font-serif), "DM Serif Display", Georgia, serif;
   --font-sans: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --color-canvas: #F8F9FB;
+  --color-canvas: #F5F2EB;
   --color-ink: #1A2233;
   --color-ink-muted: #64748B;
   --color-igot-blue: #264092;
@@ -36,7 +36,8 @@
   --color-igot-orange-light: #FFF4EC;
   --color-igot-amber: #FFA730;
   --color-igot-azure: #1D70B8;
-  --color-beige-subtle: #F1F4F9;
+  --color-beige: #F5F2EB;
+  --color-beige-subtle: #EDE8DD;
 }
 
 body {

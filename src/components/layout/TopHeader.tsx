@@ -47,7 +47,7 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
   };
 
   return (
-    <header className="h-16 px-8 flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8F9FB]/90 backdrop-blur-md sticky top-0 z-20">
+    <header className="h-16 px-8 flex items-center justify-between border-b border-[#E6DFD3] bg-[#F5F2EB]/95 backdrop-blur-md sticky top-0 z-20">
       {/* Top-Left Editorial Tagline */}
       <div className="hidden lg:flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-[#F37023]" />
@@ -94,13 +94,13 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
             className="w-9 h-9 rounded-full flex items-center justify-center bg-[#EEF2FB]/80 hover:bg-[#E2EAF8] text-[#475569] hover:text-[#264092] transition-colors relative"
           >
             <Bell className="w-4 h-4 text-[#264092]" />
-            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#F37023] ring-2 ring-[#F8F9FB]" />
+            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#F37023] ring-2 ring-[#F5F2EB]" />
           </button>
 
           {/* Notifications Dropdown */}
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl border border-[#E2E8F0] shadow-editorial p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-              <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#E2E8F0] px-1">
+            <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl border border-[#E6DFD3] shadow-editorial p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#E6DFD3] px-1">
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
                   iGOT Official Notices
                 </span>
@@ -112,7 +112,7 @@ export default function TopHeader({ onOpenAssistant }: TopHeaderProps) {
                 {notifications.map((n) => (
                   <div
                     key={n.id}
-                    className="p-2 rounded-xl hover:bg-[#F8F9FB] transition-colors flex items-start gap-2.5 cursor-pointer"
+                    className="p-2 rounded-xl hover:bg-[#FAF8F5] transition-colors flex items-start gap-2.5 cursor-pointer"
                   >
                     <div className="mt-0.5 p-1.5 rounded-lg bg-[#EEF2FB]">
                       {n.icon}

@@ -42,7 +42,7 @@ export default function StatSaarthiApp() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FB] text-[#111827] flex flex-row antialiased selection:bg-[#EEF2FB] selection:text-[#264092]">
+    <div className="min-h-screen bg-[#F5F2EB] text-[#111827] flex flex-row antialiased selection:bg-[#EEF2FB] selection:text-[#264092]">
       {/* Left Sidebar (Matches reference image pixel-for-pixel) */}
       <Sidebar
         currentScreen={currentScreen}
@@ -51,7 +51,7 @@ export default function StatSaarthiApp() {
       />
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 bg-[#F8F9FB]">
+      <div className="flex-1 flex flex-col min-w-0 bg-[#F5F2EB]">
         {/* Top Header */}
         <TopHeader
           onOpenAssistant={(q) => handleOpenAssistant(q)}
@@ -259,7 +259,7 @@ export default function StatSaarthiApp() {
               <div className="pt-2 flex items-center justify-end gap-3">
                 <button
                   onClick={() => setSelectedCourseModal(null)}
-                  className="px-4 py-2 rounded-xl border border-[#E5E7EB] text-xs font-semibold text-[#475569] hover:bg-[#F8F9FB] transition-colors"
+                  className="px-4 py-2 rounded-xl border border-[#E5E7EB] text-xs font-semibold text-[#475569] hover:bg-[#EDE8DD] transition-colors"
                 >
                   Close
                 </button>

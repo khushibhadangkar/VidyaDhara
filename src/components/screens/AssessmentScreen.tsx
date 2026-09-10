@@ -108,7 +108,7 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted }: Asse
           </div>
 
           {/* Context Card */}
-          <div className="p-4 rounded-xl bg-[#F8F9FB] border border-[#E5E7EB] text-xs sm:text-sm text-[#334155] leading-relaxed">
+          <div className="p-4 rounded-xl bg-[#F5F2EB] border border-[#E6DFD3] text-xs sm:text-sm text-[#334155] leading-relaxed">
             <span className="font-bold text-[#111827] uppercase text-[11px] block mb-1">
               Field Scenario Context:
             </span>
@@ -136,7 +136,7 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted }: Asse
                 } else if (isSelected && !isCorrect) {
                   optionStyle = 'bg-[#FDEEEC] border-[#E25A53] text-[#9E2A2B]';
                 } else {
-                  optionStyle = 'bg-[#F8F9FB] border-[#E5E7EB] opacity-60';
+                  optionStyle = 'bg-[#F5F2EB] border-[#E6DFD3] opacity-60';
                 }
               }
 
@@ -187,7 +187,7 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted }: Asse
 
           {/* Explanatory Rationale (After submission) */}
           {isSubmitted && (
-            <div className="p-5 rounded-2xl bg-[#F8F9FB] border border-[#E5E7EB] space-y-3 animate-in fade-in duration-300">
+            <div className="p-5 rounded-2xl bg-[#F5F2EB] border border-[#E6DFD3] space-y-3 animate-in fade-in duration-300">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#264092]">
                 <Sparkles className="w-4 h-4 text-[#264092]" />
                 <span>Pedagogical Analysis &amp; Rationale</span>
@@ -196,7 +196,7 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted }: Asse
                 {currentQ.pedagogicalRationale}
               </p>
 
-              <div className="pt-3 border-t border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div className="pt-3 border-t border-[#E6DFD3] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-1.5 text-[#64748B]">
                   <BookOpen className="w-4 h-4 text-[#264092] shrink-0" />
                   <span className="italic">{currentQ.officialCitation}</span>
@@ -245,12 +245,12 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted }: Asse
             </p>
           </div>
 
-          <div className="max-w-md mx-auto p-4 rounded-xl bg-[#F8F9FB] border border-[#E5E7EB] space-y-2 text-left text-xs text-[#334155]">
-            <div className="flex justify-between py-1 border-b border-[#E5E7EB]">
+          <div className="max-w-md mx-auto p-4 rounded-xl bg-[#F5F2EB] border border-[#E6DFD3] space-y-2 text-left text-xs text-[#334155]">
+            <div className="flex justify-between py-1 border-b border-[#E6DFD3]">
               <span>Sampling &amp; Survey Methods</span>
               <span className="font-bold text-[#264092]">+6.4% Verified</span>
             </div>
-            <div className="flex justify-between py-1 border-b border-[#E5E7EB]">
+            <div className="flex justify-between py-1 border-b border-[#E6DFD3]">
               <span>Consumer Price Index Compilation</span>
               <span className="font-bold text-[#264092]">+5.8% Verified</span>
             </div>
@@ -263,7 +263,7 @@ export default function AssessmentScreen({ onBack, onAssessmentCompleted }: Asse
           <div className="flex items-center justify-center gap-4 pt-4">
             <button
               onClick={handleRestart}
-              className="px-4 py-2.5 rounded-xl border border-[#E5E7EB] hover:bg-[#F8F9FB] text-xs font-semibold text-[#111827] flex items-center gap-2 transition-colors"
+              className="px-4 py-2.5 rounded-xl border border-[#E5E7EB] hover:bg-[#EDE8DD] text-xs font-semibold text-[#111827] flex items-center gap-2 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Retake Assessment</span>
