@@ -19,8 +19,8 @@
       "avatar_url": "/assets/pfp_ananya.jpg",
       "overall_proficiency": 74,
       "peer_percentile": "Top 18%",
-      "completed_assessments": 34,
-      "learning_hours_this_month": 88.5,
+      "completed_assessments": 35,
+      "learning_hours_this_month": 92.0,
       "promotion_readiness_pct": 96,
       "competency_scores": {
         "comp-methods": 90,
@@ -80,7 +80,7 @@
         "lh-002"
       ],
       "created_at": "2021-08-01T09:00:00Z",
-      "last_login": "2026-09-11T19:52:33.666679+00:00"
+      "last_login": "2026-09-11T20:06:57.729124+00:00"
     },
     {
       "id": "user-002",

@@ -4676,6 +4676,168 @@
         "verified_at": "2026-09-11T19:52:33.668542+00:00"
       },
       "recorded_at": "2026-09-11T19:52:33.668544+00:00"
+    },
+    {
+      "id": "ev-ecc54b2cbe",
+      "user_id": "user-001",
+      "competency_id": "comp-computing",
+      "sub_skill_id": "ss-010",
+      "source": "iGOT Karmayogi Verification Assessment",
+      "action": "Passed Verified Competency Mastery Assessment with score 92%",
+      "result_score": 92.0,
+      "session_id": "sess-234e2d2a",
+      "course_id": "course-2",
+      "metadata": {
+        "verification_hash": "VD-KMY-2026-0842-02C1A8D9",
+        "accreditation": "MoSPI · NSSTA · Mission Karmayogi Bharat",
+        "score_before": 41,
+        "score_after": 92,
+        "gain": 51,
+        "verified_at": "2026-09-11T20:06:57.730744+00:00"
+      },
+      "recorded_at": "2026-09-11T20:06:57.730750+00:00"
+    },
+    {
+      "id": "ev-7977ce8b47",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": "ss-002",
+      "source": "iGOT Karmayogi Verification Assessment",
+      "action": "Passed Verified Competency Mastery Assessment with score 92%",
+      "result_score": 92.0,
+      "session_id": "sess-1577d656",
+      "course_id": "course-1",
+      "metadata": {
+        "verification_hash": "VD-KMY-2026-0842-02C1A8D9",
+        "accreditation": "MoSPI · NSSTA · Mission Karmayogi Bharat",
+        "score_before": 72,
+        "score_after": 90,
+        "gain": 18,
+        "verified_at": "2026-09-11T20:06:57.730758+00:00"
+      },
+      "recorded_at": "2026-09-11T20:06:57.730760+00:00"
+    },
+    {
+      "id": "ev-dd546b4303",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Completed assessment session 6a39ead5-f969-4459-8b49-223d03122504",
+      "result_score": 0.0,
+      "session_id": "6a39ead5-f969-4459-8b49-223d03122504",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {
+        "overall_score": 0,
+        "passed": false,
+        "gaps": [
+          {
+            "competency_id": "comp-methods",
+            "competency_name": "Statistical Methods",
+            "score": 0,
+            "benchmark": 65,
+            "gap": 65
+          },
+          {
+            "competency_id": "comp-design",
+            "competency_name": "Survey Design",
+            "score": 0,
+            "benchmark": 64,
+            "gap": 64
+          }
+        ]
+      },
+      "recorded_at": "2026-09-11T20:08:12.489756+00:00"
+    },
+    {
+      "id": "ev-02232c4a4a",
+      "user_id": "user-001",
+      "competency_id": "comp-design",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Completed assessment session 6a39ead5-f969-4459-8b49-223d03122504",
+      "result_score": 0.0,
+      "session_id": "6a39ead5-f969-4459-8b49-223d03122504",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {
+        "overall_score": 0,
+        "passed": false,
+        "gaps": [
+          {
+            "competency_id": "comp-methods",
+            "competency_name": "Statistical Methods",
+            "score": 0,
+            "benchmark": 65,
+            "gap": 65
+          },
+          {
+            "competency_id": "comp-design",
+            "competency_name": "Survey Design",
+            "score": 0,
+            "benchmark": 64,
+            "gap": 64
+          }
+        ]
+      },
+      "recorded_at": "2026-09-11T20:08:12.500283+00:00"
+    },
+    {
+      "id": "ev-61ea1a2fb1",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Skill performance: Sample Allocation & FSU Selection",
+      "result_score": 0.0,
+      "session_id": "6a39ead5-f969-4459-8b49-223d03122504",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {},
+      "recorded_at": "2026-09-11T20:08:12.504289+00:00"
+    },
+    {
+      "id": "ev-14861f396c",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Skill performance: Design Effects (DEFF & DEFT)",
+      "result_score": 0.0,
+      "session_id": "6a39ead5-f969-4459-8b49-223d03122504",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {},
+      "recorded_at": "2026-09-11T20:08:12.507550+00:00"
+    },
+    {
+      "id": "ev-4af26dabd2",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Skill performance: Small Area Estimation (SAE)",
+      "result_score": 0.0,
+      "session_id": "6a39ead5-f969-4459-8b49-223d03122504",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {},
+      "recorded_at": "2026-09-11T20:08:12.510685+00:00"
+    },
+    {
+      "id": "ev-9750ad533d",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Skill performance: Variance Estimation (Jackknife & BRR)",
+      "result_score": 0.0,
+      "session_id": "6a39ead5-f969-4459-8b49-223d03122504",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {},
+      "recorded_at": "2026-09-11T20:08:12.513856+00:00"
     }
   ]
 }

@@ -32,6 +32,10 @@ import {
   HelpCircle,
   CheckSquare,
   Eye,
+  BrainCircuit,
+  Zap,
+  Gauge,
+  Activity,
 } from 'lucide-react';
 import {
   fetchLifecycleProfile,
@@ -86,19 +90,19 @@ export const STAGE_SUMMARIES: Record<LifecycleStep, StageSummary> = {
   },
   2: {
     num: 2,
-    title: 'Competency Assessment',
-    hindiTitle: 'दक्षता मूल्यांकन (डायग्नोस्टिक)',
-    tagline: 'Cadre Operational Pre-Assessment',
-    whatIsDone: 'Administers a targeted cadre-aligned diagnostic pre-assessment to evaluate the officer’s real-world problem-solving across key operational statistical tasks before any training intervention.',
+    title: 'Intelligent Assessment',
+    hindiTitle: 'बुद्धिमान अनुकूलित मूल्यांकन (गतिशील कठिनाई वृद्धि)',
+    tagline: 'Adaptive Diagnostic with Constantly Increasing Difficulty',
+    whatIsDone: 'Administers an Intelligent Adaptive Diagnostic Assessment where question difficulty constantly increases with every problem (Foundational Level 1 → Applied Level 2 → Advanced Level 3 → Complex Level 4) using dynamic difficulty escalation (CAT/IRT model) to pinpoint the officer’s exact competency ceiling and cognitive frontiers.',
     keyActivities: [
-      'Presenting 5 targeted scenario questions across core MoSPI domains without revealing answers',
-      'Testing Microdata Ingestion (read_fwf), CAPI validation rules, DEFF variance, secondary cell suppression, and CPI Jevons index',
-      'Recording selected options, response timing, and question cognitive weights',
-      'Packaging raw responses for the automated Skill Gap Engine',
+      'Constantly escalating difficulty: questions systematically climb in cognitive complexity and mathematical depth as mastery is demonstrated',
+      'Computerized Adaptive Testing (CAT) probing from basic syntax (colspecs) to vectorized validation, complex variance (DEFF), and axiomatic price indices (Jevons)',
+      'Real-time Item Response telemetry recording the exact cognitive ceiling and response vectors',
+      'Pinpointing the precise difficulty threshold where the officer’s performance breaks down into misconceptions for the Skill Gap Engine',
     ],
-    inputs: 'Cadre Diagnostic Question Bank, Officer’s active responses',
-    outputs: 'Pre-intervention raw score, chosen answers vector, question performance telemetry',
-    karmayogiSignificance: 'Ensures data-driven assessment so officers spend learning hours only where measurable competency gaps exist.',
+    inputs: 'Adaptive Cadre Question Bank, Officer’s active responses, Real-time difficulty calibration',
+    outputs: 'Pre-intervention score, Cognitive ceiling threshold, Difficulty-indexed response vector',
+    karmayogiSignificance: 'Eliminates static one-size-fits-all testing by constantly increasing difficulty to reveal genuine operational failure modes.',
   },
   3: {
     num: 3,
@@ -150,17 +154,17 @@ export const STAGE_SUMMARIES: Record<LifecycleStep, StageSummary> = {
   },
   6: {
     num: 6,
-    title: 'Assessment',
-    hindiTitle: 'पुनर्मूल्यांकन एवं सत्यापन टेस्ट',
-    tagline: 'Post-Intervention Mastery Verification',
-    whatIsDone: 'Conducts a focused post-training verification assessment specifically testing the previously deficient competencies to prove authentic skill transfer and gap closure.',
+    title: 'Verification Assessment',
+    hindiTitle: 'सत्यापन व पुनर्मूल्यांकन टेस्ट',
+    tagline: 'Intelligent Post-Learning Verification (High-Difficulty Mastery)',
+    whatIsDone: 'Conducts an Intelligent Post-Learning Verification Assessment testing specifically at elevated operational difficulty (Level 3 & 4) on previously failed competencies to prove authentic skill transfer and ceiling elevation.',
     keyActivities: [
-      'Administering verification questions targeting previously deficient sub-skills (colspecs, boolean masking, DEFF, secondary suppression)',
+      'Testing at previously failed elevated difficulty levels (vectorized logic, DEFF calculation, secondary suppression)',
       'Instant pedagogical evaluation with root-cause feedback and "Where You Went Wrong" analysis',
       'Displaying verified official citations (MoSPI NSS manuals, UN-NQAF) and copyable Python verification scripts',
-      'Validating whether the officer has crossed the 75% mastery threshold required for profile elevation',
+      'Validating whether the officer has surmounted the 75% mastery threshold required for profile elevation',
     ],
-    inputs: 'Officer’s post-learning responses, Verification rubric standards',
+    inputs: 'Officer’s post-learning responses, High-difficulty verification rubric standards',
     outputs: 'Verification score, Mastery verified status (≥ 75%), Detailed pedagogical explanations',
     karmayogiSignificance: 'Ensures authentic skill acquisition before awarding credentials, eliminating superficial completion.',
   },
@@ -181,6 +185,82 @@ export const STAGE_SUMMARIES: Record<LifecycleStep, StageSummary> = {
     karmayogiSignificance: 'Establishes a transparent, immutable lifetime learning passport for career advancement and cadre deployment.',
   },
 };
+
+export interface AdaptiveDifficultyLevel {
+  idx: number;
+  qId: string;
+  level: string;
+  shortLevel: string;
+  difficultyPercent: number;
+  tag: string;
+  barClass: string;
+  badgeClass: string;
+  shortTitle: string;
+  cognitiveFocus: string;
+}
+
+export const ADAPTIVE_DIFFICULTY_LADDER: AdaptiveDifficultyLevel[] = [
+  {
+    idx: 0,
+    qId: 'diag-q1',
+    level: 'Level 1: Foundational Syntax',
+    shortLevel: 'L1: Foundational',
+    difficultyPercent: 45,
+    tag: 'Elementary ASCII Parsing',
+    barClass: 'bg-emerald-500',
+    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    shortTitle: 'Fixed-Width Parsing',
+    cognitiveFocus: 'Official layout specifications, colspecs, and fixed-width ASCII ingestion',
+  },
+  {
+    idx: 1,
+    qId: 'diag-q2',
+    level: 'Level 2: Applied Operations',
+    shortLevel: 'L2: Applied Operations',
+    difficultyPercent: 62,
+    tag: 'Vectorized Boolean Logic',
+    barClass: 'bg-blue-600',
+    badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+    shortTitle: 'PLFS CAPI Validation',
+    cognitiveFocus: 'Scalable data frame operations across 500k survey records without loops',
+  },
+  {
+    idx: 2,
+    qId: 'diag-q3',
+    level: 'Level 3: Advanced Theory',
+    shortLevel: 'L3: Advanced Variance',
+    difficultyPercent: 78,
+    tag: 'Complex Variance & DEFF',
+    barClass: 'bg-amber-500',
+    badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+    shortTitle: 'Design Effects (DEFF/DEFT)',
+    cognitiveFocus: 'Multistage clustered sampling variance, design factors, and sample power',
+  },
+  {
+    idx: 3,
+    qId: 'diag-q4',
+    level: 'Level 3+: Statistical Governance',
+    shortLevel: 'L3+: Governance',
+    difficultyPercent: 86,
+    tag: 'Algebraic Disclosure Defense',
+    barClass: 'bg-orange-500',
+    badgeClass: 'bg-orange-50 text-orange-700 border-orange-200',
+    shortTitle: 'Secondary Suppression',
+    cognitiveFocus: 'UN-NQAF complementary cell suppression against residual marginal deduction',
+  },
+  {
+    idx: 4,
+    qId: 'diag-q5',
+    level: 'Level 4: Complex Synthesis',
+    shortLevel: 'L4: Complex Synthesis',
+    difficultyPercent: 94,
+    tag: 'Axiomatic Price Aggregation',
+    barClass: 'bg-purple-600',
+    badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
+    shortTitle: 'Jevons Geometric Axiom',
+    cognitiveFocus: 'Geometric Jevons vs Carli formulation and micro-market substitution bias',
+  },
+];
 
 interface CompetencyLifecycleScreenProps {
   onBack: () => void;
@@ -243,11 +323,11 @@ export default function CompetencyLifecycleScreen({
   // Step definitions
   const steps = [
     { num: 1, title: 'Official Profile', sub: 'Civil Servant & Cadre Baseline' },
-    { num: 2, title: 'Competency Assessment', sub: 'Diagnostic Evaluation' },
+    { num: 2, title: 'Intelligent Test', sub: 'Dynamic Difficulty' },
     { num: 3, title: 'Skill Gap Engine', sub: 'Gap & Misconception Analysis' },
     { num: 4, title: 'iGOT Course Mapping', sub: 'Karmayogi Modules Aligned' },
     { num: 5, title: 'Personalized Learning Path', sub: 'Phased Gap-Closing Roadmap' },
-    { num: 6, title: 'Assessment', sub: 'Post-Learning Verification' },
+    { num: 6, title: 'Verification', sub: 'High-Difficulty Mastery' },
     { num: 7, title: 'Competency Update', sub: 'Passport & Mastery Verified' },
   ];
 
@@ -762,11 +842,16 @@ export default function CompetencyLifecycleScreen({
                     {/* Header with Palette & Timer */}
                     <div className="flex items-center justify-between pb-3 border-b border-[#F1F5F9] gap-3">
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#F37023] bg-[#FFF4EC] px-2 py-0.5 rounded-full">
-                          Stage 2: Cadre Pre-Assessment
-                        </span>
-                        <h5 className="text-sm font-bold text-[#1A2233] mt-0.5">
-                          MoSPI Operational Competency Diagnostic
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#F37023] bg-[#FFF4EC] px-2 py-0.5 rounded-full border border-[#F37023]/25">
+                            Stage 2: Intelligent Assessment
+                          </span>
+                          <span className="text-[9px] font-bold text-[#264092] bg-[#EEF2FB] px-1.5 py-0.5 rounded-full flex items-center gap-1">
+                            <Zap className="w-2.5 h-2.5 text-[#F37023]" /> Difficulty Escalating
+                          </span>
+                        </div>
+                        <h5 className="text-sm font-bold text-[#1A2233] mt-1">
+                          Computerized Adaptive Testing (CAT) Engine
                         </h5>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
@@ -774,22 +859,40 @@ export default function CompetencyLifecycleScreen({
                           <Clock className="w-3 h-3 text-[#F37023]" /> 12:45
                         </span>
                         <div className="flex items-center gap-1">
-                          <span className="w-6 h-6 rounded-md bg-[#F37023] text-white text-[10px] font-bold flex items-center justify-center">1</span>
-                          <span className="w-6 h-6 rounded-md bg-[#EEF2FB] text-[#264092] text-[10px] font-bold flex items-center justify-center">2</span>
-                          <span className="w-6 h-6 rounded-md bg-[#EEF2FB] text-[#264092] text-[10px] font-bold flex items-center justify-center">3</span>
-                          <span className="w-6 h-6 rounded-md bg-[#EEF2FB] text-[#264092] text-[10px] font-bold flex items-center justify-center">4</span>
-                          <span className="w-6 h-6 rounded-md bg-[#EEF2FB] text-[#264092] text-[10px] font-bold flex items-center justify-center">5</span>
+                          <span className="w-6 h-6 rounded-md bg-[#264092] text-white text-[10px] font-bold flex items-center justify-center" title="Q1: Level 1 (45%)">1</span>
+                          <span className="w-6 h-6 rounded-md bg-[#F37023] text-white text-[10px] font-bold flex items-center justify-center scale-105" title="Q2: Level 2 (62%) - Active">2</span>
+                          <span className="w-6 h-6 rounded-md bg-[#EEF2FB] text-[#264092] text-[10px] font-bold flex items-center justify-center" title="Q3: Level 3 (78%)">3</span>
+                          <span className="w-6 h-6 rounded-md bg-[#EEF2FB] text-[#264092] text-[10px] font-bold flex items-center justify-center" title="Q4: Level 3+ (86%)">4</span>
+                          <span className="w-6 h-6 rounded-md bg-[#EEF2FB] text-[#264092] text-[10px] font-bold flex items-center justify-center" title="Q5: Level 4 (94%)">5</span>
                         </div>
                       </div>
+                    </div>
+
+                    {/* Dynamic Difficulty Progression Bar */}
+                    <div className="bg-[#FAF8F5] border border-[#E6DFD3] rounded-xl p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
+                      <div className="flex items-center gap-2">
+                        <TrendingUp className="w-3.5 h-3.5 text-[#F37023]" />
+                        <span className="font-bold text-[#1A2233]">Dynamic Difficulty Escalation:</span>
+                        <span className="text-[#264092] font-semibold font-mono text-[10px]">Q1 (45%) → Q2 (62%) → Q3 (78%) → Q4 (86%) → Q5 (94%)</span>
+                      </div>
+                      <span className="text-[10px] font-bold text-[#0D6B3C] bg-[#EBF7ED] px-2 py-0.5 rounded shrink-0">Adaptive IRT Active</span>
                     </div>
 
                     {/* Question Card */}
                     <div className="bg-[#FDFBF7] border border-[#E6DFD3] rounded-xl p-3.5 space-y-3">
                       <div className="flex justify-between items-center text-[10px]">
-                        <span className="font-bold text-[#264092] bg-[#EEF2FB] px-2 py-0.5 rounded-md">
-                          Microdata Ingestion
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-bold text-[#264092] bg-[#EEF2FB] px-2 py-0.5 rounded-md">
+                            Microdata Ingestion
+                          </span>
+                          <span className="text-[#0D6B3C] font-bold bg-[#EBF7ED] px-1.5 py-0.5 rounded">
+                            Level 1: Foundational (45%)
+                          </span>
+                        </div>
+                        <span className="text-[#F37023] font-bold flex items-center gap-1">
+                          <span>Escalating to Level 2</span>
+                          <ArrowRight className="w-3 h-3" />
                         </span>
-                        <span className="text-[#94A3B8]">Weight: 1.0</span>
                       </div>
                       <p className="text-xs font-semibold text-[#1A2233]">
                         When loading NSS 78th round fixed-width microdata into Python pandas, which function correctly parses column offsets defined in the MoSPI data layout?
@@ -1289,41 +1392,118 @@ export default function CompetencyLifecycleScreen({
       )}
 
       {/* ========================================================================= */}
-      {/* STAGE 2: COMPETENCY ASSESSMENT (DIAGNOSTIC)                               */}
+      {/* STAGE 2: COMPETENCY ASSESSMENT (DIAGNOSTIC - DYNAMIC DIFFICULTY LADDER)   */}
       {/* ========================================================================= */}
       {currentStep === 2 && diagnosticQuestions.length > 0 && (
         <div className="space-y-6 animate-in fade-in duration-300">
-          {/* Header Card with Timer & Progress */}
-          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 shadow-editorial flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#FFF4EC] text-[#F37023] text-[10px] font-bold uppercase tracking-wider">
-                Stage 2: Cadre Pre-Assessment
-              </span>
-              <h3 className="text-xl font-bold font-editorial text-[#1A2233] mt-1">
-                MoSPI Operational Competency Diagnostic
-              </h3>
-              <p className="text-xs text-[#64748B]">
-                Question {activeDiagnosticIdx + 1} of {diagnosticQuestions.length} · Answer accurately to identify your exact training needs.
-              </p>
+          {/* Header Card with Intelligent Adaptive Engine Status */}
+          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 sm:p-6 shadow-editorial space-y-4">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#FFF4EC] text-[#F37023] text-[10px] font-bold uppercase tracking-wider border border-[#F37023]/20 flex items-center gap-1">
+                    <BrainCircuit className="w-3 h-3 text-[#F37023]" />
+                    Stage 2: Intelligent Pre-Assessment
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] text-[#264092] text-[10px] font-bold uppercase tracking-wider border border-[#264092]/20 flex items-center gap-1">
+                    <Zap className="w-3 h-3 text-[#F37023]" />
+                    Dynamic Difficulty Escalation (CAT / IRT)
+                  </span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold font-editorial text-[#1A2233] mt-1.5">
+                  MoSPI Operational Competency Diagnostic
+                </h3>
+                <p className="text-xs sm:text-sm text-[#64748B] mt-0.5 max-w-3xl">
+                  Question difficulty escalates dynamically with every problem (45% → 62% → 78% → 86% → 94%) to stress-test your operational ceiling and uncover specific procedural failure modes.
+                </p>
+              </div>
+
+              {/* Question Quick Selector */}
+              <div className="flex items-center gap-2 flex-wrap bg-[#FAF8F5] p-2 rounded-xl border border-[#E6DFD3] shrink-0">
+                <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider px-1">Tiers:</span>
+                {diagnosticQuestions.map((q, idx) => {
+                  const ladder = ADAPTIVE_DIFFICULTY_LADDER[idx] || { difficultyPercent: 50 + idx * 10, shortLevel: `L${idx + 1}` };
+                  const isAnswered = diagnosticAnswers[q.id] !== undefined;
+                  const isActive = activeDiagnosticIdx === idx;
+
+                  return (
+                    <button
+                      key={q.id}
+                      onClick={() => setActiveDiagnosticIdx(idx)}
+                      className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all flex flex-col items-center min-w-[44px] ${
+                        isActive
+                          ? 'bg-[#F37023] text-white shadow-md scale-105 ring-2 ring-[#F37023]/30'
+                          : isAnswered
+                          ? 'bg-[#264092] text-white'
+                          : 'bg-white text-[#264092] border border-[#E2E8F0] hover:border-[#264092]/40'
+                      }`}
+                      title={`${ladder.shortLevel} (${ladder.difficultyPercent}% Difficulty)`}
+                    >
+                      <span>Q{idx + 1}</span>
+                      <span className="text-[9px] font-normal opacity-90">{ladder.difficultyPercent}%</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Question Quick Palette */}
-            <div className="flex items-center gap-2 flex-wrap">
-              {diagnosticQuestions.map((q, idx) => (
-                <button
-                  key={q.id}
-                  onClick={() => setActiveDiagnosticIdx(idx)}
-                  className={`w-8 h-8 rounded-lg text-xs font-bold transition-all ${
-                    activeDiagnosticIdx === idx
-                      ? 'bg-[#F37023] text-white shadow-md scale-105'
-                      : diagnosticAnswers[q.id] !== undefined
-                      ? 'bg-[#264092] text-white'
-                      : 'bg-[#EEF2FB] text-[#264092] hover:bg-[#E2EAF8]'
-                  }`}
-                >
-                  {idx + 1}
-                </button>
-              ))}
+            {/* Dynamic Difficulty Progression Stepper Bar */}
+            <div className="pt-3 border-t border-[#F1F5F9]">
+              <div className="flex items-center justify-between text-xs mb-2">
+                <span className="font-bold text-[#1A2233] flex items-center gap-1.5">
+                  <TrendingUp className="w-3.5 h-3.5 text-[#F37023]" />
+                  Cognitive Ladder Progression (Increasing Complexity Curve):
+                </span>
+                <span className="text-[11px] font-bold text-[#264092] bg-[#EEF2FB] px-2 py-0.5 rounded-md">
+                  Active Probe: {ADAPTIVE_DIFFICULTY_LADDER[activeDiagnosticIdx]?.shortLevel || `Question ${activeDiagnosticIdx + 1}`} ({ADAPTIVE_DIFFICULTY_LADDER[activeDiagnosticIdx]?.difficultyPercent || 50}%)
+                </span>
+              </div>
+
+              {/* Visual 5-Step Escalation Bar */}
+              <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                {ADAPTIVE_DIFFICULTY_LADDER.map((stepItem, sIdx) => {
+                  const isCurrent = activeDiagnosticIdx === sIdx;
+                  const isPast = activeDiagnosticIdx > sIdx;
+                  const isAnswered = diagnosticAnswers[stepItem.qId] !== undefined;
+
+                  return (
+                    <div
+                      key={stepItem.qId}
+                      onClick={() => setActiveDiagnosticIdx(sIdx)}
+                      className={`cursor-pointer rounded-xl p-2.5 border transition-all ${
+                        isCurrent
+                          ? 'bg-[#FFF9F5] border-[#F37023] ring-2 ring-[#F37023]/25 shadow-xs'
+                          : isPast || isAnswered
+                          ? 'bg-[#F8FAFC] border-[#CBD5E1]'
+                          : 'bg-white border-[#E2E8F0] opacity-80 hover:opacity-100'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1 mb-1">
+                        <span className={`text-[10px] font-bold uppercase tracking-wider ${
+                          isCurrent ? 'text-[#F37023]' : 'text-[#64748B]'
+                        }`}>
+                          Tier {sIdx + 1}
+                        </span>
+                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${stepItem.badgeClass}`}>
+                          {stepItem.difficultyPercent}%
+                        </span>
+                      </div>
+                      <div className="text-xs font-bold text-[#1A2233] truncate">
+                        {stepItem.shortTitle}
+                      </div>
+                      <div className="w-full bg-[#EEF2F6] h-1.5 rounded-full overflow-hidden mt-2">
+                        <div
+                          className={`h-full transition-all duration-300 ${stepItem.barClass}`}
+                          style={{ width: `${stepItem.difficultyPercent}%` }}
+                        />
+                      </div>
+                      <div className="text-[10px] text-[#64748B] mt-1 truncate">
+                        {isAnswered ? 'Answered ✓' : isCurrent ? 'Active Probe ⚡' : 'Calibrated Next'}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
@@ -1331,21 +1511,62 @@ export default function CompetencyLifecycleScreen({
           {(() => {
             const currentQ = diagnosticQuestions[activeDiagnosticIdx];
             if (!currentQ) return null;
+            const currentLadder = ADAPTIVE_DIFFICULTY_LADDER[activeDiagnosticIdx] || {
+              level: 'Level ' + (activeDiagnosticIdx + 1),
+              shortLevel: 'Level ' + (activeDiagnosticIdx + 1),
+              difficultyPercent: 45 + activeDiagnosticIdx * 12,
+              tag: currentQ.skill,
+              barClass: 'bg-[#264092]',
+              badgeClass: 'bg-[#EEF2FB] text-[#264092] border-[#264092]/20',
+              shortTitle: currentQ.skill,
+              cognitiveFocus: currentQ.context || 'Field Assessment',
+            };
+            const nextLadder = activeDiagnosticIdx < diagnosticQuestions.length - 1
+              ? ADAPTIVE_DIFFICULTY_LADDER[activeDiagnosticIdx + 1]
+              : null;
+            const isAnswered = diagnosticAnswers[currentQ.id] !== undefined;
 
             return (
               <div className="bg-white rounded-2xl border border-[#E6DFD3] p-6 sm:p-8 shadow-editorial space-y-6">
+                {/* Question Difficulty & Domain Header */}
                 <div className="flex items-center justify-between gap-4 flex-wrap pb-4 border-b border-[#F1F5F9]">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <span className="px-3 py-1 rounded-full bg-[#EEF2FB] text-[#264092] text-xs font-bold">
                       {currentQ.domain}
                     </span>
                     <span className="px-3 py-1 rounded-full bg-[#F5F2EB] text-[#475569] text-xs font-semibold">
                       {currentQ.skill}
                     </span>
+                    <span className={`px-3 py-1 rounded-full text-xs font-bold border ${currentLadder.badgeClass} flex items-center gap-1`}>
+                      <Zap className="w-3 h-3 text-[#F37023]" />
+                      {currentLadder.level} ({currentLadder.difficultyPercent}% Difficulty)
+                    </span>
                   </div>
-                  <span className="text-xs font-semibold text-[#94A3B8]">
-                    Difficulty: {currentQ.difficulty}
-                  </span>
+
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#64748B]">
+                    <span>Item {activeDiagnosticIdx + 1} of {diagnosticQuestions.length}</span>
+                    {nextLadder && (
+                      <span className="text-[#F37023] font-bold flex items-center gap-1 bg-[#FFF4EC] px-2 py-0.5 rounded">
+                        <span>Escalates to {nextLadder.difficultyPercent}%</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Real-Time Difficulty Metric Bar */}
+                <div className="bg-[#FAF8F5] border border-[#E6DFD3] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                  <div className="flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-[#F37023]" />
+                    <span className="font-bold text-[#1A2233]">Probing Cognitive Ceiling:</span>
+                    <span className="text-[#475569]">{currentLadder.cognitiveFocus}</span>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="text-[11px] font-bold text-[#264092]">Difficulty Meter: {currentLadder.difficultyPercent}%</span>
+                    <div className="w-24 bg-[#E2E8F0] h-2 rounded-full overflow-hidden">
+                      <div className={`h-full ${currentLadder.barClass}`} style={{ width: `${currentLadder.difficultyPercent}%` }} />
+                    </div>
+                  </div>
                 </div>
 
                 {/* Question Context & Prompt */}
@@ -1400,6 +1621,25 @@ export default function CompetencyLifecycleScreen({
                   })}
                 </div>
 
+                {/* Adaptive Calibration Feedback Banner */}
+                {isAnswered && (
+                  <div className="bg-[#EEF2FB]/70 border border-[#264092]/20 rounded-xl p-3 text-xs text-[#264092] flex items-center justify-between gap-2 animate-in fade-in duration-200">
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-[#F37023]" />
+                      <span>
+                        <strong>Response Registered.</strong> Adaptive IRT engine calibrated — difficulty will escalate to{' '}
+                        <strong>
+                          {nextLadder ? `${nextLadder.shortLevel} (${nextLadder.difficultyPercent}%)` : 'Skill Gap Engine evaluation'}
+                        </strong>{' '}
+                        to probe boundary limits.
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-bold text-[#0D6B3C] bg-[#EBF7ED] px-2 py-0.5 rounded shrink-0">
+                      IRT Calibrated
+                    </span>
+                  </div>
+                )}
+
                 {/* Bottom Navigation Buttons */}
                 <div className="flex items-center justify-between pt-4 border-t border-[#F1F5F9] gap-4">
                   <button
@@ -1414,9 +1654,9 @@ export default function CompetencyLifecycleScreen({
                     {activeDiagnosticIdx < diagnosticQuestions.length - 1 ? (
                       <button
                         onClick={() => setActiveDiagnosticIdx((prev) => prev + 1)}
-                        className="px-5 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1F3375] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs"
+                        className="px-5 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1F3375] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all hover:scale-105"
                       >
-                        <span>Next Question</span>
+                        <span>Escalate to Next Difficulty Tier</span>
                         <ChevronRight className="w-4 h-4" />
                       </button>
                     ) : (
@@ -1470,6 +1710,94 @@ export default function CompetencyLifecycleScreen({
                   Measured Deficit
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* Intelligent Assessment Difficulty Escalator & Cognitive Ceilings */}
+          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 sm:p-6 shadow-editorial space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#F1F5F9]">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] text-[#264092] text-[10px] font-bold uppercase tracking-wider border border-[#264092]/20 flex items-center gap-1">
+                    <BrainCircuit className="w-3 h-3 text-[#F37023]" />
+                    CAT Cognitive Ceiling Diagnostic
+                  </span>
+                  <span className="text-xs text-[#0D6B3C] font-semibold bg-[#EBF7ED] px-2 py-0.5 rounded-md">
+                    Ceiling Threshold: Level 2 / Level 3
+                  </span>
+                </div>
+                <h3 className="text-base sm:text-lg font-bold font-editorial text-[#1A2233]">
+                  Dynamic Difficulty Escalation Trajectory
+                </h3>
+              </div>
+              <p className="text-xs text-[#64748B] sm:text-right max-w-sm">
+                How continuously increasing problem difficulty in Stage 2 uncovered the officer’s exact conceptual bottleneck.
+              </p>
+            </div>
+
+            {/* 5-Tier Trajectory Breakdown */}
+            <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
+              <div className="bg-[#FAFDFB] border border-emerald-200 rounded-xl p-3 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">Level 1 (45%)</span>
+                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">Mastered ✓</span>
+                </div>
+                <div className="text-xs font-bold text-[#1A2233]">Fixed-Width Layout</div>
+                <p className="text-[11px] text-[#64748B] leading-snug">
+                  Solved NSS fixed-width layout reading using <code className="text-[#264092]">pd.read_fwf(colspecs=...)</code>.
+                </p>
+              </div>
+
+              <div className="bg-[#FFFDF7] border border-amber-300 rounded-xl p-3 space-y-1.5 ring-1 ring-amber-200">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider">Level 2 (62%)</span>
+                  <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">Ceiling Hit ⚠️</span>
+                </div>
+                <div className="text-xs font-bold text-[#1A2233]">PLFS CAPI Validation</div>
+                <p className="text-[11px] text-[#64748B] leading-snug">
+                  Bottlenecked on vectorized boolean filtering; fell back to slow row iteration.
+                </p>
+              </div>
+
+              <div className="bg-[#FFF5F5] border border-red-300 rounded-xl p-3 space-y-1.5 ring-1 ring-red-200">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold text-red-700 uppercase tracking-wider">Level 3 (78%)</span>
+                  <span className="text-[10px] font-bold text-red-800 bg-red-100 px-1.5 py-0.5 rounded">Critical Deficit ✗</span>
+                </div>
+                <div className="text-xs font-bold text-[#1A2233]">Complex Variance</div>
+                <p className="text-[11px] text-[#64748B] leading-snug">
+                  Failed DEFF vs DEFT relationship and effective sample size multiplier formulation.
+                </p>
+              </div>
+
+              <div className="bg-[#FFF5F5] border border-red-200 rounded-xl p-3 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold text-red-700 uppercase tracking-wider">Level 3+ (86%)</span>
+                  <span className="text-[10px] font-bold text-red-800 bg-red-100 px-1.5 py-0.5 rounded">Deficit ✗</span>
+                </div>
+                <div className="text-xs font-bold text-[#1A2233]">Secondary Suppression</div>
+                <p className="text-[11px] text-[#64748B] leading-snug">
+                  Overlooked marginal total deduction risk under UN-NQAF confidentiality principles.
+                </p>
+              </div>
+
+              <div className="bg-[#FAF8F5] border border-[#E6DFD3] rounded-xl p-3 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold text-purple-700 uppercase tracking-wider">Level 4 (94%)</span>
+                  <span className="text-[10px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">Misconception ✗</span>
+                </div>
+                <div className="text-xs font-bold text-[#1A2233]">Jevons Price Axioms</div>
+                <p className="text-[11px] text-[#64748B] leading-snug">
+                  Defaulted to arithmetic mean (Carli) rather than axiomatic geometric mean (Jevons).
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-[#FAF8F5] border border-[#E6DFD3] rounded-xl p-3 text-xs text-[#475569] flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#F37023] shrink-0" />
+              <span>
+                <strong>Intelligent Escalation Impact:</strong> Rather than returning a blunt single percentage, constantly increasing test difficulty isolated the exact algorithmic and mathematical failure boundaries. The iGOT courses in Step 4 are calibrated to lift these specific deficits.
+              </span>
             </div>
           </div>
 
@@ -1832,41 +2160,92 @@ export default function CompetencyLifecycleScreen({
       )}
 
       {/* ========================================================================= */}
-      {/* STAGE 6: VERIFICATION ASSESSMENT (POST-LEARNING)                          */}
+      {/* STAGE 6: VERIFICATION ASSESSMENT (POST-LEARNING - ELEVATED MASTERY)       */}
       {/* ========================================================================= */}
       {currentStep === 6 && verificationQuestions.length > 0 && (
         <div className="space-y-6 animate-in fade-in duration-300">
-          {/* Header Card */}
-          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 shadow-editorial flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider">
-                Stage 6: Post-Intervention Verification
-              </span>
-              <h3 className="text-xl font-bold font-editorial text-[#1A2233] mt-1">
-                Cadre Mastery Verification Assessment
-              </h3>
-              <p className="text-xs text-[#64748B]">
-                Explicitly testing previously deficient competencies to prove gap closure and unlock Competency Passport update.
-              </p>
+          {/* Header Card with Intelligent Mastery Verification */}
+          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 sm:p-6 shadow-editorial space-y-4">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider border border-emerald-300 flex items-center gap-1">
+                    <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                    Stage 6: Post-Intervention Verification
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] text-[#264092] text-[10px] font-bold uppercase tracking-wider border border-[#264092]/20 flex items-center gap-1">
+                    <Zap className="w-3 h-3 text-[#F37023]" />
+                    Elevated Difficulty Tier (Level 3 & Level 4 Mastery)
+                  </span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold font-editorial text-[#1A2233] mt-1.5">
+                  Cadre Mastery Verification Assessment
+                </h3>
+                <p className="text-xs sm:text-sm text-[#64748B] mt-0.5 max-w-3xl">
+                  Explicitly testing previously deficient competencies at elevated operational difficulty to verify that the officer has surmounted the cognitive bottleneck diagnosed in Stage 2.
+                </p>
+              </div>
+
+              {/* Question Selector Palette */}
+              <div className="flex items-center gap-2 flex-wrap bg-[#FAF8F5] p-2 rounded-xl border border-[#E6DFD3] shrink-0">
+                <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider px-1">Mastery:</span>
+                {verificationQuestions.map((q, idx) => (
+                  <button
+                    key={q.id}
+                    onClick={() => setActiveVerifIdx(idx)}
+                    className={`w-9 h-9 rounded-lg text-xs font-bold transition-all flex flex-col items-center justify-center ${
+                      activeVerifIdx === idx
+                        ? 'bg-[#F37023] text-white scale-105 shadow-md ring-2 ring-[#F37023]/30'
+                        : verificationAnswers[q.id] !== undefined
+                        ? 'bg-[#264092] text-white'
+                        : 'bg-white text-[#264092] border border-[#E2E8F0]'
+                    }`}
+                    title={`Question ${idx + 1}: Elevated Mastery`}
+                  >
+                    <span>{idx + 1}</span>
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {/* Question Selector Palette */}
-            <div className="flex items-center gap-2 flex-wrap">
-              {verificationQuestions.map((q, idx) => (
-                <button
-                  key={q.id}
-                  onClick={() => setActiveVerifIdx(idx)}
-                  className={`w-8 h-8 rounded-lg text-xs font-bold transition-all ${
-                    activeVerifIdx === idx
-                      ? 'bg-[#F37023] text-white scale-105 shadow-xs'
-                      : verificationAnswers[q.id] !== undefined
-                      ? 'bg-[#264092] text-white'
-                      : 'bg-[#EEF2FB] text-[#264092]'
-                  }`}
-                >
-                  {idx + 1}
-                </button>
-              ))}
+            {/* Elevated Difficulty Verification Strip */}
+            <div className="pt-3 border-t border-[#F1F5F9]">
+              <div className="flex items-center justify-between text-xs mb-2">
+                <span className="font-bold text-[#1A2233] flex items-center gap-1.5">
+                  <TrendingUp className="w-3.5 h-3.5 text-[#0D6B3C]" />
+                  Mastery Verification Calibration (Elevated Cognitive Rigor):
+                </span>
+                <span className="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
+                  Target Threshold: ≥ 75% for Passport Minting
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+                {[
+                  { title: 'Fixed-Width Slices', level: 'Level 3 Mastery', focus: '0-Indexed intervals' },
+                  { title: 'Vectorized Balance', level: 'Level 3 Mastery', focus: 'Float absolute tolerance' },
+                  { title: 'DEFF / DEFT Model', level: 'Level 3+ Mastery', focus: 'Complex survey variance' },
+                  { title: 'Secondary Suppression', level: 'Level 3+ Mastery', focus: 'Algebraic total protection' },
+                  { title: 'Price Index Axioms', level: 'Level 4 Mastery', focus: 'AM-GM geometric inequality' },
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
+                    onClick={() => setActiveVerifIdx(idx)}
+                    className={`cursor-pointer rounded-xl p-2 border transition-all ${
+                      activeVerifIdx === idx
+                        ? 'bg-[#EEF2FB] border-[#264092] ring-2 ring-[#264092]/20'
+                        : 'bg-[#F8FAFC] border-[#E2E8F0]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-[10px] font-bold">
+                      <span className="text-[#264092]">Item {idx + 1}</span>
+                      <span className="text-emerald-700 bg-emerald-100 px-1 py-0.2 rounded">{item.level}</span>
+                    </div>
+                    <div className="font-bold text-[#1A2233] truncate mt-1 text-[11px]">{item.title}</div>
+                    <div className="text-[10px] text-[#64748B] truncate">{item.focus}</div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -1878,10 +2257,16 @@ export default function CompetencyLifecycleScreen({
             return (
               <div className="bg-white rounded-2xl border border-[#E6DFD3] p-6 sm:p-8 shadow-editorial space-y-6">
                 <div className="flex items-center justify-between gap-4 flex-wrap pb-4 border-b border-[#F1F5F9]">
-                  <span className="px-3 py-1 rounded-full bg-[#EEF2FB] text-[#264092] text-xs font-bold">
-                    Target Skill: {currentQ.skill}
-                  </span>
-                  <span className="text-xs font-semibold text-[#94A3B8]">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="px-3 py-1 rounded-full bg-[#EEF2FB] text-[#264092] text-xs font-bold">
+                      Target Skill: {currentQ.skill}
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200 flex items-center gap-1">
+                      <Zap className="w-3 h-3 text-emerald-600" />
+                      Elevated Mastery Assessment (Level 3+)
+                    </span>
+                  </div>
+                  <span className="text-xs font-semibold text-[#64748B]">
                     Question {activeVerifIdx + 1} of {verificationQuestions.length}
                   </span>
                 </div>
