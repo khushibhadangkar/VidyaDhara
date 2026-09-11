@@ -22,7 +22,7 @@ export default function Breadcrumbs({ currentScreen, onNavigateHome, extraLabel 
       case 'assessment':
         return { category: 'Assessments', title: 'Skill Assessments' };
       case 'journey':
-        return { category: 'Courses', title: 'My Learning Plan' };
+        return { category: 'Courses', title: 'Personalized Journey' };
       case 'courses':
         return { category: 'Courses', title: 'iGOT Courses' };
       case 'evidence':
