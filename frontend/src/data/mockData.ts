@@ -303,15 +303,13 @@ export const TODAY_THOUGHTS: ThoughtItem[] = [
   },
 ];
 
-
-
 export const RECOMMENDED_ASSESSMENT: AssessmentItem = {
   id: "asmt-sampling",
   title: "Stratified & Multi-Stage Sampling",
   reason: "Recommended based on gap in Variance Estimation & NSS Field Protocols",
   domain: "Core Methodology",
   questionsCount: 5,
-  durationMinutes: 15,
+  durationMinutes: 10,
   skills: ["Sample Allocation", "Variance Estimation", "Design Effects", "FSU Selection"],
   status: "recommended"
 };
@@ -321,8 +319,8 @@ export const AVAILABLE_ASSESSMENTS: AssessmentItem[] = [
     id: "asmt-cpi",
     title: "Consumer Price Index Compilation",
     domain: "Official Statistics & Macro Indicators",
-    questionsCount: 12,
-    durationMinutes: 20,
+    questionsCount: 5,
+    durationMinutes: 10,
     skills: ["Price Relatives", "Missing Imputation", "Elementary Indices"],
     status: "available",
   },
@@ -330,8 +328,8 @@ export const AVAILABLE_ASSESSMENTS: AssessmentItem[] = [
     id: "asmt-python",
     title: "Python Survey Microdata Processing",
     domain: "Digital Transformation & Computing",
-    questionsCount: 15,
-    durationMinutes: 25,
+    questionsCount: 5,
+    durationMinutes: 10,
     skills: ["Fixed-Width Files", "Vectorized Cleaning", "Consistency Checks"],
     status: "available",
   },
@@ -339,8 +337,8 @@ export const AVAILABLE_ASSESSMENTS: AssessmentItem[] = [
     id: "asmt-quality",
     title: "UN-NQAF Statistical Quality Assurance",
     domain: "Governance & Quality",
-    questionsCount: 10,
-    durationMinutes: 15,
+    questionsCount: 5,
+    durationMinutes: 10,
     skills: ["Cell Suppression", "Non-sampling Error", "Audit Protocols"],
     status: "completed",
     lastScore: 92,
@@ -350,8 +348,8 @@ export const AVAILABLE_ASSESSMENTS: AssessmentItem[] = [
     id: "asmt-iip",
     title: "Index of Industrial Production Compilation",
     domain: "Economic Statistics",
-    questionsCount: 10,
-    durationMinutes: 15,
+    questionsCount: 5,
+    durationMinutes: 10,
     skills: ["Weighting Diagram", "Item Substitution", "Seasonal Adjustments"],
     status: "available"
   },
@@ -359,8 +357,8 @@ export const AVAILABLE_ASSESSMENTS: AssessmentItem[] = [
     id: "asmt-national-accounts",
     title: "National Accounts & Gross Value Added (GVA)",
     domain: "Macroeconomic Statistics",
-    questionsCount: 14,
-    durationMinutes: 25,
+    questionsCount: 5,
+    durationMinutes: 10,
     skills: ["SNA 2008", "Double Deflation", "Informal Economy Estimation"],
     status: "available"
   }
@@ -419,15 +417,15 @@ export const ASSESSMENT_HISTORY: AssessmentHistoryRecord[] = [
     previousScore: 60,
     status: "Proctored",
     skillPerformance: [
-      { skill: "Imputation of Missing Quotes", score: 82 },
-      { skill: "Elementary Aggregation (Dutot/Jevons)", score: 75 },
-      { skill: "State vs National Weighting", score: 70 }
+      { skill: "Missing Quote Imputation", score: 82 },
+      { skill: "Jevons vs Dutot Formulae", score: 70 },
+      { skill: "State Weighting Diagram", score: 75 }
     ],
     areasNeedingImprovement: [
-      "Hedonic quality adjustments for seasonal durables"
+      "Elementary index aggregation under extreme price dispersion"
     ],
     recommendedCourses: [
-      { id: "course-4", title: "SDG Indicators and Monitoring", duration: "2.5 hrs", provider: "iGOT Karmayogi" }
+      { id: "course-2", title: "Official Price & Macro Indicators", duration: "3 hrs", provider: "iGOT Karmayogi" }
     ]
   }
 ];
@@ -448,24 +446,60 @@ export const MOCK_ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
     correctIndex: 1,
     officialCitation: "MoSPI Technical Advisory Committee Report on Sampling Design & Kish's Design Effect Formulation (DEFF = 1 + (b - 1)ρ).",
     pedagogicalRationale: "When intra-cluster correlation ρ > 0, households within the same FSU are relatively homogeneous. Therefore, sampling more clusters (FSUs) with fewer households per cluster maximizes the effective sample size and minimizes cluster variance.",
-    competencyImpact: "+6.4% in Sampling & Survey Methods"
+    competencyImpact: "+6.4% in Sampling & Survey Methods",
+    codeSnippet: `import numpy as np
+
+def compute_cluster_variance(num_fsus: int, hh_per_fsu: int, rho: float, unit_var: float = 1.0) -> dict:
+    """Calculates Design Effect (DEFF) and effective sample size n_eff."""
+    n_total = num_fsus * hh_per_fsu
+    deff = 1.0 + (hh_per_fsu - 1) * rho
+    n_effective = n_total / deff
+    var_estimate = (unit_var / n_total) * deff
+    return {"DEFF": round(deff, 3), "n_effective": round(n_effective, 1), "variance": round(var_estimate, 5)}
+
+# Fixed budget comparison (Total respondents = 300, rho = 0.18)
+strategy_a = compute_cluster_variance(num_fsus=15, hh_per_fsu=20, rho=0.18) # Option A
+strategy_b = compute_cluster_variance(num_fsus=50, hh_per_fsu=6, rho=0.18)  # Option B (Optimal)
+
+print("Strategy A (Fewer FSUs, more HHs):", strategy_a) # DEFF: 4.42, n_eff: 67.9, var: 0.0147
+print("Strategy B (More FSUs, fewer HHs):", strategy_b) # DEFF: 1.90, n_eff: 157.9, var: 0.0063
+# Result: Strategy B cuts variance by over 57%!`,
+    whereWentWrong: {
+      0: "Option A Error: Increasing households per FSU (b) when intra-class correlation ρ > 0 inflates Kish's DEFF = 1 + (b-1)ρ, severely decreasing the effective sample size and increasing sampling variance.",
+      2: "Option C Error: Abandoning stratification discards the variance-reduction benefits of grouping homogeneous urban blocks into strata, leading to higher overall variance.",
+      3: "Option D Error: Shifting budget to rural sectors ignores the urban stratum sampling error entirely and violates proportional allocation principles across survey sectors."
+    }
   },
   {
     id: 2,
-    domain: "Official Statistics & Macro Indicators",
-    skill: "Imputation of Missing Quotes",
-    context: "MoSPI compiles the Consumer Price Index (CPI) with base year 2012=100. During periods of rapid commodity price fluctuations, price collectors encounter seasonal non-availability of fresh produce.",
-    question: "According to official MoSPI CPI compilation guidelines, what is the standard imputation methodology for a missing price quotation in a rural market?",
+    domain: "Survey Design & Sampling",
+    skill: "Multiplier Weight Calculation",
+    context: "In a two-stage NSS survey design, First Stage Unit i is selected with probability p1i = 0.025, and inside that FSU, Household j is selected with conditional probability p2ij = 0.10.",
+    question: "What is the final estimation multiplier weight (W_ij) that must be assigned to this household in NSS microdata?",
     options: [
-      "Carry forward the price from the preceding month indefinitely until the item reappears.",
-      "Impute the price using the average price change observed in the same sub-group within the adjacent geographical market.",
-      "Set the price index for that commodity to 100 for the affected reporting month.",
-      "Exclude the commodity entirely from the basket weight for that state."
+      "W_ij = 40 (based solely on household conditional selection)",
+      "W_ij = 400 (inverse of the combined joint inclusion probability)",
+      "W_ij = 12.5 (sum of first and second stage inclusion probabilities)",
+      "W_ij = 0.0025 (product of inclusion probabilities)"
     ],
     correctIndex: 1,
-    officialCitation: "MoSPI Manual on Consumer Price Index (Section 4.3: Imputation of Missing Quotes & Sub-group Relatives).",
-    pedagogicalRationale: "Carrying forward prices distorts inflation trends during inflationary surges. Imputation using the geometric mean of relatives from adjacent markets or closely related sub-group items preserves true price elasticity.",
-    competencyImpact: "+5.8% in Official Indicators"
+    officialCitation: "MoSPI NSS Estimation Procedures Manual: Multiplier Formulation W = 1 / (P1 * P2).",
+    pedagogicalRationale: "The inclusion probability of a household in a two-stage design is the product of stage probabilities: π_ij = p1i * p2ij = 0.025 * 0.10 = 0.0025. The Horvitz-Thompson estimation multiplier weight is the reciprocal: W_ij = 1 / 0.0025 = 400.",
+    competencyImpact: "+5.6% in Survey Multipliers",
+    codeSnippet: `def calculate_nss_multiplier(p1_fsu: float, p2_hh: float) -> dict:
+    """Computes joint inclusion probability and design weight."""
+    joint_inclusion_prob = p1_fsu * p2_hh
+    multiplier_weight = 1.0 / joint_inclusion_prob
+    return {"pi_ij": joint_inclusion_prob, "weight": multiplier_weight}
+
+result = calculate_nss_multiplier(p1_fsu=0.025, p2_hh=0.10)
+print(f"Joint prob: {result['pi_ij']}, Multiplier Weight W_ij: {result['weight']}")
+# Output: Joint prob: 0.0025, Multiplier Weight W_ij: 400.0`,
+    whereWentWrong: {
+      0: "Option A Error: You only inverted the second-stage probability (1/0.10 = 40) and omitted the FSU selection probability, which ignores unequal FSU sampling chances.",
+      2: "Option C Error: Probabilities in multi-stage sequential designs must be multiplied, not added together.",
+      3: "Option D Error: 0.0025 is the inclusion probability itself (π_ij), not the estimation multiplier weight (which is the reciprocal 1/π_ij)."
+    }
   },
   {
     id: 3,
@@ -482,7 +516,26 @@ export const MOCK_ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
     correctIndex: 0,
     officialCitation: "National Data Sharing and Accessibility Policy (NDSAP) & MoSPI Microdata Anonymization Guidelines.",
     pedagogicalRationale: "Cell suppression (threshold rule n < 3) along with secondary suppression prevents identity disclosure via complementary arithmetic deduction in marginal totals.",
-    competencyImpact: "+4.9% in Data Quality & Governance"
+    competencyImpact: "+4.9% in Data Quality & Governance",
+    codeSnippet: `import pandas as pd
+import numpy as np
+
+def apply_primary_suppression(table: pd.DataFrame, threshold: int = 3) -> pd.DataFrame:
+    """Applies n < 3 threshold suppression to contingency tables."""
+    suppressed_table = table.copy()
+    mask = suppressed_table['sample_count'] < threshold
+    suppressed_table.loc[mask, 'reported_value'] = np.nan
+    suppressed_table.loc[mask, 'status'] = 'SUPPRESSED (n < 3)'
+    return suppressed_table
+
+# Demo cell counts
+df = pd.DataFrame({'district': ['A', 'B', 'C'], 'sample_count': [14, 2, 45], 'reported_value': [120.5, 45.0, 310.2]})
+print(apply_primary_suppression(df))`,
+    whereWentWrong: {
+      1: "Option B Error: Simply omitting names does not prevent re-identification through demographic quasi-identifiers when cell count n < 3.",
+      2: "Option C Error: Confidentiality protocols are mandatory national statistical standards, not optional administrative requests.",
+      3: "Option D Error: Random integer multiplication destroys the integrity of official statistics and produces mathematically invalid survey totals."
+    }
   },
   {
     id: 4,
@@ -499,7 +552,20 @@ export const MOCK_ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
     correctIndex: 1,
     officialCitation: "MoSPI NSS Sampling Handbook Section 5: Complex Variance & Kish Design Effects.",
     pedagogicalRationale: "DEFF is the ratio of complex design variance to SRS variance (0.045 / 0.025 = 1.80). A DEFF > 1 shows that clustering has increased the variance by 80%.",
-    competencyImpact: "+5.2% in Design Effects"
+    competencyImpact: "+5.2% in Design Effects",
+    codeSnippet: `def compute_deff(var_complex: float, var_srs: float) -> dict:
+    deff = var_complex / var_srs
+    deft = np.sqrt(deff)
+    return {"DEFF": round(deff, 2), "DEFT": round(deft, 2), "variance_increase_pct": round((deff - 1) * 100, 1)}
+
+res = compute_deff(0.045, 0.025)
+print(f"DEFF = {res['DEFF']}, Variance Increase: +{res['variance_increase_pct']}%")
+# Output: DEFF = 1.8, Variance Increase: +80.0%`,
+    whereWentWrong: {
+      0: "Option A Error: 0.55 is the inverted ratio (0.025 / 0.045). DEFF is always Var(Complex) / Var(SRS).",
+      2: "Option C Error: DEFF = 1.0 occurs only when cluster variance equals simple random sample variance (i.e. rho = 0).",
+      3: "Option D Error: DEFF measures sampling variance inflation due to sample design clustering, not non-sampling errors."
+    }
   },
   {
     id: 5,
@@ -516,9 +582,829 @@ export const MOCK_ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
     correctIndex: 1,
     officialCitation: "National Statistical Commission Technical Paper on Small Area Estimation in Official Statistics.",
     pedagogicalRationale: "The Fay-Herriot model combines direct survey estimators with synthetic auxiliary covariates (like satellite night lights or administrative registries) to borrow statistical strength across small domains.",
-    competencyImpact: "+7.1% in Small Area Estimation"
+    competencyImpact: "+7.1% in Small Area Estimation",
+    codeSnippet: `def fay_herriot_shrinkage(direct_estimate: float, direct_var: float, synthetic_estimate: float, model_var: float) -> float:
+    """Fay-Herriot Empirical Bayes composite estimator for small domains."""
+    # Shrinkage weight gamma represents direct estimate reliability
+    gamma = model_var / (model_var + direct_var)
+    shrunk_est = gamma * direct_estimate + (1.0 - gamma) * synthetic_estimate
+    return round(shrunk_est, 3)
+
+# District with small sample (High direct variance = 16.0, model variance = 4.0)
+direct_y = 42.0 # Direct survey percentage
+synth_y = 50.0  # Covariate regression estimate
+composite = fay_herriot_shrinkage(direct_y, direct_var=16.0, synthetic_estimate=synth_y, model_var=4.0)
+print(f"Fay-Herriot composite estimate: {composite}% (Shrunk towards synthetic model)")
+# Output: 48.4%`,
+    whereWentWrong: {
+      0: "Option A Error: Simple arithmetic averaging wipes out true spatial inequality and district-specific economic variation.",
+      2: "Option C Error: Discarding districts leaves critical administrative units completely missing from SDG monitoring.",
+      3: "Option D Error: Decennial census figures without survey updates fail to reflect current socio-economic progress."
+    }
   }
 ];
+
+export const CPI_ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
+  {
+    id: 101,
+    domain: "Official Statistics & Macro Indicators",
+    skill: "Missing Quote Imputation",
+    context: "MoSPI compiles the Consumer Price Index (CPI) with base year 2012=100. During periods of rapid commodity price fluctuations, price collectors encounter seasonal non-availability of fresh produce.",
+    question: "According to official MoSPI CPI compilation guidelines, what is the standard imputation methodology for a missing price quotation in a rural market?",
+    options: [
+      "Carry forward the price from the preceding month indefinitely until the item reappears.",
+      "Impute the price using the average price change observed in the same sub-group within the adjacent geographical market.",
+      "Set the price index for that commodity to 100 for the affected reporting month.",
+      "Exclude the commodity entirely from the basket weight for that state."
+    ],
+    correctIndex: 1,
+    officialCitation: "MoSPI Manual on Consumer Price Index (Section 4.3: Imputation of Missing Quotes & Sub-group Relatives).",
+    pedagogicalRationale: "Carrying forward prices distorts inflation trends during inflationary surges. Imputation using the geometric mean of relatives from adjacent markets or closely related sub-group items preserves true price elasticity.",
+    competencyImpact: "+5.8% in Official Indicators",
+    codeSnippet: `from scipy.stats import gmean
+import numpy as np
+
+def impute_missing_cpi_quote(prev_price: float, available_relatives: list[float]) -> float:
+    """Imputes missing quote using geometric mean of sub-group price relatives."""
+    avg_subgroup_movement = gmean(available_relatives)
+    imputed_price = prev_price * avg_subgroup_movement
+    return round(imputed_price, 2)
+
+# Tomato missing in rural market 4; preceding price = Rs 30.0
+# Surrounding markets experienced 1.10, 1.15, 1.08 price relatives
+imputed = impute_missing_cpi_quote(30.0, [1.10, 1.15, 1.08])
+print(f"Imputed Price: Rs {imputed} (Reflects +10.9% sub-group inflation)")`,
+    whereWentWrong: {
+      0: "Option A Error: Carrying forward the old price creates artificial downward bias during inflation and is prohibited by MoSPI CPI guidelines.",
+      2: "Option C Error: Resetting index to 100 introduces massive artificial volatility into annual inflation numbers.",
+      3: "Option D Error: Modifying basket weights breaks the Laspeyres fixed-base weighting structure of the CPI."
+    }
+  },
+  {
+    id: 102,
+    domain: "Official Statistics & Macro Indicators",
+    skill: "Elementary Indices (Jevons vs Dutot)",
+    context: "MoSPI compiles elementary aggregates across retail outlets where price quotes vary widely across supermarkets and corner stores.",
+    question: "Which elementary aggregate index formula is officially preferred when price levels vary substantially across reporting outlets?",
+    options: [
+      "Dutot Index (Ratio of arithmetic mean prices across periods)",
+      "Jevons Index (Geometric mean of outlet-level price relatives)",
+      "Carli Index (Arithmetic mean of price relatives)",
+      "Paasche Index (Current period quantity weighted index)"
+    ],
+    correctIndex: 1,
+    officialCitation: "ILO/IMF Consumer Price Index Manual & MoSPI Technical Guidelines on Elementary Aggregates.",
+    pedagogicalRationale: "The Jevons index satisfies both the time reversal and transitivity tests. Unlike the Dutot index (which is biased towards high-priced outlets), Jevons treats relative price movements equally.",
+    competencyImpact: "+6.1% in Price Statistics",
+    codeSnippet: `from scipy.stats import gmean
+
+def calculate_elementary_indices(p0: list[float], pt: list[float]) -> dict:
+    relatives = [t / o for o, t in zip(p0, pt)]
+    jevons = gmean(relatives) * 100
+    dutot = (sum(pt) / sum(p0)) * 100
+    carli = (sum(relatives) / len(relatives)) * 100
+    return {"Jevons": round(jevons, 2), "Dutot": round(dutot, 2), "Carli": round(carli, 2)}
+
+# Prices in 3 outlets: [10 -> 20], [100 -> 110]
+res = calculate_elementary_indices([10, 100], [20, 110])
+print(res) # Jevons: 148.32, Dutot: 118.18 (Dutot dominated by high base item 100!)`,
+    whereWentWrong: {
+      0: "Option A Error: Dutot index is not scale-invariant and gives disproportionate influence to outlets selling expensive premium brands.",
+      2: "Option C Error: Carli index has a proven upward bias and fails the time-reversal test (Carli 0->t * Carli t->0 > 1).",
+      3: "Option D Error: Paasche requires continuous monthly quantity data at outlet level, which is unfeasible in retail CPI."
+    }
+  },
+  {
+    id: 103,
+    domain: "Official Statistics & Macro Indicators",
+    skill: "Weighting Diagram Reconciliations",
+    context: "State-level CPI weights are derived from Household Consumer Expenditure Surveys (HCES).",
+    question: "How are rural and urban sub-indices combined into State Combined CPI?",
+    options: [
+      "Simple 50-50 average of rural and urban indices.",
+      "Weighted average using estimated aggregate consumer expenditure shares from HCES.",
+      "Weighted solely by rural-to-urban population counts from Census projections.",
+      "Dividing state total turnover by the number of retail outlets."
+    ],
+    correctIndex: 1,
+    officialCitation: "MoSPI CPI Technical Guide on Weighting Diagrams and National Aggregation.",
+    pedagogicalRationale: "Official CPI weighting diagrams use total monthly consumer expenditure (derived from HCES) to determine the relative weight of rural vs urban consumption baskets.",
+    competencyImpact: "+5.4% in Macro Indices",
+    codeSnippet: `def combine_state_cpi(cpi_rural: float, cpi_urban: float, exp_rural_cr: float, exp_urban_cr: float) -> float:
+    w_rural = exp_rural_cr / (exp_rural_cr + exp_urban_cr)
+    w_urban = exp_urban_cr / (exp_rural_cr + exp_urban_cr)
+    return round(w_rural * cpi_rural + w_urban * cpi_urban, 2)
+
+# Maharashtra: Rural expenditure = 45000 Cr, Urban = 75000 Cr
+combined = combine_state_cpi(182.4, 178.6, 45000, 75000)
+print(f"Combined State CPI: {combined}") # 180.02`,
+    whereWentWrong: {
+      0: "Option A Error: Rural and urban populations spend vastly different total amounts; equal weighting severely distorts expenditure reality.",
+      2: "Option C Error: Population counts ignore per-capita spending differentials between rural and urban households.",
+      3: "Option D Error: Number of physical outlets has no statistical correlation with consumer expenditure shares."
+    }
+  },
+  {
+    id: 104,
+    domain: "Official Statistics & Macro Indicators",
+    skill: "Item Substitution & Linking",
+    context: "A specified variety of packaged cooking oil in the CPI basket is permanently taken off the market by manufacturers.",
+    question: "When replacing this discontinued item with a new substitute specification, how is the price index linked to avoid spurious inflation?",
+    options: [
+      "Direct price comparison: divide the new item price by the old item base price.",
+      "Overlap method: calculate the ratio between substitute and old item in an overlap month to determine the quality-adjusted linking factor.",
+      "Reset the item index to 100 for the current month.",
+      "Discard the previous historical index series for cooking oil."
+    ],
+    correctIndex: 1,
+    officialCitation: "MoSPI CPI Quality Adjustment & Item Substitution Guidelines (Splicing Protocol).",
+    pedagogicalRationale: "The overlap method observes both old and replacement items in a common month, ensuring quality differences do not register as false price inflation.",
+    competencyImpact: "+5.0% in Quality Adjustment",
+    codeSnippet: `def spliced_substitute_price(p_old_overlap: float, p_new_overlap: float, p_new_current: float) -> float:
+    # Quality adjustment factor k
+    k = p_old_overlap / p_new_overlap
+    comparable_price = p_new_current * k
+    return round(comparable_price, 2)
+
+# Overlap month: Old=120, New=150 (New has 25% premium packaging)
+# Next month: New price rises to 155
+comp = spliced_substitute_price(120, 150, 155)
+print(f"Comparable base-adjusted price: Rs {comp}") # Rs 124.0`,
+    whereWentWrong: {
+      0: "Option A Error: Direct comparison conflates quality improvements or packaging changes with price inflation.",
+      2: "Option C Error: Resetting to 100 creates an artificial plunge in the CPI index.",
+      3: "Option D Error: Discarding the series breaks historical comparability and annual inflation calculations."
+    }
+  },
+  {
+    id: 105,
+    domain: "Official Statistics & Macro Indicators",
+    skill: "Housing Rent Chaining",
+    context: "Urban CPI tracks house rents through a 6-monthly rotating panel of sample dwellings across cities.",
+    question: "How does the rotating panel design measure monthly housing rent inflation when dwellings are re-interviewed every 6 months?",
+    options: [
+      "By comparing Month t dwellings against completely different Month t-1 dwellings.",
+      "By calculating the 6-monthly rent relative for the current panel cohort and distributing the change geometrically across the 6 intervening months.",
+      "By assuming house rents never change except in March and September.",
+      "By substituting commercial warehouse rentals for residential rents."
+    ],
+    correctIndex: 1,
+    officialCitation: "MoSPI Housing Survey & Urban Rent Index Methodology.",
+    pedagogicalRationale: "Rotating panel surveys compute the 6-month rent ratio for identical dwellings and apply 6th root chaining to interpolate smooth monthly rent series.",
+    competencyImpact: "+4.8% in Housing Statistics",
+    codeSnippet: `def monthly_rent_chain_factor(rent_t: float, rent_t_minus_6: float) -> float:
+    six_month_ratio = rent_t / rent_t_minus_6
+    monthly_factor = six_month_ratio ** (1.0 / 6.0)
+    return round(monthly_factor, 5)
+
+factor = monthly_rent_chain_factor(12000, 11400) # +5.26% over 6 months
+print(f"Monthly chain factor: {factor} (Monthly rate: +{((factor-1)*100):.3f}%)")`,
+    whereWentWrong: {
+      0: "Option A Error: Comparing different dwellings month-to-month confounds rent changes with structural dwelling differences.",
+      2: "Option C Error: Actual rents adjust continuously throughout the calendar year.",
+      3: "Option D Error: Commercial rental markets follow completely different market drivers than residential tenancy."
+    }
+  }
+];
+
+export const PYTHON_ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
+  {
+    id: 201,
+    domain: "Digital Transformation & Computing",
+    skill: "Fixed-Width Ingestion",
+    context: "NSS survey microdata files are historically archived as fixed-width ASCII text files without commas or tab separators.",
+    question: "Which pandas syntax correctly reads a 10-column fixed-width microdata text file using predefined column width specifications?",
+    options: [
+      "pd.read_csv('nss78.txt', delimiter=' ')",
+      "pd.read_fwf('nss78.txt', colspecs=col_specs, names=col_names)",
+      "pd.read_table('nss78.txt', parse_dates=True)",
+      "pd.read_json('nss78.txt', lines=True)"
+    ],
+    correctIndex: 1,
+    officialCitation: "MoSPI Python Microdata Automation SOP & pandas.read_fwf reference.",
+    pedagogicalRationale: "pd.read_fwf (fixed-width file) is built specifically for files where fields occupy fixed character character-span coordinate intervals specified by colspecs=[(0, 4), (4, 10), ...].",
+    competencyImpact: "+6.5% in Survey Automation",
+    codeSnippet: `import pandas as pd
+import io
+
+raw_fwf_data = """010110025000
+010210042000
+010310018500"""
+
+colspecs = [(0, 4), (4, 7), (7, 12)] # FSU (4), HH_No (3), Income (5)
+names = ['fsu_id', 'hh_no', 'monthly_income']
+
+df = pd.read_fwf(io.StringIO(raw_fwf_data), colspecs=colspecs, names=names)
+print(df)`,
+    whereWentWrong: {
+      0: "Option A Error: Fixed-width files contain spaces within fields or no spaces between numbers; read_csv with delimiter=' ' splits lines incorrectly.",
+      2: "Option C Error: read_table expects standard tab delimiters and fails on raw positional columns.",
+      3: "Option D Error: ASCII fixed-width survey tables are not formatted as JSON strings."
+    }
+  },
+  {
+    id: 202,
+    domain: "Digital Transformation & Computing",
+    skill: "Vectorized Cleaning",
+    context: "An analyst must validate that respondents aged under 15 are not coded as having 'Post-Graduate' educational attainment across 500,000 survey rows.",
+    question: "Which vectorized approach is most computationally efficient in pandas?",
+    options: [
+      "A Python 'for index, row in df.iterrows():' loop with if-conditions.",
+      "df.apply(lambda row: check_logic(row), axis=1)",
+      "Boolean mask filtering: df[(df['age'] < 15) & (df['education'] == 'Post-Graduate')]",
+      "Exporting to Excel and manually filtering column headers."
+    ],
+    correctIndex: 2,
+    officialCitation: "Python Data Science Handbook & MoSPI Big-Data Optimization Standards.",
+    pedagogicalRationale: "Boolean masking operates at C-level speed via numpy SIMD vectorization without allocating intermediate Python row objects, executing 200x faster than iterrows().",
+    competencyImpact: "+7.0% in Vectorized Data Operations",
+    codeSnippet: `import pandas as pd
+import numpy as np
+
+df = pd.DataFrame({
+    'age': [12, 34, 14, 28],
+    'education': ['Post-Graduate', 'Graduate', 'Primary', 'Post-Graduate']
+})
+
+# Vectorized boolean mask
+inconsistent_mask = (df['age'] < 15) & (df['education'] == 'Post-Graduate')
+invalid_rows = df[inconsistent_mask]
+print(f"Found {len(invalid_rows)} inconsistent record(s):\\n", invalid_rows)`,
+    whereWentWrong: {
+      0: "Option A Error: iterrows() converts every row into a pandas Series, creating immense memory overhead and taking minutes on large microdata.",
+      1: "Option B Error: apply(axis=1) still iterates through Python functions row-by-row and is orders of magnitude slower than native boolean indexing.",
+      3: "Option D Error: Excel crashes on large NSS datasets (> 1 million rows) and lacks reproducibility."
+    }
+  },
+  {
+    id: 203,
+    domain: "Digital Transformation & Computing",
+    skill: "Weighted Survey Estimation",
+    context: "To compute the official Average Monthly Household Expenditure from NSS data, each sample household must be multiplied by its sampling weight (multiplier).",
+    question: "Which python calculation produces the statistically unbiased population weighted mean?",
+    options: [
+      "df['expenditure'].mean()",
+      "(df['expenditure'] * df['weight']).sum() / df['weight'].sum()",
+      "(df['expenditure'] * df['weight']).mean()",
+      "df['expenditure'].median() * len(df)"
+    ],
+    correctIndex: 1,
+    officialCitation: "Horvitz-Thompson Estimation & NSS Multiplier Weighting Protocols.",
+    pedagogicalRationale: "The weighted sample mean requires dividing the total weighted sum of expenditures by the sum of sample weights (which estimates the total population size).",
+    competencyImpact: "+6.8% in Weighted Survey Analysis",
+    codeSnippet: `import numpy as np
+import pandas as pd
+
+df = pd.DataFrame({
+    'expenditure': [12000, 35000, 18000],
+    'weight': [400, 150, 600] # Number of households represented
+})
+
+unweighted_mean = df['expenditure'].mean()
+weighted_mean = np.average(df['expenditure'], weights=df['weight'])
+
+print(f"Unweighted Mean: Rs {unweighted_mean:.1f}")
+print(f"Weighted Mean:   Rs {weighted_mean:.1f} (Correct Population Statistic)")`,
+    whereWentWrong: {
+      0: "Option A Error: Unweighted mean treats every respondent equally regardless of whether they represent 50 or 500 households, biasing results towards over-sampled strata.",
+      2: "Option C Error: Dividing by sample count N rather than sum of weights creates an unnormalized quantity with incorrect units.",
+      3: "Option D Error: Multiplying median by sample size produces an arbitrary number with no statistical interpretation."
+    }
+  },
+  {
+    id: 204,
+    domain: "Digital Transformation & Computing",
+    skill: "Consistency Checking & Missing Codes",
+    context: "Government survey data frequently encodes missing or non-applicable values using sentinel numeric codes like 999 or -99.",
+    question: "What happens if an analyst computes statistical summaries without sanitizing these sentinel codes in pandas?",
+    options: [
+      "Pandas automatically detects 999 as missing and drops it.",
+      "The summary statistics (mean, variance, regressions) are completely corrupted by treating 999 as real magnitude values.",
+      "The program raises an immediate TypeError exception.",
+      "The data values are converted to string format automatically."
+    ],
+    correctIndex: 1,
+    officialCitation: "UN Statistical Commission Data Cleaning Guidelines & MoSPI Data Sanitization Manual.",
+    pedagogicalRationale: "Numeric sentinels like 999 are parsed as valid integers; including them in arithmetic calculations catastrophically inflates averages and variance.",
+    competencyImpact: "+5.1% in Data Quality",
+    codeSnippet: `import pandas as pd
+import numpy as np
+
+s = pd.Series([20, 25, 30, 999]) # 999 was entered for missing response
+print("Corrupted Mean:", s.mean()) # 268.5!
+
+# Correct sanitation
+clean_s = s.replace(999, np.nan)
+print("Sanitized Mean:", clean_s.mean()) # 25.0 (True Average)`,
+    whereWentWrong: {
+      0: "Option A Error: Computers do not infer domain meaning; pandas treats 999 as integer 999 unless explicitly instructed.",
+      2: "Option C Error: 999 is a valid integer, so no TypeError occurs, leading to silent calculation errors.",
+      3: "Option D Error: Integers remain numeric types and will not auto-cast to string."
+    }
+  },
+  {
+    id: 205,
+    domain: "Digital Transformation & Computing",
+    skill: "Microdata Relational Merging",
+    context: "An analyst needs to link person-level employment records (Block 4) with household-level expenditure records (Block 3).",
+    question: "What is the composite key required to prevent accidental Cartesian product joins across sample rounds?",
+    options: [
+      "Respondent First Name",
+      "Composite of ['FSU_ID', 'Hamlet_Group', 'Sample_HH_No']",
+      "Sequential row index integer",
+      "Surveyor Staff ID"
+    ],
+    correctIndex: 1,
+    officialCitation: "MoSPI NSS Record Layout Specifications & Microdata Harmonization Handbook.",
+    pedagogicalRationale: "In NSS multi-stage designs, Sample Household Number is only unique within its specific FSU and Hamlet group. Linking requires the composite tuple of FSU, Hamlet, and Household No.",
+    competencyImpact: "+6.0% in Relational Survey Operations",
+    codeSnippet: `import pandas as pd
+
+# Person records
+person_df = pd.DataFrame({'fsu': [101, 101, 102], 'hh': [1, 1, 1], 'person_id': [1, 2, 1], 'age': [40, 38, 22]})
+# Household records
+hh_df = pd.DataFrame({'fsu': [101, 102], 'hh': [1, 1], 'hh_expenditure': [45000, 28000]})
+
+# Proper composite merge
+merged = pd.merge(person_df, hh_df, on=['fsu', 'hh'], how='inner')
+print(merged)`,
+    whereWentWrong: {
+      0: "Option A Error: Survey anonymization strips names; furthermore, names are not unique within villages.",
+      2: "Option C Error: Sequential indices change during filtering and have no relational correspondence between blocks.",
+      3: "Option D Error: A surveyor visits hundreds of households, so surveyor ID cannot identify unique respondents."
+    }
+  }
+];
+
+export const QUALITY_ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
+  {
+    id: 301,
+    domain: "Governance & Quality",
+    skill: "Cell Suppression Standards",
+    context: "Under the UN National Quality Assurance Framework (UN-NQAF) Principle 4, statistical outputs must guarantee confidentiality.",
+    question: "When publishing cross-tabulations of sensitive health or income survey data, what is the primary threshold rule enforced?",
+    options: [
+      "Suppress all figures from southern states.",
+      "Suppress cells with fewer than 3 reporting sample units (n < 3) to prevent direct identification.",
+      "Publish full individual records with phone numbers.",
+      "Multiply numbers by zero whenever privacy is queried."
+    ],
+    correctIndex: 1,
+    officialCitation: "UN-NQAF Principle 4: Statistical Confidentiality and Security.",
+    pedagogicalRationale: "Cells with n < 3 allow external observers with minimal background knowledge to isolate and identify individual respondents.",
+    competencyImpact: "+5.2% in Statistical Governance",
+    codeSnippet: `def check_cell_privacy(count: int) -> str:
+    return "PUBLISH" if count >= 3 else "SUPPRESS (n < 3 rule)"
+
+print("Count 5:", check_cell_privacy(5))
+print("Count 2:", check_cell_privacy(2))`,
+    whereWentWrong: {
+      0: "Option A Error: Geography-based discrimination has no legal or statistical basis.",
+      2: "Option C Error: Releasing identifiers directly violates confidentiality laws and the Official Statistics Act.",
+      3: "Option D Error: Multiplying by zero destroys legitimate statistical information unnecessarily."
+    }
+  },
+  {
+    id: 302,
+    domain: "Governance & Quality",
+    skill: "Secondary Complementary Suppression",
+    context: "In a 2x2 contingency table with row totals and column totals published, primary suppression was applied to one cell with n=1.",
+    question: "Why is primary suppression alone insufficient to protect the respondent's privacy?",
+    options: [
+      "The software crashes if only one cell is missing.",
+      "An observer can simply subtract the remaining cells from the row or column total to reveal the hidden value.",
+      "The state government requires at least four missing cells in every table.",
+      "Total counts are never checked for consistency."
+    ],
+    correctIndex: 1,
+    officialCitation: "MoSPI Anonymization Guidelines & European Statistical System SDC Manual.",
+    pedagogicalRationale: "In any additive matrix where row and column totals are known, a single suppressed cell can be solved with exact arithmetic deduction (Total - Cell2 = Cell1). Secondary suppression of a complementary cell is required.",
+    competencyImpact: "+6.2% in Disclosure Risk Control",
+    codeSnippet: `def verify_matrix_leak(row_total: int, unsuppressed_cell: int) -> int:
+    # If only 1 cell in a 2-cell row is suppressed, it is easily solved:
+    deduced_value = row_total - unsuppressed_cell
+    return deduced_value
+
+print("Deduced secret cell value:", verify_matrix_leak(row_total=50, unsuppressed_cell=48)) # Output: 2!`,
+    whereWentWrong: {
+      0: "Option A Error: Software handles nulls easily; the issue is cryptographic disclosure risk.",
+      2: "Option C Error: Four cells is an arbitrary rule; suppression depends on linear independent matrix equations.",
+      3: "Option D Error: Published statistical tables always provide consistent row and column marginal sums."
+    }
+  },
+  {
+    id: 303,
+    domain: "Governance & Quality",
+    skill: "Digit Preference Analysis",
+    context: "Field enumerator audit logs indicate potential fabricated data or respondent age heaping on preferred round numbers (ending in 0 or 5).",
+    question: "Which demographic quality index is used by official statistical agencies to quantify age heaping and enumerator bias?",
+    options: [
+      "Myers' Blended Index or Whipple's Index",
+      "Gini Coefficient of Income Inequality",
+      "Shannon Entropy Index of Biodiversity",
+      "Herfindahl-Hirschman Market Concentration Index"
+    ],
+    correctIndex: 0,
+    officialCitation: "UN Demographic Yearbook Quality Metrics & MoSPI Population Audit Handbook.",
+    pedagogicalRationale: "Whipple's and Myers' indices assess preference for terminal digits 0 and 5 by comparing observed counts against expected uniform terminal distributions.",
+    competencyImpact: "+5.9% in Audit & Quality Metrics",
+    codeSnippet: `def whipples_index(ages: list[int]) -> float:
+    # Sum of ages ending in 0 or 5 between 23 and 62
+    valid_ages = [a for a in ages if 23 <= a <= 62]
+    num_heaped = sum(1 for a in valid_ages if a % 5 == 0)
+    w_index = (num_heaped * 5 / len(valid_ages)) * 100
+    return round(w_index, 1)
+
+# Synthetic data with severe heaping (Whipple > 125 indicates poor quality)
+print("Whipple's Index:", whipples_index([25, 30, 30, 35, 40, 42, 45, 50, 50, 55]))`,
+    whereWentWrong: {
+      1: "Option B Error: Gini coefficient measures economic wealth distribution, not age-reporting digit preference.",
+      2: "Option C Error: Shannon entropy is an ecological diversity and information theory measure.",
+      3: "Option D Error: HHI measures industry monopoly concentration in competition law."
+    }
+  },
+  {
+    id: 304,
+    domain: "Governance & Quality",
+    skill: "Non-Sampling Error Control",
+    context: "A national sample survey experiences a 15% unit non-response rate concentrated in affluent metropolitan neighborhoods.",
+    question: "What is the recommended statistical remediation to mitigate non-response bias in resulting parameter estimates?",
+    options: [
+      "Ignore non-response and average only responding households.",
+      "Post-stratification reweighting adjusting design weights by the inverse of the response rate within homogeneous socio-economic groups.",
+      "Duplicate the answers of the first respondent 100 times.",
+      "Cancel the entire national survey round."
+    ],
+    correctIndex: 1,
+    officialCitation: "MoSPI Quality Guidelines for Household Surveys (Unit Non-Response Adjustment).",
+    pedagogicalRationale: "Non-response weighting adjustments scale up weights of responding units in demographic subgroups with low response rates, restoring representation.",
+    competencyImpact: "+6.0% in Non-Sampling Errors",
+    codeSnippet: `def reweight_for_nonresponse(base_weight: float, total_sampled: int, responded: int) -> float:
+    response_rate = responded / total_sampled
+    adjusted_weight = base_weight * (1.0 / response_rate)
+    return round(adjusted_weight, 2)
+
+adj = reweight_for_nonresponse(base_weight=250.0, total_sampled=100, responded=80)
+print(f"Adjusted Weight: {adj} (Compensates for 20% non-response)")`,
+    whereWentWrong: {
+      0: "Option A Error: Ignoring non-response creates severe bias because affluent households have different expenditure and labor patterns.",
+      2: "Option C Error: Arbitrary duplication inflates artificial variance and destroys sampling validity.",
+      3: "Option D Error: Cancelling surveys waste immense public funds; non-response weighting is standard international practice."
+    }
+  },
+  {
+    id: 305,
+    domain: "Governance & Quality",
+    skill: "Metadata Harmonization",
+    context: "MoSPI is integrating regional state survey microdata into the National Data Warehouse.",
+    question: "Which international standard metadata schema is recommended for microdata cataloguing and machine-readable data dictionaries?",
+    options: [
+      "HTML5 Unordered Lists",
+      "Data Documentation Initiative (DDI) XML / SDMX Metadata Standard",
+      "Plain Text Readme files without tags",
+      "Handwritten field survey diaries"
+    ],
+    correctIndex: 1,
+    officialCitation: "World Bank / UN-NQAF Microdata Management Toolkit & DDI Alliance Standards.",
+    pedagogicalRationale: "DDI and SDMX provide structured XML/JSON schemas capturing variable definitions, sampling frames, question text, and valid code classifications.",
+    competencyImpact: "+5.0% in Metadata Management",
+    codeSnippet: `ddi_variable_schema = {
+    "var_id": "WS_STATUS",
+    "label": "Current Weekly Activity Status",
+    "concept": "Employment",
+    "codes": {
+        "11": "Worked in HH enterprise as self-employed",
+        "31": "Worked as regular salaried employee",
+        "81": "Unemployed (sought work)"
+    }
+}
+print("DDI Machine Readable Metadata:", ddi_variable_schema["var_id"])`,
+    whereWentWrong: {
+      0: "Option A Error: Unordered HTML lists lack structured semantic fields required for automated querying.",
+      2: "Option C Error: Unstructured text files cannot be parsed by automated analytical pipelines.",
+      3: "Option D Error: Handwritten field notes cannot be integrated into digital open-data platforms."
+    }
+  }
+];
+
+export const IIP_ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
+  {
+    id: 401,
+    domain: "Economic Statistics",
+    skill: "Laspeyres Volume Formulation",
+    context: "The Index of Industrial Production (IIP) measures short-term volume changes in industrial production relative to base year 2011-12=100.",
+    question: "Which index formula is officially used to calculate the monthly Index of Industrial Production?",
+    options: [
+      "Laspeyres volume index using fixed base-period production weights.",
+      "Paasche volume index using real-time monthly variable weights.",
+      "Fisher's Ideal index requiring monthly industrial census data.",
+      "Simple unweighted sum of tons produced across all factories."
+    ],
+    correctIndex: 0,
+    officialCitation: "MoSPI CSO Working Group Report on Revision of Base Year for IIP (2011-12 Series).",
+    pedagogicalRationale: "IIP uses a Laspeyres-type formula: IIP_t = [Σ (W_i * (Q_it / Q_i0))] / Σ W_i * 100, where weights W_i are fixed from the base year Annual Survey of Industries.",
+    competencyImpact: "+5.7% in Economic Indicators",
+    codeSnippet: `import numpy as np
+
+def calculate_iip(quantities_base: list[float], quantities_current: list[float], weights: list[float]) -> float:
+    production_relatives = np.array(quantities_current) / np.array(quantities_base)
+    iip = np.sum(production_relatives * np.array(weights)) / np.sum(weights) * 100
+    return round(iip, 2)
+
+# 3 key commodities: Steel, Electricity, Cement
+base_q = [1000, 5000, 800]
+curr_q = [1120, 5300, 840] # Growth across items
+weights = [150.0, 200.0, 100.0]
+
+print("Monthly IIP:", calculate_iip(base_q, curr_q, weights)) # Output: 107.67 (+7.67% Growth)`,
+    whereWentWrong: {
+      1: "Option B Error: Paasche requires continuous monthly value-added surveys across all factories, which cannot be gathered within the 6-week IIP release lag.",
+      2: "Option C Error: Fisher requires both current and base weights simultaneously, making it operationally impossible for monthly quick estimates.",
+      3: "Option D Error: Adding tons of steel to kilowatt-hours of electricity without economic weights violates dimensional consistency."
+    }
+  },
+  {
+    id: 402,
+    domain: "Economic Statistics",
+    skill: "ASI Weighting Diagram",
+    context: "The weighting diagram for the IIP manufacturing sector allocates 77.6% of national weights across hundreds of item groups.",
+    question: "What metric from the Annual Survey of Industries (ASI) is used to assign base-period weights to each item group in the IIP?",
+    options: [
+      "Gross Value of Output (GVO) and Gross Value Added (GVA) at 2-digit, 3-digit, and 4-digit NIC levels.",
+      "Total number of registered factory trade union members.",
+      "Physical area occupied by factory buildings in square meters.",
+      "Market capitalization of companies listed on the stock exchange."
+    ],
+    correctIndex: 0,
+    officialCitation: "MoSPI Methodology of Index of Industrial Production (Base Year 2011-12).",
+    pedagogicalRationale: "IIP weights reflect the economic contribution of each industrial group, measured by Gross Value Added (GVA) from the Annual Survey of Industries.",
+    competencyImpact: "+6.1% in Industrial Statistics",
+    codeSnippet: `def compute_iip_weight(item_gva: float, total_manufacturing_gva: float, sector_weight: float = 776.3) -> float:
+    share = item_gva / total_manufacturing_gva
+    return round(share * sector_weight, 3)
+
+# Automobile manufacturing weight calculation
+w = compute_iip_weight(item_gva=12000, total_manufacturing_gva=150000)
+print(f"Item IIP Weight: {w} out of 1000") # Output: 62.1`,
+    whereWentWrong: {
+      1: "Option B Error: Union membership does not measure economic output or industrial value creation.",
+      2: "Option C Error: Land area does not reflect the capital or technological productivity of manufacturing output.",
+      3: "Option D Error: Stock market listings exclude the enormous unlisted factory sector surveyed by ASI."
+    }
+  },
+  {
+    id: 403,
+    domain: "Economic Statistics",
+    skill: "Seasonal Adjustment",
+    context: "Industrial production drops sharply every October/November due to Diwali holiday factory shutdowns, and spikes in March for financial year-end targets.",
+    question: "How do statistical agencies distinguish genuine economic expansion from predictable festival and calendar shifts?",
+    options: [
+      "Ignore all data collected in October and March.",
+      "Apply seasonal adjustment algorithms like X-12-ARIMA / Tramo-Seats to decompose trend, seasonal, and irregular components.",
+      "Multiply October production by 2.0 automatically.",
+      "Compare October figures with June figures without calendar adjustment."
+    ],
+    correctIndex: 1,
+    officialCitation: "IMF / MoSPI Seasonal Adjustment Guidelines for Monthly Economic Series.",
+    pedagogicalRationale: "X-12-ARIMA estimates seasonal factors, working-day effects, and floating holiday shifts (like Diwali and Eid) to reveal the underlying trend-cycle.",
+    competencyImpact: "+5.4% in Time Series Econometrics",
+    codeSnippet: `def adjust_seasonal_index(raw_iip: float, seasonal_factor: float) -> float:
+    """Multiplicative seasonal adjustment."""
+    sa_iip = (raw_iip / seasonal_factor) * 100.0
+    return round(sa_iip, 2)
+
+# October production dropped to 102 due to holiday shutdowns (Seasonal factor = 92.0)
+adjusted = adjust_seasonal_index(raw_iip=102.0, seasonal_factor=92.0)
+print(f"Seasonally Adjusted IIP: {adjusted} (Shows underlying strength!)") # 110.87`,
+    whereWentWrong: {
+      0: "Option A Error: Dropping months destroys quarterly time series and historical national accounting records.",
+      2: "Option C Error: Fixed arbitrary multipliers distort real changes in working capital and inventory cycles.",
+      3: "Option D Error: Month-over-month unadjusted comparisons mistake normal seasonal cycles for economic recessions."
+    }
+  },
+  {
+    id: 404,
+    domain: "Economic Statistics",
+    skill: "Use-Based Classification",
+    context: "In addition to sectoral breakdown (Mining, Manufacturing, Electricity), MoSPI releases IIP classified by Use-Based Categories.",
+    question: "Which category includes items like commercial trucks, diesel generating sets, and industrial machinery?",
+    options: [
+      "Consumer Non-durables",
+      "Capital Goods",
+      "Primary Goods",
+      "Infrastructure / Construction Goods"
+    ],
+    correctIndex: 1,
+    officialCitation: "MoSPI Use-Based Classification Framework of IIP.",
+    pedagogicalRationale: "Capital Goods are durable physical assets used by enterprises in the production of other goods and services, reflecting fixed capital investment.",
+    competencyImpact: "+4.9% in Macro Analysis",
+    codeSnippet: `use_based_categories = {
+    "Mining & Quarrying": "Primary Goods",
+    "Industrial Machinery": "Capital Goods",
+    "Commercial Vehicles": "Capital Goods",
+    "Cement & Steel Rebars": "Infrastructure Goods",
+    "Edible Oils & Medicines": "Consumer Non-durables"
+}
+print("Machinery belongs to:", use_based_categories["Industrial Machinery"])`,
+    whereWentWrong: {
+      0: "Option A Error: Consumer non-durables are products immediately consumed by households (toothpaste, food, soap).",
+      2: "Option C Error: Primary goods are basic raw materials like crude petroleum and coal extracted directly from nature.",
+      3: "Option D Error: Infrastructure goods consist of structural building materials like cement, paints, and tiles."
+    }
+  },
+  {
+    id: 405,
+    domain: "Economic Statistics",
+    skill: "Item Splicing & Factory Substitution",
+    context: "During a series period, a reporting factory producing 40% of the sample for 'Cathode Ray Tube Televisions' permanently ceases production.",
+    question: "What is the recommended protocol to prevent an artificial collapse in the item sub-index?",
+    options: [
+      "Record production as 0 forever and make no adjustment.",
+      "Identify a replacement enterprise producing the closest modern substitute (e.g. LED panels) and splice the series using a linking factor.",
+      "Invent imaginary production numbers for the closed factory.",
+      "Delete the entire manufacturing category from the national accounts."
+    ],
+    correctIndex: 1,
+    officialCitation: "UN International Recommendations for the Index of Industrial Production (Item Replacement).",
+    pedagogicalRationale: "Splicing recalculates the base production relative using an overlap period so that enterprise entry and exit reflects true industrial renewal.",
+    competencyImpact: "+5.1% in Factory Index Compilation",
+    codeSnippet: `def splice_index_series(old_val_overlap: float, new_val_overlap: float, new_val_current: float) -> float:
+    splice_factor = old_val_overlap / new_val_overlap
+    comparable_output = new_val_current * splice_factor
+    return round(comparable_output, 2)
+
+print("Spliced Output Equivalent:", splice_index_series(100, 250, 280))`,
+    whereWentWrong: {
+      0: "Option A Error: Recording zero for obsolete products distorts the whole index when consumers simply moved to newer technology.",
+      2: "Option C Error: Falsifying administrative records is illegal under the Collection of Statistics Act.",
+      3: "Option D Error: Deleting categories ruins long-term time-series consistency across decades."
+    }
+  }
+];
+
+export const NATIONAL_ACCOUNTS_QUESTIONS: AssessmentQuestion[] = [
+  {
+    id: 501,
+    domain: "Macroeconomic Statistics",
+    skill: "Double Deflation in Manufacturing",
+    context: "Under the System of National Accounts (SNA 2008), measuring real Gross Value Added (GVA) in manufacturing requires separating output price changes from input cost changes.",
+    question: "What is the Double Deflation methodology, and why is it superior to single deflation?",
+    options: [
+      "Deflating nominal GDP twice by the CPI index.",
+      "Deflating Gross Output with an output price index (WPI/PPI) and Intermediate Consumption with an input price index separately.",
+      "Dividing export earnings by import expenditures.",
+      "Subtracting corporate income taxes twice from reported profit."
+    ],
+    correctIndex: 1,
+    officialCitation: "System of National Accounts 2008 (UN/World Bank/IMF) & MoSPI Advisory Committee on National Accounts.",
+    pedagogicalRationale: "Single deflation assumes input and output prices move identically. Double deflation isolates real value added: GVA_real = (Gross_Output / P_out) - (Intermediate_Consumption / P_in), preventing severe distortion when commodity input prices surge.",
+    competencyImpact: "+6.8% in National Accounts Compilation",
+    codeSnippet: `def double_deflation(nominal_output: float, p_out_idx: float, nominal_inputs: float, p_in_idx: float) -> dict:
+    real_output = nominal_output / (p_out_idx / 100.0)
+    real_inputs = nominal_inputs / (p_in_idx / 100.0)
+    real_gva = real_output - real_inputs
+    nominal_gva = nominal_output - nominal_inputs
+    return {"Real_GVA": round(real_gva, 2), "Nominal_GVA": round(nominal_gva, 2)}
+
+# Scenario: Input costs surged +20% (p_in=120), Output prices rose only +5% (p_out=105)
+res = double_deflation(nominal_output=1050, p_out_idx=105, nominal_inputs=600, p_in_idx=120)
+print(res) # Real GVA: 1000 - 500 = 500.0 (Accurately captures profit margin squeeze!)`,
+    whereWentWrong: {
+      0: "Option A Error: Deflating GDP twice by CPI simply divides by the square of the index and has no economic meaning.",
+      2: "Option C Error: Export/import ratio measures the terms of trade, not domestic production value added.",
+      3: "Option D Error: Double deflation is an inflation price adjustment methodology, not a tax accounting deduction."
+    }
+  },
+  {
+    id: 502,
+    domain: "Macroeconomic Statistics",
+    skill: "FISIM Allocation",
+    context: "Financial Intermediation Services Indirectly Measured (FISIM) represents the implicit service fees earned by commercial banks through interest rate margins.",
+    question: "Under SNA 2008, how is FISIM allocated across economic sectors in the National Accounts?",
+    options: [
+      "Treated entirely as final consumption of the Ministry of Finance.",
+      "Allocated between Intermediate Consumption of borrowing enterprises and Final Consumption of households using reference lending/deposit interest rates.",
+      "Ignored and recorded as zero in national income.",
+      "Classified exclusively as an export of digital banking software."
+    ],
+    correctIndex: 1,
+    officialCitation: "SNA 2008 Chapter 6: The Production Account (Section C: FISIM).",
+    pedagogicalRationale: "Banks do not charge direct explicit fees for most loans and deposits; they charge a margin over a risk-free reference rate. FISIM consumed by businesses is intermediate consumption; FISIM consumed by households is final consumption.",
+    competencyImpact: "+6.2% in Banking & Financial Accounts",
+    codeSnippet: `def calculate_fisim(loans: float, r_loan: float, deposits: float, r_dep: float, r_ref: float) -> dict:
+    fisim_borrowers = loans * (r_loan - r_ref)
+    fisim_depositors = deposits * (r_ref - r_dep)
+    total_fisim = fisim_borrowers + fisim_depositors
+    return {"Borrower_FISIM": round(fisim_borrowers, 2), "Depositor_FISIM": round(fisim_depositors, 2), "Total": round(total_fisim, 2)}
+
+# Loans=10000 Cr @ 9%, Deposits=12000 Cr @ 4%, Reference Rate=6.5%
+print(calculate_fisim(10000, 0.09, 12000, 0.04, 0.065))
+# Output: Borrower: 250.0 Cr, Depositor: 300.0 Cr, Total FISIM: 550.0 Cr`,
+    whereWentWrong: {
+      0: "Option A Error: Financial services are consumed by millions of businesses and households, not just the finance ministry.",
+      2: "Option C Error: Ignoring FISIM causes financial sector output to appear negative or artificially negligible.",
+      3: "Option D Error: Domestic retail banking margins are domestic transactions, not software export sales."
+    }
+  },
+  {
+    id: 503,
+    domain: "Macroeconomic Statistics",
+    skill: "GVA at Basic Prices to GDP",
+    context: "The headline GDP figure for the nation differs from Gross Value Added (GVA) at Basic Prices.",
+    question: "What is the exact accounting identity linking GVA at Basic Prices to GDP at Market Prices in official statistics?",
+    options: [
+      "GDP at Market Prices = GVA at Basic Prices + (Product Taxes - Product Subsidies)",
+      "GDP at Market Prices = GVA at Basic Prices - Income Taxes",
+      "GDP at Market Prices = GVA at Basic Prices * Currency Exchange Rate",
+      "GDP at Market Prices = Total Bank Deposits + Reserve Bank Cash"
+    ],
+    correctIndex: 0,
+    officialCitation: "MoSPI Sources and Methods on National Accounts Statistics (Base Year 2011-12).",
+    pedagogicalRationale: "GVA at Basic Prices measures producer value before net product taxes. GDP at Market Prices adds indirect product taxes (GST, import duties) and subtracts product subsidies (food, fertilizer subsidies).",
+    competencyImpact: "+5.9% in National Accounting Identities",
+    codeSnippet: `def gva_to_gdp(gva_basic: float, product_taxes: float, product_subsidies: float) -> float:
+    net_product_taxes = product_taxes - product_subsidies
+    gdp_market_prices = gva_basic + net_product_taxes
+    return round(gdp_market_prices, 2)
+
+gdp = gva_to_gdp(gva_basic=2850000, product_taxes=340000, product_subsidies=110000)
+print(f"GDP at Market Prices: Rs {gdp} Cr (Net product taxes = +Rs 230,000 Cr)")`,
+    whereWentWrong: {
+      1: "Option B Error: Direct income taxes are paid out of generated value added, not added to convert basic price to market price.",
+      2: "Option C Error: National accounts are compiled in domestic currency (INR); exchange rates are only for international dollar comparisons.",
+      3: "Option D Error: Bank deposits are financial balance sheet assets (stock variables), not annual flow metrics of production."
+    }
+  },
+  {
+    id: 504,
+    domain: "Macroeconomic Statistics",
+    skill: "Informal Economy Estimation",
+    context: "In India, unorganized / informal enterprises account for a major share of employment and economic value addition.",
+    question: "How does the National Accounts Division estimate GVA for the unorganized sector in non-benchmark inter-survey years?",
+    options: [
+      "By sending paper forms to all 70 million street vendors every month.",
+      "The Benchmark-Indicator method: extrapolating base-year survey labor productivity using high-frequency indicators and updated employment metrics.",
+      "Assuming the informal sector ceased to exist after digitalization.",
+      "Recording unorganized GVA as equal to foreign direct investment."
+    ],
+    correctIndex: 1,
+    officialCitation: "MoSPI Advisory Committee on National Accounts: Methodology for the Unincorporated Enterprise Sector.",
+    pedagogicalRationale: "Because informal enterprises cannot be censused monthly, MoSPI uses periodic benchmark surveys (ASUSE / NSS Unincorporated Enterprises) and moves them with high-frequency indicators like GST e-way bills and credit volume.",
+    competencyImpact: "+6.5% in Informal Sector Economics",
+    codeSnippet: `def extrapolate_informal_gva(benchmark_gva: float, volume_indicator_growth: float, labor_growth: float) -> float:
+    # Combined volume-labor growth multiplier
+    growth_multiplier = 1.0 + (0.7 * volume_indicator_growth + 0.3 * labor_growth)
+    estimated_gva = benchmark_gva * growth_multiplier
+    return round(estimated_gva, 2)
+
+current_informal_gva = extrapolate_informal_gva(benchmark_gva=120000, volume_indicator_growth=0.08, labor_growth=0.02)
+print(f"Extrapolated Informal Sector GVA: Rs {current_informal_gva} Cr")`,
+    whereWentWrong: {
+      0: "Option A Error: Monthly census of tens of millions of mobile vendors is administratively impossible.",
+      2: "Option C Error: The unorganized sector represents over 40% of Indian GVA and cannot be ignored.",
+      3: "Option D Error: Foreign direct investment goes primarily into large organized corporate entities."
+    }
+  },
+  {
+    id: 505,
+    domain: "Macroeconomic Statistics",
+    skill: "Consumption of Fixed Capital (PIM)",
+    context: "Net Domestic Product (NDP) is obtained by deducting the Consumption of Fixed Capital (CFC) from Gross Domestic Product (GDP).",
+    question: "Why does official national accounting use the Perpetual Inventory Method (PIM) rather than company accounting depreciation?",
+    options: [
+      "Because company accountants refuse to share balance sheets with the government.",
+      "PIM values depreciation at current replacement cost based on economic asset lifetimes, whereas company depreciation uses historical book costs under tax deduction rules.",
+      "Company depreciation is always zero in corporate filings.",
+      "PIM is only used for agricultural crops."
+    ],
+    correctIndex: 1,
+    officialCitation: "OECD Measuring Capital Manual & MoSPI Sources and Methods on Fixed Capital Stock.",
+    pedagogicalRationale: "Company accounts record depreciation based on historic acquisition price and tax allowances. National accounts require replacement cost depreciation (PIM) to represent the actual current physical wear and tear of productive capital.",
+    competencyImpact: "+5.5% in Capital Stock Estimation",
+    codeSnippet: `def pim_replacement_depreciation(capital_stock_current_replacement_cost: float, asset_life_years: int) -> float:
+    # Straight line economic consumption of fixed capital
+    annual_cfc = capital_stock_current_replacement_cost / asset_life_years
+    return round(annual_cfc, 2)
+
+# Machine cost Rs 100 Lakhs 10 years ago, but replacement cost today is Rs 220 Lakhs
+cfc_pim = pim_replacement_depreciation(220.0, asset_life_years=20)
+print(f"True Economic CFC: Rs {cfc_pim} Lakhs/yr (vs Historical Book Depreciation Rs 5 Lakhs)")`,
+    whereWentWrong: {
+      0: "Option A Error: MoSPI has complete access to MCA-21 digitized corporate filings.",
+      2: "Option C Error: Companies always record substantial depreciation to reduce corporate tax liability.",
+      3: "Option D Error: PIM is applied to buildings, transport equipment, industrial machinery, and intellectual property."
+    }
+  }
+];
+
+export const ASSESSMENT_QUESTIONS_BY_ID: Record<string, AssessmentQuestion[]> = {
+  'asmt-sampling': MOCK_ASSESSMENT_QUESTIONS,
+  'asmt-cpi': CPI_ASSESSMENT_QUESTIONS,
+  'asmt-python': PYTHON_ASSESSMENT_QUESTIONS,
+  'asmt-quality': QUALITY_ASSESSMENT_QUESTIONS,
+  'asmt-iip': IIP_ASSESSMENT_QUESTIONS,
+  'asmt-national-accounts': NATIONAL_ACCOUNTS_QUESTIONS,
+};
 
 export const SAMPLE_DOCUMENTS: SampleDoc[] = [
   {

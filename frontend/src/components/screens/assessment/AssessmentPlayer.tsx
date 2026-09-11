@@ -54,6 +54,18 @@ export default function AssessmentPlayer({
   const answeredCount = Object.keys(selectedAnswers).length;
   const isLastQuestion = currentIndex === questions.length - 1;
 
+  // Guard: if no questions or current question is undefined, show loading state
+  if (!currentQuestion) {
+    return (
+      <div className="p-8 flex items-center justify-center min-h-[400px]">
+        <div className="text-center space-y-3">
+          <div className="w-10 h-10 rounded-full border-4 border-[#264092] border-t-transparent animate-spin mx-auto" />
+          <p className="text-sm font-semibold text-[#475569]">Loading questions...</p>
+        </div>
+      </div>
+    );
+  }
+
   // Retrieve multilingual text if available for the question ID
   const multiText = MULTILINGUAL_QUESTIONS[currentQuestion.id];
   const langKey = assessmentLanguage;
@@ -61,6 +73,7 @@ export default function AssessmentPlayer({
   const displayContext = multiText?.context?.[langKey] || currentQuestion.context;
   const displayText = multiText?.question?.[langKey] || currentQuestion.text || currentQuestion.question;
   const displayOptions = multiText?.options?.[langKey] || currentQuestion.options;
+
 
   return (
     <div className="p-8 space-y-6 max-w-5xl mx-auto animate-in fade-in duration-300">

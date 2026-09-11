@@ -17,9 +17,17 @@ import {
   Building2,
   TrendingUp,
   BarChart3,
+<<<<<<< HEAD
   Printer
+=======
+  Code2,
+  Copy,
+  Check,
+  AlertTriangle
+>>>>>>> 02140cd (yash changes backend and ai with gemini)
 } from 'lucide-react';
 import { AssessmentHistoryRecord, AssessmentQuestion, DetailedSkillGap } from '@/types';
+import { MistakePattern } from '@/lib/api';
 import { 
   MOCK_ASSESSMENT_QUESTIONS, 
   COMPETENCY_AXES, 
@@ -38,7 +46,15 @@ interface AssessmentResultsViewProps {
   onRetake: () => void;
   onViewEvidence?: () => void;
   onExploreCourse?: (courseId: string) => void;
+<<<<<<< HEAD
   onAskAI?: (query: string) => void;
+=======
+  mistakeDna?: MistakePattern[];
+  aiConfidence?: number | null;
+  onGeneratePractice?: () => void;
+  onLaunchMission?: () => void;
+  isGenerating?: boolean;
+>>>>>>> 02140cd (yash changes backend and ai with gemini)
 }
 
 export default function AssessmentResultsView({
@@ -49,6 +65,7 @@ export default function AssessmentResultsView({
   onRetake,
   onViewEvidence,
   onExploreCourse,
+<<<<<<< HEAD
   onAskAI,
 }: AssessmentResultsViewProps) {
   const { t } = useLanguage();
@@ -65,6 +82,17 @@ export default function AssessmentResultsView({
     setTimeout(() => setActiveNotification(null), 3500);
   };
 
+=======
+  mistakeDna = [],
+  aiConfidence,
+  onGeneratePractice,
+  onLaunchMission,
+  isGenerating,
+}: AssessmentResultsViewProps) {
+  const { t } = useLanguage();
+  const [activeTab, setActiveTab] = useState<'gap-analysis' | 'explanations'>('gap-analysis');
+  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+>>>>>>> 02140cd (yash changes backend and ai with gemini)
   const isPassed = result.score >= 70;
 
   return (
@@ -203,6 +231,50 @@ export default function AssessmentResultsView({
           <span>Question Explanations & Citations ({questions.length})</span>
         </button>
       </div>
+
+      {/* AI Learning Loop Actions */}
+      {(onGeneratePractice || onLaunchMission) && (
+        <div className="flex flex-wrap items-center gap-3 p-4 bg-[#EEF2FB] rounded-2xl border border-[#264092]/20">
+          {aiConfidence != null && (
+            <span className="text-[10px] font-semibold text-[#264092]">
+              AI confidence: {(aiConfidence * 100).toFixed(0)}%
+            </span>
+          )}
+          {onGeneratePractice && (
+            <button
+              onClick={onGeneratePractice}
+              disabled={isGenerating}
+              className="px-4 py-2 rounded-xl bg-[#264092] text-white text-xs font-semibold disabled:opacity-50"
+            >
+              {isGenerating ? 'Generating...' : 'Generate Adaptive Practice'}
+            </button>
+          )}
+          {onLaunchMission && (
+            <button
+              onClick={onLaunchMission}
+              className="px-4 py-2 rounded-xl bg-white border border-[#264092]/30 text-[#264092] text-xs font-semibold"
+            >
+              Launch Real-World Mission
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Mistake DNA */}
+      {mistakeDna.length > 0 && (
+        <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 space-y-3">
+          <h3 className="text-sm font-bold text-[#111827] flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#F37023]" /> Mistake DNA
+          </h3>
+          {mistakeDna.map((m, i) => (
+            <div key={i} className="text-xs border-l-2 border-[#F37023] pl-3 py-1">
+              <span className="font-semibold text-[#264092]">{m.pattern}</span>
+              <span className="text-[#64748B] ml-2">({m.severity}, ×{m.frequency})</span>
+              <p className="text-[#475569] mt-0.5">{m.interpretation}</p>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* TAB 1: AUTOMATED SKILL-GAP ANALYSIS & TRAINING RECOMMENDATIONS */}
       {activeTab === 'gap-analysis' && (
@@ -487,28 +559,34 @@ export default function AssessmentResultsView({
         <div className="space-y-6 animate-in fade-in duration-200">
           {questions.map((q, idx) => {
             const userAns = selectedAnswers[idx];
-            const isCorrect = userAns === q.correctIndex;
+            const correctIdx = typeof q.correctIndex === 'number' && q.correctIndex >= 0 
+              ? q.correctIndex 
+              : ((q as any).correct_index ?? (q as any).correct_answer ?? 0);
+            const isCorrect = userAns === correctIdx;
+
+            const explanationText = q.pedagogicalRationale || q.explanation || (q as any).pedagogical_rationale || (q as any).explanation || (q as any).rationale;
+            const citationText = q.officialCitation || q.sourceManual || (q as any).official_citation || (q as any).source || (q.domain && q.skill ? `MoSPI Technical Guidelines · ${q.domain} (${q.skill})` : 'MoSPI Official Guidelines & iGOT Framework');
 
             return (
               <div
-                key={q.id}
+                key={q.id || idx}
                 className={`bg-white rounded-2xl border p-6 shadow-xs space-y-4 transition-all ${
-                  isCorrect ? 'border-[#138808]/30 bg-white' : 'border-[#DC2626]/20 bg-[#FFF5F5]/30'
+                  isCorrect ? 'border-[#138808]/40 bg-white' : 'border-[#DC2626]/30 bg-[#FFF5F5]/30'
                 }`}
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
-                        Question {idx + 1} · {q.domain}
+                        Question {idx + 1} · {q.domain || 'Survey Design & Sampling'}
                       </span>
                       {isCorrect ? (
-                        <span className="px-2 py-0.5 rounded-full bg-[#EBF7ED] text-[#0D6B3C] text-[10px] font-bold flex items-center gap-1">
-                          <CheckCircle2 className="w-3 h-3" /> Correct
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#EBF7ED] text-[#0D6B3C] border border-[#138808]/30 text-[10px] font-bold flex items-center gap-1">
+                          <CheckCircle2 className="w-3 h-3 text-[#138808]" /> Correct
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full bg-[#FEF2F2] text-[#DC2626] text-[10px] font-bold flex items-center gap-1">
-                          <XCircle className="w-3 h-3" /> Incorrect
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#DC2626]/30 text-[10px] font-bold flex items-center gap-1">
+                          <XCircle className="w-3 h-3 text-[#DC2626]" /> Incorrect
                         </span>
                       )}
                     </div>
@@ -524,42 +602,51 @@ export default function AssessmentResultsView({
                 </div>
 
                 {/* Options Review */}
-                <div className="grid grid-cols-1 gap-2">
+                <div className="grid grid-cols-1 gap-2.5">
                   {q.options.map((opt: string, optIdx: number) => {
                     const isUserChoice = userAns === optIdx;
-                    const isRightChoice = q.correctIndex === optIdx;
+                    const isRightChoice = correctIdx === optIdx;
 
-                    let bgClass = 'bg-[#F5F2EB]/50 border-[#E6DFD3] text-[#475569]';
+                    let bgClass = 'bg-[#FAF8F5] border-[#E6DFD3] text-[#475569]';
                     if (isRightChoice) {
-                      bgClass = 'bg-[#EBF7ED] border-[#138808] text-[#0D6B3C] font-semibold';
+                      bgClass = 'bg-[#EBF7ED] border-[#138808] text-[#0D6B3C] font-semibold shadow-xs';
                     } else if (isUserChoice && !isRightChoice) {
-                      bgClass = 'bg-[#FEF2F2] border-[#DC2626] text-[#DC2626] font-semibold';
+                      bgClass = 'bg-[#FEF2F2] border-[#DC2626] text-[#DC2626] font-semibold shadow-xs';
                     }
 
                     return (
                       <div
                         key={optIdx}
-                        className={`p-3 rounded-xl border text-xs flex items-center justify-between ${bgClass}`}
+                        className={`p-3.5 rounded-xl border text-xs flex items-center justify-between transition-all ${bgClass}`}
                       >
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold">{String.fromCharCode(65 + optIdx)}.</span>
-                          <span>{opt}</span>
+                        <div className="flex items-center gap-2.5 pr-2">
+                          <span className="font-bold shrink-0">{String.fromCharCode(65 + optIdx)}.</span>
+                          <span className="leading-relaxed">{opt}</span>
                         </div>
-                        {isRightChoice && (
-                          <span className="text-[10px] uppercase font-bold text-[#0D6B3C] bg-white px-2 py-0.5 rounded border border-[#138808]/30">
-                            Correct Answer
-                          </span>
-                        )}
-                        {isUserChoice && !isRightChoice && (
-                          <span className="text-[10px] uppercase font-bold text-[#DC2626] bg-white px-2 py-0.5 rounded border border-[#DC2626]/30">
-                            Your Choice
-                          </span>
-                        )}
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          {isRightChoice && isUserChoice && (
+                            <span className="text-[10px] uppercase font-bold text-[#0D6B3C] bg-white px-2.5 py-1 rounded-lg border border-[#138808]/40 shadow-2xs flex items-center gap-1">
+                              <CheckCircle2 className="w-3 h-3 text-[#138808]" /> Your Choice (Correct)
+                            </span>
+                          )}
+                          {isRightChoice && !isUserChoice && (
+                            <span className="text-[10px] uppercase font-bold text-[#0D6B3C] bg-white px-2.5 py-1 rounded-lg border border-[#138808]/40 shadow-2xs flex items-center gap-1">
+                              <CheckCircle2 className="w-3 h-3 text-[#138808]" /> Correct Answer
+                            </span>
+                          )}
+                          {isUserChoice && !isRightChoice && (
+                            <span className="text-[10px] uppercase font-bold text-[#DC2626] bg-white px-2.5 py-1 rounded-lg border border-[#DC2626]/40 shadow-2xs flex items-center gap-1">
+                              <XCircle className="w-3 h-3 text-[#DC2626]" /> Your Choice (Incorrect)
+                            </span>
+                          )}
+                        </div>
                       </div>
                     );
                   })}
                 </div>
 
+<<<<<<< HEAD
                 {/* Explanation & How to Solve & Official Citation & Teach Me Why Action */}
                 <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3] space-y-3 text-xs">
                   {q.pedagogicalRationale && (
@@ -570,9 +657,26 @@ export default function AssessmentResultsView({
                       <p className="text-[#475569] leading-relaxed">
                         {q.pedagogicalRationale}
                       </p>
+=======
+                {/* Where the User Went Wrong (Diagnostic Misconception Breakdown) */}
+                {!isCorrect && userAns !== undefined && (
+                  <div className="p-4 rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] space-y-2 text-xs">
+                    <div className="flex items-center gap-2 text-[#9F1239] font-bold text-xs">
+                      <AlertTriangle className="w-4 h-4 text-[#E11D48] shrink-0" />
+                      <span>Where You Went Wrong & Root Cause Diagnostic:</span>
+>>>>>>> 02140cd (yash changes backend and ai with gemini)
                     </div>
-                  )}
+                    <p className="text-[#881337] leading-relaxed pl-6">
+                      {typeof q.whereWentWrong === 'object' && q.whereWentWrong !== null
+                        ? q.whereWentWrong[userAns] || `You chose option ${String.fromCharCode(65 + userAns)}. This choice reflects a common misconception in ${q.skill || 'statistical estimation'} where key variance or weighting parameters are conflated.`
+                        : (typeof q.whereWentWrong === 'string' && q.whereWentWrong)
+                        ? q.whereWentWrong
+                        : `You selected option ${String.fromCharCode(65 + userAns)}. In ${q.domain || 'this domain'}, choosing this option ignores the standard guidelines and introduces systemic bias or inflated variance into the estimate.`}
+                    </p>
+                  </div>
+                )}
 
+<<<<<<< HEAD
                   <div className="pt-2 border-t border-[#E6DFD3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     {q.officialCitation ? (
                       <div className="flex items-center gap-1.5 text-[#264092] font-semibold text-[11px]">
@@ -589,13 +693,76 @@ export default function AssessmentResultsView({
                       <span>Teach Me Why (How to Solve)</span>
                     </button>
                   </div>
+=======
+                {/* Pedagogical Rationale & Official Citation */}
+                <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6DFD3] space-y-3 text-xs">
+                  <div>
+                    <span className="font-bold text-[#111827] flex items-center gap-1.5 mb-1 text-xs">
+                      <BookOpen className="w-4 h-4 text-[#264092]" />
+                      Pedagogical Rationale & Comprehensive Solution:
+                    </span>
+                    <p className="text-[#334155] leading-relaxed pl-5.5">
+                      {explanationText || `Review core statistical concepts for ${q.skill || q.domain || 'this topic'} in MoSPI official documentation and iGOT training modules.`}
+                    </p>
+                  </div>
+
+                  {citationText && (
+                    <div className="pt-2.5 border-t border-[#E6DFD3] flex items-center gap-2 text-[#264092] font-semibold text-[11px]">
+                      <ShieldCheck className="w-4 h-4 text-[#F37023] shrink-0" />
+                      <span>Official Cadre Citation: {citationText}</span>
+                    </div>
+                  )}
+>>>>>>> 02140cd (yash changes backend and ai with gemini)
                 </div>
+
+                {/* Python Verification & Computational Proof Code Block */}
+                {q.codeSnippet && (
+                  <div className="rounded-2xl border border-[#334155] bg-[#0F172A] text-slate-100 overflow-hidden text-xs shadow-md">
+                    <div className="flex items-center justify-between px-4 py-2.5 bg-[#1E293B] border-b border-[#334155]">
+                      <div className="flex items-center gap-2">
+                        <Code2 className="w-4 h-4 text-[#38BDF8]" />
+                        <span className="font-mono text-[11px] font-semibold text-[#E2E8F0]">
+                          Python Microdata Verification Script
+                        </span>
+                        <span className="text-[10px] px-2 py-0.5 rounded bg-[#334155] text-slate-300 font-mono">
+                          Python 3.11
+                        </span>
+                      </div>
+                      <button
+                        onClick={() => {
+                          if (q.codeSnippet) {
+                            navigator.clipboard.writeText(q.codeSnippet);
+                            setCopiedIndex(idx);
+                            setTimeout(() => setCopiedIndex(null), 2000);
+                          }
+                        }}
+                        className="flex items-center gap-1 text-[11px] font-mono text-slate-300 hover:text-white px-2.5 py-1 rounded bg-[#334155] hover:bg-[#475569] transition-colors"
+                      >
+                        {copiedIndex === idx ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-[#4ADE80]" />
+                            <span className="text-[#4ADE80]">Copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5 text-slate-400" />
+                            <span>Copy Code</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                    <pre className="p-4 font-mono text-[11px] leading-relaxed overflow-x-auto text-[#7DD3FC] whitespace-pre">
+                      <code>{q.codeSnippet}</code>
+                    </pre>
+                  </div>
+                )}
               </div>
             );
           })}
         </div>
       )}
 
+<<<<<<< HEAD
       {/* Teach Me Why Deep Explainer Modal */}
       {selectedTeachMeWhyQuestion && (
         <TeachMeWhyModal
@@ -607,6 +774,8 @@ export default function AssessmentResultsView({
           onOpenCourse={onExploreCourse}
         />
       )}
+=======
+>>>>>>> 02140cd (yash changes backend and ai with gemini)
     </div>
   );
 }

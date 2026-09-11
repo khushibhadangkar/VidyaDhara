@@ -1,0 +1,121 @@
+{
+  "recommendations": [
+    {
+      "id": "rec-001",
+      "user_id": "user-001",
+      "course_id": "course-1",
+      "competency_id": "comp-methods",
+      "sub_skill_id": "ss-001",
+      "gap_id": "gap-004",
+      "reason": "Matched to your variance estimation gap and NSS sampling methodology improvement area.",
+      "priority": 2,
+      "status": "enrolled",
+      "created_at": "2025-02-14T12:00:00Z",
+      "updated_at": "2025-02-14T12:00:00Z"
+    },
+    {
+      "id": "rec-002",
+      "user_id": "user-001",
+      "course_id": "course-2",
+      "competency_id": "comp-computing",
+      "sub_skill_id": "ss-010",
+      "gap_id": "gap-001",
+      "reason": "Directly addresses Python microdata processing gap — your lowest scoring competency area.",
+      "priority": 1,
+      "status": "enrolled",
+      "created_at": "2025-02-14T12:00:00Z",
+      "updated_at": "2025-02-14T12:00:00Z"
+    },
+    {
+      "id": "rec-003",
+      "user_id": "user-001",
+      "course_id": "course-3",
+      "competency_id": "comp-quality",
+      "sub_skill_id": "ss-014",
+      "gap_id": "gap-005",
+      "reason": "UN-NQAF certification requirement. Addresses secondary suppression gap from your assessment results.",
+      "priority": 3,
+      "status": "recommended",
+      "created_at": "2025-02-14T12:00:00Z",
+      "updated_at": "2025-02-14T12:00:00Z"
+    },
+    {
+      "id": "rec-004",
+      "user_id": "user-001",
+      "course_id": "course-4",
+      "competency_id": "comp-macro",
+      "sub_skill_id": "ss-021",
+      "gap_id": null,
+      "reason": "Recommended for ISS promotion readiness: macro indicators and SDG framework knowledge.",
+      "priority": 4,
+      "status": "recommended",
+      "created_at": "2025-02-14T12:00:00Z",
+      "updated_at": "2025-02-14T12:00:00Z"
+    },
+    {
+      "id": "rec-005",
+      "user_id": "user-002",
+      "course_id": "course-2",
+      "competency_id": "comp-computing",
+      "sub_skill_id": "ss-010",
+      "gap_id": "gap-006",
+      "reason": "Minor Python skills gap. Advanced microdata processing for ISS-level duties.",
+      "priority": 3,
+      "status": "recommended",
+      "created_at": "2025-02-10T09:00:00Z",
+      "updated_at": "2025-02-10T09:00:00Z"
+    },
+    {
+      "id": "rec-006",
+      "user_id": "user-002",
+      "course_id": "course-5",
+      "competency_id": "comp-macro",
+      "sub_skill_id": "ss-019",
+      "gap_id": null,
+      "reason": "Advanced GVA and double deflation methodology for Deputy Director level duties in Price Statistics.",
+      "priority": 1,
+      "status": "recommended",
+      "created_at": "2025-02-10T09:00:00Z",
+      "updated_at": "2025-02-10T09:00:00Z"
+    },
+    {
+      "id": "rec-007",
+      "user_id": "user-003",
+      "course_id": "course-1",
+      "competency_id": "comp-methods",
+      "sub_skill_id": "ss-001",
+      "gap_id": "gap-009",
+      "reason": "Core methodology gap in stratified sampling. Failed assessment benchmark — remedial course required.",
+      "priority": 1,
+      "status": "recommended",
+      "created_at": "2025-02-08T11:00:00Z",
+      "updated_at": "2025-02-08T11:00:00Z"
+    },
+    {
+      "id": "rec-008",
+      "user_id": "user-003",
+      "course_id": "course-2",
+      "competency_id": "comp-computing",
+      "sub_skill_id": "ss-010",
+      "gap_id": "gap-008",
+      "reason": "Critical Python gap. Required for digital transformation mandate for new SSS batch 2023.",
+      "priority": 1,
+      "status": "recommended",
+      "created_at": "2025-02-08T11:00:00Z",
+      "updated_at": "2025-02-08T11:00:00Z"
+    },
+    {
+      "id": "rec-009",
+      "user_id": "user-003",
+      "course_id": "course-3",
+      "competency_id": "comp-quality",
+      "sub_skill_id": "ss-013",
+      "gap_id": null,
+      "reason": "Foundational UN-NQAF knowledge required for all SSS officers in DQAD.",
+      "priority": 2,
+      "status": "enrolled",
+      "created_at": "2025-02-08T11:00:00Z",
+      "updated_at": "2025-02-08T11:00:00Z"
+    }
+  ]
+}

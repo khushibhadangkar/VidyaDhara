@@ -1,0 +1,204 @@
+{
+  "dataset": "VidyaDhara Guide Chatbot Q&A",
+  "version": "1.0",
+  "purpose": "FAQ knowledge base for the VidyaDhara website guide chatbot.",
+  "usage_note": "Use for general platform guidance. Personalized answers about scores, gaps, recommendations, or history should use the application's live user data.",
+  "qa_count": 39,
+  "qa": [
+    {
+      "id": "faq-001",
+      "question": "What is VidyaDhara?",
+      "answer": "VidyaDhara is an AI-powered competency assessment and learning platform that helps learners identify competency gaps, understand their performance, and find relevant learning resources."
+    },
+    {
+      "id": "faq-002",
+      "question": "What problem does VidyaDhara solve?",
+      "answer": "VidyaDhara connects assessment, competency-gap identification, learning recommendations, and reassessment into one continuous learning-to-performance journey."
+    },
+    {
+      "id": "faq-003",
+      "question": "Who is VidyaDhara for?",
+      "answer": "VidyaDhara is designed to support learners who want to understand their competencies, identify areas for improvement, and follow relevant learning resources."
+    },
+    {
+      "id": "faq-004",
+      "question": "How do I get started?",
+      "answer": "Start by signing in and taking an available assessment. After you submit it, VidyaDhara can show your performance, competency gaps, and relevant learning recommendations."
+    },
+    {
+      "id": "faq-005",
+      "question": "What is a competency?",
+      "answer": "A competency is a combination of knowledge, skills, abilities, and behaviours that supports effective performance in a particular area."
+    },
+    {
+      "id": "faq-006",
+      "question": "What is a competency gap?",
+      "answer": "A competency gap is an area where your current demonstrated performance needs improvement compared with the expected competency level."
+    },
+    {
+      "id": "faq-007",
+      "question": "How does the assessment work?",
+      "answer": "You answer questions in an assessment and submit your responses. Your results are then used to understand performance and identify areas that may need improvement."
+    },
+    {
+      "id": "faq-008",
+      "question": "What happens after I submit an assessment?",
+      "answer": "Your responses can be evaluated to produce assessment results, identify competency gaps, and generate learning recommendations."
+    },
+    {
+      "id": "faq-009",
+      "question": "Can I retake an assessment?",
+      "answer": "The VidyaDhara learning flow supports reassessment so that progress can be checked after learning. Availability of a specific retake depends on the assessment configuration."
+    },
+    {
+      "id": "faq-010",
+      "question": "How does VidyaDhara identify my weak areas?",
+      "answer": "It uses your assessment performance to identify competencies or sub-skills where improvement may be needed."
+    },
+    {
+      "id": "faq-011",
+      "question": "What are sub-skills?",
+      "answer": "Sub-skills are more specific abilities that contribute to a broader competency and help provide a more detailed view of performance."
+    },
+    {
+      "id": "faq-012",
+      "question": "What are learning recommendations?",
+      "answer": "Learning recommendations are resources selected to help address identified competency gaps and support your next learning step."
+    },
+    {
+      "id": "faq-013",
+      "question": "Why was a course recommended to me?",
+      "answer": "A course may be recommended because its topic is relevant to a competency or area identified for improvement in your assessment results."
+    },
+    {
+      "id": "faq-014",
+      "question": "What is my learning journey?",
+      "answer": "Your learning journey represents the progression from assessment and competency-gap identification to recommended learning and later reassessment."
+    },
+    {
+      "id": "faq-015",
+      "question": "Why should I take a recommended course?",
+      "answer": "Recommended courses are intended to help you work on the areas where your assessment indicates that additional learning may be useful."
+    },
+    {
+      "id": "faq-016",
+      "question": "What is iGOT Karmayogi?",
+      "answer": "iGOT Karmayogi is the Government of India's digital learning platform for capacity building of government officials."
+    },
+    {
+      "id": "faq-017",
+      "question": "Does VidyaDhara use iGOT courses?",
+      "answer": "Yes. The VidyaDhara course catalog includes courses verified from the Course Recommendation List for NLW 2024 associated with iGOT Karmayogi."
+    },
+    {
+      "id": "faq-018",
+      "question": "How many iGOT courses are currently in the VidyaDhara catalog?",
+      "answer": "The current VidyaDhara catalog contains 66 courses verified from the Course Recommendation List for NLW 2024, alongside 30 illustrative prototype courses."
+    },
+    {
+      "id": "faq-019",
+      "question": "Are all courses in the catalog official iGOT courses?",
+      "answer": "No. The catalog contains verified iGOT courses and illustrative prototype courses. Verified iGOT entries use iGOT DO IDs and are explicitly marked as verified from the NLW 2024 recommendation source."
+    },
+    {
+      "id": "faq-020",
+      "question": "Can VidyaDhara recommend courses based on my competency gaps?",
+      "answer": "Yes. The intended learning flow connects identified competency gaps with relevant learning recommendations."
+    },
+    {
+      "id": "faq-021",
+      "question": "What is the Competency Constellation?",
+      "answer": "The Competency Constellation is a visual way to represent your competency profile and show how different competency areas relate to your overall development."
+    },
+    {
+      "id": "faq-022",
+      "question": "What is the Evidence-Based Competency Passport?",
+      "answer": "It is a learner-facing view intended to present evidence of demonstrated competencies and progress rather than relying only on a simple overall score."
+    },
+    {
+      "id": "faq-023",
+      "question": "What is the AI Skill Twin?",
+      "answer": "The AI Skill Twin is a concept within VidyaDhara for representing a learner's evolving competency profile and development state."
+    },
+    {
+      "id": "faq-024",
+      "question": "What is Mistake DNA?",
+      "answer": "Mistake DNA is a concept for analyzing patterns in a learner's errors to understand recurring weaknesses or misconceptions rather than treating every wrong answer independently."
+    },
+    {
+      "id": "faq-025",
+      "question": "What is adaptive difficulty?",
+      "answer": "Adaptive difficulty means adjusting the challenge of future assessment questions based on demonstrated learner performance."
+    },
+    {
+      "id": "faq-026",
+      "question": "What is Mission Mode?",
+      "answer": "Mission Mode is a scenario-oriented learning and assessment concept that places learners in practical situations where they need to apply knowledge and make decisions."
+    },
+    {
+      "id": "faq-027",
+      "question": "What is the AI Examiner?",
+      "answer": "The AI Examiner is the assessment-generation and validation concept used to support creation of questions while applying checks for correctness, relevance, ambiguity, duplication, and grounding."
+    },
+    {
+      "id": "faq-028",
+      "question": "What is the purpose of reassessment?",
+      "answer": "Reassessment helps determine whether learning has improved performance and whether previously identified competency gaps have narrowed."
+    },
+    {
+      "id": "faq-029",
+      "question": "Where can I see my progress?",
+      "answer": "Use the progress or learning-journey sections of VidyaDhara to view your assessment performance and learning progression where those features are available."
+    },
+    {
+      "id": "faq-030",
+      "question": "Where can I find my recommended courses?",
+      "answer": "Open the recommendations or learning resources section to view resources associated with your identified learning needs."
+    },
+    {
+      "id": "faq-031",
+      "question": "Can I ask VidyaDhara questions about the platform?",
+      "answer": "Yes. The guide chatbot is intended to help users understand the platform, assessments, competencies, recommendations, and learning journey."
+    },
+    {
+      "id": "faq-032",
+      "question": "Can the chatbot explain my assessment result?",
+      "answer": "The guide chatbot can explain general concepts and platform workflows. Detailed personal-result explanations should be based on the user's actual assessment data supplied by the application."
+    },
+    {
+      "id": "faq-033",
+      "question": "Can the chatbot tell me which course to take?",
+      "answer": "It can explain available recommendations and why a resource may be relevant. Personalized recommendations should come from the application's competency and recommendation data."
+    },
+    {
+      "id": "faq-034",
+      "question": "What should I do if I have a competency gap?",
+      "answer": "Review the recommended learning resources for that gap, complete relevant learning, and use reassessment to check whether your performance improves."
+    },
+    {
+      "id": "faq-035",
+      "question": "How does VidyaDhara support continuous learning?",
+      "answer": "It connects assessment, gap identification, recommendation, learning, and reassessment so that learning can be followed by measurable improvement."
+    },
+    {
+      "id": "faq-036",
+      "question": "What is the difference between a score and a competency gap?",
+      "answer": "A score summarizes assessment performance, while a competency gap identifies a specific area where the demonstrated performance may need improvement."
+    },
+    {
+      "id": "faq-037",
+      "question": "What if I get an answer wrong?",
+      "answer": "A wrong answer is useful evidence about your current understanding. The broader VidyaDhara flow can use error patterns to identify areas for improvement and recommend learning."
+    },
+    {
+      "id": "faq-038",
+      "question": "Does VidyaDhara only test knowledge?",
+      "answer": "The broader goal is competency intelligence, so the platform is designed to look beyond a single score and connect assessment performance with competencies, gaps, learning, and improvement."
+    },
+    {
+      "id": "faq-039",
+      "question": "What is the main goal of VidyaDhara?",
+      "answer": "The main goal is to turn assessment results into actionable competency development by showing what needs improvement, what to learn next, and whether learning leads to better performance."
+    }
+  ]
+}

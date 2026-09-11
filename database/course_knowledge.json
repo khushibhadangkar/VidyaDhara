@@ -1,0 +1,83 @@
+{
+  "course_knowledge": [
+    {
+      "course_id": "course-1",
+      "prototype_note": "Prototype MoSPI-domain content for hackathon demo — not official iGOT course material.",
+      "topics": [
+        "Probability proportional to size (PPS) sampling",
+        "Stratified multi-stage sample designs",
+        "Ultimate sampling unit (USU) selection",
+        "Design effect (DEFF) and DEFT",
+        "Sample allocation across strata",
+        "NSS household survey estimation"
+      ],
+      "key_concepts": [
+        "Inclusion probability equals product of stage probabilities",
+        "Multiplier weight W = 1 / inclusion probability",
+        "Stratification reduces variance when strata are homogeneous",
+        "DEFF = Var(cluster design) / Var(SRS) for same n",
+        "PPS without replacement uses systematic selection with cumulative totals"
+      ],
+      "content_sections": [
+        {
+          "title": "Multi-Stage NSS Designs",
+          "summary": "NSS surveys use geographic stratification: State → District → FSU → Household. First stage selects FSUs with PPS; second stage selects households within FSU. Multipliers combine stage probabilities."
+        },
+        {
+          "title": "Variance Estimation",
+          "summary": "For stratified designs, variance of estimator combines within-stratum components. DEFF accounts for clustering; analysts report effective sample size n/DEFF."
+        },
+        {
+          "title": "Sample Allocation",
+          "summary": "Neyman allocation assigns larger samples to strata with higher variance and larger population. Proportional allocation is simpler but less efficient when stratum variances differ."
+        }
+      ]
+    },
+    {
+      "course_id": "course-2",
+      "prototype_note": "Prototype content for data visualisation course — illustrative, not official iGOT.",
+      "topics": [
+        "Matplotlib and Seaborn for official statistics",
+        "Choropleth maps for district-level indicators",
+        "Policy dashboard design principles",
+        "Accessibility in statistical graphics",
+        "UN-NQAF dissemination standards"
+      ],
+      "key_concepts": [
+        "Small-area estimates require suppression rules for n<3",
+        "Color scales should be perceptually uniform",
+        "Source and methodology must accompany every chart",
+        "Dual-axis charts often mislead policy audiences"
+      ],
+      "content_sections": [
+        {
+          "title": "Official Statistics Visualisation",
+          "summary": "MoSPI dissemination policy requires clear titles, units, reference periods, and footnotes. District maps must suppress unreliable cells."
+        }
+      ]
+    },
+    {
+      "course_id": "course-3",
+      "prototype_note": "Prototype content for data quality assurance — illustrative demo material.",
+      "topics": [
+        "UN National Quality Assurance Framework (UN-NQAF)",
+        "Statistical confidentiality (Principle 4)",
+        "Edit and imputation workflows",
+        "Non-sampling error measurement",
+        "CPI data validation procedures"
+      ],
+      "key_concepts": [
+        "Confidentiality: individual records used only for statistical purposes",
+        "Primary and complementary suppression for table release",
+        "Imputation must be documented with method and impact assessment",
+        "Outlier treatment requires domain expert review"
+      ],
+      "content_sections": [
+        {
+          "title": "UN-NQAF Principle 4",
+          "summary": "Statistical confidentiality protects individual data. Release rules suppress cells with small counts and apply secondary suppression to prevent back-calculation."
+        }
+      ]
+    }
+  ]
+}

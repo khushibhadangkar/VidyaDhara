@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { fetchCompetencyProfile, CompetencyProfileEntry } from '@/lib/api';
 import { 
   ArrowLeft, 
   Sparkles, 
@@ -29,9 +30,34 @@ export default function ConstellationScreen({
 }: ConstellationScreenProps) {
   const { t } = useLanguage();
   const [selectedAxisKey, setSelectedAxisKey] = useState<string>('computing');
+  const [profileScores, setProfileScores] = useState<CompetencyProfileEntry[]>([]);
+  const [evidenceTotal, setEvidenceTotal] = useState(0);
+
+  useEffect(() => {
+    fetchCompetencyProfile('user-001')
+      .then((p) => {
+        setProfileScores(p.competencies);
+        setEvidenceTotal(p.evidence_total);
+      })
+      .catch(() => {});
+  }, []);
+
+  const axesWithEvidence = useMemo(() => {
+    return COMPETENCY_AXES.map((axis) => {
+      const match = profileScores.find((p) => p.key === axis.key);
+      if (match && match.has_evidence) {
+        return {
+          ...axis,
+          score: Math.round(match.score),
+          evidenceSources: match.sources,
+        };
+      }
+      return axis;
+    });
+  }, [profileScores]);
 
   const selectedAxis =
-    COMPETENCY_AXES.find((a) => a.key === selectedAxisKey) || COMPETENCY_AXES[0];
+    axesWithEvidence.find((a) => a.key === selectedAxisKey) || axesWithEvidence[0];
 
   return (
     <div className="p-8 space-y-8 max-w-7xl mx-auto">
@@ -50,7 +76,11 @@ export default function ConstellationScreen({
             {t.myCompetencies}
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
+<<<<<<< HEAD
             Your skill levels across key areas.
+=======
+            Competency passport — {evidenceTotal > 0 ? `${evidenceTotal} evidence records` : 'baseline profile'}.
+>>>>>>> 02140cd (yash changes backend and ai with gemini)
           </p>
         </div>
 
@@ -120,7 +150,7 @@ export default function ConstellationScreen({
           </h2>
 
           <div className="divide-y divide-[#F1F5F9]">
-            {COMPETENCY_AXES.map((axis) => {
+            {axesWithEvidence.map((axis) => {
               const isSelected = selectedAxisKey === axis.key;
               const target = axis.cadreBenchmark;
 

@@ -1,0 +1,536 @@
+{
+  "questions": [
+    {
+      "id": "q-001",
+      "assessment_id": "asmt-sampling",
+      "domain": "Survey Design & Sampling",
+      "skill": "Sample Allocation & FSU Selection",
+      "context": "In the Periodic Labour Force Survey (PLFS), an urban stratum exhibits high intra-class correlation (roh) within First Stage Units (Census Enumeration Blocks).",
+      "question": "When fixing the sample allocation between FSUs and Ultimate Stage Units (Households) under a fixed survey budget, which modification minimizes the variance of the estimated Worker Population Ratio (WPR)?",
+      "options": [
+        "Increase the number of households sampled per FSU while decreasing the total number of FSUs.",
+        "Increase the number of sampled FSUs while decreasing the number of households interviewed per FSU.",
+        "Adopt simple random sampling without stratification across all urban enumeration blocks.",
+        "Double the sampling fraction in rural sectors to offset urban cluster variance."
+      ],
+      "correct_answer": 1,
+      "explanation": "When intra-cluster correlation ρ > 0, households within the same FSU are relatively homogeneous. Therefore, sampling more clusters (FSUs) with fewer households per cluster maximizes the effective sample size and minimizes cluster variance.",
+      "where_went_wrong": {
+        "0": "Option A increases households per FSU. In clusters with positive intra-class correlation (roh), this redundancy inflates Kish's Design Effect (DEFF = 1 + (m-1)roh) and increases variance.",
+        "2": "Option C suggests simple random sampling without stratification, which fails to capture geographic heterogeneity and violates NSS multi-stage area sampling requirements.",
+        "3": "Option D suggests doubling the rural sampling fraction, which misallocates resources without addressing the urban cluster correlation problem."
+      },
+      "code_snippet": "import numpy as np\n\ndef calc_deff(cluster_size, roh):\n    \"\"\"Kish's Design Effect formula: DEFF = 1 + (b - 1) * roh\"\"\"\n    return 1.0 + (cluster_size - 1) * roh\n\nroh = 0.25\n# Plan A: fewer FSUs, more households per FSU (m=16)\ndeff_A = calc_deff(16, roh)  # DEFF = 4.75 (high variance)\n# Plan B: more FSUs, fewer households per FSU (m=4)\ndeff_B = calc_deff(4, roh)   # DEFF = 1.75 (63% variance reduction!)\nprint(f'Variance reduction factor: {deff_A / deff_B:.2f}x')",
+      "official_citation": "MoSPI Technical Advisory Committee Report on Sampling Design & Kish's Design Effect Formulation (DEFF = 1 + (b - 1)ρ).",
+      "pedagogical_rationale": "When intra-cluster correlation ρ > 0, households within the same FSU are relatively homogeneous. Therefore, sampling more clusters (FSUs) with fewer households per cluster maximizes the effective sample size and minimizes cluster variance.",
+      "competency_impact": "+6.4% in Sampling & Survey Methods",
+      "competency_id": "comp-methods",
+      "sub_skill_id": "ss-001",
+      "difficulty": "Advanced",
+      "cognitive_level": "Application",
+      "source": "MoSPI PLFS Methodological Documentation",
+      "source_page": "Section 3.2",
+      "translations": {
+        "en": { "question": "When fixing the sample allocation..." },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-002",
+      "assessment_id": "asmt-quality",
+      "domain": "Data Quality & Validation",
+      "skill": "Statistical Confidentiality (n < 3)",
+      "context": "Under the United Nations National Quality Assurance Framework (UN-NQAF Principle 4: Statistical Confidentiality), microdata release protocols mandate strict safeguarding against respondent re-identification.",
+      "question": "What is the standard statistical threshold requirement enforced before releasing NSS tabular aggregates with small sample counts?",
+      "options": [
+        "Minimum cell count rule: cells with fewer than 3 reporting sample units must be suppressed or grouped.",
+        "Publish all figures raw without transformation provided respondent names are omitted.",
+        "Only suppress cells if requested in writing by the respective state statistical bureau.",
+        "Multiply every cell frequency by a random integer between 1 and 10."
+      ],
+      "correct_answer": 0,
+      "correct_index": 0,
+      "explanation": "Cell suppression (threshold rule n < 3) along with secondary suppression prevents identity disclosure via complementary arithmetic deduction in marginal totals.",
+      "official_citation": "National Data Sharing and Accessibility Policy (NDSAP) & MoSPI Microdata Anonymization Guidelines.",
+      "pedagogical_rationale": "Cell suppression (threshold rule n < 3) along with secondary suppression prevents identity disclosure via complementary arithmetic deduction in marginal totals.",
+      "competency_impact": "+4.9% in Data Quality & Governance",
+      "competency_id": "comp-quality",
+      "sub_skill_id": "ss-014",
+      "difficulty": "Intermediate",
+      "cognitive_level": "Knowledge",
+      "source": "UN-NQAF & MoSPI Microdata Anonymization Guidelines",
+      "source_page": "Principle 4",
+      "translations": {
+        "en": { "question": "What is the standard statistical threshold requirement..." },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-003",
+      "assessment_id": "asmt-cpi",
+      "domain": "Official Statistics & Macro Indicators",
+      "skill": "Imputation of Missing Quotes",
+      "context": "MoSPI compiles the Consumer Price Index (CPI) with base year 2012=100. During periods of rapid commodity price fluctuations, price collectors encounter seasonal non-availability of fresh produce.",
+      "question": "According to official MoSPI CPI compilation guidelines, what is the standard imputation methodology for a missing price quotation in a rural market?",
+      "options": [
+        "Carry forward the price from the preceding month indefinitely until the item reappears.",
+        "Impute the price using the average price change observed in the same sub-group within the adjacent geographical market.",
+        "Set the price index for that commodity to 100 for the affected reporting month.",
+        "Exclude the commodity entirely from the basket weight for that state."
+      ],
+      "correct_answer": 1,
+      "correct_index": 1,
+      "explanation": "Carrying forward prices distorts inflation trends during inflationary surges. Imputation using the geometric mean of relatives from adjacent markets or closely related sub-group items preserves true price elasticity.",
+      "official_citation": "MoSPI Manual on Consumer Price Index (Section 4.3: Imputation of Missing Quotes & Sub-group Relatives).",
+      "pedagogical_rationale": "Carrying forward prices distorts inflation trends during inflationary surges. Imputation using the geometric mean of relatives from adjacent markets or closely related sub-group items preserves true price elasticity.",
+      "competency_impact": "+5.8% in Official Indicators",
+      "competency_id": "comp-macro",
+      "sub_skill_id": "ss-019",
+      "difficulty": "Intermediate",
+      "cognitive_level": "Application",
+      "source": "MoSPI Manual on Consumer Price Index",
+      "source_page": "Section 4.3",
+      "translations": {
+        "en": { "question": "According to official MoSPI CPI compilation guidelines..." },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-004",
+      "assessment_id": "asmt-sampling",
+      "domain": "Survey Design & Sampling",
+      "skill": "Design Effects (DEFF & DEFT)",
+      "context": "A complex multi-stage survey design produces an estimated sampling variance of 0.045, whereas an equivalent simple random sample of the same size yields a variance of 0.025.",
+      "question": "What is the Design Effect (DEFF) of this survey design, and what does it indicate about the clustering?",
+      "options": [
+        "DEFF = 0.55; clustering has improved precision compared to simple random sampling.",
+        "DEFF = 1.80; clustering has increased variance relative to simple random sampling.",
+        "DEFF = 1.00; the design is identical in variance to simple random sampling.",
+        "DEFF = 0.02; non-sampling error exceeds sampling error."
+      ],
+      "correct_answer": 1,
+      "correct_index": 1,
+      "explanation": "DEFF is the ratio of complex design variance to SRS variance (0.045 / 0.025 = 1.80). A DEFF > 1 shows that clustering has increased the variance by 80%.",
+      "official_citation": "MoSPI NSS Sampling Handbook Section 5: Complex Variance & Kish Design Effects.",
+      "pedagogical_rationale": "DEFF is the ratio of complex design variance to SRS variance (0.045 / 0.025 = 1.80). A DEFF > 1 shows that clustering has increased the variance by 80%.",
+      "competency_impact": "+5.2% in Design Effects",
+      "competency_id": "comp-methods",
+      "sub_skill_id": "ss-002",
+      "difficulty": "Intermediate",
+      "cognitive_level": "Analysis",
+      "source": "MoSPI NSS Sampling Handbook",
+      "source_page": "Section 5",
+      "translations": {
+        "en": { "question": "What is the Design Effect (DEFF) of this survey design..." },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-005",
+      "assessment_id": "asmt-sampling",
+      "domain": "Survey Design & Sampling",
+      "skill": "Small Area Estimation (SAE)",
+      "context": "District-level estimates for SDG indicators often suffer from inadequate sample sizes in individual Primary Sampling Units.",
+      "question": "Which methodological technique is recommended under the National Indicator Framework to borrow strength across domains for reliable local estimates?",
+      "options": [
+        "Simple arithmetic averaging across all districts in the state.",
+        "Fay-Herriot area-level empirical Bayes regression model integrating satellite and administrative covariates.",
+        "Discarding districts with sample size below 100 households.",
+        "Extrapolating previous decennial census figures without survey adjustment."
+      ],
+      "correct_answer": 1,
+      "correct_index": 1,
+      "explanation": "The Fay-Herriot model combines direct survey estimators with synthetic auxiliary covariates (like satellite night lights or administrative registries) to borrow statistical strength across small domains.",
+      "official_citation": "National Statistical Commission Technical Paper on Small Area Estimation in Official Statistics.",
+      "pedagogical_rationale": "The Fay-Herriot model combines direct survey estimators with synthetic auxiliary covariates (like satellite night lights or administrative registries) to borrow statistical strength across small domains.",
+      "competency_impact": "+7.1% in Small Area Estimation",
+      "competency_id": "comp-design",
+      "sub_skill_id": "ss-016",
+      "difficulty": "Advanced",
+      "cognitive_level": "Evaluation",
+      "source": "NSC Technical Paper on Small Area Estimation",
+      "source_page": "Chapter 3",
+      "translations": {
+        "en": { "question": "Which methodological technique is recommended under the National Indicator Framework..." },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-006",
+      "assessment_id": "asmt-sampling",
+      "domain": "Survey Design & Sampling",
+      "skill": "Variance Estimation (Jackknife & BRR)",
+      "context": "An NSS officer must compute the standard error of the estimated urban unemployment rate using a two-stage stratified design with 30 PSUs selected per stratum.",
+      "question": "Which replicate-based method is specifically recommended in NSS documentation for estimating complex design variance in household surveys?",
+      "options": [
+        "Bootstrap resampling with 1000 draws from the full sample.",
+        "Balanced Repeated Replication (BRR) using Hadamard matrices to form half-sample replicates.",
+        "Taylor Series linearization using only first-order derivatives.",
+        "Jackknife delete-one approach restricted to ultimate stage units only."
+      ],
+      "correct_answer": 1,
+      "correct_index": 1,
+      "explanation": "BRR uses Hadamard matrices to construct balanced half-sample replicates from PSUs, providing unbiased variance estimates for complex multi-stage designs used in NSS rounds.",
+      "official_citation": "MoSPI NSS Estimation Procedure Handbook, Section 6.2: Variance Estimation Methods.",
+      "pedagogical_rationale": "BRR uses Hadamard matrices to construct balanced half-sample replicates from PSUs, providing unbiased variance estimates for complex multi-stage designs used in NSS rounds.",
+      "competency_impact": "+4.8% in Variance Estimation",
+      "competency_id": "comp-methods",
+      "sub_skill_id": "ss-002",
+      "difficulty": "Advanced",
+      "cognitive_level": "Application",
+      "source": "MoSPI NSS Estimation Procedure Handbook",
+      "source_page": "Section 6.2",
+      "translations": {
+        "en": { "question": "Which replicate-based method is specifically recommended in NSS documentation..." },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-007",
+      "assessment_id": "asmt-cpi",
+      "domain": "Official Statistics & Macro Indicators",
+      "skill": "Elementary Aggregation (Dutot/Jevons)",
+      "context": "MoSPI uses elementary price relatives to compute lowest-level aggregates before applying commodity weights in CPI.",
+      "question": "Which elementary index formula is preferred for items that exhibit significant price dispersion across outlets within a stratum?",
+      "options": [
+        "Dutot index: ratio of arithmetic mean prices, robust under proportional price changes.",
+        "Jevons index: geometric mean of price relatives, robust under independent proportional changes.",
+        "Carli index: arithmetic mean of price relatives, recommended for heterogeneous goods.",
+        "Paasche index: uses current-period quantities as weights."
+      ],
+      "correct_answer": 1,
+      "correct_index": 1,
+      "explanation": "The Jevons index (geometric mean) satisfies the transitivity and time reversal tests, making it preferred for elementary aggregates where price dispersion is high.",
+      "official_citation": "MoSPI CPI Manual, Section 3.1: Elementary Index Formulae and Their Properties.",
+      "pedagogical_rationale": "The Jevons index (geometric mean) satisfies the transitivity and time reversal tests, making it preferred for elementary aggregates where price dispersion is high.",
+      "competency_impact": "+4.2% in CPI Elementary Aggregation",
+      "competency_id": "comp-macro",
+      "sub_skill_id": "ss-019",
+      "difficulty": "Intermediate",
+      "cognitive_level": "Comprehension",
+      "source": "MoSPI CPI Manual",
+      "source_page": "Section 3.1",
+      "translations": {
+        "en": { "question": "Which elementary index formula is preferred..." },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-008",
+      "assessment_id": "asmt-cpi",
+      "domain": "Official Statistics & Macro Indicators",
+      "skill": "State vs National Weighting",
+      "context": "State-level weights in the CPI are derived from the Household Consumer Expenditure Survey (HCES), while the all-India CPI weights combine rural and urban sub-indices.",
+      "question": "How are state-level CPI weights reconciled with the national all-India combined CPI series?",
+      "options": [
+        "State indices are simple arithmetic averages of rural and urban sub-indices weighted equally.",
+        "State rural and urban sub-indices are combined using HCES-based population shares as weights, then aggregated using inter-state population weights for all-India.",
+        "States with larger populations automatically receive higher weights in the national index.",
+        "State-level CPI is not used in computing all-India CPI; only commodity-level national data is used."
+      ],
+      "correct_answer": 1,
+      "correct_index": 1,
+      "explanation": "State CPI combines rural/urban using HCES population shares, and all-India CPI uses inter-state population weights derived from the Census population projections.",
+      "official_citation": "MoSPI CPI Technical Notes on Weighting Methodology (Base Year 2012=100).",
+      "pedagogical_rationale": "State CPI combines rural/urban using HCES population shares, and all-India CPI uses inter-state population weights derived from the Census population projections.",
+      "competency_impact": "+3.9% in Weighting Methodology",
+      "competency_id": "comp-macro",
+      "sub_skill_id": "ss-019",
+      "difficulty": "Advanced",
+      "cognitive_level": "Analysis",
+      "source": "MoSPI CPI Technical Notes",
+      "source_page": "Weighting Methodology",
+      "translations": {
+        "en": { "question": "How are state-level CPI weights reconciled..." },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-009",
+      "assessment_id": "asmt-python",
+      "domain": "Digital Transformation & Computing",
+      "skill": "Fixed-Width Files",
+      "context": "The NSS 79th Round microdata is distributed as fixed-width ASCII text files with a layout specification document defining column positions for each variable.",
+      "question": "Which Pandas function and parameters are most appropriate to parse a fixed-width NSS microdata file with a provided column specification?",
+      "options": [
+        "pd.read_csv() with sep='\\t' for tab-delimited parsing.",
+        "pd.read_fwf() with colspecs parameter defining [(start, end)] column tuples from the layout file.",
+        "pd.read_excel() after converting the file to .xlsx using LibreOffice.",
+        "pd.read_json() after manually converting the ASCII file to JSON."
+      ],
+      "correct_answer": 1,
+      "correct_index": 1,
+      "explanation": "pd.read_fwf() is the standard Pandas function for fixed-width format files. The colspecs parameter accepts a list of (start, end) tuples matching the layout specification, enabling accurate column parsing.",
+      "official_citation": "NSS Microdata Documentation: Layout and Record Structure for Schedule 10.4 (Employment & Unemployment).",
+      "pedagogical_rationale": "pd.read_fwf() is the standard Pandas function for fixed-width format files. The colspecs parameter accepts a list of (start, end) tuples matching the layout specification.",
+      "competency_impact": "+5.5% in Python Microdata Processing",
+      "competency_id": "comp-computing",
+      "sub_skill_id": "ss-010",
+      "difficulty": "Intermediate",
+      "cognitive_level": "Application",
+      "source": "NSS Microdata Documentation",
+      "source_page": "Layout and Record Structure",
+      "translations": {
+        "en": { "question": "Which Pandas function and parameters are most appropriate..." },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-010",
+      "assessment_id": "asmt-python",
+      "domain": "Digital Transformation & Computing",
+      "skill": "Vectorized Cleaning",
+      "context": "A PLFS dataset has a column 'usual_principal_status' with values as character codes. Some records have leading whitespace due to fixed-width parsing artifacts.",
+      "question": "What is the most efficient vectorized approach in Pandas to strip leading/trailing whitespace and standardize character codes across 500,000 rows?",
+      "options": [
+        "Use a Python for loop: for i in range(len(df)): df.iloc[i]['col'] = df.iloc[i]['col'].strip()",
+        "Apply df['col'] = df['col'].str.strip() for vectorized string operation across all rows.",
+        "Use df.apply(lambda row: row['col'].strip(), axis=1) for row-wise application.",
+        "Export to CSV and clean manually in Excel before reimporting."
+      ],
+      "correct_answer": 1,
+      "correct_index": 1,
+      "explanation": "Pandas str.strip() is a vectorized string accessor that operates on all rows simultaneously without Python-level loops, achieving orders of magnitude better performance on large microdata files.",
+      "official_citation": "MoSPI Digital Data Processing Unit: Best Practices for NSS Microdata Cleaning (2024).",
+      "pedagogical_rationale": "Pandas str.strip() is a vectorized string accessor that operates on all rows simultaneously without Python-level loops, achieving orders of magnitude better performance on large microdata files.",
+      "competency_impact": "+4.1% in Vectorized Data Cleaning",
+      "competency_id": "comp-computing",
+      "sub_skill_id": "ss-011",
+      "difficulty": "Beginner",
+      "cognitive_level": "Application",
+      "source": "MoSPI Digital Data Processing Unit Best Practices",
+      "source_page": "Chapter 2",
+      "translations": {
+        "en": { "question": "What is the most efficient vectorized approach in Pandas..." },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-011",
+      "assessment_id": "asmt-python",
+      "domain": "Digital Transformation & Computing",
+      "skill": "Consistency Checks",
+      "context": "In a CAPI survey dataset, a logical consistency rule requires that 'age_at_marriage' must always be less than 'current_age' for married respondents.",
+      "question": "Which Python/Pandas approach correctly identifies all records that violate this consistency rule in a single vectorized operation?",
+      "options": [
+        "violations = df[df['age_at_marriage'] >= df['current_age']]",
+        "violations = df.query('age_at_marriage < current_age')",
+        "for idx, row in df.iterrows(): if row['age_at_marriage'] >= row['current_age']: violations.append(idx)",
+        "violations = df[df['age_at_marriage'].isna()]"
+      ],
+      "correct_answer": 0,
+      "correct_index": 0,
+      "explanation": "Boolean indexing with df[condition] is the standard vectorized approach. Option A correctly captures records where age_at_marriage >= current_age, identifying the logical inconsistency.",
+      "official_citation": "MoSPI CAPI Edit Check Specification for PLFS Schedules.",
+      "pedagogical_rationale": "Boolean indexing with df[condition] is the standard vectorized approach. Option A correctly captures records where age_at_marriage >= current_age, identifying the logical inconsistency.",
+      "competency_impact": "+3.8% in Data Validation",
+      "competency_id": "comp-computing",
+      "sub_skill_id": "ss-011",
+      "difficulty": "Beginner",
+      "cognitive_level": "Application",
+      "source": "MoSPI CAPI Edit Check Specification",
+      "source_page": "Section 4",
+      "translations": {
+        "en": { "question": "Which Python/Pandas approach correctly identifies..." },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-012",
+      "assessment_id": "asmt-quality",
+      "domain": "Data Quality & Validation",
+      "skill": "Complementary Suppression",
+      "context": "A primary cell containing 2 workers in a tabulation has been suppressed under the n<3 rule. However, the row and column marginal totals are still published.",
+      "question": "What additional step is mandatorily required to prevent back-calculation of the suppressed primary cell?",
+      "options": [
+        "No additional suppression is needed if the primary cell is marked with 'S' in the table.",
+        "Apply secondary (complementary) suppression to one or more additional non-sensitive cells in the same row or column to prevent deductive disclosure.",
+        "Publish the row total rounded to the nearest 10.",
+        "Replace the marginal total with an asterisk (*) indicating estimated data."
+      ],
+      "correct_answer": 1,
+      "correct_index": 1,
+      "explanation": "Secondary suppression is mandatory under MoSPI and UN-NQAF guidelines. Without it, users can subtract known cell values from marginal totals to deduce the suppressed primary cell, defeating the purpose of primary suppression.",
+      "official_citation": "MoSPI Data Dissemination Policy 2024 & UN-NQAF Principle 4 Implementation Guide.",
+      "pedagogical_rationale": "Secondary suppression is mandatory under MoSPI and UN-NQAF guidelines. Without it, users can subtract known cell values from marginal totals to deduce the suppressed primary cell.",
+      "competency_impact": "+5.3% in Statistical Confidentiality",
+      "competency_id": "comp-quality",
+      "sub_skill_id": "ss-014",
+      "difficulty": "Advanced",
+      "cognitive_level": "Analysis",
+      "source": "MoSPI Data Dissemination Policy 2024",
+      "source_page": "Section 7",
+      "translations": {
+        "en": { "question": "What additional step is mandatorily required..." },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-013",
+      "assessment_id": "asmt-quality",
+      "domain": "Data Quality & Validation",
+      "skill": "Field Enumerator Audit Log",
+      "context": "During the NSS 80th Round, a field supervisor suspects that an enumerator completed 40 household schedules in a single day — far exceeding the expected rate of 3-4 per day.",
+      "question": "According to NSS field audit protocols, what is the primary investigative action?",
+      "options": [
+        "Accept the data since the enumerator is experienced and has passed the training.",
+        "Conduct a re-interview of at least 10% of the enumerator's sample households and compare responses on key indicators.",
+        "File a formal complaint with the Ministry and discard all the enumerator's data.",
+        "Reweight the remaining sample to exclude the enumerator's contribution."
+      ],
+      "correct_answer": 1,
+      "correct_index": 1,
+      "explanation": "NSS protocols mandate re-interview of a random 10% subsample of any flagged enumerator's households. Discrepancies in key indicators trigger further investigation and potential data exclusion.",
+      "official_citation": "NSS Field Operations Division: Quality Control Manual, Chapter 5: Enumerator Monitoring & Re-interview Protocol.",
+      "pedagogical_rationale": "NSS protocols mandate re-interview of a random 10% subsample of any flagged enumerator's households. Discrepancies in key indicators trigger further investigation and potential data exclusion.",
+      "competency_impact": "+4.6% in Field Audit",
+      "competency_id": "comp-quality",
+      "sub_skill_id": "ss-015",
+      "difficulty": "Intermediate",
+      "cognitive_level": "Application",
+      "source": "NSS Field Operations Division Quality Control Manual",
+      "source_page": "Chapter 5",
+      "translations": {
+        "en": { "question": "According to NSS field audit protocols, what is the primary investigative action?" },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-014",
+      "assessment_id": "asmt-iip",
+      "domain": "Economic Statistics",
+      "skill": "Weighting Diagram",
+      "context": "The IIP uses a fixed-base Laspeyres quantity index. The weighting diagram for the 2011-12 base series was derived from the Annual Survey of Industries (ASI) and Index of Industrial Production.",
+      "question": "When an item in the IIP basket becomes permanently discontinued, what is the recommended procedure under MoSPI IIP compilation guidelines?",
+      "options": [
+        "Set the item's index to 100 for all subsequent months.",
+        "Remove the item and redistribute its weight proportionally among remaining items in the same use-based category.",
+        "Freeze the item's last reported index permanently.",
+        "Replace the item with a randomly selected substitute from the same NIC division."
+      ],
+      "correct_answer": 1,
+      "correct_index": 1,
+      "explanation": "Item substitution in IIP requires proportional redistribution of the discontinued item's weight to remaining items within the same use-based category (basic goods, capital goods, intermediate goods, consumer goods) to maintain index continuity.",
+      "official_citation": "MoSPI IIP Compilation Manual: Section 4.2 — Item Substitution Procedures.",
+      "pedagogical_rationale": "Item substitution in IIP requires proportional redistribution of the discontinued item's weight to remaining items within the same use-based category to maintain index continuity.",
+      "competency_impact": "+4.4% in IIP Weighting Diagram",
+      "competency_id": "comp-macro",
+      "sub_skill_id": "ss-020",
+      "difficulty": "Advanced",
+      "cognitive_level": "Application",
+      "source": "MoSPI IIP Compilation Manual",
+      "source_page": "Section 4.2",
+      "translations": {
+        "en": { "question": "When an item in the IIP basket becomes permanently discontinued..." },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-015",
+      "assessment_id": "asmt-iip",
+      "domain": "Economic Statistics",
+      "skill": "Seasonal Adjustments",
+      "context": "The IIP for 'Mining & Quarrying' shows strong seasonal peaks in October-November due to festival-period demand for cement and construction materials.",
+      "question": "Which method does MoSPI officially recommend for seasonal adjustment of IIP series before trend analysis?",
+      "options": [
+        "Simple 12-month moving average applied retrospectively to smooth all seasonality.",
+        "X-13ARIMA-SEATS procedure with calendar effect correction for Indian public holidays.",
+        "Direct subtraction of the previous year's corresponding month index.",
+        "Ratio-to-trend method using least-squares linear trend."
+      ],
+      "correct_answer": 1,
+      "correct_index": 1,
+      "explanation": "X-13ARIMA-SEATS is the international standard for seasonal adjustment, officially adopted by MoSPI for IIP. It handles Indian holiday effects and irregular components through ARIMA model-based decomposition.",
+      "official_citation": "MoSPI Advisory on IIP Seasonal Adjustment Methodology (2023 revision).",
+      "pedagogical_rationale": "X-13ARIMA-SEATS is the international standard for seasonal adjustment, officially adopted by MoSPI for IIP. It handles Indian holiday effects through ARIMA model-based decomposition.",
+      "competency_impact": "+4.8% in Seasonal Adjustment",
+      "competency_id": "comp-macro",
+      "sub_skill_id": "ss-020",
+      "difficulty": "Advanced",
+      "cognitive_level": "Knowledge",
+      "source": "MoSPI Advisory on IIP Seasonal Adjustment Methodology",
+      "source_page": "2023 revision",
+      "translations": {
+        "en": { "question": "Which method does MoSPI officially recommend for seasonal adjustment..." },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-016",
+      "assessment_id": "asmt-national-accounts",
+      "domain": "Macroeconomic Statistics",
+      "skill": "Double Deflation",
+      "context": "In the revised NAS 2024 series, the manufacturing sector's GVA at constant prices is estimated using the double deflation method.",
+      "question": "What inputs are required for double deflation, and what is the key advantage over the single deflation method?",
+      "options": [
+        "Single deflation uses output price indices only; double deflation uses output price index minus a fixed cost ratio.",
+        "Double deflation uses separate price deflators for gross output and intermediate consumption, correctly isolating the real value-added contribution of each sector.",
+        "Double deflation and single deflation produce identical results when intermediate goods prices are stable.",
+        "Double deflation is only applicable to the services sector, not manufacturing."
+      ],
+      "correct_answer": 1,
+      "correct_index": 1,
+      "explanation": "Double deflation deflates gross output and intermediate inputs separately using appropriate price indices (WPI for outputs, relevant input price indices for intermediates), providing a more accurate real GVA estimate than single deflation which only uses output deflators.",
+      "official_citation": "National Accounts Statistics 2024: Sources & Methods, Chapter 3 — Manufacturing Sector Estimation.",
+      "pedagogical_rationale": "Double deflation deflates gross output and intermediate inputs separately using appropriate price indices, providing a more accurate real GVA estimate than single deflation.",
+      "competency_impact": "+6.1% in National Accounts Methodology",
+      "competency_id": "comp-macro",
+      "sub_skill_id": "ss-019",
+      "difficulty": "Advanced",
+      "cognitive_level": "Analysis",
+      "source": "National Accounts Statistics 2024",
+      "source_page": "Chapter 3",
+      "translations": {
+        "en": { "question": "What inputs are required for double deflation..." },
+        "hi": null,
+        "mr": null
+      }
+    },
+    {
+      "id": "q-017",
+      "assessment_id": "asmt-national-accounts",
+      "domain": "Macroeconomic Statistics",
+      "skill": "Informal Economy Estimation",
+      "context": "The unorganized/informal manufacturing sector in India lacks comprehensive establishment-level data, requiring indirect estimation methods in NAS.",
+      "question": "Which benchmark indicator is primarily used by MoSPI to extrapolate informal manufacturing GVA between quinquennial survey years?",
+      "options": [
+        "GDP growth rate from the organized sector, assumed to be a proxy for informal sector growth.",
+        "Labour input method: using employment estimates from PLFS/EUS combined with GVA-per-worker ratios from quinquennial surveys.",
+        "Annual Survey of Industries (ASI) output, applied directly to unorganized establishments.",
+        "Import-export balance method from DGCI&S trade data."
+      ],
+      "correct_answer": 1,
+      "correct_index": 1,
+      "explanation": "MoSPI uses the labour input method for inter-survey years: PLFS employment estimates for informal manufacturing are multiplied by GVA-per-worker ratios from the most recent National Sample Survey on Unorganised Manufacturing (NSSUM).",
+      "official_citation": "NAS Sources & Methods 2024, Chapter 4: Unorganised Manufacturing Sector Estimation.",
+      "pedagogical_rationale": "MoSPI uses the labour input method for inter-survey years: PLFS employment estimates are multiplied by GVA-per-worker ratios from the most recent quinquennial survey.",
+      "competency_impact": "+5.7% in Informal Economy Estimation",
+      "competency_id": "comp-macro",
+      "sub_skill_id": "ss-021",
+      "difficulty": "Advanced",
+      "cognitive_level": "Knowledge",
+      "source": "NAS Sources & Methods 2024",
+      "source_page": "Chapter 4",
+      "translations": {
+        "en": { "question": "Which benchmark indicator is primarily used by MoSPI..." },
+        "hi": null,
+        "mr": null
+      }
+    }
+  ]
+}

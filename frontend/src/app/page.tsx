@@ -43,11 +43,59 @@ export default function VidyaDharaApp() {
   const [tourMode, setTourMode] = useState<'general' | 'assessment'>('general');
   const [assistantInitialQuery, setAssistantInitialQuery] = useState<string | undefined>(undefined);
   const [selectedCourseModal, setSelectedCourseModal] = useState<CourseItem | null>(null);
+<<<<<<< HEAD
   const [globalToast, setGlobalToast] = useState<string | null>(null);
 
   const showGlobalToast = (msg: string) => {
     setGlobalToast(msg);
     setTimeout(() => setGlobalToast(null), 3500);
+=======
+  const [pendingAiCourse, setPendingAiCourse] = useState<{ id: string; title: string } | null>(null);
+
+  const [enrolledCourseIds, setEnrolledCourseIds] = useState<string[]>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('vidyadhara_enrolled_courses');
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch {}
+      }
+    }
+    return ['course-1'];
+  });
+
+  const [enrollToast, setEnrollToast] = useState<{
+    show: boolean;
+    courseTitle: string;
+    courseId: string;
+  } | null>(null);
+
+  // Auto-dismiss enrollment toast after 3.5s
+  React.useEffect(() => {
+    if (enrollToast?.show) {
+      const timer = setTimeout(() => {
+        setEnrollToast(null);
+      }, 3500);
+      return () => clearTimeout(timer);
+    }
+  }, [enrollToast]);
+
+  const handleEnrollCourse = (course: CourseItem) => {
+    setEnrolledCourseIds((prev) => {
+      const updated = prev.includes(course.id) ? prev : [...prev, course.id];
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('vidyadhara_enrolled_courses', JSON.stringify(updated));
+      }
+      return updated;
+    });
+
+    setEnrollToast({
+      show: true,
+      courseTitle: course.title,
+      courseId: course.id,
+    });
+    setSelectedCourseModal(null);
+>>>>>>> 02140cd (yash changes backend and ai with gemini)
   };
 
   const handleNavigate = (screen: NavScreen, tab?: AssessmentTab) => {
@@ -211,32 +259,101 @@ export default function VidyaDharaApp() {
             )}
           </main>
 
+<<<<<<< HEAD
           {/* GIGW 3.0 Statutory Government Footer */}
           <GovFooter />
         </div>
+=======
+          {currentScreen === 'assessment' && (
+            <AssessmentScreen
+              onBack={() => setCurrentScreen('home')}
+              activeTab={assessmentTab}
+              onViewEvidence={() => setCurrentScreen('evidence')}
+              onExploreCourses={() => setCurrentScreen('courses')}
+              pendingAiCourse={pendingAiCourse}
+              onClearPendingAiCourse={() => setPendingAiCourse(null)}
+            />
+          )}
+
+          {currentScreen === 'journey' && (
+            <LearningJourneyScreen
+              onBack={() => setCurrentScreen('home')}
+              onTakeAssessment={() => setCurrentScreen('assessment')}
+              onExploreCourses={() => setCurrentScreen('courses')}
+            />
+          )}
+
+          {currentScreen === 'courses' && (
+            <IGotResourcesScreen
+              onBack={() => setCurrentScreen('home')}
+              onSelectCourse={handleSelectCourse}
+              enrolledCourseIds={enrolledCourseIds}
+              onEnrollCourse={handleEnrollCourse}
+            />
+          )}
+
+          {currentScreen === 'evidence' && (
+            <EvidenceScreen
+              onBack={() => setCurrentScreen('home')}
+              onExploreCourse={() => setCurrentScreen('courses')}
+              onStartAssessment={() => setCurrentScreen('assessment')}
+            />
+          )}
+
+          {currentScreen === 'progress' && (
+            <ProgressScreen
+              onBack={() => setCurrentScreen('home')}
+              onViewEvidence={() => setCurrentScreen('evidence')}
+            />
+          )}
+
+          {currentScreen === 'pdflab' && (
+            <PdfLabScreen
+              onBack={() => setCurrentScreen('home')}
+              onOpenAssistant={(q) => handleOpenAssistant(q)}
+            />
+          )}
+
+          {/* Screen rendering complete */}
+        </main>
+>>>>>>> 02140cd (yash changes backend and ai with gemini)
       </div>
 
       {/* Course Detail Modal */}
       {selectedCourseModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="bg-white rounded-3xl border border-[#E5E7EB] max-w-lg w-full overflow-hidden shadow-2xl relative">
-            <div className="relative w-full h-44 bg-[#EAE5DA]">
-              <Image
-                src={selectedCourseModal.image}
-                alt={selectedCourseModal.title}
-                fill
-                className="object-cover"
-              />
-              <button
-                onClick={() => setSelectedCourseModal(null)}
-                className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition-colors"
-              >
-                <X className="w-4 h-4" />
-              </button>
-              <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#264092] font-mono shadow-xs">
-                {selectedCourseModal.provider}
-              </span>
-            </div>
+            {selectedCourseModal.image ? (
+              <div className="relative w-full h-44 bg-[#EAE5DA]">
+                <Image
+                  src={selectedCourseModal.image}
+                  alt={selectedCourseModal.title}
+                  fill
+                  className="object-cover"
+                />
+                <button
+                  onClick={() => setSelectedCourseModal(null)}
+                  className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+                <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#264092] font-mono shadow-xs">
+                  {selectedCourseModal.provider}
+                </span>
+              </div>
+            ) : (
+              <div className="p-6 pb-0 flex items-center justify-between">
+                <span className="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#EEF2FB] text-[#264092] font-mono border border-[#264092]/20">
+                  {selectedCourseModal.provider}
+                </span>
+                <button
+                  onClick={() => setSelectedCourseModal(null)}
+                  className="w-8 h-8 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#64748B] flex items-center justify-center transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            )}
 
             <div className="p-6 space-y-4">
               <div className="space-y-1">
@@ -249,7 +366,7 @@ export default function VidyaDharaApp() {
               </div>
 
               <p className="text-xs text-[#475569] leading-relaxed">
-                {selectedCourseModal.summary}
+                {selectedCourseModal.description || selectedCourseModal.summary}
               </p>
 
               <div className="flex items-center gap-4 py-2 border-y border-[#F1F5F9] text-xs text-[#64748B]">
@@ -265,22 +382,51 @@ export default function VidyaDharaApp() {
                 <span>{selectedCourseModal.enrolledCount}</span>
               </div>
 
-              <div className="pt-2 flex items-center justify-end gap-3">
+              <div className="pt-2 flex items-center justify-end gap-3 flex-wrap">
                 <button
                   onClick={() => setSelectedCourseModal(null)}
                   className="px-4 py-2 rounded-xl border border-[#E5E7EB] text-xs font-semibold text-[#475569] hover:bg-[#EDE8DD] transition-colors"
                 >
                   Close
                 </button>
+                {['course-1', 'course-2', 'course-3'].includes(selectedCourseModal.id) && (
+                  <button
+                    onClick={() => {
+                      setPendingAiCourse({ id: selectedCourseModal.id, title: selectedCourseModal.title });
+                      setSelectedCourseModal(null);
+                      setCurrentScreen('assessment');
+                      setAssessmentTab('take-assessment');
+                    }}
+                    className="px-4 py-2 rounded-xl border border-[#264092]/30 bg-[#EEF2FB] text-[#264092] text-xs font-semibold hover:bg-[#264092]/10 transition-colors"
+                  >
+                    Generate AI Assessment
+                  </button>
+                )}
                 <button
+<<<<<<< HEAD
                   onClick={() => {
                     const courseTitle = selectedCourseModal.title;
                     setSelectedCourseModal(null);
                     showGlobalToast(`Successfully enrolled in "${courseTitle}" via Mission Karmayogi ID!`);
                   }}
                   className="px-5 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs transition-colors"
+=======
+                  onClick={() => handleEnrollCourse(selectedCourseModal)}
+                  className={`px-5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5 ${
+                    enrolledCourseIds.includes(selectedCourseModal.id)
+                      ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                      : 'bg-[#264092] hover:bg-[#1A2F6E] text-white'
+                  }`}
+>>>>>>> 02140cd (yash changes backend and ai with gemini)
                 >
-                  Enroll
+                  {enrolledCourseIds.includes(selectedCourseModal.id) ? (
+                    <>
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>Enrolled</span>
+                    </>
+                  ) : (
+                    'Enroll Now'
+                  )}
                 </button>
               </div>
             </div>
@@ -288,11 +434,39 @@ export default function VidyaDharaApp() {
         </div>
       )}
 
+<<<<<<< HEAD
       {/* Global Toast Notification */}
       {globalToast && (
         <div className="fixed bottom-6 right-6 z-50 bg-[#1A2233] text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-in slide-in-from-bottom-3 duration-200 border border-white/10">
           <CheckCircle2 className="w-4 h-4 text-[#138808]" />
           <span>{globalToast}</span>
+=======
+      {/* Small Popup / Toast for Enrollment */}
+      {enrollToast?.show && (
+        <div className="fixed top-6 right-6 z-50 animate-in slide-in-from-top-4 fade-in duration-300">
+          <div className="bg-white rounded-2xl border border-emerald-500/40 shadow-xl p-4 flex items-start gap-3 max-w-sm w-full bg-linear-to-r from-emerald-50/70 via-white to-white">
+            <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+              <CheckCircle2 className="w-5 h-5" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-bold text-emerald-800">Successfully Enrolled!</p>
+                <button
+                  onClick={() => setEnrollToast(null)}
+                  className="text-slate-400 hover:text-slate-600 transition-colors"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <p className="text-xs font-bold text-[#111827] truncate mt-1 font-editorial">
+                {enrollToast.courseTitle}
+              </p>
+              <p className="text-[11px] text-[#64748B] mt-0.5">
+                Synced via Mission Karmayogi ID: <span className="font-mono font-semibold text-[#264092]">KMY-MoSPI-2024-8841</span>
+              </p>
+            </div>
+          </div>
+>>>>>>> 02140cd (yash changes backend and ai with gemini)
         </div>
       )}
 
@@ -303,8 +477,10 @@ export default function VidyaDharaApp() {
         initialQuery={assistantInitialQuery}
       />
 
-      {/* Always-visible 3D Floating Assistant Button */}
-      <FloatingVidyaDhara onOpen={() => handleOpenAssistant()} />
+      {/* Always-visible 3D Floating Assistant Button (hidden when drawer is open) */}
+      {!isAssistantOpen && (
+        <FloatingVidyaDhara onOpen={() => handleOpenAssistant()} />
+      )}
 
       {/* Interactive Camera Style Guided Feature Walkthrough Demo */}
       <InteractiveDemoTour
