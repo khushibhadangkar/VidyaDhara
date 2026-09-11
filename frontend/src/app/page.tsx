@@ -29,6 +29,11 @@ import FloatingVidyaDhara from '@/components/assistant/FloatingVidyaDhara';
 import InteractiveDemoTour from '@/components/common/InteractiveDemoTour';
 import Preloader from '@/components/common/Preloader';
 
+// iGOT Bharat Portal Mock & Subsystem Integration
+import IgotPortalMock from '@/components/igot-mock/IgotPortalMock';
+import IntegrationTransition from '@/components/igot-mock/IntegrationTransition';
+import IgotIntegrationModal from '@/components/igot-mock/IgotIntegrationModal';
+
 import { CourseItem, RECOMMENDED_COURSES, getIgotCourseUrl } from '@/data/mockData';
 import { X, Clock, BarChart, CheckCircle2, ExternalLink, GraduationCap, Sparkles } from 'lucide-react';
 import Image from 'next/image';
@@ -36,6 +41,13 @@ import Image from 'next/image';
 import { AssessmentTab } from '@/components/screens/assessment/AssessmentHub';
 
 export default function VidyaDharaApp() {
+  // Active Portal: defaults to 'igot' on reload so evaluators/users see the mock iGOT clone first!
+  const [activePortal, setActivePortal] = useState<'igot' | 'vidyadhara'>('igot');
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [transitionTarget, setTransitionTarget] = useState<'vidyadhara' | 'igot'>('vidyadhara');
+  const [targetScreenAfterTransition, setTargetScreenAfterTransition] = useState<NavScreen>('home');
+  const [isIntegrationModalOpen, setIsIntegrationModalOpen] = useState(false);
+
   const [currentScreen, setCurrentScreen] = useState<NavScreen>('home');
   const [assessmentTab, setAssessmentTab] = useState<AssessmentTab | undefined>('take-assessment');
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
@@ -88,27 +100,97 @@ export default function VidyaDharaApp() {
     setSelectedCourseModal(course);
   };
 
+  const handleLaunchVidyadhara = (screen: string = 'home') => {
+    setTransitionTarget('vidyadhara');
+    setTargetScreenAfterTransition((screen as NavScreen) || 'home');
+    setIsTransitioning(true);
+  };
+
+  const handleReturnToIgot = () => {
+    setTransitionTarget('igot');
+    setIsTransitioning(true);
+  };
+
+  const handleTransitionComplete = () => {
+    setIsTransitioning(false);
+    if (transitionTarget === 'vidyadhara') {
+      setActivePortal('vidyadhara');
+      setCurrentScreen(targetScreenAfterTransition);
+    } else {
+      setActivePortal('igot');
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-[#111827] flex flex-col font-sans">
+    <>
       <Preloader />
 
-      {/* GIGW 3.0 Mandatory Top Accessibility Bar */}
-      <div className="no-print">
-        <GovAccessibilityBar />
-      </div>
+      {/* Seamless Transition Overlay between iGOT and VidyaDhara */}
+      <IntegrationTransition
+        isOpen={isTransitioning}
+        target={transitionTarget}
+        onComplete={handleTransitionComplete}
+      />
 
-      <div className="flex flex-1">
-        {/* Main Navigation Sidebar */}
-        <Sidebar
-          currentScreen={currentScreen}
-          onSelectScreen={(screen: NavScreen) => {
-            setCurrentScreen(screen);
-            if (screen !== 'assessment') {
-              setAssessmentTab(undefined);
-            }
-          }}
-          onOpenAssistant={() => handleOpenAssistant()}
-        />
+      {/* Architectural Integration Modal */}
+      <IgotIntegrationModal
+        isOpen={isIntegrationModalOpen}
+        onClose={() => setIsIntegrationModalOpen(false)}
+        onLaunchVidyadhara={() => {
+          setIsIntegrationModalOpen(false);
+          handleLaunchVidyadhara('home');
+        }}
+      />
+
+      {activePortal === 'igot' ? (
+        <IgotPortalMock onLaunchVidyadhara={handleLaunchVidyadhara} />
+      ) : (
+        <div className="min-h-screen bg-[#FDFBF7] text-[#111827] flex flex-col font-sans">
+          {/* Top iGOT Integration Dock Bar */}
+          <div className="bg-[#0F172A] text-white px-4 sm:px-8 py-2 flex items-center justify-between text-xs border-b border-slate-700/80 z-30 shadow-md no-print">
+            <div className="flex items-center gap-3">
+              <button
+                onClick={handleReturnToIgot}
+                className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold transition-all shadow-xs cursor-pointer"
+              >
+                <span>⟵ Back to iGOT Bharat Portal</span>
+              </button>
+              <div className="hidden sm:flex items-center gap-2 text-slate-300">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span>iGOT SSO Session: <strong className="text-white">Ananya Sharma (SSS-2023-0492)</strong></span>
+                <span className="text-slate-500">·</span>
+                <span className="text-amber-300">MoSPI Cadre Specialization Active</span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setIsIntegrationModalOpen(true)}
+                className="flex items-center gap-1.5 text-xs text-blue-300 hover:text-white px-3 py-1 rounded-lg bg-white/10 hover:bg-white/15 transition-colors cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <span>Showcase Integration Blueprint</span>
+              </button>
+            </div>
+          </div>
+
+          {/* GIGW 3.0 Mandatory Top Accessibility Bar */}
+          <div className="no-print">
+            <GovAccessibilityBar />
+          </div>
+
+          <div className="flex flex-1">
+            {/* Main Navigation Sidebar */}
+            <Sidebar
+              currentScreen={currentScreen}
+              onSelectScreen={(screen: NavScreen) => {
+                setCurrentScreen(screen);
+                if (screen !== 'assessment') {
+                  setAssessmentTab(undefined);
+                }
+              }}
+              onOpenAssistant={() => handleOpenAssistant()}
+            />
 
         {/* Center Canvas */}
         <main className="flex-1 flex flex-col min-w-0 pb-16">
@@ -413,6 +495,9 @@ export default function VidyaDharaApp() {
         }}
         onOpenAssistant={(q?: string) => handleOpenAssistant(q)}
       />
-    </div>
+        </div>
+      )}
+    </>
   );
 }
+

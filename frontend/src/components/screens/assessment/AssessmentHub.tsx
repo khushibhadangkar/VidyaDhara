@@ -24,7 +24,6 @@ import {
   Zap,
   Check,
   ExternalLink,
-  Users,
   Printer,
   FileText
 } from 'lucide-react';
@@ -110,10 +109,7 @@ export default function AssessmentHub({
   const [trainingFilter, setTrainingFilter] = useState<'all' | 'igot' | 'tpac'>('all');
   const [appliedCohorts, setAppliedCohorts] = useState<Record<string, boolean>>({});
   const [activeNotification, setActiveNotification] = useState<string | null>(null);
-  const [selectedUserForResults, setSelectedUserForResults] = useState<string>('user-001');
-
-  const currentUserResults =
-    CADRE_TEST_USERS.find((u) => u.id === selectedUserForResults) || CADRE_TEST_USERS[0];
+  const currentUserResults = CADRE_TEST_USERS[0];
 
   const showFeedback = (msg: string) => {
     setActiveNotification(msg);
@@ -360,51 +356,6 @@ export default function AssessmentHub({
       {/* ========================================================================= */}
       {activeTab === 'my-results' && (
         <div className="space-y-6 animate-in fade-in duration-200">
-          {/* 5-Officer Switcher Bar */}
-          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-4 shadow-editorial space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span className="text-xs font-bold text-[#1A2233] flex items-center gap-2">
-                <Users className="w-4 h-4 text-[#264092]" />
-                <span>Select Officer for Verified Assessment Results:</span>
-              </span>
-              <span className="text-[11px] text-[#64748B]">
-                5 Diverse Civil Servant Profiles (SSS &amp; ISS)
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-              {CADRE_TEST_USERS.map((u) => {
-                const isSelected = u.id === selectedUserForResults;
-
-                return (
-                  <button
-                    key={u.id}
-                    type="button"
-                    onClick={() => setSelectedUserForResults(u.id)}
-                    className={`p-2.5 rounded-xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-1 ${
-                      isSelected
-                        ? 'bg-[#EEF2FB] border-[#264092] ring-2 ring-[#264092]/20 shadow-xs'
-                        : 'bg-[#FAF8F5] border-[#E6DFD3] hover:border-[#264092]/40 hover:bg-white'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-white text-[#264092] border border-[#264092]/20">
-                        {u.cadreShort}
-                      </span>
-                      <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
-                        +{u.improvementDelta}%
-                      </span>
-                    </div>
-                    <div className={`text-xs font-bold truncate ${isSelected ? 'text-[#264092]' : 'text-[#1A2233]'}`}>
-                      {u.name}
-                    </div>
-                    <div className="text-[9px] text-[#64748B] truncate">{u.title}</div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
           {/* Streamlined Overall Score & Progression Banner */}
           <div id="tour-score-card" data-tour="score-card" className="bg-white rounded-2xl border border-[#E6DFD3] p-5 sm:p-6 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
             <div className="md:col-span-8 space-y-2">
