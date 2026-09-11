@@ -76,11 +76,7 @@ export default function ConstellationScreen({
             {t.myCompetencies}
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-<<<<<<< HEAD
-            Your skill levels across key areas.
-=======
-            Competency passport — {evidenceTotal > 0 ? `${evidenceTotal} evidence records` : 'baseline profile'}.
->>>>>>> 02140cd (yash changes backend and ai with gemini)
+            {evidenceTotal > 0 ? `Competency passport — ${evidenceTotal} evidence records.` : 'Your skill levels across key areas.'}
           </p>
         </div>
 

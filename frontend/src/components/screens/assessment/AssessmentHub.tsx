@@ -23,7 +23,8 @@ import {
   Target,
   SlidersHorizontal,
   Zap,
-  Check
+  Check,
+  ExternalLink
 } from 'lucide-react';
 import { 
   AssessmentItem, 
@@ -38,6 +39,7 @@ import {
   ASSESSMENT_HISTORY,
   RECOMMENDED_COURSES,
   NSSTA_TPAC_PROGRAMMES,
+  getIgotCourseUrl,
   IGOT_COURSE_MODULES,
   BEFORE_AFTER_PROGRESS_DATA,
   COMPETENCY_AXES,
@@ -46,6 +48,7 @@ import {
 } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
 import Badge from '@/components/common/Badge';
+import LearningCommitmentCard from './LearningCommitmentCard';
 
 export type AssessmentTab = 
   | 'take-assessment'
@@ -57,8 +60,8 @@ interface AssessmentHubProps {
   onBack: () => void;
   activeTab: AssessmentTab;
   onSelectTab: (tab: AssessmentTab) => void;
-  questionSource: 'existing' | 'ai-generated';
-  onSetQuestionSource: (source: 'existing' | 'ai-generated') => void;
+  questionSource: 'curated' | 'existing' | 'ai-generated' | 'practice';
+  onSetQuestionSource: (source: any) => void;
   isAdaptiveMode: boolean;
   onToggleAdaptiveMode: () => void;
   assessmentLanguage: 'en' | 'hi' | 'mr';
@@ -73,12 +76,9 @@ interface AssessmentHubProps {
   onViewResultHistory: (record: AssessmentHistoryRecord) => void;
   onViewEvidence?: () => void;
   onExploreCourses?: (courseId?: string) => void;
-<<<<<<< HEAD
   onOpenDemoTour?: () => void;
-=======
   isGenerating?: boolean;
   sessionError?: string | null;
->>>>>>> 02140cd (yash changes backend and ai with gemini)
 }
 
 export default function AssessmentHub({
@@ -609,20 +609,30 @@ export default function AssessmentHub({
                       <p className="text-xs text-[#64748B] leading-relaxed">{course.summary}</p>
                     </div>
 
-                    <div className="pt-2 border-t border-[#F1F5F9] flex items-center justify-between text-xs">
+                    <div className="pt-2 border-t border-[#F1F5F9] flex items-center justify-between text-xs gap-2">
                       <span className="text-[#64748B] font-medium">{course.provider}</span>
-                      <button
-                        onClick={() => {
-                          if (onExploreCourses) {
-                            onExploreCourses(course.id);
-                          } else {
-                            showFeedback(`Enrolled in "${course.title}". Added to active courses.`);
-                          }
-                        }}
-                        className="px-3 py-1.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold transition-colors"
-                      >
-                        Enroll Now
-                      </button>
+                      <div className="flex items-center gap-1.5">
+                        <a
+                          href={course.igotCourseUrl || getIgotCourseUrl(course.id || course.title)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-1.5 rounded-xl bg-[#FFF4EC] hover:bg-[#FFE8D6] text-[#F37023] border border-[#F37023]/30 font-semibold flex items-center gap-1 transition-colors shadow-xs"
+                          title="Open directly on official iGOT portal"
+                        >
+                          <span>Open</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                        <button
+                          onClick={() => {
+                            const url = course.igotCourseUrl || getIgotCourseUrl(course.id || course.title);
+                            window.open(url, '_blank', 'noopener,noreferrer');
+                            showFeedback(`Enrolled in "${course.title}". Opening on iGOT Karmayogi...`);
+                          }}
+                          className="px-3 py-1.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold transition-colors"
+                        >
+                          Enroll
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -690,6 +700,9 @@ export default function AssessmentHub({
       {/* ========================================================================= */}
       {activeTab === 'progress' && (
         <div className="space-y-6 animate-in fade-in duration-200">
+          {/* Learning Commitment & Streak Calendar */}
+          <LearningCommitmentCard variant="full" />
+
           {/* Before vs After Overview */}
           <div id="tour-progress-timeline" className="bg-white rounded-2xl border border-[#E6DFD3] p-5 sm:p-6 shadow-sm space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F1F5F9] pb-3">

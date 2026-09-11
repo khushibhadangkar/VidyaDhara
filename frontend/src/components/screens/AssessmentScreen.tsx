@@ -14,13 +14,10 @@ interface AssessmentScreenProps {
   onSelectTab?: (tab: AssessmentTab) => void;
   onViewEvidence?: () => void;
   onExploreCourses?: (courseId?: string) => void;
-<<<<<<< HEAD
   onOpenAssistant?: (query?: string) => void;
   onOpenDemoTour?: () => void;
-=======
   pendingAiCourse?: { id: string; title: string } | null;
   onClearPendingAiCourse?: () => void;
->>>>>>> 02140cd (yash changes backend and ai with gemini)
 }
 
 export default function AssessmentScreen({
@@ -29,18 +26,15 @@ export default function AssessmentScreen({
   onSelectTab: externalOnSelectTab,
   onViewEvidence,
   onExploreCourses,
-<<<<<<< HEAD
   onOpenAssistant,
   onOpenDemoTour,
-=======
   pendingAiCourse,
   onClearPendingAiCourse,
->>>>>>> 02140cd (yash changes backend and ai with gemini)
 }: AssessmentScreenProps) {
   const player = useAssessmentPlayer();
   const {
-    activeTab,
-    setActiveTab,
+    activeTab: internalActiveTab,
+    setActiveTab: setInternalActiveTab,
     currentView,
     setCurrentView,
     activeAssessment,
@@ -49,6 +43,8 @@ export default function AssessmentScreen({
     setCurrentIndex,
     selectedAnswers,
     flaggedQuestions,
+    confidenceRatings,
+    predictedScore,
     activeResult,
     setActiveResult,
     questionSource,
@@ -59,14 +55,15 @@ export default function AssessmentScreen({
     setAssessmentLanguage,
     reassessmentCount,
     beforeAfterScores,
-<<<<<<< HEAD
+    adaptiveMessage,
     lastAutoSavedAt,
     hasSavedDraft,
     isExitGuardOpen,
-    handleStartAssessment,
-    handleResumeDraft,
-    handleDiscardDraft,
-=======
+    tabSwitchCount,
+    maxProctoringViolations,
+    activeViolationWarning,
+    isAutoSubmittingViolation,
+    handleDismissViolationWarning,
     isLoading,
     sessionError,
     aiConfidence,
@@ -76,13 +73,16 @@ export default function AssessmentScreen({
     isGenerating,
     handleStartAssessment,
     handleStartAiAssessment,
->>>>>>> 02140cd (yash changes backend and ai with gemini)
+    handleResumeDraft,
+    handleDiscardDraft,
     handleStartReassessment,
     handleGeneratePractice,
     handleLaunchMission,
     handleSubmitMission,
     handleSelectOption,
     handleToggleFlag,
+    handleRateConfidence,
+    handleSetPredictedScore,
     handleRequestExit,
     handleConfirmExit,
     handleCancelExit,
@@ -91,19 +91,11 @@ export default function AssessmentScreen({
 
   useEffect(() => {
     if (externalActiveTab) {
-      setActiveTab(externalActiveTab);
+      setInternalActiveTab(externalActiveTab);
       setCurrentView('hub');
     }
-  }, [externalActiveTab]);
+  }, [externalActiveTab, setInternalActiveTab, setCurrentView]);
 
-<<<<<<< HEAD
-  const handleSelectTab = (tab: AssessmentTab) => {
-    setActiveTab(tab);
-    if (externalOnSelectTab) {
-      externalOnSelectTab(tab);
-    }
-  };
-=======
   useEffect(() => {
     if (pendingAiCourse) {
       handleStartAiAssessment(pendingAiCourse.id, pendingAiCourse.title, 5, 'Intermediate');
@@ -112,7 +104,13 @@ export default function AssessmentScreen({
   }, [pendingAiCourse, handleStartAiAssessment, onClearPendingAiCourse]);
 
   const activeTab = externalActiveTab || internalActiveTab;
->>>>>>> 02140cd (yash changes backend and ai with gemini)
+
+  const handleSelectTab = (tab: AssessmentTab) => {
+    setInternalActiveTab(tab);
+    if (externalOnSelectTab) {
+      externalOnSelectTab(tab);
+    }
+  };
 
   if (currentView === 'mission' && activeMission) {
     return (
@@ -151,41 +149,15 @@ export default function AssessmentScreen({
         }}
         onViewEvidence={onViewEvidence}
         onExploreCourses={onExploreCourses}
-<<<<<<< HEAD
         onOpenDemoTour={onOpenDemoTour}
-=======
         isGenerating={isGenerating}
         sessionError={sessionError}
->>>>>>> 02140cd (yash changes backend and ai with gemini)
       />
     );
   }
 
   if (currentView === 'player') {
     return (
-<<<<<<< HEAD
-      <AssessmentPlayer
-        activeAssessment={activeAssessment}
-        questions={questions}
-        currentIndex={currentIndex}
-        selectedAnswers={selectedAnswers}
-        flaggedQuestions={flaggedQuestions}
-        assessmentLanguage={assessmentLanguage}
-        isAdaptiveMode={isAdaptiveMode}
-        lastAutoSavedAt={lastAutoSavedAt}
-        isExitGuardOpen={isExitGuardOpen}
-        onSetLanguage={setAssessmentLanguage}
-        onSelectOption={handleSelectOption}
-        onToggleFlag={handleToggleFlag}
-        onNavigateIndex={setCurrentIndex}
-        onSubmit={handleSubmitAssessment}
-        onExit={handleRequestExit}
-        onConfirmExit={handleConfirmExit}
-        onCancelExit={handleCancelExit}
-        onAskAI={onOpenAssistant}
-        onOpenCourse={onExploreCourses}
-      />
-=======
       <>
         {isGenerating && (
           <div className="fixed inset-0 z-40 bg-black/20 flex items-center justify-center">
@@ -200,14 +172,30 @@ export default function AssessmentScreen({
           currentIndex={currentIndex}
           selectedAnswers={selectedAnswers}
           flaggedQuestions={flaggedQuestions}
+          confidenceRatings={confidenceRatings}
+          predictedScore={predictedScore}
+          onRateConfidence={handleRateConfidence}
+          onSetPredictedScore={handleSetPredictedScore}
           assessmentLanguage={assessmentLanguage}
           isAdaptiveMode={isAdaptiveMode}
+          adaptiveMessage={adaptiveMessage}
+          lastAutoSavedAt={lastAutoSavedAt}
+          isExitGuardOpen={isExitGuardOpen}
+          tabSwitchCount={tabSwitchCount}
+          maxProctoringViolations={maxProctoringViolations}
+          activeViolationWarning={activeViolationWarning}
+          isAutoSubmittingViolation={isAutoSubmittingViolation}
+          onDismissViolationWarning={handleDismissViolationWarning}
           onSetLanguage={setAssessmentLanguage}
           onSelectOption={handleSelectOption}
           onToggleFlag={handleToggleFlag}
           onNavigateIndex={setCurrentIndex}
           onSubmit={handleSubmitAssessment}
-          onExit={() => setCurrentView('hub')}
+          onExit={handleRequestExit}
+          onConfirmExit={handleConfirmExit}
+          onCancelExit={handleCancelExit}
+          onAskAI={onOpenAssistant}
+          onOpenCourse={onExploreCourses}
         />
         {sessionError && (
           <div className="fixed bottom-4 left-1/2 -translate-x-1/2 bg-red-50 border border-red-200 text-red-700 text-xs px-4 py-2 rounded-xl">
@@ -215,7 +203,6 @@ export default function AssessmentScreen({
           </div>
         )}
       </>
->>>>>>> 02140cd (yash changes backend and ai with gemini)
     );
   }
 
@@ -228,15 +215,12 @@ export default function AssessmentScreen({
       onRetake={() => handleStartReassessment()}
       onViewEvidence={onViewEvidence}
       onExploreCourse={onExploreCourses}
-<<<<<<< HEAD
       onAskAI={onOpenAssistant}
-=======
       mistakeDna={mistakeDna}
       aiConfidence={aiConfidence}
       onGeneratePractice={handleGeneratePractice}
       onLaunchMission={handleLaunchMission}
       isGenerating={isGenerating}
->>>>>>> 02140cd (yash changes backend and ai with gemini)
     />
   );
 }

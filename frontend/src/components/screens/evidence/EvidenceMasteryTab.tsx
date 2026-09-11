@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Award, ArrowRight, BookOpen } from 'lucide-react';
-import { MasteryCompetency, MOCK_MASTERY_ITEMS } from '@/data/mockData';
+import { Award, ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
+import { MasteryCompetency, MOCK_MASTERY_ITEMS, getIgotCourseUrl } from '@/data/mockData';
 import Badge from '@/components/common/Badge';
 
 interface EvidenceMasteryTabProps {
@@ -26,6 +26,8 @@ export default function EvidenceMasteryTab({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {MOCK_MASTERY_ITEMS.map((item) => {
           const isMastered = item.status === 'Mastered';
+          const courseUrl = item.linkedIgotCourseUrl || getIgotCourseUrl(item.linkedIgotCourseId || item.name);
+
           return (
             <div
               key={item.id}
@@ -55,14 +57,16 @@ export default function EvidenceMasteryTab({
 
               <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between text-xs">
                 <span className="text-[#64748B]">Verified: {item.verifiedDate}</span>
-                {item.linkedIgotCourseId && onExploreCourse && (
-                  <button
-                    onClick={() => onExploreCourse(item.linkedIgotCourseId!)}
-                    className="font-semibold text-[#264092] hover:text-[#F37023] flex items-center gap-1 transition-colors"
+                {item.linkedIgotCourseId && (
+                  <a
+                    href={courseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#264092] hover:text-[#F37023] flex items-center gap-1 transition-colors px-2 py-1 rounded-lg hover:bg-[#EEF2FB]"
                   >
-                    <span>View Course</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                    <span>Open iGOT Course</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
                 )}
               </div>
             </div>

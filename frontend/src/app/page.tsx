@@ -29,11 +29,12 @@ import FloatingVidyaDhara from '@/components/assistant/FloatingVidyaDhara';
 import InteractiveDemoTour from '@/components/common/InteractiveDemoTour';
 import Preloader from '@/components/common/Preloader';
 
-import { CourseItem, RECOMMENDED_COURSES } from '@/data/mockData';
-import { X, Clock, BarChart, Bookmark, CheckCircle2 } from 'lucide-react';
+import { CourseItem, RECOMMENDED_COURSES, getIgotCourseUrl } from '@/data/mockData';
+import { X, Clock, BarChart, CheckCircle2, ExternalLink, GraduationCap, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 
 import { AssessmentTab } from '@/components/screens/assessment/AssessmentHub';
+import LearningCommitmentCard from '@/components/screens/assessment/LearningCommitmentCard';
 
 export default function VidyaDharaApp() {
   const [currentScreen, setCurrentScreen] = useState<NavScreen>('home');
@@ -43,13 +44,7 @@ export default function VidyaDharaApp() {
   const [tourMode, setTourMode] = useState<'general' | 'assessment'>('general');
   const [assistantInitialQuery, setAssistantInitialQuery] = useState<string | undefined>(undefined);
   const [selectedCourseModal, setSelectedCourseModal] = useState<CourseItem | null>(null);
-<<<<<<< HEAD
   const [globalToast, setGlobalToast] = useState<string | null>(null);
-
-  const showGlobalToast = (msg: string) => {
-    setGlobalToast(msg);
-    setTimeout(() => setGlobalToast(null), 3500);
-=======
   const [pendingAiCourse, setPendingAiCourse] = useState<{ id: string; title: string } | null>(null);
 
   const [enrolledCourseIds, setEnrolledCourseIds] = useState<string[]>(() => {
@@ -64,21 +59,10 @@ export default function VidyaDharaApp() {
     return ['course-1'];
   });
 
-  const [enrollToast, setEnrollToast] = useState<{
-    show: boolean;
-    courseTitle: string;
-    courseId: string;
-  } | null>(null);
-
-  // Auto-dismiss enrollment toast after 3.5s
-  React.useEffect(() => {
-    if (enrollToast?.show) {
-      const timer = setTimeout(() => {
-        setEnrollToast(null);
-      }, 3500);
-      return () => clearTimeout(timer);
-    }
-  }, [enrollToast]);
+  const showGlobalToast = (msg: string) => {
+    setGlobalToast(msg);
+    setTimeout(() => setGlobalToast(null), 3500);
+  };
 
   const handleEnrollCourse = (course: CourseItem) => {
     setEnrolledCourseIds((prev) => {
@@ -88,28 +72,12 @@ export default function VidyaDharaApp() {
       }
       return updated;
     });
-
-    setEnrollToast({
-      show: true,
-      courseTitle: course.title,
-      courseId: course.id,
-    });
-    setSelectedCourseModal(null);
->>>>>>> 02140cd (yash changes backend and ai with gemini)
+    showGlobalToast(`Successfully enrolled in "${course.title}" via Mission Karmayogi ID!`);
   };
 
-  const handleNavigate = (screen: NavScreen, tab?: AssessmentTab) => {
-    if (tab) setAssessmentTab(tab);
-    setCurrentScreen(screen);
-  };
-
-  const handleOpenAssistant = (query?: string) => {
-    setAssistantInitialQuery(query);
+  const handleOpenAssistant = (initialQuery?: string) => {
+    setAssistantInitialQuery(initialQuery);
     setIsAssistantOpen(true);
-  };
-
-  const handleSelectCourse = (course: CourseItem) => {
-    setSelectedCourseModal(course);
   };
 
   const handleOpenTour = (mode: 'general' | 'assessment' = 'general') => {
@@ -117,159 +85,124 @@ export default function VidyaDharaApp() {
     setIsDemoTourOpen(true);
   };
 
+  const handleSelectCourse = (course: CourseItem) => {
+    setSelectedCourseModal(course);
+  };
+
   return (
-    <div className="min-h-screen bg-[#F5F2EB] text-[#111827] flex flex-col antialiased selection:bg-[#EEF2FB] selection:text-[#264092]">
-      {/* Visual Splash & Portal Preloader */}
+    <div className="min-h-screen bg-[#FDFBF7] text-[#111827] flex flex-col font-sans">
       <Preloader />
 
-      {/* Top Mandatory GIGW 3.0 Government Accessibility & Identity Bar */}
+      {/* GIGW 3.0 Mandatory Top Accessibility Bar */}
       <GovAccessibilityBar />
 
-      <div className="flex-1 flex flex-row min-w-0">
-        {/* Left Sidebar */}
+      <div className="flex flex-1">
+        {/* Main Navigation Sidebar */}
         <Sidebar
           currentScreen={currentScreen}
-          onSelectScreen={(screen) => setCurrentScreen(screen)}
+          onSelectScreen={(screen: NavScreen) => {
+            setCurrentScreen(screen);
+            if (screen !== 'assessment') {
+              setAssessmentTab(undefined);
+            }
+          }}
           onOpenAssistant={() => handleOpenAssistant()}
         />
 
-        {/* Main Content Area */}
-        <div className="flex-1 flex flex-col min-w-0 bg-[#F5F2EB]">
-          {/* Top Header */}
+        {/* Center Canvas */}
+        <main className="flex-1 flex flex-col min-w-0 pb-16">
           <TopHeader
-            onOpenAssistant={(q) => handleOpenAssistant(q)}
+            onOpenAssistant={(q?: string) => handleOpenAssistant(q)}
             onOpenDemoTour={() => handleOpenTour('general')}
           />
 
-          {/* Institutional Breadcrumb Trail */}
           <Breadcrumbs
             currentScreen={currentScreen}
             onNavigateHome={() => setCurrentScreen('home')}
           />
 
-          {/* Dynamic Screen Rendering */}
-          <main id="main-content" tabIndex={-1} className="flex-1 pb-16 outline-none">
-            {currentScreen === 'home' && (
-              <div className="space-y-6 max-w-[1536px] mx-auto">
-                {/* Hero Section */}
-                <HeroSection
-                  onContinueJourney={() => setCurrentScreen('journey')}
-                  onBrowseCourses={() => setCurrentScreen('courses')}
-                  onOpenDemoTour={() => handleOpenTour('general')}
-                />
+          {/* Screen Switcher */}
+          {currentScreen === 'home' && (
+            <div className="space-y-6 animate-in fade-in duration-200">
+              <HeroSection
+                onContinueJourney={() => setCurrentScreen('journey')}
+                onBrowseCourses={() => setCurrentScreen('courses')}
+                onOpenDemoTour={() => handleOpenTour('general')}
+              />
 
-                {/* Middle 3-Column Row */}
-                <div className="px-8 grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
-                  {/* 1: Constellation Card (approx 4 cols) */}
-                  <div className="md:col-span-4 flex flex-col">
-                    <ConstellationCard
-                      onViewDetails={() => setCurrentScreen('competencies')}
-                    />
-                  </div>
-
-                  {/* 2: Top Growth Areas (approx 4 cols) */}
-                  <div className="md:col-span-4 flex flex-col">
-                    <GrowthAreasCard
-                      onExploreGrowthArea={() => setCurrentScreen('competencies')}
-                    />
-                  </div>
-
-                  {/* 3: Your Learning Path with Foliage Card (approx 4 cols) */}
-                  <div className="md:col-span-4 flex flex-col">
-                    <LearningPathCard
-                      onContinueJourney={() => setCurrentScreen('journey')}
-                      onSelectStep={() => setCurrentScreen('journey')}
-                    />
-                  </div>
+              {/* Bento Grid: 2-Column Row for Competency & Gaps */}
+              <div className="px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                {/* 3D Visual Constellation Card */}
+                <div className="lg:col-span-8 xl:col-span-8">
+                  <ConstellationCard
+                    onViewDetails={() => setCurrentScreen('competencies')}
+                  />
                 </div>
 
-                {/* Bottom Row */}
-                <div className="px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                  {/* Recommended Courses */}
-                  <div className="lg:col-span-8 xl:col-span-9">
-                    <RecommendedCourses
-                      onViewAll={() => setCurrentScreen('courses')}
-                      onSelectCourse={handleSelectCourse}
-                    />
-                  </div>
-
-                  {/* Right Widget: Next Action */}
-                  <div className="lg:col-span-4 xl:col-span-3">
-                    <NextActionCard onStartAssessment={() => setCurrentScreen('assessment')} />
-                  </div>
+                {/* Priority Growth Areas Card */}
+                <div className="lg:col-span-4 xl:col-span-4 flex flex-col">
+                  <GrowthAreasCard
+                    onExploreGrowthArea={(id: string) => {
+                      setAssessmentTab('my-results');
+                      setCurrentScreen('assessment');
+                    }}
+                  />
                 </div>
               </div>
-            )}
 
-            {currentScreen === 'competencies' && (
-              <ConstellationScreen
-                onBack={() => setCurrentScreen('home')}
-                onStartAssessment={() => setCurrentScreen('assessment')}
-                onExploreCourse={() => setCurrentScreen('courses')}
-              />
-            )}
+              {/* Row: Learning Journey & Ask Vidyadhara */}
+              <div className="px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <div className="lg:col-span-4 xl:col-span-4">
+                  <AskCard onOpenAssistant={() => handleOpenAssistant()} />
+                </div>
 
-            {currentScreen === 'assessment' && (
-              <AssessmentScreen
-                onBack={() => setCurrentScreen('home')}
-                activeTab={assessmentTab}
-                onSelectTab={(tab) => setAssessmentTab(tab)}
-                onViewEvidence={() => setCurrentScreen('evidence')}
-                onExploreCourses={() => setCurrentScreen('courses')}
-                onOpenAssistant={(q) => handleOpenAssistant(q)}
-                onOpenDemoTour={() => handleOpenTour('assessment')}
-              />
-            )}
+                <div className="lg:col-span-8 xl:col-span-8">
+                  <LearningPathCard
+                    onContinueJourney={() => setCurrentScreen('journey')}
+                    onSelectStep={() => setCurrentScreen('journey')}
+                  />
+                </div>
+              </div>
 
-            {currentScreen === 'journey' && (
-              <LearningJourneyScreen
-                onBack={() => setCurrentScreen('home')}
-                onTakeAssessment={() => setCurrentScreen('assessment')}
-                onExploreCourses={() => setCurrentScreen('courses')}
-              />
-            )}
+              {/* Bottom Row */}
+              <div className="px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                {/* Recommended Courses */}
+                <div className="lg:col-span-8 xl:col-span-9">
+                  <RecommendedCourses
+                    onViewAll={() => setCurrentScreen('courses')}
+                    onSelectCourse={handleSelectCourse}
+                  />
+                </div>
 
-            {currentScreen === 'courses' && (
-              <IGotResourcesScreen
-                onBack={() => setCurrentScreen('home')}
-                onSelectCourse={handleSelectCourse}
-              />
-            )}
+                {/* Right Widgets: Daily Streak Commitment + Next Action */}
+                <div className="lg:col-span-4 xl:col-span-3 flex flex-col gap-5">
+                  <LearningCommitmentCard variant="compact" />
+                  <NextActionCard onStartAssessment={() => setCurrentScreen('assessment')} />
+                </div>
+              </div>
+            </div>
+          )}
 
-            {currentScreen === 'evidence' && (
-              <EvidenceScreen
-                onBack={() => setCurrentScreen('home')}
-                onExploreCourse={() => setCurrentScreen('courses')}
-                onStartAssessment={() => setCurrentScreen('assessment')}
-              />
-            )}
+          {currentScreen === 'competencies' && (
+            <ConstellationScreen
+              onBack={() => setCurrentScreen('home')}
+              onStartAssessment={() => {
+                setAssessmentTab('take-assessment');
+                setCurrentScreen('assessment');
+              }}
+              onExploreCourse={(topic: string) => setCurrentScreen('courses')}
+            />
+          )}
 
-            {currentScreen === 'progress' && (
-              <ProgressScreen
-                onBack={() => setCurrentScreen('home')}
-                onViewEvidence={() => setCurrentScreen('evidence')}
-              />
-            )}
-
-            {currentScreen === 'pdflab' && (
-              <PdfLabScreen
-                onBack={() => setCurrentScreen('home')}
-                onOpenAssistant={(q) => handleOpenAssistant(q)}
-              />
-            )}
-          </main>
-
-<<<<<<< HEAD
-          {/* GIGW 3.0 Statutory Government Footer */}
-          <GovFooter />
-        </div>
-=======
           {currentScreen === 'assessment' && (
             <AssessmentScreen
               onBack={() => setCurrentScreen('home')}
               activeTab={assessmentTab}
+              onSelectTab={(tab) => setAssessmentTab(tab)}
               onViewEvidence={() => setCurrentScreen('evidence')}
               onExploreCourses={() => setCurrentScreen('courses')}
+              onOpenAssistant={(q) => handleOpenAssistant(q)}
+              onOpenDemoTour={() => handleOpenTour('assessment')}
               pendingAiCourse={pendingAiCourse}
               onClearPendingAiCourse={() => setPendingAiCourse(null)}
             />
@@ -314,9 +247,9 @@ export default function VidyaDharaApp() {
             />
           )}
 
-          {/* Screen rendering complete */}
+          {/* GIGW 3.0 Statutory Government Footer */}
+          <GovFooter />
         </main>
->>>>>>> 02140cd (yash changes backend and ai with gemini)
       </div>
 
       {/* Course Detail Modal */}
@@ -348,33 +281,32 @@ export default function VidyaDharaApp() {
                 </span>
                 <button
                   onClick={() => setSelectedCourseModal(null)}
-                  className="w-8 h-8 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#64748B] flex items-center justify-center transition-colors"
+                  className="text-[#94A3B8] hover:text-[#111827] transition-colors p-1"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
             )}
 
             <div className="p-6 space-y-4">
-              <div className="space-y-1">
-                <span className="text-xs font-semibold text-[#264092]">
+              <div className="space-y-2">
+                <span className="text-[11px] font-bold text-[#264092] uppercase tracking-wider">
                   {selectedCourseModal.competency}
                 </span>
-                <h3 className="text-xl font-bold font-editorial text-[#111827]">
+                <h3 className="text-xl font-bold font-editorial text-[#111827] leading-snug">
                   {selectedCourseModal.title}
                 </h3>
+                <p className="text-xs text-[#475569] leading-relaxed">
+                  {selectedCourseModal.summary || selectedCourseModal.description}
+                </p>
               </div>
 
-              <p className="text-xs text-[#475569] leading-relaxed">
-                {selectedCourseModal.description || selectedCourseModal.summary}
-              </p>
-
-              <div className="flex items-center gap-4 py-2 border-y border-[#F1F5F9] text-xs text-[#64748B]">
-                <span className="flex items-center gap-1">
+              <div className="flex items-center gap-4 py-3 border-y border-[#F1F5F9] text-xs text-[#64748B] flex-wrap">
+                <span className="flex items-center gap-1 font-medium">
                   <Clock className="w-3.5 h-3.5" />
                   {selectedCourseModal.duration}
                 </span>
-                <span className="flex items-center gap-1">
+                <span className="flex items-center gap-1 font-medium">
                   <BarChart className="w-3.5 h-3.5" />
                   {selectedCourseModal.level}
                 </span>
@@ -382,14 +314,16 @@ export default function VidyaDharaApp() {
                 <span>{selectedCourseModal.enrolledCount}</span>
               </div>
 
-              <div className="pt-2 flex items-center justify-end gap-3 flex-wrap">
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <button
                   onClick={() => setSelectedCourseModal(null)}
-                  className="px-4 py-2 rounded-xl border border-[#E5E7EB] text-xs font-semibold text-[#475569] hover:bg-[#EDE8DD] transition-colors"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-[#E5E7EB] text-xs font-semibold text-[#475569] hover:bg-[#EDE8DD] transition-colors"
                 >
                   Close
                 </button>
-                {['course-1', 'course-2', 'course-3'].includes(selectedCourseModal.id) && (
+
+                <div className="flex items-center gap-2 w-full sm:w-auto flex-wrap justify-end">
+                  {/* Generate AI Assessment Button */}
                   <button
                     onClick={() => {
                       setPendingAiCourse({ id: selectedCourseModal.id, title: selectedCourseModal.title });
@@ -397,98 +331,83 @@ export default function VidyaDharaApp() {
                       setCurrentScreen('assessment');
                       setAssessmentTab('take-assessment');
                     }}
-                    className="px-4 py-2 rounded-xl border border-[#264092]/30 bg-[#EEF2FB] text-[#264092] text-xs font-semibold hover:bg-[#264092]/10 transition-colors"
+                    className="w-full sm:w-auto px-4 py-2 rounded-xl border border-[#264092]/30 bg-[#EEF2FB] text-[#264092] text-xs font-semibold hover:bg-[#264092]/10 transition-colors flex items-center justify-center gap-1.5"
                   >
-                    Generate AI Assessment
+                    <Sparkles className="w-3.5 h-3.5 text-[#F37023]" />
+                    <span>AI Assessment</span>
                   </button>
-                )}
-                <button
-<<<<<<< HEAD
-                  onClick={() => {
-                    const courseTitle = selectedCourseModal.title;
-                    setSelectedCourseModal(null);
-                    showGlobalToast(`Successfully enrolled in "${courseTitle}" via Mission Karmayogi ID!`);
-                  }}
-                  className="px-5 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs transition-colors"
-=======
-                  onClick={() => handleEnrollCourse(selectedCourseModal)}
-                  className={`px-5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5 ${
-                    enrolledCourseIds.includes(selectedCourseModal.id)
-                      ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                      : 'bg-[#264092] hover:bg-[#1A2F6E] text-white'
-                  }`}
->>>>>>> 02140cd (yash changes backend and ai with gemini)
-                >
-                  {enrolledCourseIds.includes(selectedCourseModal.id) ? (
-                    <>
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>Enrolled</span>
-                    </>
-                  ) : (
-                    'Enroll Now'
-                  )}
-                </button>
+
+                  {/* Open on iGOT Karmayogi Portal */}
+                  <button
+                    onClick={() => {
+                      const courseTitle = selectedCourseModal.title;
+                      const igotUrl = selectedCourseModal.igotCourseUrl || getIgotCourseUrl(selectedCourseModal.id || selectedCourseModal.title);
+                      window.open(igotUrl, '_blank', 'noopener,noreferrer');
+                      setSelectedCourseModal(null);
+                      showGlobalToast(`Opened "${courseTitle}" on official iGOT Karmayogi portal!`);
+                    }}
+                    className="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#FFF4EC] hover:bg-[#FFE8D6] text-[#F37023] border border-[#F37023]/30 text-xs font-semibold shadow-2xs flex items-center justify-center gap-1.5 transition-all"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Open iGOT</span>
+                  </button>
+
+                  {/* Enroll Button */}
+                  <button
+                    onClick={() => handleEnrollCourse(selectedCourseModal)}
+                    className={`w-full sm:w-auto px-5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors flex items-center justify-center gap-1.5 ${
+                      enrolledCourseIds.includes(selectedCourseModal.id)
+                        ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                        : 'bg-[#264092] hover:bg-[#1A2F6E] text-white'
+                    }`}
+                  >
+                    {enrolledCourseIds.includes(selectedCourseModal.id) ? (
+                      <>
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>Enrolled</span>
+                      </>
+                    ) : (
+                      <>
+                        <GraduationCap className="w-3.5 h-3.5 text-[#FFA730]" />
+                        <span>Enroll Now</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </div>
       )}
 
-<<<<<<< HEAD
       {/* Global Toast Notification */}
       {globalToast && (
         <div className="fixed bottom-6 right-6 z-50 bg-[#1A2233] text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-in slide-in-from-bottom-3 duration-200 border border-white/10">
           <CheckCircle2 className="w-4 h-4 text-[#138808]" />
           <span>{globalToast}</span>
-=======
-      {/* Small Popup / Toast for Enrollment */}
-      {enrollToast?.show && (
-        <div className="fixed top-6 right-6 z-50 animate-in slide-in-from-top-4 fade-in duration-300">
-          <div className="bg-white rounded-2xl border border-emerald-500/40 shadow-xl p-4 flex items-start gap-3 max-w-sm w-full bg-linear-to-r from-emerald-50/70 via-white to-white">
-            <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
-              <CheckCircle2 className="w-5 h-5" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-bold text-emerald-800">Successfully Enrolled!</p>
-                <button
-                  onClick={() => setEnrollToast(null)}
-                  className="text-slate-400 hover:text-slate-600 transition-colors"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-              <p className="text-xs font-bold text-[#111827] truncate mt-1 font-editorial">
-                {enrollToast.courseTitle}
-              </p>
-              <p className="text-[11px] text-[#64748B] mt-0.5">
-                Synced via Mission Karmayogi ID: <span className="font-mono font-semibold text-[#264092]">KMY-MoSPI-2024-8841</span>
-              </p>
-            </div>
-          </div>
->>>>>>> 02140cd (yash changes backend and ai with gemini)
         </div>
       )}
 
-      {/* Global Ask VidyaDhara Assistant Drawer */}
+      {/* Floating Ask VidyaDhara Trigger Widget */}
+      <FloatingVidyaDhara onOpen={() => handleOpenAssistant()} />
+
+      {/* Slide-over Ask VidyaDhara AI Chat Drawer */}
       <AskVidyaDharaDrawer
         isOpen={isAssistantOpen}
         onClose={() => setIsAssistantOpen(false)}
         initialQuery={assistantInitialQuery}
       />
 
-      {/* Always-visible 3D Floating Assistant Button (hidden when drawer is open) */}
-      {!isAssistantOpen && (
-        <FloatingVidyaDhara onOpen={() => handleOpenAssistant()} />
-      )}
-
-      {/* Interactive Camera Style Guided Feature Walkthrough Demo */}
+      {/* Interactive Feature Demo Tour Overlay */}
       <InteractiveDemoTour
         isOpen={isDemoTourOpen}
         onClose={() => setIsDemoTourOpen(false)}
-        onSelectScreen={handleNavigate}
-        onOpenAssistant={(q) => handleOpenAssistant(q)}
         tourMode={tourMode}
+        onSelectScreen={(screen: NavScreen, tab?: AssessmentTab) => {
+          setCurrentScreen(screen);
+          if (tab) setAssessmentTab(tab);
+        }}
+        onOpenAssistant={(q?: string) => handleOpenAssistant(q)}
       />
     </div>
   );

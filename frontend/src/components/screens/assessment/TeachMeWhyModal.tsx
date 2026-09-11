@@ -12,9 +12,11 @@ import {
   Bot, 
   GraduationCap, 
   ArrowRight,
-  HelpCircle
+  HelpCircle,
+  ExternalLink
 } from 'lucide-react';
 import { AssessmentQuestion } from '@/types';
+import { getIgotCourseUrl } from '@/data/mockData';
 
 interface TeachMeWhyModalProps {
   isOpen: boolean;
@@ -50,6 +52,7 @@ export default function TeachMeWhyModal({
           memoryTip: "Remember: 'Wide & Shallow beats Narrow & Deep' in clustered multi-stage sampling.",
           igotCourseId: "course-1",
           igotCourseTitle: "Sampling Techniques for Official Statistics (Module 2: Kish Cluster Allocation)",
+          igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics",
         };
       case 2:
         return {
@@ -59,6 +62,7 @@ export default function TeachMeWhyModal({
           memoryTip: "MoSPI CPI Golden Rule: Never carry forward prices past 1 month; use adjacent item relatives.",
           igotCourseId: "course-4",
           igotCourseTitle: "Official Statistics & CPI Price Relatives Compilation",
+          igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=SDG%20Indicators%20and%20Monitoring",
         };
       case 3:
         return {
@@ -68,6 +72,7 @@ export default function TeachMeWhyModal({
           memoryTip: "Rule of 3: If n < 3, suppress or combine cells.",
           igotCourseId: "course-3",
           igotCourseTitle: "Data Quality & UN-NQAF Frameworks in NSS",
+          igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Quality%20Frameworks",
         };
       case 4:
         return {
@@ -77,6 +82,7 @@ export default function TeachMeWhyModal({
           memoryTip: "DEFF = Variance Ratio. DEFT = Root of DEFF.",
           igotCourseId: "course-1",
           igotCourseTitle: "Variance Estimation & Jackknife Techniques",
+          igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics",
         };
       default:
         return {
@@ -86,6 +92,7 @@ export default function TeachMeWhyModal({
           memoryTip: "Borrow statistical strength from administrative registries when sample size is small.",
           igotCourseId: "course-1",
           igotCourseTitle: "Small Area Estimation (SAE) for District Indicators",
+          igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics",
         };
     }
   };
@@ -242,15 +249,18 @@ export default function TeachMeWhyModal({
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               onClick={() => {
+                const targetUrl = richData.igotCourseUrl || getIgotCourseUrl(richData.igotCourseId || richData.igotCourseTitle);
+                window.open(targetUrl, '_blank', 'noopener,noreferrer');
                 if (onOpenCourse) {
-                  onClose();
                   onOpenCourse(richData.igotCourseId);
                 }
+                onClose();
               }}
-              className="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors shadow-xs"
+              className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#F37023] hover:bg-[#D3540F] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-xs"
             >
-              <GraduationCap className="w-4 h-4 text-[#FFA730]" />
+              <GraduationCap className="w-4 h-4 text-white" />
               <span>Launch iGOT Course</span>
+              <ExternalLink className="w-3 h-3" />
             </button>
           </div>
         </div>

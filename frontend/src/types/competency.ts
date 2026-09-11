@@ -44,4 +44,5 @@ export interface MasteryCompetency {
   demonstratedAbilities?: string[];
   pendingRequirements?: string[];
   linkedIgotCourseId?: string;
+  linkedIgotCourseUrl?: string;
 }

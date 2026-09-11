@@ -24,6 +24,36 @@ export interface RecommendedCourseRef {
   title: string;
   duration: string;
   provider: string;
+  igotCourseUrl?: string;
+}
+
+export interface ProctoringViolation {
+  id: string;
+  type: 'tab_switch' | 'window_blur' | 'fullscreen_exit' | 'tab-switch' | 'window-blur' | 'fullscreen-exit';
+  timestamp: string;
+  message: string;
+  severity: 'warning' | 'critical';
+}
+
+export type ConfidenceLevel = 'low' | 'medium' | 'high';
+
+export interface MetacognitiveCalibration {
+  selfAwarenessScore: number; // 0 - 100%
+  calibrationCategory: 'Well-Calibrated' | 'Overconfident' | 'Underconfident' | 'Developing Awareness';
+  predictedScore?: number;
+  actualScore: number;
+  scoreDelta?: number;
+  highConfidenceCorrect: number; // Solid Mastery
+  highConfidenceIncorrect: number; // Blind Spots
+  lowConfidenceCorrect: number; // Intuitive Strengths
+  lowConfidenceIncorrect: number; // Recognized Gaps
+  blindSpots?: {
+    questionIndex: number;
+    questionText: string;
+    chosenOption: string;
+    correctOption: string;
+    skill: string;
+  }[];
 }
 
 export interface AssessmentHistoryRecord {
@@ -37,13 +67,23 @@ export interface AssessmentHistoryRecord {
   skillPerformance: SkillPerformanceItem[];
   areasNeedingImprovement: string[];
   recommendedCourses: RecommendedCourseRef[];
+  proctoringViolations?: ProctoringViolation[];
+  proctoringStatus?: 'Clean' | 'Flagged' | 'Audited';
+  tabSwitchCount?: number;
+  confidenceRatings?: Record<number, ConfidenceLevel>;
+  metacognitiveCalibration?: MetacognitiveCalibration;
 }
+
+export type QuestionDifficulty = 'Foundational' | 'Intermediate' | 'Advanced';
 
 export interface AssessmentQuestion {
   id: number;
   taxonomy?: 'Recall' | 'Application' | 'Evaluation';
   domain?: string;
   skill?: string;
+  skillKey?: string;
+  difficulty?: QuestionDifficulty;
+  difficultyLevel?: 1 | 2 | 3;
   context?: string;
   text?: string;
   question?: string;
@@ -56,6 +96,38 @@ export interface AssessmentQuestion {
   competencyImpact?: string;
   codeSnippet?: string;
   whereWentWrong?: Record<number, string> | string;
+  scaffoldingHint?: string;
+  prerequisiteConcept?: string;
+  diagnosedWeaknessNote?: string;
+}
+
+export interface AdaptiveSkillDiagnosis {
+  skillKey: string;
+  skillName: string;
+  competencyCategory: string;
+  currentTier: QuestionDifficulty;
+  score: number;
+  gapSeverity: 'None' | 'Moderate Gap' | 'Critical Foundational Gap';
+  consecutiveCorrect: number;
+  consecutiveWrong: number;
+  diagnosisSummary: string;
+  recommendedPathway: {
+    foundationalStep: string;
+    intermediateStep: string;
+    advancedStep: string;
+  };
+  linkedIgotCourseId?: string;
+  linkedIgotCourseTitle?: string;
+  linkedIgotCourseUrl?: string;
+}
+
+export interface AdaptiveEvent {
+  questionId: number;
+  skillName: string;
+  previousLevel: QuestionDifficulty;
+  newLevel: QuestionDifficulty;
+  action: 'escalated' | 'reinforcement' | 'maintained';
+  message: string;
 }
 
 export interface ProctoredAssessmentEvidence {
@@ -122,6 +194,7 @@ export interface IgotCourseModule {
   learningTarget: string;
   status: 'Completed' | 'In Progress' | 'Not Started';
   karmaPoints: number;
+  igotCourseUrl?: string;
 }
 
 export interface BeforeAfterCompetencyProgress {
@@ -177,6 +250,7 @@ export interface DetailedSkillGap {
     moduleTitle: string;
     courseTitle: string;
     durationMinutes: number;
+    igotCourseUrl?: string;
   };
   linkedTpacProgramme?: {
     id: string;
