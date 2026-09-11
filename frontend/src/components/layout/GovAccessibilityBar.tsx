@@ -8,7 +8,7 @@ export default function GovAccessibilityBar() {
   const { fontSize, setFontSize, contrast, toggleContrast, skipToContent } = useAccessibility();
 
   return (
-    <div className="w-full bg-[#1A2233] text-[#E2E8F0] border-b border-stone-800 text-[11px] font-sans relative z-30">
+    <div className="w-full bg-[#1A2233] text-[#E2E8F0] border-b border-stone-800 text-[11px] font-sans relative z-30 no-print">
       {/* Hidden Skip-to-content Link for screen readers & keyboard tab navigation */}
       <button
         onClick={skipToContent}

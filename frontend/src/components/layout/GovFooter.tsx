@@ -134,7 +134,7 @@ export default function GovFooter() {
 
   return (
     <>
-      <footer className="w-full bg-[#111827] text-[#94A3B8] border-t border-stone-800 text-xs font-sans mt-auto">
+      <footer className="w-full bg-[#111827] text-[#94A3B8] border-t border-stone-800 text-xs font-sans mt-auto no-print">
         {/* Upper Footer: Government Portal Directory */}
         <div className="max-w-[1536px] mx-auto px-8 py-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Col 1: Ministry & Mission Karmayogi Info */}

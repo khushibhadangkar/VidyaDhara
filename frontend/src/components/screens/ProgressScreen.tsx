@@ -7,13 +7,12 @@ import {
   TrendingUp, 
   Award, 
   Download, 
-  CheckCircle2, 
   Calendar, 
   ShieldCheck, 
   Sparkles,
   QrCode
 } from 'lucide-react';
-import { MOCK_OFFICER, ZONAL_WORKFORCE } from '@/data/mockData';
+import { MOCK_OFFICER } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
 import LearningCommitmentCard from './assessment/LearningCommitmentCard';
 
@@ -207,73 +206,6 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
         </div>
       </div>
 
-      {/* Zonal Benchmark Comparison */}
-      <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 shadow-xs space-y-4">
-        <div>
-          <h3 className="text-base font-bold font-editorial text-[#111827]">Zonal Comparison</h3>
-          <p className="text-xs text-[#64748B]">Average skill score by zone.</p>
-        </div>
-
-        <div className="space-y-3">
-          {ZONAL_WORKFORCE.map((zone, i) => {
-            const isYourZone = zone.zone === 'Northern Zone';
-            return (
-              <div key={i} className="flex items-center gap-4">
-                <div className="w-32 shrink-0">
-                  <span className={`text-[11px] font-semibold truncate block ${ isYourZone ? 'text-[#264092]' : 'text-[#475569]' }`}>
-                    {zone.zone}
-                    {isYourZone && <span className="ml-1 text-[9px] text-[#F37023] font-bold">(You)</span>}
-                  </span>
-                </div>
-                <div className="flex-1 h-2 bg-[#EEF2F6] rounded-full overflow-hidden">
-                  <div
-                    className="h-full rounded-full transition-all duration-700"
-                    style={{
-                      width: `${zone.averageProficiency}%`,
-                      backgroundColor: isYourZone ? '#264092' : '#CBD5E1',
-                    }}
-                  />
-                </div>
-                <span className={`text-xs font-bold w-8 text-right shrink-0 ${ isYourZone ? 'text-[#264092]' : 'text-[#475569]' }`}>
-                  {zone.averageProficiency}%
-                </span>
-                <span className="text-[10px] text-[#94A3B8] w-28 shrink-0 hidden md:block">
-                  {zone.criticalShortageArea}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Key Milestones */}
-      <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 shadow-xs space-y-4">
-        <h3 className="text-base font-bold font-editorial text-[#111827]">Milestones</h3>
-        <div className="space-y-3">
-          {[
-            { date: '14 Feb 2025', label: 'Stratified Sampling Assessment', score: '81%', badge: 'Verified' },
-            { date: '12 Jan 2025', label: 'UN-NQAF Quality Assurance', score: '92%', badge: 'Verified' },
-            { date: '05 Dec 2024', label: 'Consumer Price Index Compilation', score: '76%', badge: 'Verified' },
-            { date: 'Nov 2024', label: 'Phase 1 Training Complete', score: '100%', badge: 'Completed' },
-          ].map((item, i) => (
-            <div key={i} className="flex items-center justify-between gap-4 py-2.5 border-b border-[#F1F5F9] last:border-0">
-              <div className="flex items-center gap-3 min-w-0">
-                <CheckCircle2 className="w-4 h-4 text-[#264092] shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold text-[#1A2233] truncate">{item.label}</p>
-                  <p className="text-[10px] text-[#94A3B8]">{item.date}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="text-xs font-bold text-[#264092]">{item.score}</span>
-                <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#EEF2FB] text-[#264092] border border-[#264092]/20">
-                  {item.badge}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
 
       {/* Certificate Modal */}
       {showCertificateModal && (

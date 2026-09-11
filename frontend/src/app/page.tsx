@@ -93,7 +93,9 @@ export default function VidyaDharaApp() {
       <Preloader />
 
       {/* GIGW 3.0 Mandatory Top Accessibility Bar */}
-      <GovAccessibilityBar />
+      <div className="no-print">
+        <GovAccessibilityBar />
+      </div>
 
       <div className="flex flex-1">
         {/* Main Navigation Sidebar */}
