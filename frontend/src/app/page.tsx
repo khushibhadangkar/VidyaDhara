@@ -34,6 +34,8 @@ import { X, Clock, BarChart, Bookmark, CheckCircle2 } from 'lucide-react';
 import Image from 'next/image';
 
 import { AssessmentTab } from '@/components/screens/assessment/AssessmentHub';
+import { useUser } from '@/context/UserContext';
+import LoginScreen from '@/components/screens/LoginScreen';
 
 export default function VidyaDharaApp() {
   const [currentScreen, setCurrentScreen] = useState<NavScreen>('home');
@@ -43,13 +45,13 @@ export default function VidyaDharaApp() {
   const [tourMode, setTourMode] = useState<'general' | 'assessment'>('general');
   const [assistantInitialQuery, setAssistantInitialQuery] = useState<string | undefined>(undefined);
   const [selectedCourseModal, setSelectedCourseModal] = useState<CourseItem | null>(null);
-<<<<<<< HEAD
   const [globalToast, setGlobalToast] = useState<string | null>(null);
+  const { activeUser, isLoading } = useUser();
 
   const showGlobalToast = (msg: string) => {
     setGlobalToast(msg);
     setTimeout(() => setGlobalToast(null), 3500);
-=======
+  };
   const [pendingAiCourse, setPendingAiCourse] = useState<{ id: string; title: string } | null>(null);
 
   const [enrolledCourseIds, setEnrolledCourseIds] = useState<string[]>(() => {
@@ -95,7 +97,6 @@ export default function VidyaDharaApp() {
       courseId: course.id,
     });
     setSelectedCourseModal(null);
->>>>>>> 02140cd (yash changes backend and ai with gemini)
   };
 
   const handleNavigate = (screen: NavScreen, tab?: AssessmentTab) => {
@@ -116,6 +117,18 @@ export default function VidyaDharaApp() {
     setTourMode(mode);
     setIsDemoTourOpen(true);
   };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-[#F5F2EB] flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-[#264092] border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    );
+  }
+
+  if (!activeUser) {
+    return <LoginScreen />;
+  }
 
   return (
     <div className="min-h-screen bg-[#F5F2EB] text-[#111827] flex flex-col antialiased selection:bg-[#EEF2FB] selection:text-[#264092]">
@@ -218,6 +231,8 @@ export default function VidyaDharaApp() {
                 onExploreCourses={() => setCurrentScreen('courses')}
                 onOpenAssistant={(q) => handleOpenAssistant(q)}
                 onOpenDemoTour={() => handleOpenTour('assessment')}
+                pendingAiCourse={pendingAiCourse}
+                onClearPendingAiCourse={() => setPendingAiCourse(null)}
               />
             )}
 
@@ -233,6 +248,8 @@ export default function VidyaDharaApp() {
               <IGotResourcesScreen
                 onBack={() => setCurrentScreen('home')}
                 onSelectCourse={handleSelectCourse}
+                enrolledCourseIds={enrolledCourseIds}
+                onEnrollCourse={handleEnrollCourse}
               />
             )}
 
@@ -258,66 +275,9 @@ export default function VidyaDharaApp() {
               />
             )}
           </main>
-
-<<<<<<< HEAD
-          {/* GIGW 3.0 Statutory Government Footer */}
-          <GovFooter />
         </div>
-=======
-          {currentScreen === 'assessment' && (
-            <AssessmentScreen
-              onBack={() => setCurrentScreen('home')}
-              activeTab={assessmentTab}
-              onViewEvidence={() => setCurrentScreen('evidence')}
-              onExploreCourses={() => setCurrentScreen('courses')}
-              pendingAiCourse={pendingAiCourse}
-              onClearPendingAiCourse={() => setPendingAiCourse(null)}
-            />
-          )}
-
-          {currentScreen === 'journey' && (
-            <LearningJourneyScreen
-              onBack={() => setCurrentScreen('home')}
-              onTakeAssessment={() => setCurrentScreen('assessment')}
-              onExploreCourses={() => setCurrentScreen('courses')}
-            />
-          )}
-
-          {currentScreen === 'courses' && (
-            <IGotResourcesScreen
-              onBack={() => setCurrentScreen('home')}
-              onSelectCourse={handleSelectCourse}
-              enrolledCourseIds={enrolledCourseIds}
-              onEnrollCourse={handleEnrollCourse}
-            />
-          )}
-
-          {currentScreen === 'evidence' && (
-            <EvidenceScreen
-              onBack={() => setCurrentScreen('home')}
-              onExploreCourse={() => setCurrentScreen('courses')}
-              onStartAssessment={() => setCurrentScreen('assessment')}
-            />
-          )}
-
-          {currentScreen === 'progress' && (
-            <ProgressScreen
-              onBack={() => setCurrentScreen('home')}
-              onViewEvidence={() => setCurrentScreen('evidence')}
-            />
-          )}
-
-          {currentScreen === 'pdflab' && (
-            <PdfLabScreen
-              onBack={() => setCurrentScreen('home')}
-              onOpenAssistant={(q) => handleOpenAssistant(q)}
-            />
-          )}
-
-          {/* Screen rendering complete */}
-        </main>
->>>>>>> 02140cd (yash changes backend and ai with gemini)
       </div>
+
 
       {/* Course Detail Modal */}
       {selectedCourseModal && (
@@ -403,21 +363,12 @@ export default function VidyaDharaApp() {
                   </button>
                 )}
                 <button
-<<<<<<< HEAD
                   onClick={() => {
                     const courseTitle = selectedCourseModal.title;
                     setSelectedCourseModal(null);
                     showGlobalToast(`Successfully enrolled in "${courseTitle}" via Mission Karmayogi ID!`);
                   }}
                   className="px-5 py-2 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs transition-colors"
-=======
-                  onClick={() => handleEnrollCourse(selectedCourseModal)}
-                  className={`px-5 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5 ${
-                    enrolledCourseIds.includes(selectedCourseModal.id)
-                      ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                      : 'bg-[#264092] hover:bg-[#1A2F6E] text-white'
-                  }`}
->>>>>>> 02140cd (yash changes backend and ai with gemini)
                 >
                   {enrolledCourseIds.includes(selectedCourseModal.id) ? (
                     <>
@@ -434,13 +385,14 @@ export default function VidyaDharaApp() {
         </div>
       )}
 
-<<<<<<< HEAD
       {/* Global Toast Notification */}
       {globalToast && (
         <div className="fixed bottom-6 right-6 z-50 bg-[#1A2233] text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-in slide-in-from-bottom-3 duration-200 border border-white/10">
           <CheckCircle2 className="w-4 h-4 text-[#138808]" />
           <span>{globalToast}</span>
-=======
+        </div>
+      )}
+
       {/* Small Popup / Toast for Enrollment */}
       {enrollToast?.show && (
         <div className="fixed top-6 right-6 z-50 animate-in slide-in-from-top-4 fade-in duration-300">
@@ -466,7 +418,6 @@ export default function VidyaDharaApp() {
               </p>
             </div>
           </div>
->>>>>>> 02140cd (yash changes backend and ai with gemini)
         </div>
       )}
 

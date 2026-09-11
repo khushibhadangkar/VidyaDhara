@@ -238,6 +238,7 @@ def generate(
 
     Returns (response_text, model_used).
     """
+    import time
     api_key = get_gemini_api_key(config)
     if not api_key:
         raise GeminiUnavailableError(
@@ -251,30 +252,46 @@ def generate(
     if "/no_think" in clean_system:
         clean_system = clean_system.replace("/no_think", "").strip()
 
-    # Try official SDK first
-    try:
-        text = _call_gemini_sdk(
-            prompt,
-            model=chosen_model,
-            api_key=api_key,
-            system=clean_system or None,
-            temperature=temperature,
-            num_predict=num_predict,
-        )
-        return text, chosen_model
-    except (GeminiUnavailableError, GeminiResponseError):
-        raise
-    except Exception as sdk_err:
-        logger.info("google-genai SDK call failed (%s); attempting direct REST fallback", sdk_err)
+    max_retries = 3
+    for attempt in range(max_retries):
+        try:
+            # Try official SDK first
+            try:
+                text = _call_gemini_sdk(
+                    prompt,
+                    model=chosen_model,
+                    api_key=api_key,
+                    system=clean_system or None,
+                    temperature=temperature,
+                    num_predict=num_predict,
+                )
+                return text, chosen_model
+            except (GeminiUnavailableError, GeminiResponseError) as e:
+                if "rate limit" not in str(e).lower() and "429" not in str(e):
+                    raise
+                raise  # Let outer try catch rate limits to fallback or retry
+            except Exception as sdk_err:
+                if "429" in str(sdk_err):
+                    logger.warning("SDK rate limit hit, retrying...")
+                else:
+                    logger.info("google-genai SDK call failed (%s); attempting direct REST fallback", sdk_err)
 
-    # Fallback to direct REST API
-    text = _call_gemini_rest(
-        prompt,
-        model=chosen_model,
-        api_key=api_key,
-        system=clean_system or None,
-        temperature=temperature,
-        num_predict=num_predict,
-        timeout=config.request_timeout,
-    )
-    return text, chosen_model
+            # Fallback to direct REST API
+            text = _call_gemini_rest(
+                prompt,
+                model=chosen_model,
+                api_key=api_key,
+                system=clean_system or None,
+                temperature=temperature,
+                num_predict=num_predict,
+                timeout=config.request_timeout,
+            )
+            return text, chosen_model
+        except Exception as e:
+            if "rate limit" in str(e).lower() or "429" in str(e) or "exhausted" in str(e).lower():
+                if attempt < max_retries - 1:
+                    sleep_time = 3 ** attempt
+                    logger.warning(f"Rate limit hit. Retrying in {sleep_time}s...")
+                    time.sleep(sleep_time)
+                    continue
+            raise

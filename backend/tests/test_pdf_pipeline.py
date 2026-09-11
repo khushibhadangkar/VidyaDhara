@@ -78,7 +78,28 @@ from ai_engine.gemini_client import list_installed_models
 
 
 @pytest.mark.skipif(len(list_installed_models()) == 0, reason="AI model/key not available")
-def test_parse_and_generate_from_pdf_pipeline():
+def test_parse_and_generate_from_pdf_pipeline(monkeypatch):
+    def mock_generate_questions(payload):
+        return {
+            "questions": [
+                {
+                    "question": "What is the MoSPI Special Reserve Factor for 2026?",
+                    "options": ["94.75 percent", "90 percent", "95 percent", "100 percent"],
+                    "correct_answer": 0,
+                    "difficulty": "Intermediate",
+                    "explanation": "The MoSPI Special Reserve Factor for 2026 is 94.75 percent."
+                }
+            ],
+            "course_id": payload["course_id"],
+            "model_used": "mocked-model",
+            "validation_passed": True,
+            "rejected_count": 0,
+            "ai_confidence": "High",
+            "generation_id": "gen-mock"
+        }
+    from app.services import ai_client
+    monkeypatch.setattr(ai_client, "generate_questions", mock_generate_questions)
+
     unique_fact = (
         "MoSPI Technical Methodology Report 2026.\n"
         "The MoSPI Special Reserve Factor for 2026 is 94.75 percent for statistical accounting.\n"

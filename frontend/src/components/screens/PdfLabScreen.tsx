@@ -79,17 +79,10 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
   };
 
   const processingSteps = [
-<<<<<<< HEAD
-    'Reading document text, tables, and formulas...',
-    'Finding key statistical concepts and official definitions...',
-    'Matching difficulty levels and topics...',
-    'Creating practice questions with verified explanations...',
-=======
     'Parsing uploaded document layout, tables & formulas...',
     'Extracting MoSPI vector embeddings & manual citations...',
     'Mapping FRAC competency matrix & Bloom taxonomy...',
     'Synthesizing MCQs with distractor validation...',
->>>>>>> 02140cd (yash changes backend and ai with gemini)
   ];
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -482,11 +475,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
             Statistical Document Lab
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
-<<<<<<< HEAD
-            Upload learning materials (PDF, Word, PPT) to generate practice questions and summaries
-=======
             Upload MoSPI publications (PDF, DOCX, PPTX), configure parameters, generate MCQs & validate via admin governance pipeline
->>>>>>> 02140cd (yash changes backend and ai with gemini)
           </p>
         </div>
 
@@ -545,55 +534,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
               2. Generation Parameters
             </h3>
 
-<<<<<<< HEAD
-            {/* Target Competency */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#1A2233] flex items-center gap-1.5">
-                <Target className="w-3.5 h-3.5 text-[#F37023]" />
-                <span>Target Topic</span>
-              </label>
-              <select
-                value={competency}
-                onChange={(e) => setCompetency(e.target.value)}
-                className="w-full p-2.5 rounded-xl border border-[#E6DFD3] text-xs font-medium text-[#111827] bg-[#FAF8F5] focus:outline-none focus:border-[#264092]"
-              >
-                <option value="Statistical Methods & Sampling">Statistical Methods & Sampling</option>
-                <option value="Data Quality & UN-NQAF Framework">Data Quality & UN-NQAF Framework</option>
-                <option value="Official Indicators & CPI Compilation">Official Indicators & CPI Compilation</option>
-                <option value="Python Microdata & Computing">Python Microdata & Computing</option>
-                <option value="Survey Design & Field Operations">Survey Design & Field Operations</option>
-                <option value="National Accounts & GVA Estimation">National Accounts & GVA Estimation</option>
-              </select>
-            </div>
-
-            {/* Difficulty Level */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#1A2233] flex items-center gap-1.5">
-                <BarChart3 className="w-3.5 h-3.5 text-[#264092]" />
-                <span>Difficulty Level</span>
-              </label>
-              <div className="grid grid-cols-2 gap-2">
-                {(['Beginner (Level 1)', 'Intermediate (Level 2)', 'Advanced (Level 3)', 'Master (Level 4)'] as const).map((lvl) => (
-                  <button
-                    key={lvl}
-                    type="button"
-                    onClick={() => setDifficulty(lvl)}
-                    className={`p-2 rounded-xl text-[11px] font-semibold transition-all border text-center ${
-                      difficulty === lvl
-                        ? 'bg-[#EEF2FB] border-[#264092] text-[#264092] font-bold shadow-xs'
-                        : 'bg-[#FAF8F5] border-[#E6DFD3] text-[#475569] hover:bg-white'
-                    }`}
-                  >
-                    {lvl.split(' ')[0]} ({lvl.split('(')[1]}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Language Selector */}
-=======
             {/* Language Selector (English & Hindi only) */}
->>>>>>> 02140cd (yash changes backend and ai with gemini)
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-[#1A2233] flex items-center gap-1.5">
                 <Languages className="w-3.5 h-3.5 text-[#138808]" />
@@ -681,11 +622,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
 
               <div className="space-y-2">
                 <h3 className="text-xl font-bold font-editorial text-[#111827]">
-<<<<<<< HEAD
-                  AI Question Generator Active
-=======
                   RAG Question Engine Scanning Document
->>>>>>> 02140cd (yash changes backend and ai with gemini)
                 </h3>
                 <p className="text-xs text-[#64748B]">
                   {processingSteps[processStep]}
@@ -717,11 +654,7 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
               </div>
             </div>
           ) : generatedQuestions ? (
-<<<<<<< HEAD
-            /* Generated MCQs Suite with Review Pipeline */
-=======
             /* Generated MCQs Suite with Admin Review */
->>>>>>> 02140cd (yash changes backend and ai with gemini)
             <div className="space-y-5">
               {/* Header Action Bar */}
               <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -905,17 +838,10 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
                 <Sparkles className="w-7 h-7 text-[#264092]" />
               </div>
               <h3 className="text-lg font-bold font-editorial text-[#111827]">
-<<<<<<< HEAD
-                Practice Question &amp; Quiz Generator
-              </h3>
-              <p className="text-xs text-[#64748B] max-w-md mx-auto leading-relaxed">
-                Select or upload study material on the left, choose your settings, and click &quot;Generate Questions&quot; to create practice quizzes.
-=======
                 SIH26101 RAG Question & Assessment Generator
               </h3>
               <p className="text-xs text-[#64748B] max-w-md mx-auto leading-relaxed">
                 Upload a learning document (PDF, DOCX, or PPTX) on the left, select 5 to 10 questions and your preferred language (English / हिन्दी), then click "Generate MCQs" to run the RAG agent scanning pipeline.
->>>>>>> 02140cd (yash changes backend and ai with gemini)
               </p>
             </div>
           )}

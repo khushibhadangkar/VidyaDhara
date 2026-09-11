@@ -17,14 +17,11 @@ import {
   Building2,
   TrendingUp,
   BarChart3,
-<<<<<<< HEAD
-  Printer
-=======
   Code2,
   Copy,
   Check,
-  AlertTriangle
->>>>>>> 02140cd (yash changes backend and ai with gemini)
+  AlertTriangle,
+  Printer
 } from 'lucide-react';
 import { AssessmentHistoryRecord, AssessmentQuestion, DetailedSkillGap } from '@/types';
 import { MistakePattern } from '@/lib/api';
@@ -46,15 +43,12 @@ interface AssessmentResultsViewProps {
   onRetake: () => void;
   onViewEvidence?: () => void;
   onExploreCourse?: (courseId: string) => void;
-<<<<<<< HEAD
   onAskAI?: (query: string) => void;
-=======
   mistakeDna?: MistakePattern[];
   aiConfidence?: number | null;
   onGeneratePractice?: () => void;
   onLaunchMission?: () => void;
   isGenerating?: boolean;
->>>>>>> 02140cd (yash changes backend and ai with gemini)
 }
 
 export default function AssessmentResultsView({
@@ -65,8 +59,12 @@ export default function AssessmentResultsView({
   onRetake,
   onViewEvidence,
   onExploreCourse,
-<<<<<<< HEAD
   onAskAI,
+  mistakeDna = [],
+  aiConfidence,
+  onGeneratePractice,
+  onLaunchMission,
+  isGenerating,
 }: AssessmentResultsViewProps) {
   const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<'gap-analysis' | 'explanations'>('gap-analysis');
@@ -76,24 +74,58 @@ export default function AssessmentResultsView({
     question: AssessmentQuestion;
     userChoice?: number;
   } | null>(null);
+  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   const showFeedback = (msg: string) => {
     setActiveNotification(msg);
     setTimeout(() => setActiveNotification(null), 3500);
   };
 
-=======
-  mistakeDna = [],
-  aiConfidence,
-  onGeneratePractice,
-  onLaunchMission,
-  isGenerating,
-}: AssessmentResultsViewProps) {
-  const { t } = useLanguage();
-  const [activeTab, setActiveTab] = useState<'gap-analysis' | 'explanations'>('gap-analysis');
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
->>>>>>> 02140cd (yash changes backend and ai with gemini)
   const isPassed = result.score >= 70;
+
+  // Compute dynamic data from the backend result instead of mock static data
+  const dynamicAxes = result.skillPerformance && result.skillPerformance.length > 0 
+    ? result.skillPerformance.map((sp) => ({
+        key: sp.skill,
+        label: sp.skill,
+        category: "Skill Area",
+        score: sp.score,
+        cadreBenchmark: 70,
+      }))
+    : COMPETENCY_AXES;
+
+  const dynamicGaps = result.skillPerformance && result.skillPerformance.length > 0
+    ? result.skillPerformance
+        .filter((sp) => sp.score < 70 || result.areasNeedingImprovement.includes(sp.skill))
+        .map((sp, idx) => ({
+          id: `gap-${idx}`,
+          competencyCategory: 'Skill Gap',
+          skillName: sp.skill,
+          currentScore: sp.score,
+          targetBenchmark: 70,
+          currentLevelTitle: sp.score < 40 ? 'Level 1' : 'Level 2',
+          targetLevelTitle: 'Level 3 Practitioner',
+          explanationWhatNeedsImprovement: `Based on your recent assessment, you need to improve your proficiency in ${sp.skill}. Your score of ${sp.score}% indicates a need for targeted practice.`,
+          linkedIgotModule: result.recommendedCourses && result.recommendedCourses[0] ? {
+            id: result.recommendedCourses[0].id,
+            courseId: result.recommendedCourses[0].id,
+            moduleTitle: `Intro to ${sp.skill}`,
+            courseTitle: result.recommendedCourses[0].title,
+            durationMinutes: parseInt(result.recommendedCourses[0].duration) || 45,
+          } : undefined
+        }))
+    : MOCK_DETAILED_SKILL_GAPS;
+
+  const dynamicMastery = result.skillPerformance && result.skillPerformance.length > 0
+    ? result.skillPerformance
+        .filter((sp) => sp.score >= 70 && !result.areasNeedingImprovement.includes(sp.skill))
+        .map((sp, idx) => ({
+          id: `mastery-${idx}`,
+          name: sp.skill,
+          levelTitle: sp.score >= 90 ? 'Level 4 · Expert' : 'Level 3 · Practitioner',
+          description: `Demonstrated strong proficiency in ${sp.skill} with an verified score of ${sp.score}%.`
+        }))
+    : MOCK_MASTERY_ITEMS.slice(0, 2);
 
   return (
     <div className="p-8 space-y-8 max-w-6xl mx-auto animate-in fade-in duration-300 relative">
@@ -357,7 +389,7 @@ export default function AssessmentResultsView({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {COMPETENCY_AXES.map((axis) => {
+              {dynamicAxes.map((axis) => {
                 const isMeetingTarget = axis.score >= axis.cadreBenchmark;
                 return (
                   <div
@@ -407,7 +439,7 @@ export default function AssessmentResultsView({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {MOCK_MASTERY_ITEMS.slice(0, 2).map((item) => (
+              {dynamicMastery.length > 0 ? dynamicMastery.map((item) => (
                 <div
                   key={item.id}
                   className="bg-white rounded-2xl border border-[#138808]/30 p-5 shadow-xs space-y-2 bg-gradient-to-r from-[#EBF7ED]/40 to-white"
@@ -420,7 +452,9 @@ export default function AssessmentResultsView({
                   </div>
                   <p className="text-xs text-[#475569] leading-relaxed">{item.description}</p>
                 </div>
-              ))}
+              )) : (
+                <div className="col-span-2 text-center text-xs text-[#64748B] py-4">No skills mastered yet. Practice to improve!</div>
+              )}
             </div>
           </div>
 
@@ -440,7 +474,7 @@ export default function AssessmentResultsView({
 
             {/* Gap Analysis Cards */}
             <div className="space-y-5">
-              {MOCK_DETAILED_SKILL_GAPS.map((gap) => (
+              {dynamicGaps.length > 0 ? dynamicGaps.map((gap) => (
                 <div
                   key={gap.id}
                   className="bg-white rounded-3xl border border-[#E6DFD3] p-6 shadow-editorial space-y-5 hover:border-[#264092]/30 transition-all"
@@ -548,7 +582,13 @@ export default function AssessmentResultsView({
                     </div>
                   </div>
                 </div>
-              ))}
+              )) : (
+                <div className="bg-white rounded-3xl border border-[#138808]/30 p-6 shadow-editorial text-center space-y-2">
+                  <CheckCircle2 className="w-8 h-8 text-[#138808] mx-auto" />
+                  <h4 className="text-lg font-bold text-[#111827]">Outstanding Performance!</h4>
+                  <p className="text-sm text-[#475569]">You have no critical skill gaps in this assessment. Excellent work meeting the target benchmarks.</p>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -646,25 +686,12 @@ export default function AssessmentResultsView({
                   })}
                 </div>
 
-<<<<<<< HEAD
-                {/* Explanation & How to Solve & Official Citation & Teach Me Why Action */}
-                <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3] space-y-3 text-xs">
-                  {q.pedagogicalRationale && (
-                    <div>
-                      <span className="font-bold text-[#111827] block mb-0.5">
-                        Explanation &amp; How to Solve:
-                      </span>
-                      <p className="text-[#475569] leading-relaxed">
-                        {q.pedagogicalRationale}
-                      </p>
-=======
                 {/* Where the User Went Wrong (Diagnostic Misconception Breakdown) */}
                 {!isCorrect && userAns !== undefined && (
                   <div className="p-4 rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] space-y-2 text-xs">
                     <div className="flex items-center gap-2 text-[#9F1239] font-bold text-xs">
                       <AlertTriangle className="w-4 h-4 text-[#E11D48] shrink-0" />
-                      <span>Where You Went Wrong & Root Cause Diagnostic:</span>
->>>>>>> 02140cd (yash changes backend and ai with gemini)
+                      <span>Where You Went Wrong &amp; Root Cause Diagnostic:</span>
                     </div>
                     <p className="text-[#881337] leading-relaxed pl-6">
                       {typeof q.whereWentWrong === 'object' && q.whereWentWrong !== null
@@ -676,43 +703,18 @@ export default function AssessmentResultsView({
                   </div>
                 )}
 
-<<<<<<< HEAD
-                  <div className="pt-2 border-t border-[#E6DFD3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    {q.officialCitation ? (
-                      <div className="flex items-center gap-1.5 text-[#264092] font-semibold text-[11px]">
-                        <BookOpen className="w-3.5 h-3.5 text-[#F37023] shrink-0" />
-                        <span>Official Citation: {q.officialCitation}</span>
-                      </div>
-                    ) : <div />}
-
-                    <button
-                      onClick={() => setSelectedTeachMeWhyQuestion({ question: q, userChoice: userAns })}
-                      className="px-3 py-1.5 rounded-xl bg-[#FFF4EC] hover:bg-[#FFE8D6] text-[#F37023] border border-[#F37023]/30 text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs shrink-0 self-start sm:self-auto"
-                    >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>Teach Me Why (How to Solve)</span>
-                    </button>
-                  </div>
-=======
-                {/* Pedagogical Rationale & Official Citation */}
-                <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6DFD3] space-y-3 text-xs">
-                  <div>
-                    <span className="font-bold text-[#111827] flex items-center gap-1.5 mb-1 text-xs">
-                      <BookOpen className="w-4 h-4 text-[#264092]" />
-                      Pedagogical Rationale & Comprehensive Solution:
-                    </span>
-                    <p className="text-[#334155] leading-relaxed pl-5.5">
-                      {explanationText || `Review core statistical concepts for ${q.skill || q.domain || 'this topic'} in MoSPI official documentation and iGOT training modules.`}
-                    </p>
-                  </div>
-
-                  {citationText && (
-                    <div className="pt-2.5 border-t border-[#E6DFD3] flex items-center gap-2 text-[#264092] font-semibold text-[11px]">
-                      <ShieldCheck className="w-4 h-4 text-[#F37023] shrink-0" />
-                      <span>Official Cadre Citation: {citationText}</span>
+                {/* Explanation & How to Solve & Official Citation & Teach Me Why Action */}
+                <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3] space-y-3 text-xs">
+                  {q.pedagogicalRationale && (
+                    <div>
+                      <span className="font-bold text-[#111827] block mb-0.5">
+                        Explanation &amp; How to Solve:
+                      </span>
+                      <p className="text-[#475569] leading-relaxed">
+                        {q.pedagogicalRationale}
+                      </p>
                     </div>
                   )}
->>>>>>> 02140cd (yash changes backend and ai with gemini)
                 </div>
 
                 {/* Python Verification & Computational Proof Code Block */}
@@ -762,7 +764,6 @@ export default function AssessmentResultsView({
         </div>
       )}
 
-<<<<<<< HEAD
       {/* Teach Me Why Deep Explainer Modal */}
       {selectedTeachMeWhyQuestion && (
         <TeachMeWhyModal
@@ -774,8 +775,6 @@ export default function AssessmentResultsView({
           onOpenCourse={onExploreCourse}
         />
       )}
-=======
->>>>>>> 02140cd (yash changes backend and ai with gemini)
     </div>
   );
 }

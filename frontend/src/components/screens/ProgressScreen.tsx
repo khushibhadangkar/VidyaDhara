@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { MOCK_OFFICER, ZONAL_WORKFORCE } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
+import LearningCommitmentCard from './assessment/LearningCommitmentCard';
 
 interface ProgressScreenProps {
   onBack: () => void;
@@ -129,6 +130,9 @@ export default function ProgressScreen({ onBack, onViewEvidence }: ProgressScree
           </p>
         </div>
       </div>
+
+      {/* Learning Commitment & Continuous Streak Calendar */}
+      <LearningCommitmentCard variant="full" />
 
       {/* Longitudinal Growth Chart in SVG */}
       <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 shadow-xs space-y-4">

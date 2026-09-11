@@ -46,6 +46,7 @@ import {
 } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
 import Badge from '@/components/common/Badge';
+import SecurityPrivacyCard from '@/components/common/SecurityPrivacyCard';
 
 export type AssessmentTab = 
   | 'take-assessment'
@@ -73,12 +74,9 @@ interface AssessmentHubProps {
   onViewResultHistory: (record: AssessmentHistoryRecord) => void;
   onViewEvidence?: () => void;
   onExploreCourses?: (courseId?: string) => void;
-<<<<<<< HEAD
   onOpenDemoTour?: () => void;
-=======
   isGenerating?: boolean;
   sessionError?: string | null;
->>>>>>> 02140cd (yash changes backend and ai with gemini)
 }
 
 export default function AssessmentHub({
@@ -102,6 +100,8 @@ export default function AssessmentHub({
   onViewEvidence,
   onExploreCourses,
   onOpenDemoTour,
+  isGenerating,
+  sessionError,
 }: AssessmentHubProps) {
   const { t } = useLanguage();
   const [trainingFilter, setTrainingFilter] = useState<'all' | 'igot' | 'tpac'>('all');
@@ -303,6 +303,8 @@ export default function AssessmentHub({
               </button>
             </div>
           </div>
+
+          <SecurityPrivacyCard />
 
           {/* Available Assessments List */}
           <div className="space-y-3">

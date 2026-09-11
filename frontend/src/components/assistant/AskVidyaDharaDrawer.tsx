@@ -1,14 +1,8 @@
 'use client';
 
-<<<<<<< HEAD
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Image from 'next/image';
-import { X, BookOpen, Bot, User, CornerDownLeft, Sparkles, Send } from 'lucide-react';
-=======
-import React, { useState, useEffect, useMemo } from 'react';
-import Image from 'next/image';
-import { X, BookOpen, Bot, User, CornerDownLeft, Shuffle, Sparkles, HelpCircle } from 'lucide-react';
->>>>>>> 02140cd (yash changes backend and ai with gemini)
+import { X, BookOpen, Bot, User, CornerDownLeft, Shuffle, Sparkles, HelpCircle, Send } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import chatbotQaData from '@/data/vidyadhara_chatbot_qa.json';
 
@@ -173,22 +167,8 @@ export default function AskVidyaDharaDrawer({
   if (!isOpen) return null;
 
   return (
-<<<<<<< HEAD
-    <div className="fixed inset-0 z-50 flex items-end sm:items-end sm:justify-end p-0 sm:p-6 pointer-events-none">
-      {/* Soft Dimming Backdrop */}
-      <div 
-        onClick={onClose}
-        className="fixed inset-0 bg-black/25 backdrop-blur-xs transition-opacity duration-500 pointer-events-auto animate-in fade-in"
-      />
-
-      {/* Smooth Rounded Popup Window gliding in slowly from the edge */}
-      <div 
-        className="pointer-events-auto relative w-full sm:max-w-[440px] md:max-w-[460px] h-[85vh] sm:h-[600px] max-h-[680px] bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-[#E6DFD3] flex flex-col justify-between overflow-hidden z-10 transition-all duration-500 cubic-bezier(0.16, 1, 0.3, 1) animate-in slide-in-from-bottom-8 sm:slide-in-from-right-8 fade-in"
-      >
-=======
     <div className="fixed inset-0 z-50 flex justify-end bg-black/35 backdrop-blur-xs transition-opacity duration-300">
       <div className="w-full max-w-xl bg-white h-full shadow-2xl flex flex-col justify-between border-l border-[#E2E8F0] animate-in slide-in-from-right duration-300">
->>>>>>> 02140cd (yash changes backend and ai with gemini)
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-[#E6DFD3] flex items-center justify-between bg-[#F5F2EB]">
           <div className="flex items-center gap-3">
@@ -288,21 +268,6 @@ export default function AskVidyaDharaDrawer({
           <div ref={messagesEndRef} />
         </div>
 
-<<<<<<< HEAD
-        {/* Suggested Prompts & Input Area */}
-        <div className="p-3 sm:p-4 bg-white border-t border-[#E6DFD3] space-y-2.5">
-          {/* Suggested Prompts Scroll */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-            {suggestedPrompts.map((p, i) => (
-              <button
-                key={i}
-                onClick={() => handleSend(p)}
-                className="text-[10px] font-medium px-2.5 py-1 rounded-full bg-[#F5F2EB] hover:bg-[#EEF2FB] text-[#475569] hover:text-[#264092] whitespace-nowrap transition-colors shrink-0 border border-[#E6DFD3]"
-              >
-                {p}
-              </button>
-            ))}
-=======
         {/* Suggested Questions Grid & Input Area */}
         <div className="p-4 bg-white border-t border-[#E2E8F0] space-y-3">
           {/* Header with Shuffle */}
@@ -354,7 +319,6 @@ export default function AskVidyaDharaDrawer({
                 </button>
               ))}
             </div>
->>>>>>> 02140cd (yash changes backend and ai with gemini)
           </div>
 
           {/* Input Form */}

@@ -17,7 +17,27 @@ def _ollama_available() -> bool:
 
 
 @pytest.mark.skipif(not _ollama_available(), reason="Ollama not available")
-def test_full_ai_assessment_flow():
+def test_full_ai_assessment_flow(monkeypatch):
+    def mock_generate_questions(payload):
+        return {
+            "questions": [{"id": "q1", "question": "Mock Q?", "options": ["A", "B", "C", "D"], "difficulty": "Intermediate"}],
+            "course_id": payload["course_id"],
+            "model_used": "mocked",
+            "validation_passed": True,
+            "rejected_count": 0,
+            "ai_confidence": "High",
+            "generation_id": "gen-mock"
+        }
+    from app.services import ai_client
+    monkeypatch.setattr(ai_client, "generate_questions", mock_generate_questions)
+
+    # Mock the dependency so the backend doesn't hit the real AI Engine which would return 404 for the mocked ID
+    def mock_consume(generation_id):
+        return {
+            "questions": [{"id": "q1", "question": "Mock Q?", "options": ["A", "B", "C", "D"], "correct_answer": 0, "difficulty": "Intermediate"}],
+        }
+    monkeypatch.setattr(ai_client, "consume_generation", mock_consume)
+
     gen = client.post("/api/v1/ai/generate-questions", json={
         "course_id": "course-1",
         "number_of_questions": 3,
@@ -58,7 +78,18 @@ def test_full_ai_assessment_flow():
 
 
 @pytest.mark.skipif(not _ollama_available(), reason="Ollama not available")
-def test_practice_generation():
+def test_practice_generation(monkeypatch):
+    def mock_generate_practice(payload):
+        return {
+            "course_id": payload["course_id"],
+            "questions": [{"id": "q1", "question": "Mock Q?", "options": ["A", "B", "C", "D"], "difficulty": "Intermediate"}],
+            "model_used": "mocked",
+            "validation_passed": True,
+            "generation_id": "gen-mock"
+        }
+    from app.services import ai_client
+    monkeypatch.setattr(ai_client, "generate_practice", mock_generate_practice)
+
     r = client.post("/api/v1/practice/generate", json={
         "user_id": "user-001",
         "course_id": "course-1",

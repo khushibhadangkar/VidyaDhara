@@ -25,7 +25,7 @@ class AIConfig:
     model_evaluation: str = os.getenv("GEMINI_MODEL_EVAL", os.getenv("GEMINI_MODEL", "gemini-3.6-flash"))
     request_timeout: float = float(os.getenv("GEMINI_TIMEOUT", "60"))
     max_questions_per_request: int = int(os.getenv("AI_MAX_QUESTIONS", "10"))
-    fallback_models: tuple[str, ...] = ("gemini-3.6-flash", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash")
+    fallback_models: tuple[str, ...] = ("gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash")
     # Legacy Ollama settings for backward compatibility
     ollama_base_url: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 

@@ -27,6 +27,7 @@ export const metadata: Metadata = {
 
 import { LanguageProvider } from "@/context/LanguageContext";
 import { AccessibilityProvider } from "@/context/AccessibilityContext";
+import { UserProvider } from "@/context/UserContext";
 
 export default function RootLayout({
   children,
@@ -38,7 +39,9 @@ export default function RootLayout({
       <body className="min-h-full bg-[#F5F2EB] text-[#1A2233] font-sans antialiased selection:bg-[#FFF4EC] selection:text-[#D3540F]">
         <AccessibilityProvider>
           <LanguageProvider>
-            {children}
+            <UserProvider>
+              {children}
+            </UserProvider>
           </LanguageProvider>
         </AccessibilityProvider>
       </body>

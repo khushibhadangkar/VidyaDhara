@@ -6,6 +6,7 @@ import { Search, Globe, Bell, ChevronDown, CheckCircle2, FileText, AlertCircle, 
 import { MOCK_OFFICER } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
 import { Language } from '@/data/translations';
+import { useUser } from '@/context/UserContext';
 
 interface TopHeaderProps {
   onOpenAssistant: (query?: string) => void;
@@ -15,6 +16,7 @@ interface TopHeaderProps {
 
 export default function TopHeader({ onOpenAssistant, onOpenDemoTour }: TopHeaderProps) {
   const { language, setLanguage, t, supportedLanguages, isLoading } = useLanguage();
+  const { activeUser } = useUser();
   const [searchQuery, setSearchQuery] = useState('');
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
@@ -223,18 +225,18 @@ export default function TopHeader({ onOpenAssistant, onOpenDemoTour }: TopHeader
           >
             <div className="relative w-8 h-8 rounded-full overflow-hidden border border-white/80">
               <Image
-                src={MOCK_OFFICER.avatarUrl}
-                alt={MOCK_OFFICER.name}
+                src={activeUser?.avatar_url || "/assets/default-avatar.png"}
+                alt={activeUser?.name || "User"}
                 fill
                 className="object-cover"
               />
             </div>
             <div className="text-left hidden sm:block">
               <div className="text-xs font-semibold text-[#1A2233] leading-tight">
-                {MOCK_OFFICER.name}
+                {activeUser?.name || MOCK_OFFICER.name}
               </div>
               <div className="text-[10px] text-[#64748B] leading-tight">
-                {MOCK_OFFICER.title}
+                {activeUser?.title || MOCK_OFFICER.title}
               </div>
             </div>
             <ChevronDown className="w-3.5 h-3.5 text-[#64748B]" />
@@ -246,18 +248,18 @@ export default function TopHeader({ onOpenAssistant, onOpenDemoTour }: TopHeader
               <div className="flex items-center gap-3 pb-3 border-b border-[#E2E8F0]">
                 <div className="relative w-10 h-10 rounded-full overflow-hidden">
                   <Image
-                    src={MOCK_OFFICER.avatarUrl}
-                    alt={MOCK_OFFICER.name}
+                    src={activeUser?.avatar_url || "/assets/default-avatar.png"}
+                    alt={activeUser?.name || "User"}
                     fill
                     className="object-cover"
                   />
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-[#1A2233] font-editorial">
-                    {MOCK_OFFICER.name}
+                    {activeUser?.name || MOCK_OFFICER.name}
                   </h4>
-                  <p className="text-xs text-[#264092] font-semibold">{MOCK_OFFICER.title}</p>
-                  <p className="text-[10px] text-[#64748B]">{MOCK_OFFICER.cadre} · Batch {MOCK_OFFICER.batch}</p>
+                  <p className="text-xs text-[#264092] font-semibold">{activeUser?.title || MOCK_OFFICER.title}</p>
+                  <p className="text-[10px] text-[#64748B]">{activeUser?.cadre || MOCK_OFFICER.cadre} · Batch {activeUser?.batch || MOCK_OFFICER.batch}</p>
                 </div>
               </div>
 
@@ -265,18 +267,18 @@ export default function TopHeader({ onOpenAssistant, onOpenDemoTour }: TopHeader
                 <div className="flex justify-between py-1 border-b border-stone-100">
                   <span className="text-[#64748B]">Division</span>
                   <span className="font-medium text-[#1A2233] text-right truncate max-w-[150px]">
-                    NSSO (FOD)
+                    {activeUser?.division || "NSSO (FOD)"}
                   </span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-stone-100">
-                  <span className="text-[#64748B]">Karmayogi ID</span>
+                  <span className="text-[#64748B]">Employee ID</span>
                   <span className="font-mono text-[11px] text-[#F37023] font-bold">
-                    {MOCK_OFFICER.karmayogiId}
+                    {activeUser?.employee_id || MOCK_OFFICER.karmayogiId}
                   </span>
                 </div>
                 <div className="flex justify-between py-1">
                   <span className="text-[#64748B]">Skill Score</span>
-                  <span className="font-bold text-[#264092]">{MOCK_OFFICER.overallProficiency}%</span>
+                  <span className="font-bold text-[#264092]">{activeUser?.overall_proficiency || MOCK_OFFICER.overallProficiency}%</span>
                 </div>
               </div>
             </div>

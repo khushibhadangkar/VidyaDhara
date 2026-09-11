@@ -346,7 +346,7 @@ export function evaluateAiAnswer(body: {
 }
 
 export function generatePractice(body: {
-  user_id?: string;
+  user_id: string;
   gap_competency_ids?: string[];
   gap_sub_skill_ids?: string[];
   course_id?: string;
@@ -361,29 +361,29 @@ export function generatePractice(body: {
     source: string;
   }>("/practice/generate", {
     method: "POST",
-    body: JSON.stringify({ user_id: "user-001", ...body }),
+    body: JSON.stringify(body),
   });
 }
 
-export function fetchCompetencyProfile(userId = "user-001") {
+export function fetchCompetencyProfile(userId: string) {
   return apiFetch<CompetencyProfile>(`/competency-profile/${userId}`);
 }
 
-export function fetchMissions(userId = "user-001") {
+export function fetchMissions(userId: string) {
   return apiFetch<{ missions: Mission[] }>(`/missions?user_id=${userId}`);
 }
 
 export function submitMission(
   missionId: string,
   body: {
-    user_id?: string;
+    user_id: string;
     decisions: Array<{ node_id: string; choice_id: string }>;
     free_text_answers?: Record<string, string>;
   },
 ) {
   return apiFetch<Record<string, unknown>>(`/missions/${missionId}/submit`, {
     method: "POST",
-    body: JSON.stringify({ user_id: "user-001", ...body }),
+    body: JSON.stringify(body),
   });
 }
 
@@ -392,12 +392,11 @@ export function startAiSession(params: {
   course_id: string;
   generation_id: string;
   source?: string;
-  user_id?: string;
+  user_id: string;
 }) {
   return apiFetch<SessionStartResponse>("/assessment-sessions", {
     method: "POST",
     body: JSON.stringify({
-      user_id: "user-001",
       source: "ai-generated",
       ...params,
     }),
