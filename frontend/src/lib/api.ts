@@ -415,3 +415,299 @@ export function sendAiChat(message: string, history?: Array<{ role: string; cont
     body: JSON.stringify({ message, history: history || [] }),
   });
 }
+
+// ---------------------------------------------------------------------------
+// Competency Lifecycle (7-Step End-to-End Pipeline)
+// ---------------------------------------------------------------------------
+
+export interface LifecycleOfficial {
+  id: string;
+  name: string;
+  full_name: string;
+  email: string;
+  designation: string;
+  cadre: string;
+  ministry: string;
+  division: string;
+  department: string;
+  karmayogi_id: string;
+  employee_id: string;
+  station: string;
+  batch: string;
+  overall_proficiency: number;
+  peer_percentile: string;
+  promotion_readiness_pct: number;
+  learning_hours: number;
+}
+
+export interface LifecycleCompetency {
+  id: string;
+  key?: string;
+  name: string;
+  category?: string;
+  description?: string;
+  current_score: number;
+  benchmark_score: number;
+  target_score: number;
+  status: string;
+  frac_level: number;
+}
+
+export interface LifecycleProfileResponse {
+  official: LifecycleOfficial;
+  cadre_standards: {
+    cadre: string;
+    default_benchmark: number;
+    promotion_target: number;
+    framework: string;
+  };
+  competencies: LifecycleCompetency[];
+  sub_skills: Array<{
+    id: string;
+    competency_id: string;
+    name: string;
+    current_score: number;
+    benchmark_score: number;
+  }>;
+}
+
+export interface LifecycleDiagnosticQuestion {
+  id: string;
+  competency_id: string;
+  sub_skill_id: string;
+  domain: string;
+  skill: string;
+  context?: string;
+  question: string;
+  options: string[];
+  difficulty: string;
+}
+
+export interface LifecycleDiagnosticResponse {
+  assessment_id: string;
+  title: string;
+  description: string;
+  duration_minutes: number;
+  total_questions: number;
+  passing_score: number;
+  questions: LifecycleDiagnosticQuestion[];
+}
+
+export interface SkillGapItem {
+  competency_id: string;
+  competency_name: string;
+  assessed_score: number;
+  target_score: number;
+  gap_amount: number;
+  severity: "High" | "Medium" | "Low" | "None";
+  priority: number;
+  misconceptions: string[];
+  recommended_focus: string;
+}
+
+export interface SkillGapResponse {
+  user_id: string;
+  overall_score: number;
+  correct_count: number;
+  total_questions: number;
+  assessed_competency_scores: Record<string, number>;
+  gaps: SkillGapItem[];
+  critical_competency: SkillGapItem | null;
+  high_priority_gaps_count: number;
+  misconceptions_detected: Array<{
+    question_id: string;
+    competency_id: string;
+    skill: string;
+    misconception: string;
+    chosen_index?: number;
+    correct_index: number;
+    official_citation: string;
+  }>;
+  engine_diagnosis: string;
+}
+
+export interface MappedCourseItem {
+  id: string;
+  igot_course_id: string;
+  title: string;
+  provider: string;
+  duration: string;
+  duration_minutes: number;
+  karma_points: number;
+  level: string;
+  mapped_competency_level: string;
+  official_url: string;
+  match_reason: string;
+  learning_outcomes: string[];
+  enrolled: boolean;
+  competency_id: string;
+}
+
+export interface CourseMappingResponse {
+  user_id: string;
+  target_competencies: string[];
+  mapped_courses_count: number;
+  mapped_courses: MappedCourseItem[];
+  total_karma_points: number;
+  total_duration_hours: number;
+}
+
+export interface LearningPathModule {
+  id: string;
+  title: string;
+  duration: string;
+  type: "theory" | "lab" | "quiz";
+  completed: boolean;
+  concept: string;
+}
+
+export interface LearningPathPhase {
+  phase_number: number;
+  title: string;
+  subtitle: string;
+  status: "in_progress" | "ready" | "locked";
+  progress: number;
+  duration: string;
+  description: string;
+  modules: LearningPathModule[];
+}
+
+export interface LearningPathResponse {
+  user_id: string;
+  title: string;
+  cadre: string;
+  total_phases: number;
+  total_modules: number;
+  completed_modules: number;
+  overall_progress_pct: number;
+  total_hours: string;
+  phases: LearningPathPhase[];
+  readiness_for_verification: boolean;
+  milestone_action: string;
+}
+
+export interface VerificationEvaluationItem {
+  id: string;
+  skill: string;
+  competency_id: string;
+  question: string;
+  options: string[];
+  chosen_index?: number;
+  correct_index: number;
+  is_correct: boolean;
+  explanation: string;
+  official_citation: string;
+  code_snippet?: string;
+}
+
+export interface VerificationSubmitResponse {
+  user_id: string;
+  score: number;
+  passed: boolean;
+  correct_count: number;
+  total_questions: number;
+  evaluations: VerificationEvaluationItem[];
+  mastery_status: string;
+}
+
+export interface CompetencyDeltaItem {
+  competency_id: string;
+  before: number;
+  after: number;
+  delta: number;
+  percentage_growth: number;
+}
+
+export interface CompetencyUpdateResponse {
+  success: boolean;
+  user_id: string;
+  verification_hash: string;
+  before_scores: Record<string, number>;
+  after_scores: Record<string, number>;
+  overall_proficiency_before: number;
+  overall_proficiency_after: number;
+  promotion_readiness_before: number;
+  promotion_readiness_after: number;
+  competency_deltas: CompetencyDeltaItem[];
+  frac_level_before: string;
+  frac_level_after: string;
+  evidence_entries_created: number;
+  certificate: {
+    certificate_id: string;
+    recipient_name: string;
+    employee_id: string;
+    karmayogi_id: string;
+    cadre: string;
+    ministry: string;
+    competency_awarded: string;
+    frac_level: string;
+    score_verified: string;
+    verification_hash: string;
+    issuing_authority: string;
+    issued_at: string;
+  };
+}
+
+export function fetchLifecycleProfile(userId = "user-001") {
+  return apiFetch<LifecycleProfileResponse>(`/lifecycle/profile/${userId}`);
+}
+
+export function fetchDiagnosticAssessment(assessmentId = "asmt-cadre-diagnostic") {
+  return apiFetch<LifecycleDiagnosticResponse>(`/lifecycle/diagnostic-assessment/${assessmentId}`);
+}
+
+export function runSkillGapEngine(data: {
+  user_id?: string;
+  assessment_id?: string;
+  answers: Record<string, number>;
+}) {
+  return apiFetch<SkillGapResponse>("/lifecycle/skill-gap-engine", {
+    method: "POST",
+    body: JSON.stringify({ user_id: "user-001", assessment_id: "asmt-cadre-diagnostic", ...data }),
+  });
+}
+
+export function mapIgotCourses(data: { user_id?: string; gap_competency_ids: string[] }) {
+  return apiFetch<CourseMappingResponse>("/lifecycle/course-mapping", {
+    method: "POST",
+    body: JSON.stringify({ user_id: "user-001", ...data }),
+  });
+}
+
+export function generatePersonalizedLearningPath(data: {
+  user_id?: string;
+  mapped_course_ids?: string[];
+  critical_competency_id?: string;
+}) {
+  return apiFetch<LearningPathResponse>("/lifecycle/learning-path", {
+    method: "POST",
+    body: JSON.stringify({ user_id: "user-001", ...data }),
+  });
+}
+
+export function fetchVerificationAssessment() {
+  return apiFetch<LifecycleDiagnosticResponse>("/lifecycle/verification-assessment");
+}
+
+export function submitVerificationAssessment(data: {
+  user_id?: string;
+  answers: Record<string, number>;
+}) {
+  return apiFetch<VerificationSubmitResponse>("/lifecycle/verify-assessment", {
+    method: "POST",
+    body: JSON.stringify({ user_id: "user-001", ...data }),
+  });
+}
+
+export function applyCompetencyUpdate(data: {
+  user_id?: string;
+  verification_score: number;
+  target_competencies?: string[];
+  notes?: string;
+}) {
+  return apiFetch<CompetencyUpdateResponse>("/lifecycle/update-competency", {
+    method: "POST",
+    body: JSON.stringify({ user_id: "user-001", ...data }),
+  });
+}
+

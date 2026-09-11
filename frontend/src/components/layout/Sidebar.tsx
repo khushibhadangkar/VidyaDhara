@@ -13,12 +13,14 @@ import {
   Sparkles,
   Bot,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Workflow
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
 export type NavScreen = 
   | 'home'
+  | 'lifecycle'
   | 'competencies'
   | 'assessment'
   | 'journey'
@@ -50,6 +52,7 @@ export default function Sidebar({
 
   const navItems: { id: NavScreen; label: string; icon: React.ReactNode; badge?: string }[] = [
     { id: 'home', label: t.overview, icon: <Compass className="w-4 h-4" strokeWidth={1.75} /> },
+    { id: 'lifecycle', label: t.competencyLifecycle || 'Competency Pipeline', icon: <Workflow className="w-4 h-4" strokeWidth={1.75} />, badge: '7-Step' },
     { id: 'competencies', label: t.myCompetencies, icon: <Layers className="w-4 h-4" strokeWidth={1.75} /> },
     { id: 'assessment', label: t.assessments, icon: <CheckSquare className="w-4 h-4" strokeWidth={1.75} /> },
     { id: 'journey', label: t.myLearning, icon: <Route className="w-4 h-4" strokeWidth={1.75} /> },

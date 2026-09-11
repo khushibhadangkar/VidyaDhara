@@ -26,6 +26,7 @@ from app.routers import (
     practice,
     competency_profile,
     missions_router,
+    lifecycle,
 )
 
 app = FastAPI(
@@ -67,6 +68,7 @@ for router in [
     practice.router,
     competency_profile.router,
     missions_router.router,
+    lifecycle.router,
 ]:
     app.include_router(router, prefix=API_V1)
 

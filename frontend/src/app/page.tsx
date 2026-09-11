@@ -21,6 +21,7 @@ import PdfLabScreen from '@/components/screens/PdfLabScreen';
 import IGotResourcesScreen from '@/components/screens/IGotResourcesScreen';
 import ProgressScreen from '@/components/screens/ProgressScreen';
 import EvidenceScreen from '@/components/screens/EvidenceScreen';
+import CompetencyLifecycleScreen from '@/components/screens/CompetencyLifecycleScreen';
 
 // AI Drawer, Tour & Preloader
 import AskVidyaDharaDrawer from '@/components/assistant/AskVidyaDharaDrawer';
@@ -126,6 +127,7 @@ export default function VidyaDharaApp() {
                 onContinueJourney={() => setCurrentScreen('journey')}
                 onBrowseCourses={() => setCurrentScreen('courses')}
                 onOpenDemoTour={() => handleOpenTour('general')}
+                onOpenLifecycle={() => setCurrentScreen('lifecycle')}
               />
 
               {/* Middle 3-Column Row: Constellation (4), Growth Areas (4), Learning Path (4) */}
@@ -172,6 +174,15 @@ export default function VidyaDharaApp() {
                 </div>
               </div>
             </div>
+          )}
+
+          {currentScreen === 'lifecycle' && (
+            <CompetencyLifecycleScreen
+              onBack={() => setCurrentScreen('home')}
+              onExploreCourses={() => setCurrentScreen('courses')}
+              onViewCompetencies={() => setCurrentScreen('competencies')}
+              onViewEvidence={() => setCurrentScreen('evidence')}
+            />
           )}
 
           {currentScreen === 'competencies' && (

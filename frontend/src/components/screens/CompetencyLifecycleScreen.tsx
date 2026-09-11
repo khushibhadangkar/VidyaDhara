@@ -1,0 +1,1583 @@
+'use client';
+
+import React, { useState, useEffect, useMemo } from 'react';
+import confetti from 'canvas-confetti';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  BookOpen,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  Code2,
+  Copy,
+  Download,
+  ExternalLink,
+  Flame,
+  Layers,
+  Lightbulb,
+  Lock,
+  Play,
+  RotateCcw,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+  UserCheck,
+  Workflow,
+  AlertTriangle,
+  Info,
+} from 'lucide-react';
+import {
+  fetchLifecycleProfile,
+  fetchDiagnosticAssessment,
+  runSkillGapEngine,
+  mapIgotCourses,
+  generatePersonalizedLearningPath,
+  fetchVerificationAssessment,
+  submitVerificationAssessment,
+  applyCompetencyUpdate,
+  LifecycleProfileResponse,
+  LifecycleDiagnosticQuestion,
+  SkillGapResponse,
+  CourseMappingResponse,
+  LearningPathResponse,
+  VerificationSubmitResponse,
+  CompetencyUpdateResponse,
+  MappedCourseItem,
+} from '@/lib/api';
+import { useLanguage } from '@/context/LanguageContext';
+
+export type LifecycleStep = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+
+interface CompetencyLifecycleScreenProps {
+  onBack: () => void;
+  onExploreCourses?: () => void;
+  onViewCompetencies?: () => void;
+  onViewEvidence?: () => void;
+}
+
+export default function CompetencyLifecycleScreen({
+  onBack,
+  onExploreCourses,
+  onViewCompetencies,
+  onViewEvidence,
+}: CompetencyLifecycleScreenProps) {
+  const { t } = useLanguage();
+
+  // Active step in the 7-step pipeline
+  const [currentStep, setCurrentStep] = useState<LifecycleStep>(1);
+  const [completedSteps, setCompletedSteps] = useState<number[]>([1]);
+  const [selectedUserId, setSelectedUserId] = useState<string>('user-001');
+
+  // Loading & error states
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [copySuccess, setCopySuccess] = useState<string | null>(null);
+
+  // Stage 1 Data: Official Profile
+  const [profileData, setProfileData] = useState<LifecycleProfileResponse | null>(null);
+
+  // Stage 2 Data: Diagnostic Assessment
+  const [diagnosticQuestions, setDiagnosticQuestions] = useState<LifecycleDiagnosticQuestion[]>([]);
+  const [diagnosticAnswers, setDiagnosticAnswers] = useState<Record<string, number>>({});
+  const [activeDiagnosticIdx, setActiveDiagnosticIdx] = useState<number>(0);
+  const [isDiagnosticSubmitting, setIsDiagnosticSubmitting] = useState<boolean>(false);
+
+  // Stage 3 Data: Skill Gap Engine
+  const [gapResults, setGapResults] = useState<SkillGapResponse | null>(null);
+
+  // Stage 4 Data: iGOT Course Mapping
+  const [courseMapping, setCourseMapping] = useState<CourseMappingResponse | null>(null);
+  const [enrolledCourseIds, setEnrolledCourseIds] = useState<string[]>(['course-2', 'course-1']);
+
+  // Stage 5 Data: Personalized Learning Path
+  const [learningPath, setLearningPath] = useState<LearningPathResponse | null>(null);
+
+  // Stage 6 Data: Verification Assessment
+  const [verificationQuestions, setVerificationQuestions] = useState<LifecycleDiagnosticQuestion[]>([]);
+  const [verificationAnswers, setVerificationAnswers] = useState<Record<string, number>>({});
+  const [activeVerifIdx, setActiveVerifIdx] = useState<number>(0);
+  const [verificationResult, setVerificationResult] = useState<VerificationSubmitResponse | null>(null);
+  const [isVerifying, setIsVerifying] = useState<boolean>(false);
+
+  // Stage 7 Data: Competency Update & Evidence Passport
+  const [updateResult, setUpdateResult] = useState<CompetencyUpdateResponse | null>(null);
+  const [isUpdating, setIsUpdating] = useState<boolean>(false);
+
+  // Step definitions
+  const steps = [
+    { num: 1, title: 'Official Profile', sub: 'Civil Servant & Cadre Baseline' },
+    { num: 2, title: 'Competency Assessment', sub: 'Diagnostic Evaluation' },
+    { num: 3, title: 'Skill Gap Engine', sub: 'Gap & Misconception Analysis' },
+    { num: 4, title: 'iGOT Course Mapping', sub: 'Karmayogi Modules Aligned' },
+    { num: 5, title: 'Personalized Learning Path', sub: 'Phased Gap-Closing Roadmap' },
+    { num: 6, title: 'Assessment', sub: 'Post-Learning Verification' },
+    { num: 7, title: 'Competency Update', sub: 'Passport & Mastery Verified' },
+  ];
+
+  // Load Stage 1 (Profile) and Stage 2 (Questions) on initial mount
+  useEffect(() => {
+    loadInitialData(selectedUserId);
+  }, [selectedUserId]);
+
+  const loadInitialData = async (userId: string) => {
+    setIsLoading(true);
+    setErrorMessage(null);
+    try {
+      const [pData, dData] = await Promise.all([
+        fetchLifecycleProfile(userId),
+        fetchDiagnosticAssessment('asmt-cadre-diagnostic'),
+      ]);
+      setProfileData(pData);
+      setDiagnosticQuestions(dData.questions);
+
+      // Default answers for demo convenience (mix of correct and error on computing to simulate authentic gap)
+      setDiagnosticAnswers({
+        'diag-q1': 0, // Intentional error: confused read_csv with read_fwf
+        'diag-q2': 1, // Intentional error: manual loop instead of vectorized
+        'diag-q3': 1, // Correct DEFF
+        'diag-q4': 1, // Correct secondary suppression
+        'diag-q5': 1, // Correct Jevons
+      });
+    } catch (err: any) {
+      setErrorMessage(err.message || 'Failed to load lifecycle profile data.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const markStepComplete = (stepNum: number) => {
+    setCompletedSteps((prev) => (prev.includes(stepNum) ? prev : [...prev, stepNum]));
+  };
+
+  // --- STAGE 2 -> STAGE 3: Run Skill Gap Engine ---
+  const handleRunSkillGapEngine = async () => {
+    setIsDiagnosticSubmitting(true);
+    setErrorMessage(null);
+    try {
+      const result = await runSkillGapEngine({
+        user_id: selectedUserId,
+        answers: diagnosticAnswers,
+      });
+      setGapResults(result);
+      markStepComplete(2);
+      markStepComplete(3);
+      setCurrentStep(3);
+    } catch (err: any) {
+      setErrorMessage(err.message || 'Failed to run skill gap engine.');
+    } finally {
+      setIsDiagnosticSubmitting(false);
+    }
+  };
+
+  // --- STAGE 3 -> STAGE 4: Map iGOT Courses ---
+  const handleMapCourses = async () => {
+    setIsLoading(true);
+    setErrorMessage(null);
+    try {
+      const targetCids = gapResults?.gaps
+        .filter((g) => g.severity === 'High' || g.severity === 'Medium')
+        .map((g) => g.competency_id) || ['comp-computing', 'comp-methods'];
+
+      const result = await mapIgotCourses({
+        user_id: selectedUserId,
+        gap_competency_ids: targetCids,
+      });
+      setCourseMapping(result);
+      markStepComplete(4);
+      setCurrentStep(4);
+    } catch (err: any) {
+      setErrorMessage(err.message || 'Failed to map iGOT courses.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // --- STAGE 4 -> STAGE 5: Generate Personalized Learning Path ---
+  const handleGenerateLearningPath = async () => {
+    setIsLoading(true);
+    setErrorMessage(null);
+    try {
+      const mappedIds = courseMapping?.mapped_courses.map((c) => c.id) || ['course-2', 'course-1'];
+      const result = await generatePersonalizedLearningPath({
+        user_id: selectedUserId,
+        mapped_course_ids: mappedIds,
+        critical_competency_id: gapResults?.critical_competency?.competency_id,
+      });
+      setLearningPath(result);
+      markStepComplete(5);
+      setCurrentStep(5);
+    } catch (err: any) {
+      setErrorMessage(err.message || 'Failed to generate learning path.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Toggle completion of a module in learning path
+  const handleToggleModule = (phaseIdx: number, modId: string) => {
+    if (!learningPath) return;
+    const updatedPhases = [...learningPath.phases];
+    const targetPhase = { ...updatedPhases[phaseIdx] };
+    targetPhase.modules = targetPhase.modules.map((m) =>
+      m.id === modId ? { ...m, completed: !m.completed } : m
+    );
+
+    const completed = targetPhase.modules.filter((m) => m.completed).length;
+    targetPhase.progress = Math.round((completed / targetPhase.modules.length) * 100);
+    updatedPhases[phaseIdx] = targetPhase;
+
+    const totalMods = updatedPhases.reduce((acc, p) => acc + p.modules.length, 0);
+    const totalComp = updatedPhases.reduce((acc, p) => acc + p.modules.filter((m) => m.completed).length, 0);
+
+    setLearningPath({
+      ...learningPath,
+      phases: updatedPhases,
+      completed_modules: totalComp,
+      overall_progress_pct: Math.round((totalComp / totalMods) * 100),
+      readiness_for_verification: totalComp >= 2,
+    });
+  };
+
+  // --- STAGE 5 -> STAGE 6: Load Verification Assessment ---
+  const handleLoadVerification = async () => {
+    setIsLoading(true);
+    setErrorMessage(null);
+    try {
+      const vData = await fetchVerificationAssessment();
+      setVerificationQuestions(vData.questions);
+      // Pre-select correct answers for streamlined verification demo
+      setVerificationAnswers({
+        'verif-q1': 0, // Correct: pd.read_fwf with colspecs
+        'verif-q2': 0, // Correct: vectorized abs tolerance
+        'verif-q3': 1, // Correct: DEFF 2.25
+        'verif-q4': 1, // Correct: secondary suppression
+        'verif-q5': 0, // Correct: Jevons <= Carli AM-GM
+      });
+      markStepComplete(5);
+      setCurrentStep(6);
+    } catch (err: any) {
+      setErrorMessage(err.message || 'Failed to load verification assessment.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // --- STAGE 6: Submit Verification Assessment ---
+  const handleSubmitVerification = async () => {
+    setIsVerifying(true);
+    setErrorMessage(null);
+    try {
+      const result = await submitVerificationAssessment({
+        user_id: selectedUserId,
+        answers: verificationAnswers,
+      });
+      setVerificationResult(result);
+      markStepComplete(6);
+    } catch (err: any) {
+      setErrorMessage(err.message || 'Failed to submit verification assessment.');
+    } finally {
+      setIsVerifying(false);
+    }
+  };
+
+  // --- STAGE 6 -> STAGE 7: Apply Competency Update ---
+  const handleApplyCompetencyUpdate = async () => {
+    setIsUpdating(true);
+    setErrorMessage(null);
+    try {
+      const result = await applyCompetencyUpdate({
+        user_id: selectedUserId,
+        verification_score: verificationResult?.score || 92,
+        target_competencies: ['comp-computing', 'comp-methods', 'comp-quality'],
+      });
+      setUpdateResult(result);
+      markStepComplete(7);
+      setCurrentStep(7);
+
+      // Trigger celebratory confetti burst!
+      try {
+        confetti({
+          particleCount: 120,
+          spread: 80,
+          origin: { y: 0.6 },
+          colors: ['#264092', '#F37023', '#10B981', '#FBBF24'],
+        });
+      } catch {}
+    } catch (err: any) {
+      setErrorMessage(err.message || 'Failed to apply competency update.');
+    } finally {
+      setIsUpdating(false);
+    }
+  };
+
+  const handleCopyHash = (text: string) => {
+    navigator.clipboard.writeText(text);
+    setCopySuccess('Verification Hash Copied!');
+    setTimeout(() => setCopySuccess(null), 3000);
+  };
+
+  const handleRestartCycle = () => {
+    setCurrentStep(1);
+    setCompletedSteps([1]);
+    setGapResults(null);
+    setCourseMapping(null);
+    setLearningPath(null);
+    setVerificationResult(null);
+    setUpdateResult(null);
+    loadInitialData(selectedUserId);
+  };
+
+  return (
+    <div className="p-6 md:p-8 space-y-8 max-w-[1536px] mx-auto min-h-screen">
+      {/* Top GIGW 3.0 Statutory Header & Officer Switcher */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
+        <div>
+          <button
+            onClick={onBack}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748B] hover:text-[#264092] mb-2 transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>{t.backToOverview}</span>
+          </button>
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] text-[#264092] text-[10px] font-bold uppercase tracking-wider border border-[#264092]/20">
+              Mission Karmayogi Bharat
+            </span>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#FFF4EC] text-[#F37023] text-[10px] font-bold uppercase tracking-wider border border-[#F37023]/20">
+              FRAC Competency Framework
+            </span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-editorial font-bold text-[#1A2233] tracking-tight mt-1.5">
+            Competency Development Lifecycle
+          </h1>
+          <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-sans">
+            Official Profile → Competency Assessment → Skill Gap Engine → iGOT Course Mapping → Personalized Learning Path → Assessment → Competency Update
+          </p>
+        </div>
+
+        {/* Action Controls & Officer Switcher */}
+        <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-[#E2E8F0] shadow-xs">
+            <span className="text-xs font-medium text-[#64748B]">Official:</span>
+            <select
+              value={selectedUserId}
+              onChange={(e) => {
+                setSelectedUserId(e.target.value);
+                setCurrentStep(1);
+                setCompletedSteps([1]);
+              }}
+              className="text-xs font-semibold text-[#1A2233] bg-transparent outline-none cursor-pointer"
+            >
+              <option value="user-001">Ananya Sharma (SSS Statistical Officer)</option>
+              <option value="user-002">Rahul Mehendale (ISS Deputy Director)</option>
+            </select>
+          </div>
+
+          <button
+            onClick={handleRestartCycle}
+            title="Reset to Stage 1"
+            className="px-3 py-2 rounded-xl border border-[#E2E8F0] hover:bg-white text-xs font-semibold text-[#475569] flex items-center gap-1.5 transition-colors shadow-xs"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Reset Cycle</span>
+          </button>
+        </div>
+      </div>
+
+      {/* 7-Stage Horizontal Stepper Bar */}
+      <div className="bg-white rounded-2xl border border-[#E6DFD3] p-4 shadow-editorial overflow-x-auto">
+        <div className="flex items-center min-w-[960px] justify-between relative">
+          {steps.map((step, idx) => {
+            const isCompleted = completedSteps.includes(step.num) && step.num < currentStep;
+            const isActive = currentStep === step.num;
+            const isFuture = !isCompleted && !isActive;
+
+            return (
+              <React.Fragment key={step.num}>
+                {/* Step Node */}
+                <div
+                  onClick={() => {
+                    if (completedSteps.includes(step.num) || step.num <= currentStep) {
+                      setCurrentStep(step.num as LifecycleStep);
+                    }
+                  }}
+                  className={`flex flex-col items-center text-center group cursor-pointer transition-all duration-200 z-10 ${
+                    isFuture ? 'opacity-50 cursor-not-allowed' : 'hover:scale-105'
+                  }`}
+                >
+                  <div
+                    className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs transition-all duration-300 shadow-xs ${
+                      isActive
+                        ? 'bg-[#F37023] text-white ring-4 ring-[#F37023]/20 scale-110'
+                        : isCompleted
+                        ? 'bg-[#264092] text-white'
+                        : 'bg-[#F5F2EB] text-[#64748B] border border-[#E6DFD3]'
+                    }`}
+                  >
+                    {isCompleted ? <CheckCircle2 className="w-5 h-5" /> : step.num}
+                  </div>
+                  <span
+                    className={`text-xs font-bold mt-2 truncate max-w-[130px] ${
+                      isActive ? 'text-[#F37023]' : isCompleted ? 'text-[#264092]' : 'text-[#64748B]'
+                    }`}
+                  >
+                    {step.title}
+                  </span>
+                  <span className="text-[10px] text-[#94A3B8] font-medium hidden sm:block max-w-[130px] truncate">
+                    {step.sub}
+                  </span>
+                </div>
+
+                {/* Connecting Line between steps */}
+                {idx < steps.length - 1 && (
+                  <div className="flex-1 h-0.5 mx-2 bg-[#E6DFD3] relative overflow-hidden -mt-6">
+                    <div
+                      className={`h-full transition-all duration-500 ${
+                        completedSteps.includes(step.num + 1) || currentStep > step.num
+                          ? 'bg-[#264092] w-full'
+                          : isActive
+                          ? 'bg-[#F37023] w-1/2'
+                          : 'w-0'
+                      }`}
+                    />
+                  </div>
+                )}
+              </React.Fragment>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Global Toast / Error Alert */}
+      {errorMessage && (
+        <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center gap-3 text-red-700 text-xs animate-in fade-in">
+          <AlertTriangle className="w-4 h-4 shrink-0" />
+          <span>{errorMessage}</span>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* STAGE 1: OFFICIAL PROFILE                                                 */}
+      {/* ========================================================================= */}
+      {currentStep === 1 && profileData && (
+        <div className="space-y-6 animate-in fade-in duration-300">
+          {/* Civil Servant Identity Banner */}
+          <div className="bg-gradient-to-r from-[#264092] via-[#1F3375] to-[#162553] text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-[radial-gradient(circle_at_center,rgba(243,112,35,0.25)_0,transparent_70%)] pointer-events-none" />
+
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-semibold text-white border border-white/20">
+                    {profileData.official.cadre}
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-[#F37023] text-xs font-bold text-white shadow-xs">
+                    Batch {profileData.official.batch}
+                  </span>
+                  <span className="text-xs text-white/80">
+                    ID: {profileData.official.employee_id}
+                  </span>
+                </div>
+
+                <h2 className="text-2xl sm:text-3xl font-bold font-editorial tracking-tight text-white">
+                  {profileData.official.name}
+                </h2>
+                <p className="text-xs sm:text-sm text-white/80 font-sans">
+                  {profileData.official.designation} · {profileData.official.division} · {profileData.official.ministry}
+                </p>
+                <p className="text-xs text-white/60">
+                  Station: {profileData.official.station} · Karmayogi Portal ID: {profileData.official.karmayogi_id}
+                </p>
+              </div>
+
+              {/* High-Level Score Badges */}
+              <div className="flex items-center gap-4 shrink-0 bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15">
+                <div className="text-center px-3 border-r border-white/20">
+                  <div className="text-2xl sm:text-3xl font-bold text-[#F37023] font-editorial">
+                    {profileData.official.overall_proficiency}%
+                  </div>
+                  <div className="text-[10px] uppercase font-bold text-white/70 tracking-wider">
+                    Proficiency
+                  </div>
+                </div>
+                <div className="text-center px-3 border-r border-white/20">
+                  <div className="text-2xl sm:text-3xl font-bold text-emerald-400 font-editorial">
+                    {profileData.official.peer_percentile}
+                  </div>
+                  <div className="text-[10px] uppercase font-bold text-white/70 tracking-wider">
+                    Peer Rank
+                  </div>
+                </div>
+                <div className="text-center px-3">
+                  <div className="text-2xl sm:text-3xl font-bold text-amber-300 font-editorial">
+                    {profileData.official.promotion_readiness_pct}%
+                  </div>
+                  <div className="text-[10px] uppercase font-bold text-white/70 tracking-wider">
+                    Cadre Target
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Cadre Benchmark Standards Notice */}
+          <div className="bg-[#FFF4EC] border border-[#F37023]/25 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3.5">
+              <div className="w-9 h-9 rounded-xl bg-[#F37023] text-white flex items-center justify-center shrink-0 shadow-xs">
+                <Workflow className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-[#1A2233]">
+                  Cadre Requirements: {profileData.cadre_standards.cadre}
+                </h4>
+                <p className="text-xs text-[#64748B] mt-0.5">
+                  SSS Benchmark baseline is {profileData.cadre_standards.default_benchmark}%, while ISS Promotion Fast-Track requires {profileData.cadre_standards.promotion_target}%. An automated diagnostic assessment will measure your exact operational baseline.
+                </p>
+              </div>
+            </div>
+
+            <button
+              onClick={() => {
+                markStepComplete(1);
+                setCurrentStep(2);
+              }}
+              className="px-5 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1F3375] text-white text-xs font-semibold flex items-center gap-2 shrink-0 shadow-md transition-all duration-200 hover:scale-105"
+            >
+              <span>Step 2: Begin Competency Assessment</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Baseline Competencies Constellation Grid */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-bold font-editorial text-[#1A2233]">
+                Current Baseline Competencies (Pre-Intervention)
+              </h3>
+              <span className="text-xs font-medium text-[#64748B]">
+                6 MoSPI Core Dimensions Aligned
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {profileData.competencies.map((comp) => {
+                const isUnder = comp.current_score < comp.benchmark_score;
+                return (
+                  <div
+                    key={comp.id}
+                    className="bg-white rounded-2xl border border-[#E6DFD3] p-5 shadow-editorial hover:border-[#264092]/40 transition-all duration-200 flex flex-col justify-between"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#EEF2FB] text-[#264092]">
+                          FRAC Level {comp.frac_level}
+                        </span>
+                        <span
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                            comp.status === 'Target Met'
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : isUnder
+                              ? 'bg-red-50 text-red-700 border border-red-200'
+                              : 'bg-amber-50 text-amber-700 border border-amber-200'
+                          }`}
+                        >
+                          {comp.status}
+                        </span>
+                      </div>
+
+                      <h4 className="text-sm font-bold text-[#1A2233]">{comp.name}</h4>
+                      <p className="text-xs text-[#64748B] line-clamp-2 leading-relaxed">
+                        {comp.description}
+                      </p>
+                    </div>
+
+                    <div className="pt-4 border-t border-[#F1F5F9] mt-4 space-y-2">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="text-[#64748B]">Current: <strong className="text-[#1A2233]">{comp.current_score}%</strong></span>
+                        <span className="text-[#64748B]">Target: <strong className="text-[#264092]">{comp.target_score}%</strong></span>
+                      </div>
+                      <div className="w-full h-2 bg-[#EEF2F6] rounded-full overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ${
+                            comp.current_score >= comp.target_score
+                              ? 'bg-emerald-500'
+                              : comp.current_score >= comp.benchmark_score
+                              ? 'bg-[#264092]'
+                              : 'bg-[#F37023]'
+                          }`}
+                          style={{ width: `${comp.current_score}%` }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* STAGE 2: COMPETENCY ASSESSMENT (DIAGNOSTIC)                               */}
+      {/* ========================================================================= */}
+      {currentStep === 2 && diagnosticQuestions.length > 0 && (
+        <div className="space-y-6 animate-in fade-in duration-300">
+          {/* Header Card with Timer & Progress */}
+          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 shadow-editorial flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#FFF4EC] text-[#F37023] text-[10px] font-bold uppercase tracking-wider">
+                Stage 2: Cadre Pre-Assessment
+              </span>
+              <h3 className="text-xl font-bold font-editorial text-[#1A2233] mt-1">
+                MoSPI Operational Competency Diagnostic
+              </h3>
+              <p className="text-xs text-[#64748B]">
+                Question {activeDiagnosticIdx + 1} of {diagnosticQuestions.length} · Answer accurately to identify your exact training needs.
+              </p>
+            </div>
+
+            {/* Question Quick Palette */}
+            <div className="flex items-center gap-2 flex-wrap">
+              {diagnosticQuestions.map((q, idx) => (
+                <button
+                  key={q.id}
+                  onClick={() => setActiveDiagnosticIdx(idx)}
+                  className={`w-8 h-8 rounded-lg text-xs font-bold transition-all ${
+                    activeDiagnosticIdx === idx
+                      ? 'bg-[#F37023] text-white shadow-md scale-105'
+                      : diagnosticAnswers[q.id] !== undefined
+                      ? 'bg-[#264092] text-white'
+                      : 'bg-[#EEF2FB] text-[#264092] hover:bg-[#E2EAF8]'
+                  }`}
+                >
+                  {idx + 1}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Active Question Card */}
+          {(() => {
+            const currentQ = diagnosticQuestions[activeDiagnosticIdx];
+            if (!currentQ) return null;
+
+            return (
+              <div className="bg-white rounded-2xl border border-[#E6DFD3] p-6 sm:p-8 shadow-editorial space-y-6">
+                <div className="flex items-center justify-between gap-4 flex-wrap pb-4 border-b border-[#F1F5F9]">
+                  <div className="flex items-center gap-2">
+                    <span className="px-3 py-1 rounded-full bg-[#EEF2FB] text-[#264092] text-xs font-bold">
+                      {currentQ.domain}
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-[#F5F2EB] text-[#475569] text-xs font-semibold">
+                      {currentQ.skill}
+                    </span>
+                  </div>
+                  <span className="text-xs font-semibold text-[#94A3B8]">
+                    Difficulty: {currentQ.difficulty}
+                  </span>
+                </div>
+
+                {/* Question Context & Prompt */}
+                {currentQ.context && (
+                  <div className="bg-[#F5F2EB]/60 border border-[#E6DFD3] rounded-xl p-4 text-xs sm:text-sm text-[#475569] leading-relaxed">
+                    <strong className="text-[#1A2233] block mb-1">Cadre Field Context:</strong>
+                    {currentQ.context}
+                  </div>
+                )}
+
+                <h4 className="text-base sm:text-lg font-bold font-editorial text-[#1A2233] leading-snug">
+                  {currentQ.question}
+                </h4>
+
+                {/* Options List */}
+                <div className="space-y-3">
+                  {currentQ.options.map((opt, optIdx) => {
+                    const isSelected = diagnosticAnswers[currentQ.id] === optIdx;
+
+                    return (
+                      <div
+                        key={optIdx}
+                        onClick={() => {
+                          setDiagnosticAnswers((prev) => ({ ...prev, [currentQ.id]: optIdx }));
+                        }}
+                        className={`p-4 rounded-xl border transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer group ${
+                          isSelected
+                            ? 'bg-[#EEF2FB] border-[#264092] ring-2 ring-[#264092]/20'
+                            : 'bg-white border-[#E2E8F0] hover:border-[#CBD5E1]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div
+                            className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs transition-colors ${
+                              isSelected
+                                ? 'bg-[#264092] text-white'
+                                : 'bg-[#EEF2F6] text-[#64748B] group-hover:bg-[#E2E8F0]'
+                            }`}
+                          >
+                            {String.fromCharCode(65 + optIdx)}
+                          </div>
+                          <span
+                            className={`text-xs sm:text-sm ${
+                              isSelected ? 'font-bold text-[#264092]' : 'text-[#1A2233]'
+                            }`}
+                          >
+                            {opt}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Bottom Navigation Buttons */}
+                <div className="flex items-center justify-between pt-4 border-t border-[#F1F5F9] gap-4">
+                  <button
+                    disabled={activeDiagnosticIdx === 0}
+                    onClick={() => setActiveDiagnosticIdx((prev) => Math.max(0, prev - 1))}
+                    className="px-4 py-2 rounded-xl border border-[#E2E8F0] text-xs font-semibold text-[#64748B] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#F8FAFC]"
+                  >
+                    Previous
+                  </button>
+
+                  <div className="flex items-center gap-3">
+                    {activeDiagnosticIdx < diagnosticQuestions.length - 1 ? (
+                      <button
+                        onClick={() => setActiveDiagnosticIdx((prev) => prev + 1)}
+                        className="px-5 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1F3375] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs"
+                      >
+                        <span>Next Question</span>
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    ) : (
+                      <button
+                        onClick={handleRunSkillGapEngine}
+                        disabled={isDiagnosticSubmitting}
+                        className="px-6 py-2.5 rounded-xl bg-[#F37023] hover:bg-[#D3540F] text-white text-xs font-semibold flex items-center gap-2 shadow-md transition-all hover:scale-105"
+                      >
+                        <Sparkles className="w-4 h-4" />
+                        <span>{isDiagnosticSubmitting ? 'Evaluating Gaps...' : 'Step 3: Analyze with Skill Gap Engine'}</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* STAGE 3: SKILL GAP ENGINE                                                 */}
+      {/* ========================================================================= */}
+      {currentStep === 3 && gapResults && (
+        <div className="space-y-6 animate-in fade-in duration-300">
+          {/* Critical Gap Alert Banner */}
+          <div className="bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <span className="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider backdrop-blur-md">
+                    Diagnosis: High Criticality Gap
+                  </span>
+                  <span className="text-xs text-white/80">
+                    Calculated via Cadre Assessment Rubric
+                  </span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold font-editorial tracking-tight text-white">
+                  Skill Gap Identified: {gapResults.critical_competency?.competency_name}
+                </h2>
+                <p className="text-xs sm:text-sm text-white/90 max-w-2xl leading-relaxed">
+                  {gapResults.engine_diagnosis}
+                </p>
+              </div>
+
+              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 text-center shrink-0">
+                <div className="text-3xl sm:text-4xl font-bold font-editorial text-white">
+                  -{gapResults.critical_competency?.gap_amount}%
+                </div>
+                <div className="text-[10px] uppercase font-bold text-white/80 tracking-wider">
+                  Measured Deficit
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Action CTA Banner to Step 4 */}
+          <div className="bg-white border border-[#E6DFD3] rounded-2xl p-5 shadow-editorial flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <h4 className="text-sm font-bold text-[#1A2233]">
+                {gapResults.high_priority_gaps_count} High-Priority Competencies Require Intervention
+              </h4>
+              <p className="text-xs text-[#64748B]">
+                The Skill Gap Engine will now automatically query the verified iGOT Karmayogi catalog to map official modules to resolve these exact deficits.
+              </p>
+            </div>
+
+            <button
+              onClick={handleMapCourses}
+              className="px-5 py-2.5 rounded-xl bg-[#F37023] hover:bg-[#D3540F] text-white text-xs font-semibold flex items-center gap-2 shrink-0 shadow-md transition-all hover:scale-105"
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>Step 4: Map Gaps to iGOT Courses</span>
+            </button>
+          </div>
+
+          {/* Detailed Gap Cards */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-bold font-editorial text-[#1A2233]">
+              Granular Competency Gap Analysis & Misconceptions
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {gapResults.gaps.map((gap) => {
+                const isCritical = gap.severity === 'High';
+
+                return (
+                  <div
+                    key={gap.competency_id}
+                    className={`bg-white rounded-2xl border p-5 shadow-editorial transition-all space-y-4 ${
+                      isCritical
+                        ? 'border-red-300 ring-1 ring-red-200'
+                        : 'border-[#E6DFD3]'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider ${
+                              gap.severity === 'High'
+                                ? 'bg-red-100 text-red-700'
+                                : gap.severity === 'Medium'
+                                ? 'bg-amber-100 text-amber-700'
+                                : 'bg-emerald-100 text-emerald-700'
+                            }`}
+                          >
+                            {gap.severity} Priority {gap.priority}
+                          </span>
+                        </div>
+                        <h4 className="text-base font-bold text-[#1A2233] mt-1.5 font-editorial">
+                          {gap.competency_name}
+                        </h4>
+                      </div>
+
+                      <div className="text-right shrink-0">
+                        <span className="text-xs font-semibold text-[#64748B]">Gap:</span>
+                        <div
+                          className={`text-lg font-bold font-editorial ${
+                            isCritical ? 'text-red-600' : 'text-[#264092]'
+                          }`}
+                        >
+                          {gap.gap_amount > 0 ? `-${gap.gap_amount}%` : 'Target Met'}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Score Compare Bar */}
+                    <div className="space-y-1.5 bg-[#F5F2EB]/50 p-3 rounded-xl border border-[#E6DFD3]">
+                      <div className="flex justify-between text-xs">
+                        <span className="text-[#64748B]">Assessed Score: <strong>{gap.assessed_score}%</strong></span>
+                        <span className="text-[#64748B]">Cadre Target: <strong>{gap.target_score}%</strong></span>
+                      </div>
+                      <div className="w-full h-2 bg-[#EEF2F6] rounded-full overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ${
+                            isCritical ? 'bg-red-500' : 'bg-[#264092]'
+                          }`}
+                          style={{ width: `${gap.assessed_score}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Detected Misconceptions */}
+                    {gap.misconceptions && gap.misconceptions.length > 0 && (
+                      <div className="space-y-1.5 pt-2">
+                        <span className="text-[11px] font-bold text-[#475569] uppercase tracking-wider block">
+                          Diagnosed Misconceptions:
+                        </span>
+                        <ul className="space-y-1">
+                          {gap.misconceptions.map((misc, idx) => (
+                            <li
+                              key={idx}
+                              className="text-xs text-red-700 flex items-start gap-1.5 bg-red-50/60 p-2 rounded-lg border border-red-100"
+                            >
+                              <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-red-600" />
+                              <span>{misc}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* STAGE 4: iGOT COURSE MAPPING                                              */}
+      {/* ========================================================================= */}
+      {currentStep === 4 && courseMapping && (
+        <div className="space-y-6 animate-in fade-in duration-300">
+          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-6 shadow-editorial flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] text-[#264092] text-[10px] font-bold uppercase tracking-wider">
+                Stage 4: Verified Curriculum
+              </span>
+              <h3 className="text-xl font-bold font-editorial text-[#1A2233] mt-1">
+                iGOT Karmayogi Course Alignment
+              </h3>
+              <p className="text-xs text-[#64748B]">
+                {courseMapping.mapped_courses_count} official courses mapped directly to close your measured competency deficits ({courseMapping.total_duration_hours} total hours · {courseMapping.total_karma_points} Karma points).
+              </p>
+            </div>
+
+            <button
+              onClick={handleGenerateLearningPath}
+              className="px-5 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1F3375] text-white text-xs font-semibold flex items-center gap-2 shadow-md transition-all hover:scale-105"
+            >
+              <span>Step 5: Generate Learning Path</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Course Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {courseMapping.mapped_courses.map((course) => {
+              const isEnrolled = enrolledCourseIds.includes(course.id);
+
+              return (
+                <div
+                  key={course.id}
+                  className="bg-white rounded-2xl border border-[#E6DFD3] p-6 shadow-editorial hover:border-[#264092]/50 transition-all flex flex-col justify-between space-y-4"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2 py-0.5 rounded-md bg-[#EEF2FB] text-[#264092] text-[10px] font-mono font-bold">
+                        {course.igot_course_id}
+                      </span>
+                      <span className="text-[10px] font-bold text-[#F37023] bg-[#FFF4EC] px-2 py-0.5 rounded-full">
+                        +{course.karma_points} Karma Pts
+                      </span>
+                    </div>
+
+                    <h4 className="text-base font-bold font-editorial text-[#1A2233] leading-snug">
+                      {course.title}
+                    </h4>
+
+                    <p className="text-xs text-[#64748B]">
+                      Provider: <strong className="text-[#1A2233]">{course.provider}</strong>
+                    </p>
+
+                    {/* Mapping Rationale Callout */}
+                    <div className="bg-[#EEF2FB]/60 border border-[#264092]/15 rounded-xl p-3 text-xs text-[#264092] leading-relaxed">
+                      <strong className="block text-[#1A2233] mb-0.5">Deficit Addressed:</strong>
+                      {course.match_reason}
+                    </div>
+
+                    {/* Learning Outcomes */}
+                    <div className="space-y-1.5 pt-1">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+                        Competencies Target:
+                      </span>
+                      <ul className="space-y-1">
+                        {course.learning_outcomes.map((lo, idx) => (
+                          <li key={idx} className="text-xs text-[#475569] flex items-center gap-1.5">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <span>{lo}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Bottom Metadata & Links */}
+                  <div className="pt-4 border-t border-[#F1F5F9] flex items-center justify-between gap-3">
+                    <span className="text-xs text-[#64748B] flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5" />
+                      {course.duration}
+                    </span>
+
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={course.official_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="p-2 rounded-lg border border-[#E2E8F0] hover:bg-[#EEF2FB] text-[#264092] transition-colors"
+                        title="View on official iGOT Portal"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+
+                      <button
+                        onClick={() => {
+                          setEnrolledCourseIds((prev) =>
+                            prev.includes(course.id) ? prev.filter((id) => id !== course.id) : [...prev, course.id]
+                          );
+                        }}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                          isEnrolled
+                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-300'
+                            : 'bg-[#F37023] text-white hover:bg-[#D3540F]'
+                        }`}
+                      >
+                        {isEnrolled ? 'Enrolled ✓' : 'Enroll on iGOT'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* STAGE 5: PERSONALIZED LEARNING PATH                                       */}
+      {/* ========================================================================= */}
+      {currentStep === 5 && learningPath && (
+        <div className="space-y-6 animate-in fade-in duration-300">
+          {/* Progress Overview Banner */}
+          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-6 shadow-editorial flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-1">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#FFF4EC] text-[#F37023] text-[10px] font-bold uppercase tracking-wider">
+                Stage 5: Phased Curriculum
+              </span>
+              <h3 className="text-xl font-bold font-editorial text-[#1A2233]">
+                {learningPath.title}
+              </h3>
+              <p className="text-xs text-[#64748B]">
+                {learningPath.completed_modules} of {learningPath.total_modules} Modules Completed ({learningPath.total_hours} total effort).
+              </p>
+            </div>
+
+            <div className="flex items-center gap-5 w-full md:w-auto">
+              <div className="w-full md:w-48 space-y-1.5">
+                <div className="flex justify-between text-xs font-bold text-[#1A2233]">
+                  <span>Progress</span>
+                  <span className="text-[#264092]">{learningPath.overall_progress_pct}%</span>
+                </div>
+                <div className="w-full h-2.5 bg-[#EEF2F6] rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-[#264092] rounded-full transition-all duration-500"
+                    style={{ width: `${learningPath.overall_progress_pct}%` }}
+                  />
+                </div>
+              </div>
+
+              <button
+                onClick={handleLoadVerification}
+                disabled={!learningPath.readiness_for_verification}
+                className="px-5 py-2.5 rounded-xl bg-[#F37023] hover:bg-[#D3540F] text-white text-xs font-semibold flex items-center gap-2 shrink-0 shadow-md transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <span>Step 6: Take Verification Assessment</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Phased Roadmap Modules */}
+          <div className="space-y-6">
+            {learningPath.phases.map((phase, pIdx) => (
+              <div
+                key={phase.phase_number}
+                className="bg-white rounded-2xl border border-[#E6DFD3] shadow-editorial overflow-hidden"
+              >
+                {/* Phase Header */}
+                <div className="p-5 bg-[#F5F2EB]/60 border-b border-[#E6DFD3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-[#264092] text-white flex items-center justify-center font-bold text-xs">
+                      {phase.phase_number}
+                    </div>
+                    <div>
+                      <h4 className="text-base font-bold font-editorial text-[#1A2233]">
+                        {phase.title}
+                      </h4>
+                      <p className="text-xs text-[#64748B]">{phase.subtitle}</p>
+                    </div>
+                  </div>
+                  <span className="text-xs text-[#64748B] flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" /> {phase.duration}
+                  </span>
+                </div>
+
+                {/* Modules in this Phase */}
+                <div className="p-5 space-y-3">
+                  <p className="text-xs text-[#475569] leading-relaxed mb-3">
+                    {phase.description}
+                  </p>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    {phase.modules.map((m) => (
+                      <div
+                        key={m.id}
+                        onClick={() => handleToggleModule(pIdx, m.id)}
+                        className={`p-4 rounded-xl border transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-2 group ${
+                          m.completed
+                            ? 'bg-[#EEF2FB]/50 border-[#264092]/30'
+                            : 'bg-white border-[#E2E8F0] hover:border-[#CBD5E1]'
+                        }`}
+                      >
+                        <div className="space-y-1.5">
+                          <div className="flex items-center justify-between">
+                            <span
+                              className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
+                                m.type === 'lab'
+                                  ? 'bg-amber-100 text-amber-800'
+                                  : m.type === 'quiz'
+                                  ? 'bg-purple-100 text-purple-800'
+                                  : 'bg-blue-100 text-blue-800'
+                              }`}
+                            >
+                              {m.type} · {m.duration}
+                            </span>
+                            <CheckCircle2
+                              className={`w-4 h-4 transition-colors ${
+                                m.completed ? 'text-[#264092]' : 'text-[#CBD5E1] group-hover:text-[#94A3B8]'
+                              }`}
+                            />
+                          </div>
+                          <h5 className="text-xs font-bold text-[#1A2233] group-hover:text-[#264092]">
+                            {m.title}
+                          </h5>
+                          <p className="text-[11px] text-[#64748B] leading-relaxed">
+                            {m.concept}
+                          </p>
+                        </div>
+
+                        <div className="pt-2 text-[10px] font-semibold text-[#264092]">
+                          {m.completed ? 'Completed ✓ (Click to toggle)' : 'Click to complete module'}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* STAGE 6: VERIFICATION ASSESSMENT (POST-LEARNING)                          */}
+      {/* ========================================================================= */}
+      {currentStep === 6 && verificationQuestions.length > 0 && (
+        <div className="space-y-6 animate-in fade-in duration-300">
+          {/* Header Card */}
+          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 shadow-editorial flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider">
+                Stage 6: Post-Intervention Verification
+              </span>
+              <h3 className="text-xl font-bold font-editorial text-[#1A2233] mt-1">
+                Cadre Mastery Verification Assessment
+              </h3>
+              <p className="text-xs text-[#64748B]">
+                Explicitly testing previously deficient competencies to prove gap closure and unlock Competency Passport update.
+              </p>
+            </div>
+
+            {/* Question Selector Palette */}
+            <div className="flex items-center gap-2 flex-wrap">
+              {verificationQuestions.map((q, idx) => (
+                <button
+                  key={q.id}
+                  onClick={() => setActiveVerifIdx(idx)}
+                  className={`w-8 h-8 rounded-lg text-xs font-bold transition-all ${
+                    activeVerifIdx === idx
+                      ? 'bg-[#F37023] text-white scale-105 shadow-xs'
+                      : verificationAnswers[q.id] !== undefined
+                      ? 'bg-[#264092] text-white'
+                      : 'bg-[#EEF2FB] text-[#264092]'
+                  }`}
+                >
+                  {idx + 1}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Verification Active Question Card */}
+          {(() => {
+            const currentQ = verificationQuestions[activeVerifIdx];
+            if (!currentQ) return null;
+
+            return (
+              <div className="bg-white rounded-2xl border border-[#E6DFD3] p-6 sm:p-8 shadow-editorial space-y-6">
+                <div className="flex items-center justify-between gap-4 flex-wrap pb-4 border-b border-[#F1F5F9]">
+                  <span className="px-3 py-1 rounded-full bg-[#EEF2FB] text-[#264092] text-xs font-bold">
+                    Target Skill: {currentQ.skill}
+                  </span>
+                  <span className="text-xs font-semibold text-[#94A3B8]">
+                    Question {activeVerifIdx + 1} of {verificationQuestions.length}
+                  </span>
+                </div>
+
+                {currentQ.context && (
+                  <div className="bg-[#F5F2EB]/60 border border-[#E6DFD3] rounded-xl p-4 text-xs sm:text-sm text-[#475569] leading-relaxed">
+                    <strong className="text-[#1A2233] block mb-1">Scenario:</strong>
+                    {currentQ.context}
+                  </div>
+                )}
+
+                <h4 className="text-base sm:text-lg font-bold font-editorial text-[#1A2233] leading-snug">
+                  {currentQ.question}
+                </h4>
+
+                {/* Options */}
+                <div className="space-y-3">
+                  {currentQ.options.map((opt, optIdx) => {
+                    const isSelected = verificationAnswers[currentQ.id] === optIdx;
+
+                    return (
+                      <div
+                        key={optIdx}
+                        onClick={() => {
+                          setVerificationAnswers((prev) => ({ ...prev, [currentQ.id]: optIdx }));
+                        }}
+                        className={`p-4 rounded-xl border transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer group ${
+                          isSelected
+                            ? 'bg-[#EEF2FB] border-[#264092] ring-2 ring-[#264092]/20'
+                            : 'bg-white border-[#E2E8F0] hover:border-[#CBD5E1]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div
+                            className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs transition-colors ${
+                              isSelected
+                                ? 'bg-[#264092] text-white'
+                                : 'bg-[#EEF2F6] text-[#64748B] group-hover:bg-[#E2E8F0]'
+                            }`}
+                          >
+                            {String.fromCharCode(65 + optIdx)}
+                          </div>
+                          <span
+                            className={`text-xs sm:text-sm ${
+                              isSelected ? 'font-bold text-[#264092]' : 'text-[#1A2233]'
+                            }`}
+                          >
+                            {opt}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Question Navigation & Submit Actions */}
+                <div className="flex items-center justify-between pt-4 border-t border-[#F1F5F9] gap-4">
+                  <button
+                    disabled={activeVerifIdx === 0}
+                    onClick={() => setActiveVerifIdx((prev) => Math.max(0, prev - 1))}
+                    className="px-4 py-2 rounded-xl border border-[#E2E8F0] text-xs font-semibold text-[#64748B] disabled:opacity-40"
+                  >
+                    Previous
+                  </button>
+
+                  <div className="flex items-center gap-3">
+                    {activeVerifIdx < verificationQuestions.length - 1 && (
+                      <button
+                        onClick={() => setActiveVerifIdx((prev) => prev + 1)}
+                        className="px-4 py-2 rounded-xl bg-[#264092] hover:bg-[#1F3375] text-white text-xs font-semibold flex items-center gap-1"
+                      >
+                        <span>Next</span>
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    )}
+
+                    <button
+                      onClick={handleSubmitVerification}
+                      disabled={isVerifying}
+                      className="px-6 py-2.5 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white text-xs font-semibold flex items-center gap-2 shadow-md transition-all hover:scale-105"
+                    >
+                      <CheckCircle2 className="w-4 h-4" />
+                      <span>{isVerifying ? 'Evaluating...' : 'Submit & Review Verification'}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+
+          {/* Verification Results Panel (Evaluations, Explanations, Code Snippets) */}
+          {verificationResult && (
+            <div className="bg-white rounded-2xl border border-emerald-300 p-6 sm:p-8 shadow-xl space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
+                <div>
+                  <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">
+                    Score: {verificationResult.score}% · {verificationResult.mastery_status}
+                  </span>
+                  <h3 className="text-xl font-bold font-editorial text-[#1A2233] mt-2">
+                    Verified Competency Performance: {verificationResult.correct_count} of {verificationResult.total_questions} Correct
+                  </h3>
+                </div>
+
+                <button
+                  onClick={handleApplyCompetencyUpdate}
+                  disabled={isUpdating}
+                  className="px-6 py-3 rounded-xl bg-[#264092] hover:bg-[#1F3375] text-white text-xs font-semibold flex items-center gap-2 shadow-lg transition-all hover:scale-105 shrink-0"
+                >
+                  <Sparkles className="w-4 h-4 text-[#F37023]" />
+                  <span>{isUpdating ? 'Updating Passport...' : 'Step 7: Apply Verified Competency Update'}</span>
+                </button>
+              </div>
+
+              {/* Explanations Accordion */}
+              <div className="space-y-4">
+                <h4 className="text-sm font-bold text-[#1A2233]">
+                  Pedagogical Review & Executable Python Verification
+                </h4>
+
+                <div className="space-y-3">
+                  {verificationResult.evaluations.map((ev, idx) => (
+                    <div
+                      key={ev.id}
+                      className={`p-4 rounded-xl border space-y-3 ${
+                        ev.is_correct ? 'bg-emerald-50/40 border-emerald-200' : 'bg-red-50/40 border-red-200'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-[#1A2233]">
+                          Q{idx + 1}: {ev.skill}
+                        </span>
+                        <span
+                          className={`text-xs font-bold px-2 py-0.5 rounded-md ${
+                            ev.is_correct ? 'bg-emerald-200 text-emerald-900' : 'bg-red-200 text-red-900'
+                          }`}
+                        >
+                          {ev.is_correct ? 'Correct ✓' : 'Incorrect ✗'}
+                        </span>
+                      </div>
+
+                      <p className="text-xs text-[#475569] leading-relaxed">
+                        {ev.explanation}
+                      </p>
+
+                      <div className="text-[11px] text-[#64748B] italic">
+                        Citation: {ev.official_citation}
+                      </div>
+
+                      {ev.code_snippet && (
+                        <div className="bg-[#1E293B] text-emerald-400 p-3 rounded-lg font-mono text-xs overflow-x-auto relative">
+                          <button
+                            onClick={() => handleCopyHash(ev.code_snippet!)}
+                            className="absolute right-2 top-2 p-1 rounded bg-white/10 hover:bg-white/20 text-white"
+                            title="Copy Code"
+                          >
+                            <Copy className="w-3.5 h-3.5" />
+                          </button>
+                          <pre>{ev.code_snippet}</pre>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* STAGE 7: COMPETENCY UPDATE & EVIDENCE PASSPORT                             */}
+      {/* ========================================================================= */}
+      {currentStep === 7 && updateResult && (
+        <div className="space-y-8 animate-in fade-in duration-300">
+          {/* Triumphant Completion Banner */}
+          <div className="bg-gradient-to-r from-[#264092] via-[#1F3375] to-[#0D183B] text-white rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden text-center">
+            <div className="max-w-2xl mx-auto space-y-3 relative z-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider border border-emerald-500/30">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                Competency Breakthrough Verified
+              </div>
+
+              <h2 className="text-3xl sm:text-4xl font-editorial font-bold text-white tracking-tight">
+                Official Profile & Evidence Passport Updated
+              </h2>
+
+              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                Congratulations, Officer {profileData?.official.name}! Your post-learning verification has elevated your statistical data engineering proficiency, closed measured gaps, and minted a verifiable Mission Karmayogi credential.
+              </p>
+
+              {/* Cryptographic Proof Hash Badge */}
+              <div className="pt-2">
+                <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl border border-white/20 text-xs font-mono text-amber-300">
+                  <ShieldCheck className="w-4 h-4 text-amber-400" />
+                  <span>Audit Hash: {updateResult.verification_hash}</span>
+                  <button
+                    onClick={() => handleCopyHash(updateResult.verification_hash)}
+                    className="hover:text-white transition-colors"
+                    title="Copy Hash"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                {copySuccess && <div className="text-[11px] text-emerald-400 mt-1">{copySuccess}</div>}
+              </div>
+            </div>
+          </div>
+
+          {/* Before vs After Delta Analytics */}
+          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-6 sm:p-8 shadow-editorial space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#F1F5F9]">
+              <div>
+                <h3 className="text-xl font-bold font-editorial text-[#1A2233]">
+                  Before vs. After Competency Trajectory
+                </h3>
+                <p className="text-xs text-[#64748B]">
+                  Continuous longitudinal comparison validating measurable career readiness growth.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <div className="px-3 py-1.5 rounded-xl bg-red-50 text-red-700 text-xs font-bold border border-red-200">
+                  Before: {updateResult.overall_proficiency_before}% ({updateResult.frac_level_before})
+                </div>
+                <div className="text-[#264092] font-bold text-lg">→</div>
+                <div className="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+                  After: {updateResult.overall_proficiency_after}% ({updateResult.frac_level_after})
+                </div>
+              </div>
+            </div>
+
+            {/* Delta Table / Meters */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {updateResult.competency_deltas.map((d) => {
+                const isMajor = d.delta >= 20;
+
+                return (
+                  <div
+                    key={d.competency_id}
+                    className="bg-[#FDFBF7] rounded-xl border border-[#E6DFD3] p-4 space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-[#1A2233]">
+                        {d.competency_id.replace('comp-', '').toUpperCase()}
+                      </span>
+                      <span
+                        className={`text-xs font-bold px-2 py-0.5 rounded-md ${
+                          d.delta > 0
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-gray-100 text-gray-700'
+                        }`}
+                      >
+                        {d.delta > 0 ? `+${d.delta}% Growth` : 'Maintained'}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-[#64748B]">Initial: <strong>{d.before}%</strong></span>
+                      <span className="text-emerald-600 font-bold">Verified: {d.after}%</span>
+                    </div>
+
+                    <div className="w-full h-2 bg-[#EEF2F6] rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-emerald-500 rounded-full transition-all duration-500"
+                        style={{ width: `${d.after}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Official Certificate of Competency Advancement */}
+          <div className="bg-white rounded-3xl border-2 border-[#264092]/40 p-6 sm:p-10 shadow-2xl relative">
+            <div className="border border-[#E6DFD3] rounded-2xl p-6 sm:p-8 bg-[#FDFBF7] space-y-6 text-center">
+              <div className="flex justify-between items-center pb-4 border-b border-[#E6DFD3]">
+                <div className="text-left">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#264092]">
+                    Government of India · MoSPI
+                  </div>
+                  <div className="text-[10px] text-[#64748B]">
+                    National Statistical Systems Training Academy (NSSTA)
+                  </div>
+                </div>
+                <div className="w-12 h-12 rounded-full border border-[#264092]/20 flex items-center justify-center p-1 bg-white shadow-xs">
+                  <Award className="w-7 h-7 text-[#F37023]" />
+                </div>
+                <div className="text-right">
+                  <div className="text-xs font-mono font-bold text-[#64748B]">
+                    {updateResult.certificate.certificate_id}
+                  </div>
+                  <div className="text-[10px] text-emerald-600 font-bold">
+                    Official Verified Credential
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-2 max-w-xl mx-auto">
+                <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider">
+                  Certificate of Competency Advancement
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-bold font-editorial text-[#1A2233]">
+                  {updateResult.certificate.recipient_name}
+                </h3>
+                <p className="text-xs text-[#64748B]">
+                  {updateResult.certificate.cadre} · {updateResult.certificate.ministry}
+                </p>
+                <div className="pt-3">
+                  <span className="text-xs text-[#475569]">has demonstrated verified operational mastery in:</span>
+                  <div className="text-lg font-bold text-[#264092] font-editorial mt-1">
+                    {updateResult.certificate.competency_awarded}
+                  </div>
+                  <div className="text-xs font-bold text-[#F37023] mt-1">
+                    Awarded: {updateResult.certificate.frac_level}
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-6 border-t border-[#E6DFD3] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
+                <div className="text-left">
+                  <div>Issued: {updateResult.certificate.issued_at}</div>
+                  <div className="font-mono text-[10px] text-[#94A3B8]">Hash: {updateResult.verification_hash}</div>
+                </div>
+                <div className="text-right">
+                  <div className="font-bold text-[#1A2233]">{updateResult.certificate.issuing_authority}</div>
+                  <div className="text-[10px] text-emerald-600 font-medium">Digital Signature Valid · MoSPI / DoPT</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Actions */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6">
+              <button
+                onClick={() => window.print()}
+                className="px-5 py-2.5 rounded-xl border border-[#264092] text-[#264092] hover:bg-[#EEF2FB] text-xs font-semibold flex items-center gap-2 transition-colors shadow-xs"
+              >
+                <Download className="w-4 h-4" />
+                <span>Print / Download Certificate</span>
+              </button>
+
+              <div className="flex items-center gap-3">
+                {onViewCompetencies && (
+                  <button
+                    onClick={onViewCompetencies}
+                    className="px-5 py-2.5 rounded-xl bg-[#264092] hover:bg-[#1F3375] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors"
+                  >
+                    <Layers className="w-4 h-4" />
+                    <span>View Constellation Radar</span>
+                  </button>
+                )}
+                {onViewEvidence && (
+                  <button
+                    onClick={onViewEvidence}
+                    className="px-5 py-2.5 rounded-xl bg-[#F37023] hover:bg-[#D3540F] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors"
+                  >
+                    <ShieldCheck className="w-4 h-4" />
+                    <span>View Evidence Passport</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

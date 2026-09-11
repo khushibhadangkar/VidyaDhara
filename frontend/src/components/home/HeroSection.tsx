@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ArrowRight, CheckCircle2, TrendingUp, Award, Clock, Compass } from 'lucide-react';
+import { ArrowRight, CheckCircle2, TrendingUp, Award, Clock, Compass, Workflow } from 'lucide-react';
 import { MOCK_OFFICER } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -9,9 +9,10 @@ interface HeroSectionProps {
   onContinueJourney: () => void;
   onBrowseCourses?: () => void;
   onOpenDemoTour?: () => void;
+  onOpenLifecycle?: () => void;
 }
 
-export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpenDemoTour }: HeroSectionProps) {
+export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpenDemoTour, onOpenLifecycle }: HeroSectionProps) {
   const { t } = useLanguage();
 
   return (
@@ -49,6 +50,16 @@ export default function HeroSection({ onContinueJourney, onBrowseCourses, onOpen
               {t.continueJourney}
             </span>
           </button>
+
+          {onOpenLifecycle && (
+            <button
+              onClick={onOpenLifecycle}
+              className="px-4 py-2.5 rounded-full bg-[#264092] hover:bg-[#1F3375] text-white text-xs font-bold transition-all shadow-md flex items-center gap-2 hover:scale-105"
+            >
+              <Workflow className="w-4 h-4 text-[#F37023]" />
+              <span>Competency Pipeline (7-Step)</span>
+            </button>
+          )}
 
           {onBrowseCourses && (
             <button

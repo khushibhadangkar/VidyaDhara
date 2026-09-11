@@ -45,6 +45,8 @@ export interface Translations {
   igotCourses: string;
   assessmentResults: string;
   progress: string;
+  competencyLifecycle: string;
+  competencyLifecycleSub: string;
   questionGenerator: string;
   askVidyaDhara: string;
   aiTools: string;
@@ -52,7 +54,7 @@ export interface Translations {
   slogan: string;
   govIndia: string;
   backToOverview: string;
-  
+
   // Header
   searchPlaceholder: string;
   notificationsTitle: string;
@@ -193,6 +195,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     igotCourses: "iGOT Courses",
     assessmentResults: "Test Results",
     progress: "My Progress",
+    competencyLifecycle: "Competency Lifecycle",
+    competencyLifecycleSub: "7-Stage Continuous Learning-to-Performance Pipeline",
     questionGenerator: "Document Lab",
     askVidyaDhara: "Ask AI Assistant",
     aiTools: "AI Tools",
@@ -328,6 +332,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     igotCourses: "iGOT पाठ्यक्रम",
     assessmentResults: "टेस्ट परिणाम",
     progress: "मेरी प्रगति",
+    competencyLifecycle: "दक्षता जीवनचक्र",
+    competencyLifecycleSub: "7-चरणीय सतत शिक्षण से प्रदर्शन चक्र",
     questionGenerator: "दस्तावेज़ लैब",
     askVidyaDhara: "एआई सहायक",
     aiTools: "एआई टूल्स",
@@ -463,6 +469,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     igotCourses: "iGOT अभ्यासक्रम",
     assessmentResults: "चाचणी निकाल",
     progress: "माझी प्रगती",
+    competencyLifecycle: "क्षमता जीवनचक्र",
+    competencyLifecycleSub: "७-टप्प्यांची सतत शिकण्याची कार्यप्रणाली",
     questionGenerator: "दस्तऐवज लॅब",
     askVidyaDhara: "एआय सहाय्यक",
     aiTools: "एआय साधने",

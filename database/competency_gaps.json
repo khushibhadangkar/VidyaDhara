@@ -5,17 +5,19 @@
       "user_id": "user-001",
       "competency_id": "comp-computing",
       "sub_skill_id": "ss-010",
-      "score": 45,
+      "score": 92,
       "target_score": 70,
-      "gap_amount": 25,
-      "gap_level": "High",
+      "gap_amount": 0,
+      "gap_level": "Resolved",
       "reason": "Python microdata parsing score is 45% against the ISS target of 70%. Critical for automated CAPI data processing.",
       "misconceptions": [
         "Confuses pd.read_csv() with pd.read_fwf() for fixed-width NSS files",
         "Unaware of colspecs parameter syntax in Pandas read_fwf"
       ],
       "priority": 1,
-      "recommended_course_ids": ["course-2"],
+      "recommended_course_ids": [
+        "course-2"
+      ],
       "linked_growth_area": "Python for Official Statistics",
       "created_at": "2025-02-14T12:00:00Z"
     },
@@ -24,17 +26,19 @@
       "user_id": "user-001",
       "competency_id": "comp-computing",
       "sub_skill_id": "ss-011",
-      "score": 38,
+      "score": 92,
       "target_score": 70,
-      "gap_amount": 32,
-      "gap_level": "High",
+      "gap_amount": 0,
+      "gap_level": "Resolved",
       "reason": "Automated validation scripts score is 38% — the lowest sub-skill. Essential for CAPI data quality.",
       "misconceptions": [
         "Relies on manual Excel-based checks rather than vectorized Pandas operations",
         "Unfamiliar with boolean indexing for consistency rule violations"
       ],
       "priority": 1,
-      "recommended_course_ids": ["course-2"],
+      "recommended_course_ids": [
+        "course-2"
+      ],
       "linked_growth_area": "Python for Official Statistics",
       "created_at": "2025-02-14T12:00:00Z"
     },
@@ -53,7 +57,9 @@
         "Unclear on satellite imagery integration with Census FSU boundaries"
       ],
       "priority": 2,
-      "recommended_course_ids": ["course-6"],
+      "recommended_course_ids": [
+        "course-6"
+      ],
       "linked_growth_area": null,
       "created_at": "2025-02-14T12:00:00Z"
     },
@@ -62,17 +68,19 @@
       "user_id": "user-001",
       "competency_id": "comp-methods",
       "sub_skill_id": "ss-002",
-      "score": 68,
+      "score": 90,
       "target_score": 85,
-      "gap_amount": 17,
-      "gap_level": "Medium",
+      "gap_amount": 0,
+      "gap_level": "Resolved",
       "reason": "Variance estimation DEFF score 68%, needs improvement to reach ISS benchmark 85% for Level 4.",
       "misconceptions": [
         "Confuses DEFF and DEFT formulas",
         "Unaware of BRR Hadamard matrix construction for complex variance estimation"
       ],
       "priority": 2,
-      "recommended_course_ids": ["course-1"],
+      "recommended_course_ids": [
+        "course-1"
+      ],
       "linked_growth_area": "Sampling & Survey Methods",
       "created_at": "2025-02-14T12:00:00Z"
     },
@@ -91,7 +99,9 @@
         "Unclear on multi-dimensional contingency table suppression rules"
       ],
       "priority": 3,
-      "recommended_course_ids": ["course-3"],
+      "recommended_course_ids": [
+        "course-3"
+      ],
       "linked_growth_area": "Data Quality & Validation",
       "created_at": "2025-02-14T12:00:00Z"
     },
@@ -109,7 +119,9 @@
         "Occasional confusion with multi-level DataFrame indexing for survey strata"
       ],
       "priority": 3,
-      "recommended_course_ids": ["course-2"],
+      "recommended_course_ids": [
+        "course-2"
+      ],
       "linked_growth_area": null,
       "created_at": "2025-02-10T09:00:00Z"
     },
@@ -125,7 +137,9 @@
       "reason": "Geospatial skills slightly below ISS target. Primarily needs QGIS advanced plugin training.",
       "misconceptions": [],
       "priority": 4,
-      "recommended_course_ids": ["course-6"],
+      "recommended_course_ids": [
+        "course-6"
+      ],
       "linked_growth_area": null,
       "created_at": "2025-02-10T09:00:00Z"
     },
@@ -144,7 +158,9 @@
         "Unfamiliar with Pandas data manipulation beyond basic operations"
       ],
       "priority": 1,
-      "recommended_course_ids": ["course-2"],
+      "recommended_course_ids": [
+        "course-2"
+      ],
       "linked_growth_area": "Python for Official Statistics",
       "created_at": "2025-02-08T11:00:00Z"
     },
@@ -163,7 +179,9 @@
         "Confuses proportional allocation with Neyman optimal allocation"
       ],
       "priority": 1,
-      "recommended_course_ids": ["course-1"],
+      "recommended_course_ids": [
+        "course-1"
+      ],
       "linked_growth_area": "Sampling & Survey Methods",
       "created_at": "2025-02-08T11:00:00Z"
     },
@@ -181,7 +199,9 @@
         "Limited to static matplotlib charts; unaware of Plotly interactive features"
       ],
       "priority": 2,
-      "recommended_course_ids": ["course-2"],
+      "recommended_course_ids": [
+        "course-2"
+      ],
       "linked_growth_area": null,
       "created_at": "2025-02-08T11:00:00Z"
     }

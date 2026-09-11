@@ -17,22 +17,22 @@
       "station": "Regional Office, New Delhi",
       "zone": "Northern Zone",
       "avatar_url": "/assets/avatar.png",
-      "overall_proficiency": 67,
+      "overall_proficiency": 74,
       "peer_percentile": "Top 18%",
-      "completed_assessments": 14,
-      "learning_hours_this_month": 18.5,
-      "promotion_readiness_pct": 78,
+      "completed_assessments": 16,
+      "learning_hours_this_month": 25.5,
+      "promotion_readiness_pct": 96,
       "competency_scores": {
-        "comp-methods": 72,
+        "comp-methods": 90,
         "comp-visualisation": 58,
         "comp-analysis": 69,
-        "comp-computing": 41,
+        "comp-computing": 92,
         "comp-quality": 62,
         "comp-design": 74
       },
       "sub_skill_scores": {
         "ss-001": 78,
-        "ss-002": 68,
+        "ss-002": 86,
         "ss-003": 70,
         "ss-004": 65,
         "ss-005": 52,
@@ -40,9 +40,9 @@
         "ss-007": 74,
         "ss-008": 68,
         "ss-009": 65,
-        "ss-010": 45,
-        "ss-011": 38,
-        "ss-012": 40,
+        "ss-010": 88,
+        "ss-011": 85,
+        "ss-012": 82,
         "ss-013": 66,
         "ss-014": 60,
         "ss-015": 60,
@@ -50,14 +50,37 @@
         "ss-017": 75,
         "ss-018": 67
       },
-      "competency_gap_ids": ["gap-001", "gap-002", "gap-003", "gap-004", "gap-005"],
-      "assessment_history_ids": ["result-001", "result-002", "result-003"],
-      "completed_course_ids": ["course-1"],
-      "enrolled_course_ids": ["course-1", "course-2"],
-      "recommended_course_ids": ["course-1", "course-2", "course-3", "course-4"],
-      "learning_history_ids": ["lh-001", "lh-002"],
+      "competency_gap_ids": [
+        "gap-001",
+        "gap-002",
+        "gap-003",
+        "gap-004",
+        "gap-005"
+      ],
+      "assessment_history_ids": [
+        "result-001",
+        "result-002",
+        "result-003"
+      ],
+      "completed_course_ids": [
+        "course-1"
+      ],
+      "enrolled_course_ids": [
+        "course-1",
+        "course-2"
+      ],
+      "recommended_course_ids": [
+        "course-1",
+        "course-2",
+        "course-3",
+        "course-4"
+      ],
+      "learning_history_ids": [
+        "lh-001",
+        "lh-002"
+      ],
       "created_at": "2021-08-01T09:00:00Z",
-      "last_login": "2025-02-14T11:30:00Z"
+      "last_login": "2026-09-11T17:14:42.254158+00:00"
     },
     {
       "id": "user-002",
@@ -109,12 +132,34 @@
         "ss-017": 83,
         "ss-018": 76
       },
-      "competency_gap_ids": ["gap-006", "gap-007"],
-      "assessment_history_ids": ["result-004", "result-005"],
-      "completed_course_ids": ["course-1", "course-3", "course-4"],
-      "enrolled_course_ids": ["course-1", "course-2", "course-3", "course-4"],
-      "recommended_course_ids": ["course-2", "course-5"],
-      "learning_history_ids": ["lh-003", "lh-004", "lh-005"],
+      "competency_gap_ids": [
+        "gap-006",
+        "gap-007"
+      ],
+      "assessment_history_ids": [
+        "result-004",
+        "result-005"
+      ],
+      "completed_course_ids": [
+        "course-1",
+        "course-3",
+        "course-4"
+      ],
+      "enrolled_course_ids": [
+        "course-1",
+        "course-2",
+        "course-3",
+        "course-4"
+      ],
+      "recommended_course_ids": [
+        "course-2",
+        "course-5"
+      ],
+      "learning_history_ids": [
+        "lh-003",
+        "lh-004",
+        "lh-005"
+      ],
       "created_at": "2018-09-01T09:00:00Z",
       "last_login": "2025-02-10T14:00:00Z"
     },
@@ -168,12 +213,26 @@
         "ss-017": 66,
         "ss-018": 65
       },
-      "competency_gap_ids": ["gap-008", "gap-009", "gap-010"],
-      "assessment_history_ids": ["result-006"],
+      "competency_gap_ids": [
+        "gap-008",
+        "gap-009",
+        "gap-010"
+      ],
+      "assessment_history_ids": [
+        "result-006"
+      ],
       "completed_course_ids": [],
-      "enrolled_course_ids": ["course-3"],
-      "recommended_course_ids": ["course-1", "course-2", "course-3"],
-      "learning_history_ids": ["lh-006"],
+      "enrolled_course_ids": [
+        "course-3"
+      ],
+      "recommended_course_ids": [
+        "course-1",
+        "course-2",
+        "course-3"
+      ],
+      "learning_history_ids": [
+        "lh-006"
+      ],
       "created_at": "2023-08-01T09:00:00Z",
       "last_login": "2025-02-08T10:00:00Z"
     }
