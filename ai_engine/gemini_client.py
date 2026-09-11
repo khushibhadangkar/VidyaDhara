@@ -26,6 +26,11 @@ try:
 except ImportError:
     from config import DEFAULT_CONFIG, AIConfig
 
+try:
+    from ai_engine.pii_sanitizer import sanitize_and_verify_prompt, BLOCKED_PII_RESPONSE
+except ImportError:
+    from pii_sanitizer import sanitize_and_verify_prompt, BLOCKED_PII_RESPONSE
+
 logger = logging.getLogger(__name__)
 
 # Fallback Gemini models
@@ -251,6 +256,19 @@ def generate(
     clean_system = system or ""
     if "/no_think" in clean_system:
         clean_system = clean_system.replace("/no_think", "").strip()
+
+    sanitized_prompt = sanitize_and_verify_prompt(prompt)
+    if sanitized_prompt == BLOCKED_PII_RESPONSE:
+        logger.warning("Security Warning: Unmasked PII detected and blocked in prompt.")
+        return BLOCKED_PII_RESPONSE, "blocked"
+    prompt = sanitized_prompt
+
+    if clean_system:
+        sanitized_system = sanitize_and_verify_prompt(clean_system)
+        if sanitized_system == BLOCKED_PII_RESPONSE:
+            logger.warning("Security Warning: Unmasked PII detected and blocked in system prompt.")
+            return BLOCKED_PII_RESPONSE, "blocked"
+        clean_system = sanitized_system
 
     max_retries = 3
     for attempt in range(max_retries):
