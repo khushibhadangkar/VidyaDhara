@@ -403,3 +403,15 @@ export function startAiSession(params: {
     }),
   });
 }
+
+export function sendAiChat(message: string, history?: Array<{ role: string; content: string }>) {
+  return apiFetch<{
+    reply: string;
+    model_used: string;
+    status: string;
+    citation?: string;
+  }>("/ai/chat", {
+    method: "POST",
+    body: JSON.stringify({ message, history: history || [] }),
+  });
+}

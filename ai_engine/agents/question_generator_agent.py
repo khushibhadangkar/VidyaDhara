@@ -34,7 +34,7 @@ class QuestionGeneratorAgent(BaseAgent):
     agent_name = "QuestionGeneratorAgent"
     default_model = DEFAULT_CONFIG.model_generation
     temperature = 0.3
-    num_predict = 8192  # increased: Qwen3 needs budget to generate 5-10 full MCQs
+    num_predict = 3500  # Optimized for Gemini MCQ generation without payload throttling
 
     def build_prompt(self, input_data: dict[str, Any]) -> tuple[str, str | None]:
         course_id = input_data.get("course_id", "")
@@ -128,7 +128,7 @@ Required JSON format:
 Generate ALL {number_of_questions} question objects in the "questions" array now in {lang_instruction}.
 Do not output any thinking or text outside the JSON object.
 """
-        safe_print(f"\n[bold magenta]OLLAMA RAG AGENT PROMPT BUILDER[/bold magenta]")
+        safe_print(f"\n[bold magenta]GEMINI RAG AGENT PROMPT BUILDER[/bold magenta]")
         safe_print(f"   -> Target Model: [bold white]{DEFAULT_CONFIG.model_generation}[/bold white]")
         safe_print(f"   -> Question Count Requested: [bold green]{number_of_questions}[/bold green]")
         safe_print(f"   -> Language Requested: [bold green]{language}[/bold green]")

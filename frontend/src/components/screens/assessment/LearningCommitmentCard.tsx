@@ -122,20 +122,20 @@ export default function LearningCommitmentCard({ className = '', variant }: Lear
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
               <span className="text-xs sm:text-sm font-bold text-[#111827] truncate" suppressHydrationWarning>
-                {data.streak} Day Streak
+                {data.streak}-Day Karmayogi Habit · {data.dailyMinutes || 15}m/Day Commitment
               </span>
               {todayMarked ? (
                 <span className="text-[9px] font-bold text-[#0D6B3C] bg-[#EBF7ED] px-1.5 py-0.5 rounded border border-[#138808]/20 whitespace-nowrap" suppressHydrationWarning>
-                  ✓ Done today
+                  ✓ Completed today
                 </span>
               ) : (
                 <span className="text-[9px] font-semibold text-[#D3540F] bg-[#FFF4EC] px-1.5 py-0.5 rounded border border-[#F37023]/20 whitespace-nowrap" suppressHydrationWarning>
-                  Goal: {data.dailyMinutes}m
+                  Target: {data.dailyMinutes || 15}m
                 </span>
               )}
             </div>
             <span className="text-[10px] text-[#64748B] block truncate" suppressHydrationWarning>
-              {data.commitDays.length} days/wk · Record: {data.longestStreak}d
+              {data.commitDays.length} days/wk scheduled · Cadre Record: {data.longestStreak}d
             </span>
           </div>
         </div>
@@ -256,7 +256,7 @@ export default function LearningCommitmentCard({ className = '', variant }: Lear
       {showSettings && (
         <div className="mt-2.5 pt-2.5 border-t border-[#F1F5F9] space-y-2 text-xs animate-in fade-in duration-150">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-[#111827]">Committed Days:</span>
+            <span className="text-[10px] font-bold text-[#111827]">Karmayogi Learning Days:</span>
             <span className="text-[9px] text-[#64748B]">Tap to toggle</span>
           </div>
           <div className="grid grid-cols-7 gap-1">
@@ -280,7 +280,7 @@ export default function LearningCommitmentCard({ className = '', variant }: Lear
           </div>
 
           <div className="flex items-center justify-between pt-1">
-            <span className="text-[10px] font-bold text-[#111827]">Daily Target:</span>
+            <span className="text-[10px] font-bold text-[#111827]">Daily Capacity Target:</span>
             <div className="flex items-center gap-1">
               {DURATION_OPTIONS.map((mins) => (
                 <button

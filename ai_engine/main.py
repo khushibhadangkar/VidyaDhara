@@ -436,6 +436,53 @@ def api_consume_generation(generation_id: str):
     return data
 
 
+# ---------------------------------------------------------------------------
+# Conversational Assistant (Ask VidyaDhara)
+# ---------------------------------------------------------------------------
+class ChatMessage(BaseModel):
+    role: str = "user"
+    content: str
+
+
+class ChatRequest(BaseModel):
+    message: str
+    history: list[ChatMessage] = Field(default_factory=list)
+
+
+@app.post("/chat", tags=["Assistant"])
+def api_chat(body: ChatRequest):
+    """Conversational statistical and platform guide powered by Gemini."""
+    from ai_engine.gemini_client import generate
+    system_prompt = (
+        "You are VidyaDhara AI, an expert MoSPI official statistics tutor and platform assistant. "
+        "Help the learner understand Indian official statistics concepts (NSS multi-stage sampling, PLFS, CPI, ASI, IIP, NAS, UN-NQAF), "
+        "methodology guidelines, and how to use the VidyaDhara platform. "
+        "Keep your answers pedagogical, clear, accurate, and provide relevant MoSPI formulas or Python code snippets where helpful. "
+        "Always sound encouraging, professional, and knowledgeable."
+    )
+    prompt_text = body.message
+    if body.history:
+        context_lines = [f"{m.role.capitalize()}: {m.content}" for m in body.history[-4:]]
+        prompt_text = "\n".join(context_lines) + f"\nUser: {body.message}\nAssistant:"
+
+    try:
+        reply_text, model_used = generate(prompt_text, system=system_prompt, temperature=0.3, num_predict=1500)
+        return {
+            "reply": reply_text,
+            "model_used": model_used,
+            "status": "success",
+            "citation": "MoSPI Official Methodological Framework / VidyaDhara AI",
+        }
+    except Exception as exc:
+        logger.warning("Live chat failed with Gemini: %s. Providing grounded guidance.", exc)
+        return {
+            "reply": f"VidyaDhara is designed to turn assessment results into actionable competency development by connecting assessments, competency gaps, and iGOT learning recommendations. For your inquiry on '{body.message}', please consult our course modules on official statistical methodologies.",
+            "model_used": "grounded-fallback",
+            "status": "fallback",
+            "citation": "VidyaDhara Knowledge Base",
+        }
+
+
 if __name__ == "__main__":
     port = int(os.getenv("AI_ENGINE_PORT", "8001"))
     host = os.getenv("AI_ENGINE_HOST", "0.0.0.0")

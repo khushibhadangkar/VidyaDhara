@@ -12,7 +12,6 @@ import GrowthAreasCard from '@/components/home/GrowthAreasCard';
 import LearningPathCard from '@/components/home/LearningPathCard';
 import RecommendedCourses from '@/components/home/RecommendedCourses';
 import NextActionCard from '@/components/home/NextActionCard';
-import AskCard from '@/components/home/AskCard';
 
 // Dedicated Screens
 import ConstellationScreen from '@/components/screens/ConstellationScreen';
@@ -34,7 +33,6 @@ import { X, Clock, BarChart, CheckCircle2, ExternalLink, GraduationCap, Sparkles
 import Image from 'next/image';
 
 import { AssessmentTab } from '@/components/screens/assessment/AssessmentHub';
-import LearningCommitmentCard from '@/components/screens/assessment/LearningCommitmentCard';
 
 export default function VidyaDharaApp() {
   const [currentScreen, setCurrentScreen] = useState<NavScreen>('home');
@@ -123,24 +121,24 @@ export default function VidyaDharaApp() {
 
           {/* Screen Switcher */}
           {currentScreen === 'home' && (
-            <div className="space-y-6 animate-in fade-in duration-200">
+            <div className="space-y-6 max-w-[1536px] mx-auto animate-in fade-in duration-200">
               <HeroSection
                 onContinueJourney={() => setCurrentScreen('journey')}
                 onBrowseCourses={() => setCurrentScreen('courses')}
                 onOpenDemoTour={() => handleOpenTour('general')}
               />
 
-              {/* Bento Grid: 2-Column Row for Competency & Gaps */}
-              <div className="px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                {/* 3D Visual Constellation Card */}
-                <div className="lg:col-span-8 xl:col-span-8">
+              {/* Middle 3-Column Row: Constellation (4), Growth Areas (4), Learning Path (4) */}
+              <div className="px-8 grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+                {/* 1: Constellation Card (4 cols) */}
+                <div className="md:col-span-4 flex flex-col">
                   <ConstellationCard
                     onViewDetails={() => setCurrentScreen('competencies')}
                   />
                 </div>
 
-                {/* Priority Growth Areas Card */}
-                <div className="lg:col-span-4 xl:col-span-4 flex flex-col">
+                {/* 2: Top Growth Areas (4 cols) */}
+                <div className="md:col-span-4 flex flex-col">
                   <GrowthAreasCard
                     onExploreGrowthArea={(id: string) => {
                       setAssessmentTab('my-results');
@@ -148,15 +146,9 @@ export default function VidyaDharaApp() {
                     }}
                   />
                 </div>
-              </div>
 
-              {/* Row: Learning Journey & Ask Vidyadhara */}
-              <div className="px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                <div className="lg:col-span-4 xl:col-span-4">
-                  <AskCard onOpenAssistant={() => handleOpenAssistant()} />
-                </div>
-
-                <div className="lg:col-span-8 xl:col-span-8">
+                {/* 3: Your Learning Path with Foliage Card (4 cols) */}
+                <div className="md:col-span-4 flex flex-col">
                   <LearningPathCard
                     onContinueJourney={() => setCurrentScreen('journey')}
                     onSelectStep={() => setCurrentScreen('journey')}
@@ -164,7 +156,7 @@ export default function VidyaDharaApp() {
                 </div>
               </div>
 
-              {/* Bottom Row */}
+              {/* Bottom Row: Recommended Courses (8/9 cols) + Next Action (4/3 cols) */}
               <div className="px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                 {/* Recommended Courses */}
                 <div className="lg:col-span-8 xl:col-span-9">
@@ -174,9 +166,8 @@ export default function VidyaDharaApp() {
                   />
                 </div>
 
-                {/* Right Widgets: Daily Streak Commitment + Next Action */}
-                <div className="lg:col-span-4 xl:col-span-3 flex flex-col gap-5">
-                  <LearningCommitmentCard variant="compact" />
+                {/* Right Widget: Next Action */}
+                <div className="lg:col-span-4 xl:col-span-3 flex flex-col">
                   <NextActionCard onStartAssessment={() => setCurrentScreen('assessment')} />
                 </div>
               </div>

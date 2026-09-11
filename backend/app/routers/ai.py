@@ -239,4 +239,15 @@ def api_debug_last_runs(agent: str | None = None, limit: int = 10):
     return ai_client.get_debug_last_runs(agent=agent, limit=limit)
 
 
+class ChatPayload(BaseModel):
+    message: str
+    history: list[dict[str, Any]] = Field(default_factory=list)
+
+
+@router.post("/chat")
+def api_chat(body: ChatPayload):
+    """Conversational statistical and platform guide powered by Gemini via AI Engine."""
+    return ai_client.chat(body.message, body.history)
+
+
 

@@ -30,9 +30,10 @@ logger = logging.getLogger(__name__)
 
 # Fallback Gemini models
 SUPPORTED_GEMINI_MODELS = [
-    "gemini-3.6-flash",
-    "gemini-2.0-flash",
-    "gemini-1.5-flash",
+    "gemini-flash-latest",
+    "gemini-3.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemini-3.5-flash",
 ]
 
 
@@ -74,12 +75,12 @@ def list_installed_models(config: AIConfig = DEFAULT_CONFIG) -> list[str]:
 def resolve_model(preferred: str | None = None, config: AIConfig = DEFAULT_CONFIG) -> str:
     """Resolve the Gemini model to use."""
     if preferred and "qwen" not in preferred.lower():
-        if "2.5" in preferred:
-            return "gemini-3.6-flash"
+        if any(v in preferred for v in ("2.5", "2.0", "1.5")):
+            return "gemini-flash-latest"
         return preferred
-    chosen = config.model_generation or "gemini-3.6-flash"
-    if "2.5" in chosen:
-        return "gemini-3.6-flash"
+    chosen = config.model_generation or "gemini-flash-latest"
+    if any(v in chosen for v in ("2.5", "2.0", "1.5")):
+        return "gemini-flash-latest"
     return chosen
 
 
@@ -206,6 +207,8 @@ def _call_gemini_rest(
             raise GeminiUnavailableError("Gemini API key is invalid.") from exc
         if exc.code == 429:
             raise GeminiUnavailableError("Gemini rate limit exceeded. Please try again shortly.") from exc
+        if exc.code == 503:
+            raise GeminiUnavailableError("Gemini service temporarily experiencing high demand (503). Retrying...") from exc
         raise GeminiResponseError(f"Gemini HTTP {exc.code} error: {err_msg}") from exc
     except Exception as exc:
         raise GeminiUnavailableError(f"Gemini network request failed: {exc}") from exc
@@ -251,30 +254,33 @@ def generate(
     if "/no_think" in clean_system:
         clean_system = clean_system.replace("/no_think", "").strip()
 
-    # Try official SDK first
-    try:
-        text = _call_gemini_sdk(
-            prompt,
-            model=chosen_model,
-            api_key=api_key,
-            system=clean_system or None,
-            temperature=temperature,
-            num_predict=num_predict,
-        )
-        return text, chosen_model
-    except (GeminiUnavailableError, GeminiResponseError):
-        raise
-    except Exception as sdk_err:
-        logger.info("google-genai SDK call failed (%s); attempting direct REST fallback", sdk_err)
+    models_to_try = [chosen_model]
+    for m in SUPPORTED_GEMINI_MODELS:
+        if m not in models_to_try:
+            models_to_try.append(m)
 
-    # Fallback to direct REST API
-    text = _call_gemini_rest(
-        prompt,
-        model=chosen_model,
-        api_key=api_key,
-        system=clean_system or None,
-        temperature=temperature,
-        num_predict=num_predict,
-        timeout=config.request_timeout,
-    )
-    return text, chosen_model
+    last_err: Exception | None = None
+    for target_model in models_to_try:
+        try:
+            text = _call_gemini_rest(
+                prompt,
+                model=target_model,
+                api_key=api_key,
+                system=clean_system or None,
+                temperature=temperature,
+                num_predict=num_predict,
+                timeout=config.request_timeout,
+            )
+            return text, target_model
+        except (GeminiUnavailableError, GeminiResponseError) as exc:
+            last_err = exc
+            logger.info("Model %s returned error: %s; trying next available model", target_model, exc)
+            continue
+        except Exception as exc:
+            last_err = exc
+            logger.info("Model %s failed: %s; trying next available model", target_model, exc)
+            continue
+
+    if last_err is not None:
+        raise last_err
+    raise GeminiResponseError("All Gemini models failed to generate content.")

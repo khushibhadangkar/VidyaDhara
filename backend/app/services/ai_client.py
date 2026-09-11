@@ -191,3 +191,11 @@ def get_debug_last_runs(agent: str | None = None, limit: int = 10) -> dict[str, 
         params["agent"] = agent
     return _request("GET", "/debug/last-runs", params=params)
 
+
+def chat(message: str, history: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    payload = {
+        "message": message,
+        "history": history or [],
+    }
+    return _request("POST", "/chat", json=payload)
+

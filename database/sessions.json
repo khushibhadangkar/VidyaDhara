@@ -5153,6 +5153,432 @@
       "title": "Stratified & Multi-Stage Sampling",
       "started_at": "2026-09-11T02:32:42.654133+00:00",
       "submitted_at": "2026-09-11T02:32:42.655394+00:00"
+    },
+    {
+      "score": 25,
+      "percentage": 25,
+      "passed": false,
+      "passing_score": 65,
+      "correct_count": 1,
+      "total_questions": 4,
+      "questions": [
+        {
+          "id": "q-001",
+          "domain": "Survey Design & Sampling",
+          "skill": "Sample Allocation & FSU Selection",
+          "context": "In the Periodic Labour Force Survey (PLFS), an urban stratum exhibits high intra-class correlation (roh) within First Stage Units (Census Enumeration Blocks).",
+          "question": "When fixing the sample allocation between FSUs and Ultimate Stage Units (Households) under a fixed survey budget, which modification minimizes the variance of the estimated Worker Population Ratio (WPR)?",
+          "text": "When fixing the sample allocation between FSUs and Ultimate Stage Units (Households) under a fixed survey budget, which modification minimizes the variance of the estimated Worker Population Ratio (WPR)?",
+          "options": [
+            "Increase the number of households sampled per FSU while decreasing the total number of FSUs.",
+            "Increase the number of sampled FSUs while decreasing the number of households interviewed per FSU.",
+            "Adopt simple random sampling without stratification across all urban enumeration blocks.",
+            "Double the sampling fraction in rural sectors to offset urban cluster variance."
+          ],
+          "correct_index": 1,
+          "correct_answer": 1,
+          "explanation": "When intra-cluster correlation ρ > 0, households within the same FSU are relatively homogeneous. Therefore, sampling more clusters (FSUs) with fewer households per cluster maximizes the effective sample size and minimizes cluster variance.",
+          "pedagogical_rationale": "When intra-cluster correlation ρ > 0, households within the same FSU are relatively homogeneous. Therefore, sampling more clusters (FSUs) with fewer households per cluster maximizes the effective sample size and minimizes cluster variance.",
+          "official_citation": "MoSPI Technical Advisory Committee Report on Sampling Design & Kish's Design Effect Formulation (DEFF = 1 + (b - 1)ρ).",
+          "code_snippet": "import numpy as np\n\ndef calc_deff(cluster_size, roh):\n    \"\"\"Kish's Design Effect formula: DEFF = 1 + (b - 1) * roh\"\"\"\n    return 1.0 + (cluster_size - 1) * roh\n\nroh = 0.25\n# Plan A: fewer FSUs, more households per FSU (m=16)\ndeff_A = calc_deff(16, roh)  # DEFF = 4.75 (high variance)\n# Plan B: more FSUs, fewer households per FSU (m=4)\ndeff_B = calc_deff(4, roh)   # DEFF = 1.75 (63% variance reduction!)\nprint(f'Variance reduction factor: {deff_A / deff_B:.2f}x')",
+          "where_went_wrong": {
+            "0": "Option A increases households per FSU. In clusters with positive intra-class correlation (roh), this redundancy inflates Kish's Design Effect (DEFF = 1 + (m-1)roh) and increases variance.",
+            "2": "Option C suggests simple random sampling without stratification, which fails to capture geographic heterogeneity and violates NSS multi-stage area sampling requirements.",
+            "3": "Option D suggests doubling the rural sampling fraction, which misallocates resources without addressing the urban cluster correlation problem."
+          },
+          "competency_impact": "+6.4% in Sampling & Survey Methods",
+          "difficulty": "Advanced",
+          "cognitive_level": "Application"
+        },
+        {
+          "id": "q-004",
+          "domain": "Survey Design & Sampling",
+          "skill": "Design Effects (DEFF & DEFT)",
+          "context": "A complex multi-stage survey design produces an estimated sampling variance of 0.045, whereas an equivalent simple random sample of the same size yields a variance of 0.025.",
+          "question": "What is the Design Effect (DEFF) of this survey design, and what does it indicate about the clustering?",
+          "text": "What is the Design Effect (DEFF) of this survey design, and what does it indicate about the clustering?",
+          "options": [
+            "DEFF = 0.55; clustering has improved precision compared to simple random sampling.",
+            "DEFF = 1.80; clustering has increased variance relative to simple random sampling.",
+            "DEFF = 1.00; the design is identical in variance to simple random sampling.",
+            "DEFF = 0.02; non-sampling error exceeds sampling error."
+          ],
+          "correct_index": 1,
+          "correct_answer": 1,
+          "explanation": "DEFF is the ratio of complex design variance to SRS variance (0.045 / 0.025 = 1.80). A DEFF > 1 shows that clustering has increased the variance by 80%.",
+          "pedagogical_rationale": "DEFF is the ratio of complex design variance to SRS variance (0.045 / 0.025 = 1.80). A DEFF > 1 shows that clustering has increased the variance by 80%.",
+          "official_citation": "MoSPI NSS Sampling Handbook Section 5: Complex Variance & Kish Design Effects.",
+          "code_snippet": null,
+          "where_went_wrong": null,
+          "competency_impact": "+5.2% in Design Effects",
+          "difficulty": "Intermediate",
+          "cognitive_level": "Analysis"
+        },
+        {
+          "id": "q-005",
+          "domain": "Survey Design & Sampling",
+          "skill": "Small Area Estimation (SAE)",
+          "context": "District-level estimates for SDG indicators often suffer from inadequate sample sizes in individual Primary Sampling Units.",
+          "question": "Which methodological technique is recommended under the National Indicator Framework to borrow strength across domains for reliable local estimates?",
+          "text": "Which methodological technique is recommended under the National Indicator Framework to borrow strength across domains for reliable local estimates?",
+          "options": [
+            "Simple arithmetic averaging across all districts in the state.",
+            "Fay-Herriot area-level empirical Bayes regression model integrating satellite and administrative covariates.",
+            "Discarding districts with sample size below 100 households.",
+            "Extrapolating previous decennial census figures without survey adjustment."
+          ],
+          "correct_index": 1,
+          "correct_answer": 1,
+          "explanation": "The Fay-Herriot model combines direct survey estimators with synthetic auxiliary covariates (like satellite night lights or administrative registries) to borrow statistical strength across small domains.",
+          "pedagogical_rationale": "The Fay-Herriot model combines direct survey estimators with synthetic auxiliary covariates (like satellite night lights or administrative registries) to borrow statistical strength across small domains.",
+          "official_citation": "National Statistical Commission Technical Paper on Small Area Estimation in Official Statistics.",
+          "code_snippet": null,
+          "where_went_wrong": null,
+          "competency_impact": "+7.1% in Small Area Estimation",
+          "difficulty": "Advanced",
+          "cognitive_level": "Evaluation"
+        },
+        {
+          "id": "q-006",
+          "domain": "Survey Design & Sampling",
+          "skill": "Variance Estimation (Jackknife & BRR)",
+          "context": "An NSS officer must compute the standard error of the estimated urban unemployment rate using a two-stage stratified design with 30 PSUs selected per stratum.",
+          "question": "Which replicate-based method is specifically recommended in NSS documentation for estimating complex design variance in household surveys?",
+          "text": "Which replicate-based method is specifically recommended in NSS documentation for estimating complex design variance in household surveys?",
+          "options": [
+            "Bootstrap resampling with 1000 draws from the full sample.",
+            "Balanced Repeated Replication (BRR) using Hadamard matrices to form half-sample replicates.",
+            "Taylor Series linearization using only first-order derivatives.",
+            "Jackknife delete-one approach restricted to ultimate stage units only."
+          ],
+          "correct_index": 1,
+          "correct_answer": 1,
+          "explanation": "BRR uses Hadamard matrices to construct balanced half-sample replicates from PSUs, providing unbiased variance estimates for complex multi-stage designs used in NSS rounds.",
+          "pedagogical_rationale": "BRR uses Hadamard matrices to construct balanced half-sample replicates from PSUs, providing unbiased variance estimates for complex multi-stage designs used in NSS rounds.",
+          "official_citation": "MoSPI NSS Estimation Procedure Handbook, Section 6.2: Variance Estimation Methods.",
+          "code_snippet": null,
+          "where_went_wrong": null,
+          "competency_impact": "+4.8% in Variance Estimation",
+          "difficulty": "Advanced",
+          "cognitive_level": "Application"
+        }
+      ],
+      "skill_performance": [
+        {
+          "skill": "Sample Allocation & FSU Selection",
+          "score": 0
+        },
+        {
+          "skill": "Design Effects (DEFF & DEFT)",
+          "score": 0
+        },
+        {
+          "skill": "Small Area Estimation (SAE)",
+          "score": 100
+        },
+        {
+          "skill": "Variance Estimation (Jackknife & BRR)",
+          "score": 0
+        }
+      ],
+      "competency_performance": {
+        "comp-methods": 0,
+        "comp-design": 100
+      },
+      "gaps": [
+        {
+          "competency_id": "comp-methods",
+          "competency_name": "Statistical Methods",
+          "score": 0,
+          "benchmark": 65,
+          "gap": 65
+        }
+      ],
+      "strengths": [
+        "Small Area Estimation (SAE)"
+      ],
+      "areas_needing_improvement": [
+        "Sample Allocation & FSU Selection",
+        "Design Effects (DEFF & DEFT)",
+        "Variance Estimation (Jackknife & BRR)"
+      ],
+      "recommended_courses": [
+        {
+          "id": "course-1",
+          "title": "Sampling Techniques for Official Statistics",
+          "duration": "2.5 hrs",
+          "provider": "iGOT Karmayogi"
+        },
+        {
+          "id": "course-2",
+          "title": "Data Visualisation with Python",
+          "duration": "3 hrs",
+          "provider": "iGOT Karmayogi"
+        },
+        {
+          "id": "course-3",
+          "title": "Data Quality Frameworks in NSS",
+          "duration": "2 hrs",
+          "provider": "iGOT Karmayogi"
+        }
+      ],
+      "wrong_answer_explanations": [
+        {
+          "question_id": "q-001",
+          "skill": "Sample Allocation & FSU Selection",
+          "explanation": "When intra-cluster correlation ρ > 0, households within the same FSU are relatively homogeneous. Therefore, sampling more clusters (FSUs) with fewer households per cluster maximizes the effective sample size and minimizes cluster variance.",
+          "official_citation": "MoSPI Technical Advisory Committee Report on Sampling Design & Kish's Design Effect Formulation (DEFF = 1 + (b - 1)ρ)."
+        },
+        {
+          "question_id": "q-004",
+          "skill": "Design Effects (DEFF & DEFT)",
+          "explanation": "DEFF is the ratio of complex design variance to SRS variance (0.045 / 0.025 = 1.80). A DEFF > 1 shows that clustering has increased the variance by 80%.",
+          "official_citation": "MoSPI NSS Sampling Handbook Section 5: Complex Variance & Kish Design Effects."
+        },
+        {
+          "question_id": "q-006",
+          "skill": "Variance Estimation (Jackknife & BRR)",
+          "explanation": "BRR uses Hadamard matrices to construct balanced half-sample replicates from PSUs, providing unbiased variance estimates for complex multi-stage designs used in NSS rounds.",
+          "official_citation": "MoSPI NSS Estimation Procedure Handbook, Section 6.2: Variance Estimation Methods."
+        }
+      ],
+      "mistake_dna": [
+        {
+          "pattern": "Repeated errors in competency comp-methods",
+          "dimension": "competency",
+          "target": "comp-methods",
+          "frequency": 2,
+          "severity": "high",
+          "interpretation": "Learner missed 2 of 2 incorrect items tied to comp-methods. Review core concepts and worked examples for this competency."
+        }
+      ],
+      "status": "Verified",
+      "session_id": "7114bd84-d6b3-472f-a364-29ac2779136f",
+      "assessment_id": "asmt-sampling",
+      "user_id": "user-001",
+      "date": "11 Sep 2026",
+      "title": "Stratified & Multi-Stage Sampling",
+      "started_at": "2026-09-11T04:34:14.109527+00:00",
+      "submitted_at": "2026-09-11T04:34:43.922970+00:00"
+    },
+    {
+      "score": 0,
+      "percentage": 0,
+      "passed": false,
+      "passing_score": 65,
+      "correct_count": 0,
+      "total_questions": 4,
+      "questions": [
+        {
+          "id": "q-001",
+          "domain": "Survey Design & Sampling",
+          "skill": "Sample Allocation & FSU Selection",
+          "context": "In the Periodic Labour Force Survey (PLFS), an urban stratum exhibits high intra-class correlation (roh) within First Stage Units (Census Enumeration Blocks).",
+          "question": "When fixing the sample allocation between FSUs and Ultimate Stage Units (Households) under a fixed survey budget, which modification minimizes the variance of the estimated Worker Population Ratio (WPR)?",
+          "text": "When fixing the sample allocation between FSUs and Ultimate Stage Units (Households) under a fixed survey budget, which modification minimizes the variance of the estimated Worker Population Ratio (WPR)?",
+          "options": [
+            "Increase the number of households sampled per FSU while decreasing the total number of FSUs.",
+            "Increase the number of sampled FSUs while decreasing the number of households interviewed per FSU.",
+            "Adopt simple random sampling without stratification across all urban enumeration blocks.",
+            "Double the sampling fraction in rural sectors to offset urban cluster variance."
+          ],
+          "correct_index": 1,
+          "correct_answer": 1,
+          "explanation": "When intra-cluster correlation ρ > 0, households within the same FSU are relatively homogeneous. Therefore, sampling more clusters (FSUs) with fewer households per cluster maximizes the effective sample size and minimizes cluster variance.",
+          "pedagogical_rationale": "When intra-cluster correlation ρ > 0, households within the same FSU are relatively homogeneous. Therefore, sampling more clusters (FSUs) with fewer households per cluster maximizes the effective sample size and minimizes cluster variance.",
+          "official_citation": "MoSPI Technical Advisory Committee Report on Sampling Design & Kish's Design Effect Formulation (DEFF = 1 + (b - 1)ρ).",
+          "code_snippet": "import numpy as np\n\ndef calc_deff(cluster_size, roh):\n    \"\"\"Kish's Design Effect formula: DEFF = 1 + (b - 1) * roh\"\"\"\n    return 1.0 + (cluster_size - 1) * roh\n\nroh = 0.25\n# Plan A: fewer FSUs, more households per FSU (m=16)\ndeff_A = calc_deff(16, roh)  # DEFF = 4.75 (high variance)\n# Plan B: more FSUs, fewer households per FSU (m=4)\ndeff_B = calc_deff(4, roh)   # DEFF = 1.75 (63% variance reduction!)\nprint(f'Variance reduction factor: {deff_A / deff_B:.2f}x')",
+          "where_went_wrong": {
+            "0": "Option A increases households per FSU. In clusters with positive intra-class correlation (roh), this redundancy inflates Kish's Design Effect (DEFF = 1 + (m-1)roh) and increases variance.",
+            "2": "Option C suggests simple random sampling without stratification, which fails to capture geographic heterogeneity and violates NSS multi-stage area sampling requirements.",
+            "3": "Option D suggests doubling the rural sampling fraction, which misallocates resources without addressing the urban cluster correlation problem."
+          },
+          "competency_impact": "+6.4% in Sampling & Survey Methods",
+          "difficulty": "Advanced",
+          "cognitive_level": "Application"
+        },
+        {
+          "id": "q-004",
+          "domain": "Survey Design & Sampling",
+          "skill": "Design Effects (DEFF & DEFT)",
+          "context": "A complex multi-stage survey design produces an estimated sampling variance of 0.045, whereas an equivalent simple random sample of the same size yields a variance of 0.025.",
+          "question": "What is the Design Effect (DEFF) of this survey design, and what does it indicate about the clustering?",
+          "text": "What is the Design Effect (DEFF) of this survey design, and what does it indicate about the clustering?",
+          "options": [
+            "DEFF = 0.55; clustering has improved precision compared to simple random sampling.",
+            "DEFF = 1.80; clustering has increased variance relative to simple random sampling.",
+            "DEFF = 1.00; the design is identical in variance to simple random sampling.",
+            "DEFF = 0.02; non-sampling error exceeds sampling error."
+          ],
+          "correct_index": 1,
+          "correct_answer": 1,
+          "explanation": "DEFF is the ratio of complex design variance to SRS variance (0.045 / 0.025 = 1.80). A DEFF > 1 shows that clustering has increased the variance by 80%.",
+          "pedagogical_rationale": "DEFF is the ratio of complex design variance to SRS variance (0.045 / 0.025 = 1.80). A DEFF > 1 shows that clustering has increased the variance by 80%.",
+          "official_citation": "MoSPI NSS Sampling Handbook Section 5: Complex Variance & Kish Design Effects.",
+          "code_snippet": null,
+          "where_went_wrong": null,
+          "competency_impact": "+5.2% in Design Effects",
+          "difficulty": "Intermediate",
+          "cognitive_level": "Analysis"
+        },
+        {
+          "id": "q-005",
+          "domain": "Survey Design & Sampling",
+          "skill": "Small Area Estimation (SAE)",
+          "context": "District-level estimates for SDG indicators often suffer from inadequate sample sizes in individual Primary Sampling Units.",
+          "question": "Which methodological technique is recommended under the National Indicator Framework to borrow strength across domains for reliable local estimates?",
+          "text": "Which methodological technique is recommended under the National Indicator Framework to borrow strength across domains for reliable local estimates?",
+          "options": [
+            "Simple arithmetic averaging across all districts in the state.",
+            "Fay-Herriot area-level empirical Bayes regression model integrating satellite and administrative covariates.",
+            "Discarding districts with sample size below 100 households.",
+            "Extrapolating previous decennial census figures without survey adjustment."
+          ],
+          "correct_index": 1,
+          "correct_answer": 1,
+          "explanation": "The Fay-Herriot model combines direct survey estimators with synthetic auxiliary covariates (like satellite night lights or administrative registries) to borrow statistical strength across small domains.",
+          "pedagogical_rationale": "The Fay-Herriot model combines direct survey estimators with synthetic auxiliary covariates (like satellite night lights or administrative registries) to borrow statistical strength across small domains.",
+          "official_citation": "National Statistical Commission Technical Paper on Small Area Estimation in Official Statistics.",
+          "code_snippet": null,
+          "where_went_wrong": null,
+          "competency_impact": "+7.1% in Small Area Estimation",
+          "difficulty": "Advanced",
+          "cognitive_level": "Evaluation"
+        },
+        {
+          "id": "q-006",
+          "domain": "Survey Design & Sampling",
+          "skill": "Variance Estimation (Jackknife & BRR)",
+          "context": "An NSS officer must compute the standard error of the estimated urban unemployment rate using a two-stage stratified design with 30 PSUs selected per stratum.",
+          "question": "Which replicate-based method is specifically recommended in NSS documentation for estimating complex design variance in household surveys?",
+          "text": "Which replicate-based method is specifically recommended in NSS documentation for estimating complex design variance in household surveys?",
+          "options": [
+            "Bootstrap resampling with 1000 draws from the full sample.",
+            "Balanced Repeated Replication (BRR) using Hadamard matrices to form half-sample replicates.",
+            "Taylor Series linearization using only first-order derivatives.",
+            "Jackknife delete-one approach restricted to ultimate stage units only."
+          ],
+          "correct_index": 1,
+          "correct_answer": 1,
+          "explanation": "BRR uses Hadamard matrices to construct balanced half-sample replicates from PSUs, providing unbiased variance estimates for complex multi-stage designs used in NSS rounds.",
+          "pedagogical_rationale": "BRR uses Hadamard matrices to construct balanced half-sample replicates from PSUs, providing unbiased variance estimates for complex multi-stage designs used in NSS rounds.",
+          "official_citation": "MoSPI NSS Estimation Procedure Handbook, Section 6.2: Variance Estimation Methods.",
+          "code_snippet": null,
+          "where_went_wrong": null,
+          "competency_impact": "+4.8% in Variance Estimation",
+          "difficulty": "Advanced",
+          "cognitive_level": "Application"
+        }
+      ],
+      "skill_performance": [
+        {
+          "skill": "Sample Allocation & FSU Selection",
+          "score": 0
+        },
+        {
+          "skill": "Design Effects (DEFF & DEFT)",
+          "score": 0
+        },
+        {
+          "skill": "Small Area Estimation (SAE)",
+          "score": 0
+        },
+        {
+          "skill": "Variance Estimation (Jackknife & BRR)",
+          "score": 0
+        }
+      ],
+      "competency_performance": {
+        "comp-methods": 0,
+        "comp-design": 0
+      },
+      "gaps": [
+        {
+          "competency_id": "comp-methods",
+          "competency_name": "Statistical Methods",
+          "score": 0,
+          "benchmark": 65,
+          "gap": 65
+        },
+        {
+          "competency_id": "comp-design",
+          "competency_name": "Survey Design",
+          "score": 0,
+          "benchmark": 64,
+          "gap": 64
+        }
+      ],
+      "strengths": [],
+      "areas_needing_improvement": [
+        "Sample Allocation & FSU Selection",
+        "Design Effects (DEFF & DEFT)",
+        "Small Area Estimation (SAE)",
+        "Variance Estimation (Jackknife & BRR)"
+      ],
+      "recommended_courses": [
+        {
+          "id": "course-1",
+          "title": "Sampling Techniques for Official Statistics",
+          "duration": "2.5 hrs",
+          "provider": "iGOT Karmayogi"
+        },
+        {
+          "id": "course-2",
+          "title": "Data Visualisation with Python",
+          "duration": "3 hrs",
+          "provider": "iGOT Karmayogi"
+        },
+        {
+          "id": "course-3",
+          "title": "Data Quality Frameworks in NSS",
+          "duration": "2 hrs",
+          "provider": "iGOT Karmayogi"
+        }
+      ],
+      "wrong_answer_explanations": [
+        {
+          "question_id": "q-001",
+          "skill": "Sample Allocation & FSU Selection",
+          "explanation": "When intra-cluster correlation ρ > 0, households within the same FSU are relatively homogeneous. Therefore, sampling more clusters (FSUs) with fewer households per cluster maximizes the effective sample size and minimizes cluster variance.",
+          "official_citation": "MoSPI Technical Advisory Committee Report on Sampling Design & Kish's Design Effect Formulation (DEFF = 1 + (b - 1)ρ)."
+        },
+        {
+          "question_id": "q-004",
+          "skill": "Design Effects (DEFF & DEFT)",
+          "explanation": "DEFF is the ratio of complex design variance to SRS variance (0.045 / 0.025 = 1.80). A DEFF > 1 shows that clustering has increased the variance by 80%.",
+          "official_citation": "MoSPI NSS Sampling Handbook Section 5: Complex Variance & Kish Design Effects."
+        },
+        {
+          "question_id": "q-005",
+          "skill": "Small Area Estimation (SAE)",
+          "explanation": "The Fay-Herriot model combines direct survey estimators with synthetic auxiliary covariates (like satellite night lights or administrative registries) to borrow statistical strength across small domains.",
+          "official_citation": "National Statistical Commission Technical Paper on Small Area Estimation in Official Statistics."
+        },
+        {
+          "question_id": "q-006",
+          "skill": "Variance Estimation (Jackknife & BRR)",
+          "explanation": "BRR uses Hadamard matrices to construct balanced half-sample replicates from PSUs, providing unbiased variance estimates for complex multi-stage designs used in NSS rounds.",
+          "official_citation": "MoSPI NSS Estimation Procedure Handbook, Section 6.2: Variance Estimation Methods."
+        }
+      ],
+      "mistake_dna": [
+        {
+          "pattern": "Repeated errors in competency comp-methods",
+          "dimension": "competency",
+          "target": "comp-methods",
+          "frequency": 1,
+          "severity": "high",
+          "interpretation": "Learner missed 1 of 1 incorrect items tied to comp-methods. Review core concepts and worked examples for this competency. AI Advice: Review foundational computational methods and data processing techniques used in MoSPI statistical workflows to strengthen your problem-solving accuracy."
+        }
+      ],
+      "status": "Verified",
+      "session_id": "4f7df53f-5894-4f96-9e18-a749f470e841",
+      "assessment_id": "asmt-sampling",
+      "user_id": "user-001",
+      "date": "11 Sep 2026",
+      "title": "Stratified & Multi-Stage Sampling",
+      "started_at": "2026-09-11T05:13:30.730656+00:00",
+      "submitted_at": "2026-09-11T05:14:16.718086+00:00"
     }
   ]
 }

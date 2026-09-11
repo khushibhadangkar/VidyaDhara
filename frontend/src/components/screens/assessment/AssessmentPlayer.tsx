@@ -58,6 +58,38 @@ interface AssessmentPlayerProps {
   onOpenCourse?: (courseId: string) => void;
 }
 
+export const getDomainCadreRole = (domain?: string, level: number = 2): string => {
+  const d = (domain || '').toLowerCase();
+  if (d.includes('survey') || d.includes('sampling') || d.includes('field')) {
+    if (level === 1) return 'Field Enumerator';
+    if (level === 3) return 'Survey Methodologist';
+    return 'Field Supervisor';
+  }
+  if (d.includes('price') || d.includes('cpi') || d.includes('indicator')) {
+    if (level === 1) return 'Price Reporter';
+    if (level === 3) return 'Index Architect';
+    return 'Price Scrutinizer';
+  }
+  if (d.includes('account') || d.includes('gva') || d.includes('industry') || d.includes('asi')) {
+    if (level === 1) return 'Industrial Auditor';
+    if (level === 3) return 'Macro Estimator';
+    return 'Enterprise Analyst';
+  }
+  if (d.includes('quality') || d.includes('nqaf')) {
+    if (level === 1) return 'Data Validator';
+    if (level === 3) return 'Governance Lead';
+    return 'Quality Auditor';
+  }
+  if (d.includes('python') || d.includes('computing') || d.includes('microdata')) {
+    if (level === 1) return 'Statistical Coder';
+    if (level === 3) return 'Quantitative Modeler';
+    return 'Data Engineer';
+  }
+  if (level === 1) return 'Foundational Cadre';
+  if (level === 3) return 'Strategic Specialist';
+  return 'Operational Officer';
+};
+
 export default function AssessmentPlayer({
   activeAssessment,
   questions,
@@ -284,7 +316,7 @@ export default function AssessmentPlayer({
                     ? 'bg-[#EBF7ED] text-[#138808] border-[#138808]/30'
                     : 'bg-[#EEF2FB] text-[#264092] border-[#264092]/30'
                 }`}>
-                  Level {difficultyLevel} · {difficultyTitle}
+                  Level {difficultyLevel} · {difficultyTitle} ({getDomainCadreRole(currentQuestion?.domain, difficultyLevel)})
                 </span>
 
                 {/* 3-Step Dot Meter */}

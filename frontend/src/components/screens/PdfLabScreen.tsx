@@ -41,6 +41,45 @@ export interface GeneratedAiQuestion {
   isEdited?: boolean;
 }
 
+const DOMAIN_CADRE_MAP: Record<string, Record<'Beginner (Level 1)' | 'Intermediate (Level 2)' | 'Advanced (Level 3)' | 'Master (Level 4)', { cadre: string; task: string; frac: string }>> = {
+  'Statistical Methods & Sampling': {
+    'Beginner (Level 1)': { cadre: 'Statistical Assistant (JSO)', task: 'Basic Probability & SRS Sampling Frame', frac: 'Recall & Foundational Concept' },
+    'Intermediate (Level 2)': { cadre: 'Senior Statistical Officer (SSO)', task: 'Stratified & PPS Multi-Stage Cluster Allocation', frac: 'Operational Application & Weighting' },
+    'Advanced (Level 3)': { cadre: 'Survey Methodologist', task: 'Kish DEFF Formula & Variance Inflation Modeling', frac: 'Complex Modeling & Calibration' },
+    'Master (Level 4)': { cadre: 'Director (Sampling Division)', task: 'National Master Sample Design & Stratification', frac: 'Strategic Policy Formulation' }
+  },
+  'Survey Design & Field Operations': {
+    'Beginner (Level 1)': { cadre: 'Field Enumerator (JSO)', task: 'Household Listing, Boundary Mapping & CAPI Roster', frac: 'Primary Field Recording' },
+    'Intermediate (Level 2)': { cadre: 'Field Supervisor (SSO)', task: 'Kish Tables, Substitution Protocols & Casualties', frac: 'Field Inspection & Scrutiny' },
+    'Advanced (Level 3)': { cadre: 'SRO In-Charge / Superintendent', task: 'Non-Sampling Error Scrutiny & Multi-District QA', frac: 'Survey Quality Control' },
+    'Master (Level 4)': { cadre: 'Director General (FOD)', task: 'National Survey Round Protocol & Schedule Design', frac: 'National Cadre Governance' }
+  },
+  'Official Indicators & CPI Compilation': {
+    'Beginner (Level 1)': { cadre: 'Price Collector (JSO)', task: 'Market Quotation Collection & Metric Unit Conversion', frac: 'Primary Price Quotation' },
+    'Intermediate (Level 2)': { cadre: 'Price Scrutinizer (SSO)', task: 'Modified Laspeyres Formula & Seasonal Imputation', frac: 'Index Verification & Arithmetic' },
+    'Advanced (Level 3)': { cadre: 'Index Architect (Director)', task: 'Base Year Revision & Chained Basket Re-weighting', frac: 'Macroeconomic Index Architecture' },
+    'Master (Level 4)': { cadre: 'Macro Policy Advisor', task: 'Headline vs Core Inflation Harmonization', frac: 'Monetary Policy Integration' }
+  },
+  'National Accounts & GVA Estimation': {
+    'Beginner (Level 1)': { cadre: 'Industrial Auditor (JSO)', task: 'ASI Block 1 & 2 Verification & 2-Digit NIC-2008', frac: 'Factory Audit & Classification' },
+    'Intermediate (Level 2)': { cadre: 'Enterprise Analyst (SSO)', task: 'Gross Value Added (GVA) & Depreciation Accounting', frac: 'Enterprise Microdata Scrutiny' },
+    'Advanced (Level 3)': { cadre: 'National Accounts Lead', task: 'SNA 2008 Compliance, FISIM & Double Deflation', frac: 'Macroeconomic Accounting' },
+    'Master (Level 4)': { cadre: 'Chief Statistician Office', task: 'Quarterly GDP Extrapolation & Input-Output Tables', frac: 'National Economic Aggregates' }
+  },
+  'Data Quality & UN-NQAF Framework': {
+    'Beginner (Level 1)': { cadre: 'Data Validator', task: 'Range Checks, Missing Values & In-Block Consistency', frac: 'Syntax & Boundary Validation' },
+    'Intermediate (Level 2)': { cadre: 'Quality Auditor (SSO)', task: 'UN-NQAF Dimension Auditing & Cross-Block Scrutiny', frac: 'Statistical Quality Assurance' },
+    'Advanced (Level 3)': { cadre: 'Statistical Governance Lead', task: 'National Quality Standards & Metadata Management', frac: 'Data Governance Framework' },
+    'Master (Level 4)': { cadre: 'Apex Standards Board', task: 'Inter-Agency Statistical Harmonization & Audit', frac: 'National Policy Certification' }
+  },
+  'Python Microdata & Computing': {
+    'Beginner (Level 1)': { cadre: 'Junior Programmer', task: 'Fixed-Width Microdata Ingestion & Pandas Cleaning', frac: 'Data Processing Basics' },
+    'Intermediate (Level 2)': { cadre: 'Data Pipeline Engineer', task: 'Multiplier Weighting & Multi-Block File Merging', frac: 'Automated Pipeline Engineering' },
+    'Advanced (Level 3)': { cadre: 'Quantitative Modeler', task: 'Bootstrap Variance Estimation & Econometric Scripts', frac: 'Complex Statistical Computing' },
+    'Master (Level 4)': { cadre: 'Chief Data Architect', task: 'National Data Warehouse Automated Pipeline Pipeline', frac: 'Enterprise Analytics Infrastructure' }
+  }
+};
+
 const cleanOption = (opt: string): string => {
   if (!opt) return '';
   return opt.replace(/^(\([A-D1-4]\)|[A-D1-4][\.\)\:\-]\s*)/i, '').trim();
@@ -554,28 +593,72 @@ export default function PdfLabScreen({ onBack, onOpenAssistant }: PdfLabScreenPr
               </select>
             </div>
 
-            {/* Difficulty Level */}
+            {/* Difficulty Level - Domain Grounded */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#1A2233] flex items-center gap-1.5">
-                <BarChart3 className="w-3.5 h-3.5 text-[#264092]" />
-                <span>Difficulty Level</span>
-              </label>
-              <div className="grid grid-cols-2 gap-2">
-                {(['Beginner (Level 1)', 'Intermediate (Level 2)', 'Advanced (Level 3)', 'Master (Level 4)'] as const).map((lvl) => (
-                  <button
-                    key={lvl}
-                    type="button"
-                    onClick={() => setDifficulty(lvl)}
-                    className={`p-2 rounded-xl text-[11px] font-semibold transition-all border text-center ${
-                      difficulty === lvl
-                        ? 'bg-[#EEF2FB] border-[#264092] text-[#264092] font-bold shadow-xs'
-                        : 'bg-[#FAF8F5] border-[#E6DFD3] text-[#475569] hover:bg-white'
-                    }`}
-                  >
-                    {lvl.split(' ')[0]} ({lvl.split('(')[1]}
-                  </button>
-                ))}
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-bold text-[#1A2233] flex items-center gap-1.5">
+                  <BarChart3 className="w-3.5 h-3.5 text-[#264092]" />
+                  <span>Domain Skill & Cadre Level</span>
+                </label>
+                <span className="text-[10px] text-[#264092] bg-[#EEF2FB] px-2 py-0.5 rounded font-semibold">
+                  FRAC Calibrated
+                </span>
               </div>
+              
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {(['Beginner (Level 1)', 'Intermediate (Level 2)', 'Advanced (Level 3)', 'Master (Level 4)'] as const).map((lvl) => {
+                  const cadreInfo = DOMAIN_CADRE_MAP[competency]?.[lvl] || {
+                    cadre: 'Official Cadre',
+                    task: 'Domain Competency Assessment',
+                    frac: 'General Competency'
+                  };
+                  const isSelected = difficulty === lvl;
+                  return (
+                    <button
+                      key={lvl}
+                      type="button"
+                      onClick={() => setDifficulty(lvl)}
+                      className={`p-2.5 rounded-xl text-left transition-all border ${
+                        isSelected
+                          ? 'bg-[#EEF2FB] border-[#264092] shadow-xs'
+                          : 'bg-[#FAF8F5] border-[#E6DFD3] hover:bg-white'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1 mb-1">
+                        <span className={`text-xs font-bold ${isSelected ? 'text-[#264092]' : 'text-[#1A2233]'}`}>
+                          {lvl.replace(' (Level ', ' · L').replace(')', '')}
+                        </span>
+                        <span className={`text-[9px] px-1.5 py-0.5 rounded font-semibold ${
+                          isSelected ? 'bg-[#264092] text-white' : 'bg-[#E2E8F0] text-[#64748B]'
+                        }`}>
+                          {cadreInfo.cadre.split(' ')[0]}
+                        </span>
+                      </div>
+                      <div className={`text-[10px] font-medium leading-tight ${isSelected ? 'text-[#1E3A8A]' : 'text-[#475569]'}`}>
+                        <div className="font-semibold truncate">{cadreInfo.cadre}</div>
+                        <div className="text-[9px] text-[#64748B] truncate mt-0.5">{cadreInfo.task}</div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Active Cadre Focus Banner */}
+              {DOMAIN_CADRE_MAP[competency]?.[difficulty] && (
+                <div className="mt-2 p-2.5 rounded-xl bg-[#FFFBF0] border border-[#F37023]/30 flex items-start gap-2 text-left">
+                  <div className="w-4 h-4 rounded-full bg-[#F37023] text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    ★
+                  </div>
+                  <div className="text-[11px] leading-snug">
+                    <span className="font-bold text-[#9A3412]">
+                      Target Cadre: {DOMAIN_CADRE_MAP[competency][difficulty].cadre}
+                    </span>
+                    <span className="text-[#78350F] block text-[10px] mt-0.5">
+                      Scope: {DOMAIN_CADRE_MAP[competency][difficulty].task} · <em>FRAC: {DOMAIN_CADRE_MAP[competency][difficulty].frac}</em>
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Language Selector (English & Hindi only) */}
