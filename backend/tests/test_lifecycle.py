@@ -161,6 +161,20 @@ def test_stage_6_verification_assessment():
 
 def test_stage_7_competency_update():
     """Verify Stage 7: Competency update persists new score, creates verifiable evidence hash, and returns delta."""
+    from app.repositories.json_store import update_collection_item, clear_cache
+    update_collection_item("users", "id", "user-001", {
+        "overall_proficiency": 62,
+        "competency_scores": {
+            "comp-methods": 72,
+            "comp-visualisation": 58,
+            "comp-analysis": 69,
+            "comp-computing": 41,
+            "comp-quality": 62,
+            "comp-design": 74,
+        }
+    })
+    clear_cache("users")
+
     r = client.post("/api/v1/lifecycle/update-competency", json={
         "user_id": "user-001",
         "verification_score": 92,
