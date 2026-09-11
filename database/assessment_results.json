@@ -1,0 +1,256 @@
+{
+  "assessment_results": [
+    {
+      "id": "result-001",
+      "user_id": "user-001",
+      "assessment_id": "asmt-sampling",
+      "title": "Stratified & Multi-Stage Sampling",
+      "date": "14 Feb 2025",
+      "score": 81,
+      "percentage": 81,
+      "previous_score": 48,
+      "passed": true,
+      "status": "Verified",
+      "competency_scores": {
+        "comp-methods": 84,
+        "comp-design": 79
+      },
+      "sub_skill_scores": {
+        "ss-001": 90,
+        "ss-002": 78,
+        "ss-016": 85
+      },
+      "skill_performance": [
+        { "skill": "Sample Allocation & FSU Selection", "score": 90 },
+        { "skill": "Variance Estimation (Jackknife & BRR)", "score": 78 },
+        { "skill": "Design Effects (DEFF & DEFT)", "score": 85 },
+        { "skill": "Small Area Estimation (SAE)", "score": 58 }
+      ],
+      "answers": {
+        "q-001": 1,
+        "q-004": 1,
+        "q-005": 1,
+        "q-006": 1,
+        "q-002": 0
+      },
+      "areas_needing_improvement": [
+        "Small Area Estimation empirical Bayes formulation for district estimators",
+        "Variance formula derivations under unequal probability cluster selection"
+      ],
+      "recommended_courses": [
+        { "id": "course-1", "title": "Sampling Techniques for Official Statistics", "duration": "2.5 hrs", "provider": "iGOT Karmayogi" },
+        { "id": "course-3", "title": "Data Quality Frameworks in NSS", "duration": "2 hrs", "provider": "iGOT Karmayogi" }
+      ],
+      "proctor_name": "NSSTA Remote Auditor #04",
+      "verification_hash": "0x8f2a9c41b8e4e7d12a99c01f3e78bc91124d9e03",
+      "certificate_id": "NSSTA-EV-2025-0842-A",
+      "integrity_notes": "Browser lockdown enforced; no tab switching detected.",
+      "created_at": "2025-02-14T11:30:00Z"
+    },
+    {
+      "id": "result-002",
+      "user_id": "user-001",
+      "assessment_id": "asmt-quality",
+      "title": "UN-NQAF Statistical Quality Assurance",
+      "date": "12 Jan 2025",
+      "score": 92,
+      "percentage": 92,
+      "previous_score": 74,
+      "passed": true,
+      "status": "Verified",
+      "competency_scores": {
+        "comp-quality": 92
+      },
+      "sub_skill_scores": {
+        "ss-013": 96,
+        "ss-014": 92,
+        "ss-015": 88
+      },
+      "skill_performance": [
+        { "skill": "Statistical Confidentiality (n < 3)", "score": 96 },
+        { "skill": "Complementary Suppression", "score": 92 },
+        { "skill": "Field Enumerator Audit Log", "score": 88 }
+      ],
+      "answers": {
+        "q-002": 0,
+        "q-012": 1,
+        "q-013": 1
+      },
+      "areas_needing_improvement": [
+        "Secondary suppression in multi-dimensional contingency tables"
+      ],
+      "recommended_courses": [
+        { "id": "course-3", "title": "Data Quality Frameworks in NSS", "duration": "2 hrs", "provider": "iGOT Karmayogi" }
+      ],
+      "proctor_name": "National Statistical Commission Assessment Panel",
+      "verification_hash": "0x6e0144a2b914de8110ce291fbc554e7192aa04c8",
+      "certificate_id": "NSSTA-EV-2025-0842-C",
+      "integrity_notes": "Camera proctored; identity verified via Aadhaar OTP.",
+      "created_at": "2025-01-12T10:15:00Z"
+    },
+    {
+      "id": "result-003",
+      "user_id": "user-001",
+      "assessment_id": "asmt-cpi",
+      "title": "Consumer Price Index Compilation",
+      "date": "05 Dec 2024",
+      "score": 76,
+      "percentage": 76,
+      "previous_score": 60,
+      "passed": true,
+      "status": "Proctored",
+      "competency_scores": {
+        "comp-macro": 76,
+        "comp-analysis": 72
+      },
+      "sub_skill_scores": {
+        "ss-019": 79,
+        "ss-007": 75
+      },
+      "skill_performance": [
+        { "skill": "Imputation of Missing Quotes", "score": 82 },
+        { "skill": "Elementary Aggregation (Dutot/Jevons)", "score": 75 },
+        { "skill": "State vs National Weighting", "score": 70 }
+      ],
+      "answers": {
+        "q-003": 1,
+        "q-007": 1,
+        "q-008": 0
+      },
+      "areas_needing_improvement": [
+        "Hedonic quality adjustments for seasonal durables"
+      ],
+      "recommended_courses": [
+        { "id": "course-4", "title": "SDG Indicators and Monitoring", "duration": "2.5 hrs", "provider": "iGOT Karmayogi" }
+      ],
+      "proctor_name": "iGOT Proctored System",
+      "verification_hash": "0x3d1e7b89f2a00c6114eb9104bc129e47aa831b20",
+      "certificate_id": "NSSTA-EV-2024-0842-B",
+      "integrity_notes": "AI-based proctoring; no anomalies detected.",
+      "created_at": "2024-12-05T14:00:00Z"
+    },
+    {
+      "id": "result-004",
+      "user_id": "user-002",
+      "assessment_id": "asmt-national-accounts",
+      "title": "National Accounts & Gross Value Added (GVA)",
+      "date": "20 Jan 2025",
+      "score": 88,
+      "percentage": 88,
+      "previous_score": 72,
+      "passed": true,
+      "status": "Verified",
+      "competency_scores": {
+        "comp-macro": 88,
+        "comp-analysis": 85
+      },
+      "sub_skill_scores": {
+        "ss-019": 90,
+        "ss-021": 86
+      },
+      "skill_performance": [
+        { "skill": "Double Deflation Methodology", "score": 91 },
+        { "skill": "Informal Economy Estimation", "score": 84 },
+        { "skill": "Supply Use Table Reconciliation", "score": 89 }
+      ],
+      "answers": {
+        "q-016": 1,
+        "q-017": 1
+      },
+      "areas_needing_improvement": [
+        "FISIM allocation methodology for banking sector"
+      ],
+      "recommended_courses": [
+        { "id": "course-5", "title": "Gross Value Added (GVA) Computation & Double Deflation", "duration": "4 hrs", "provider": "iGOT" }
+      ],
+      "proctor_name": "NSC Assessment Panel",
+      "verification_hash": "0x4a2b1c8d9e5f3a7b6c1d4e2f8a9b3c7d5e1f4a8",
+      "certificate_id": "NSSTA-EV-2025-0334-A",
+      "integrity_notes": "Remote proctored; screen recording archived.",
+      "created_at": "2025-01-20T15:00:00Z"
+    },
+    {
+      "id": "result-005",
+      "user_id": "user-002",
+      "assessment_id": "asmt-iip",
+      "title": "Index of Industrial Production Compilation",
+      "date": "10 Dec 2024",
+      "score": 84,
+      "percentage": 84,
+      "previous_score": 68,
+      "passed": true,
+      "status": "Verified",
+      "competency_scores": {
+        "comp-macro": 84
+      },
+      "sub_skill_scores": {
+        "ss-020": 84
+      },
+      "skill_performance": [
+        { "skill": "Weighting Diagram Construction", "score": 88 },
+        { "skill": "Item Substitution", "score": 82 },
+        { "skill": "Seasonal Adjustments (X-13ARIMA)", "score": 82 }
+      ],
+      "answers": {
+        "q-014": 1,
+        "q-015": 1
+      },
+      "areas_needing_improvement": [
+        "Geometric Laspeyres index properties for use-based IIP categories"
+      ],
+      "recommended_courses": [
+        { "id": "course-4", "title": "SDG Indicators and Monitoring", "duration": "2.5 hrs", "provider": "iGOT Karmayogi" }
+      ],
+      "proctor_name": "MoSPI Assessment Cell",
+      "verification_hash": "0x7c3f9b2a4e1d8c6f5a3b7e9d2c4f1a8b6e3d9c2",
+      "certificate_id": "NSSTA-EV-2024-0334-B",
+      "integrity_notes": "AI proctored; identity verified.",
+      "created_at": "2024-12-10T11:00:00Z"
+    },
+    {
+      "id": "result-006",
+      "user_id": "user-003",
+      "assessment_id": "asmt-sampling",
+      "title": "Stratified & Multi-Stage Sampling",
+      "date": "30 Jan 2025",
+      "score": 58,
+      "percentage": 58,
+      "previous_score": null,
+      "passed": false,
+      "status": "Verified",
+      "competency_scores": {
+        "comp-methods": 58,
+        "comp-design": 61
+      },
+      "sub_skill_scores": {
+        "ss-001": 62,
+        "ss-002": 54
+      },
+      "skill_performance": [
+        { "skill": "Sample Allocation & FSU Selection", "score": 62 },
+        { "skill": "Variance Estimation (Jackknife & BRR)", "score": 54 },
+        { "skill": "Design Effects (DEFF & DEFT)", "score": 60 },
+        { "skill": "Small Area Estimation (SAE)", "score": 56 }
+      ],
+      "answers": {
+        "q-001": 0,
+        "q-004": 1,
+        "q-005": 0,
+        "q-006": 1,
+        "q-002": 0
+      },
+      "areas_needing_improvement": [
+        "PPS sampling and Horvitz-Thompson estimation",
+        "Small Area Estimation under complex survey designs"
+      ],
+      "recommended_courses": [
+        { "id": "course-1", "title": "Sampling Techniques for Official Statistics", "duration": "2.5 hrs", "provider": "iGOT Karmayogi" }
+      ],
+      "proctor_name": "iGOT Proctored System",
+      "verification_hash": "0x1a3b5c7d9e0f2a4b6c8d0e2f4a6b8c0d2e4f6a8",
+      "certificate_id": null,
+      "integrity_notes": "AI proctored; no anomalies.",
+      "created_at": "2025-01-30T10:00:00Z"
+    }
+  ]
+}

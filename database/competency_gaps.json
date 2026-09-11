@@ -1,0 +1,189 @@
+{
+  "competency_gaps": [
+    {
+      "id": "gap-001",
+      "user_id": "user-001",
+      "competency_id": "comp-computing",
+      "sub_skill_id": "ss-010",
+      "score": 45,
+      "target_score": 70,
+      "gap_amount": 25,
+      "gap_level": "High",
+      "reason": "Python microdata parsing score is 45% against the ISS target of 70%. Critical for automated CAPI data processing.",
+      "misconceptions": [
+        "Confuses pd.read_csv() with pd.read_fwf() for fixed-width NSS files",
+        "Unaware of colspecs parameter syntax in Pandas read_fwf"
+      ],
+      "priority": 1,
+      "recommended_course_ids": ["course-2"],
+      "linked_growth_area": "Python for Official Statistics",
+      "created_at": "2025-02-14T12:00:00Z"
+    },
+    {
+      "id": "gap-002",
+      "user_id": "user-001",
+      "competency_id": "comp-computing",
+      "sub_skill_id": "ss-011",
+      "score": 38,
+      "target_score": 70,
+      "gap_amount": 32,
+      "gap_level": "High",
+      "reason": "Automated validation scripts score is 38% — the lowest sub-skill. Essential for CAPI data quality.",
+      "misconceptions": [
+        "Relies on manual Excel-based checks rather than vectorized Pandas operations",
+        "Unfamiliar with boolean indexing for consistency rule violations"
+      ],
+      "priority": 1,
+      "recommended_course_ids": ["course-2"],
+      "linked_growth_area": "Python for Official Statistics",
+      "created_at": "2025-02-14T12:00:00Z"
+    },
+    {
+      "id": "gap-003",
+      "user_id": "user-001",
+      "competency_id": "comp-visualisation",
+      "sub_skill_id": "ss-005",
+      "score": 52,
+      "target_score": 75,
+      "gap_amount": 23,
+      "gap_level": "Medium",
+      "reason": "Geospatial mapping score is 52% against ISS target 75%. Required for district-level indicator dashboards.",
+      "misconceptions": [
+        "Limited experience with QGIS choropleth map generation",
+        "Unclear on satellite imagery integration with Census FSU boundaries"
+      ],
+      "priority": 2,
+      "recommended_course_ids": ["course-6"],
+      "linked_growth_area": null,
+      "created_at": "2025-02-14T12:00:00Z"
+    },
+    {
+      "id": "gap-004",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": "ss-002",
+      "score": 68,
+      "target_score": 85,
+      "gap_amount": 17,
+      "gap_level": "Medium",
+      "reason": "Variance estimation DEFF score 68%, needs improvement to reach ISS benchmark 85% for Level 4.",
+      "misconceptions": [
+        "Confuses DEFF and DEFT formulas",
+        "Unaware of BRR Hadamard matrix construction for complex variance estimation"
+      ],
+      "priority": 2,
+      "recommended_course_ids": ["course-1"],
+      "linked_growth_area": "Sampling & Survey Methods",
+      "created_at": "2025-02-14T12:00:00Z"
+    },
+    {
+      "id": "gap-005",
+      "user_id": "user-001",
+      "competency_id": "comp-quality",
+      "sub_skill_id": "ss-014",
+      "score": 60,
+      "target_score": 80,
+      "gap_amount": 20,
+      "gap_level": "Medium",
+      "reason": "Outlier detection and imputation score is 60% vs 80% ISS target. Secondary suppression gaps identified.",
+      "misconceptions": [
+        "Does not apply secondary complementary suppression consistently",
+        "Unclear on multi-dimensional contingency table suppression rules"
+      ],
+      "priority": 3,
+      "recommended_course_ids": ["course-3"],
+      "linked_growth_area": "Data Quality & Validation",
+      "created_at": "2025-02-14T12:00:00Z"
+    },
+    {
+      "id": "gap-006",
+      "user_id": "user-002",
+      "competency_id": "comp-computing",
+      "sub_skill_id": "ss-010",
+      "score": 60,
+      "target_score": 70,
+      "gap_amount": 10,
+      "gap_level": "Low",
+      "reason": "Minor gap in Python microdata skills. Familiar with basic Pandas but needs advanced NSS-specific techniques.",
+      "misconceptions": [
+        "Occasional confusion with multi-level DataFrame indexing for survey strata"
+      ],
+      "priority": 3,
+      "recommended_course_ids": ["course-2"],
+      "linked_growth_area": null,
+      "created_at": "2025-02-10T09:00:00Z"
+    },
+    {
+      "id": "gap-007",
+      "user_id": "user-002",
+      "competency_id": "comp-visualisation",
+      "sub_skill_id": "ss-005",
+      "score": 68,
+      "target_score": 75,
+      "gap_amount": 7,
+      "gap_level": "Low",
+      "reason": "Geospatial skills slightly below ISS target. Primarily needs QGIS advanced plugin training.",
+      "misconceptions": [],
+      "priority": 4,
+      "recommended_course_ids": ["course-6"],
+      "linked_growth_area": null,
+      "created_at": "2025-02-10T09:00:00Z"
+    },
+    {
+      "id": "gap-008",
+      "user_id": "user-003",
+      "competency_id": "comp-computing",
+      "sub_skill_id": "ss-010",
+      "score": 36,
+      "target_score": 70,
+      "gap_amount": 34,
+      "gap_level": "Critical",
+      "reason": "Python microdata score is 36%, far below the 70% ISS target. Fundamental skill for digital transformation mandate.",
+      "misconceptions": [
+        "No experience with fixed-width file parsing",
+        "Unfamiliar with Pandas data manipulation beyond basic operations"
+      ],
+      "priority": 1,
+      "recommended_course_ids": ["course-2"],
+      "linked_growth_area": "Python for Official Statistics",
+      "created_at": "2025-02-08T11:00:00Z"
+    },
+    {
+      "id": "gap-009",
+      "user_id": "user-003",
+      "competency_id": "comp-methods",
+      "sub_skill_id": "ss-001",
+      "score": 64,
+      "target_score": 85,
+      "gap_amount": 21,
+      "gap_level": "High",
+      "reason": "Stratified sampling score 64% against ISS target 85%. Core methodology gap for PLFS field operations.",
+      "misconceptions": [
+        "Unclear on PPS selection probabilities in multi-stage designs",
+        "Confuses proportional allocation with Neyman optimal allocation"
+      ],
+      "priority": 1,
+      "recommended_course_ids": ["course-1"],
+      "linked_growth_area": "Sampling & Survey Methods",
+      "created_at": "2025-02-08T11:00:00Z"
+    },
+    {
+      "id": "gap-010",
+      "user_id": "user-003",
+      "competency_id": "comp-visualisation",
+      "sub_skill_id": "ss-006",
+      "score": 52,
+      "target_score": 75,
+      "gap_amount": 23,
+      "gap_level": "Medium",
+      "reason": "Interactive visual analytics score is 52%. Required for district-level SDG reporting dashboards.",
+      "misconceptions": [
+        "Limited to static matplotlib charts; unaware of Plotly interactive features"
+      ],
+      "priority": 2,
+      "recommended_course_ids": ["course-2"],
+      "linked_growth_area": null,
+      "created_at": "2025-02-08T11:00:00Z"
+    }
+  ]
+}

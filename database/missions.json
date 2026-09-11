@@ -1,0 +1,86 @@
+{
+  "missions": [
+    {
+      "id": "mission-nss-field-001",
+      "title": "NSS Field Survey Crisis — Sample Design Decision",
+      "description": "You are the District Statistical Officer during an NSS round. Unexpected flooding has made 15% of FSUs inaccessible. Decide how to adjust the sample while preserving estimator validity.",
+      "competency_ids": ["comp-methods", "comp-design"],
+      "sub_skill_ids": ["ss-001", "ss-002"],
+      "estimated_minutes": 8,
+      "passing_score": 65,
+      "start_node_id": "node-1",
+      "evaluation_node_id": "node-3",
+      "evaluation_prompt": "Explain your final sampling adjustment and its impact on variance and bias.",
+      "reference_answer": "Best practice: document inaccessible FSUs, consult NSSTA/MoSPI protocol for substitution rules, use pre-specified replacement FSUs from same stratum where possible, adjust weights to account for non-response, report DEFF impact. Avoid ad-hoc convenience replacement without stratum alignment.",
+      "rubric": {
+        "statistical_reasoning": 0.3,
+        "method_selection": 0.25,
+        "decision_making": 0.2,
+        "risk_awareness": 0.15,
+        "correctness": 0.1
+      },
+      "nodes": [
+        {
+          "id": "node-1",
+          "scenario": "15% of sampled FSUs in your district are flooded and inaccessible before household listing. The survey deadline is 10 days away.",
+          "decision_prompt": "What is your immediate first step?",
+          "choices": [
+            {
+              "id": "c1-a",
+              "label": "Replace flooded FSUs with nearby convenient villages not in the sample frame",
+              "consequence": "Risk of bias: convenience replacement breaks probability design.",
+              "points": 2,
+              "max_points": 10,
+              "next_node_id": "node-2"
+            },
+            {
+              "id": "c1-b",
+              "label": "Document inaccessible FSUs and activate pre-approved stratum-aligned replacement protocol",
+              "consequence": "Preserves design integrity; aligns with MoSPI field instructions.",
+              "points": 9,
+              "max_points": 10,
+              "next_node_id": "node-2"
+            },
+            {
+              "id": "c1-c",
+              "label": "Skip flooded FSUs and report results on reduced sample without adjustment",
+              "consequence": "Non-response bias likely; violates quality standards.",
+              "points": 1,
+              "max_points": 10,
+              "next_node_id": "node-2"
+            }
+          ]
+        },
+        {
+          "id": "node-2",
+          "scenario": "Regional office asks whether to reallocate sample from unaffected districts to compensate for lost FSUs.",
+          "decision_prompt": "How do you respond?",
+          "choices": [
+            {
+              "id": "c2-a",
+              "label": "Support reallocation only after assessing stratum-level variance and consulting central sample design team",
+              "consequence": "Balances timeliness with methodological rigor.",
+              "points": 9,
+              "max_points": 10,
+              "next_node_id": "node-3"
+            },
+            {
+              "id": "c2-b",
+              "label": "Approve immediate cross-district reallocation to meet target sample size",
+              "consequence": "May violate stratum boundaries and inflate DEFF unpredictably.",
+              "points": 3,
+              "max_points": 10,
+              "next_node_id": "node-3"
+            }
+          ]
+        },
+        {
+          "id": "node-3",
+          "scenario": "Final report due. Provide a brief justification of your sampling adjustment approach and quality safeguards.",
+          "decision_prompt": "Write your justification (free text).",
+          "choices": []
+        }
+      ]
+    }
+  ]
+}
