@@ -4838,6 +4838,250 @@
       "mission_id": null,
       "metadata": {},
       "recorded_at": "2026-09-11T20:08:12.513856+00:00"
+    },
+    {
+      "id": "ev-903834c6ac",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Completed assessment session 523a1fae-4331-4216-97de-22d62e7d1587",
+      "result_score": 0.0,
+      "session_id": "523a1fae-4331-4216-97de-22d62e7d1587",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {
+        "overall_score": 0,
+        "passed": false,
+        "gaps": [
+          {
+            "competency_id": "comp-methods",
+            "competency_name": "Statistical Methods",
+            "score": 0,
+            "benchmark": 65,
+            "gap": 65
+          },
+          {
+            "competency_id": "comp-design",
+            "competency_name": "Survey Design",
+            "score": 0,
+            "benchmark": 64,
+            "gap": 64
+          }
+        ]
+      },
+      "recorded_at": "2026-09-11T20:11:02.489899+00:00"
+    },
+    {
+      "id": "ev-4c16d9aba3",
+      "user_id": "user-001",
+      "competency_id": "comp-design",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Completed assessment session 523a1fae-4331-4216-97de-22d62e7d1587",
+      "result_score": 0.0,
+      "session_id": "523a1fae-4331-4216-97de-22d62e7d1587",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {
+        "overall_score": 0,
+        "passed": false,
+        "gaps": [
+          {
+            "competency_id": "comp-methods",
+            "competency_name": "Statistical Methods",
+            "score": 0,
+            "benchmark": 65,
+            "gap": 65
+          },
+          {
+            "competency_id": "comp-design",
+            "competency_name": "Survey Design",
+            "score": 0,
+            "benchmark": 64,
+            "gap": 64
+          }
+        ]
+      },
+      "recorded_at": "2026-09-11T20:11:02.494815+00:00"
+    },
+    {
+      "id": "ev-a66ce2485f",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Skill performance: Sample Allocation & FSU Selection",
+      "result_score": 0.0,
+      "session_id": "523a1fae-4331-4216-97de-22d62e7d1587",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {},
+      "recorded_at": "2026-09-11T20:11:02.498422+00:00"
+    },
+    {
+      "id": "ev-4e09d33e7f",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Skill performance: Design Effects (DEFF & DEFT)",
+      "result_score": 0.0,
+      "session_id": "523a1fae-4331-4216-97de-22d62e7d1587",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {},
+      "recorded_at": "2026-09-11T20:11:02.502416+00:00"
+    },
+    {
+      "id": "ev-a2ea149c93",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Skill performance: Small Area Estimation (SAE)",
+      "result_score": 0.0,
+      "session_id": "523a1fae-4331-4216-97de-22d62e7d1587",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {},
+      "recorded_at": "2026-09-11T20:11:02.505798+00:00"
+    },
+    {
+      "id": "ev-de60d94b32",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Skill performance: Variance Estimation (Jackknife & BRR)",
+      "result_score": 0.0,
+      "session_id": "523a1fae-4331-4216-97de-22d62e7d1587",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {},
+      "recorded_at": "2026-09-11T20:11:02.509426+00:00"
+    },
+    {
+      "id": "ev-2875dd4372",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Completed assessment session 45e5c68b-35dc-4b2c-9380-759a21208f48",
+      "result_score": 0.0,
+      "session_id": "45e5c68b-35dc-4b2c-9380-759a21208f48",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {
+        "overall_score": 0,
+        "passed": false,
+        "gaps": [
+          {
+            "competency_id": "comp-methods",
+            "competency_name": "Statistical Methods",
+            "score": 0,
+            "benchmark": 65,
+            "gap": 65
+          },
+          {
+            "competency_id": "comp-design",
+            "competency_name": "Survey Design",
+            "score": 0,
+            "benchmark": 64,
+            "gap": 64
+          }
+        ]
+      },
+      "recorded_at": "2026-09-11T20:13:30.247087+00:00"
+    },
+    {
+      "id": "ev-e9ae19d350",
+      "user_id": "user-001",
+      "competency_id": "comp-design",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Completed assessment session 45e5c68b-35dc-4b2c-9380-759a21208f48",
+      "result_score": 0.0,
+      "session_id": "45e5c68b-35dc-4b2c-9380-759a21208f48",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {
+        "overall_score": 0,
+        "passed": false,
+        "gaps": [
+          {
+            "competency_id": "comp-methods",
+            "competency_name": "Statistical Methods",
+            "score": 0,
+            "benchmark": 65,
+            "gap": 65
+          },
+          {
+            "competency_id": "comp-design",
+            "competency_name": "Survey Design",
+            "score": 0,
+            "benchmark": 64,
+            "gap": 64
+          }
+        ]
+      },
+      "recorded_at": "2026-09-11T20:13:30.252153+00:00"
+    },
+    {
+      "id": "ev-31208ae68b",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Skill performance: Sample Allocation & FSU Selection",
+      "result_score": 0.0,
+      "session_id": "45e5c68b-35dc-4b2c-9380-759a21208f48",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {},
+      "recorded_at": "2026-09-11T20:13:30.292292+00:00"
+    },
+    {
+      "id": "ev-c1ef955d53",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Skill performance: Design Effects (DEFF & DEFT)",
+      "result_score": 0.0,
+      "session_id": "45e5c68b-35dc-4b2c-9380-759a21208f48",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {},
+      "recorded_at": "2026-09-11T20:13:30.297510+00:00"
+    },
+    {
+      "id": "ev-152f41a975",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Skill performance: Small Area Estimation (SAE)",
+      "result_score": 0.0,
+      "session_id": "45e5c68b-35dc-4b2c-9380-759a21208f48",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {},
+      "recorded_at": "2026-09-11T20:13:30.300797+00:00"
+    },
+    {
+      "id": "ev-5003888e57",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": null,
+      "source": "Assessment",
+      "action": "Skill performance: Variance Estimation (Jackknife & BRR)",
+      "result_score": 0.0,
+      "session_id": "45e5c68b-35dc-4b2c-9380-759a21208f48",
+      "course_id": null,
+      "mission_id": null,
+      "metadata": {},
+      "recorded_at": "2026-09-11T20:13:30.304088+00:00"
     }
   ]
 }
