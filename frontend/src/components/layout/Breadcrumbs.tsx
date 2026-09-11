@@ -41,7 +41,7 @@ export default function Breadcrumbs({ currentScreen, onNavigateHome, extraLabel 
   return (
     <nav
       aria-label="Breadcrumb"
-      className="px-8 py-2.5 bg-white/70 border-b border-[#E6DFD3] text-xs font-sans text-[#64748B] flex items-center gap-2 overflow-x-auto no-scrollbar"
+      className="px-8 py-2.5 bg-white/70 border-b border-[#E6DFD3] text-xs font-sans text-[#64748B] flex items-center gap-2 overflow-x-auto no-scrollbar no-print"
     >
       <button
         onClick={onNavigateHome}

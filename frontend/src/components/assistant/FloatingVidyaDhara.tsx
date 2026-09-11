@@ -131,7 +131,7 @@ export default function FloatingVidyaDhara({ onOpen }: FloatingVidyaDharaProps) 
       <div
         id="tour-assistant-trigger"
         data-tour="assistant-fab"
-        className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4"
+        className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4 no-print"
         style={{ pointerEvents: 'none' }}
       >
 

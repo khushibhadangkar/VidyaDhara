@@ -358,7 +358,7 @@ export default function InteractiveDemoTour({
   const progressPercentage = ((currentStepIndex + 1) / steps.length) * 100;
 
   return (
-    <div className="fixed inset-0 z-50 pointer-events-auto select-none overflow-hidden animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 pointer-events-auto select-none overflow-hidden animate-in fade-in duration-200 no-print">
       {/* SVG CUTOUT SPOTLIGHT MASK */}
       <svg className="absolute inset-0 w-full h-full pointer-events-none z-10 transition-all duration-500 ease-out">
         <defs>

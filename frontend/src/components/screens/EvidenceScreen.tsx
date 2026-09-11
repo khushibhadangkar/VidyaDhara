@@ -80,7 +80,7 @@ export default function EvidenceScreen({ onBack }: EvidenceScreenProps) {
       {/* ========================================================================= */}
       {/* REAL-WORLD OFFICIAL DOCUMENT SHEET (Takes up the whole single page in print)*/}
       {/* ========================================================================= */}
-      <div className="bg-white border border-[#CBD5E1] rounded-lg shadow-sm p-6 sm:p-8 space-y-5 text-[#1E293B] single-page-doc print:border-none print:shadow-none print:p-0 print:m-0 print:h-[268mm] print:max-h-[268mm] print:flex print:flex-col print:justify-between">
+      <div className="bg-white border border-[#CBD5E1] rounded-lg shadow-sm p-6 sm:p-8 space-y-5 text-[#1E293B] single-page-doc print:border-none print:shadow-none print:p-0 print:m-0 print:space-y-4">
         
         {/* Top Block: Letterhead, Officer Profile, Progression & Cadre */}
         <div className="space-y-4 print:space-y-3.5">
@@ -344,31 +344,6 @@ export default function EvidenceScreen({ onBack }: EvidenceScreenProps) {
                 ))}
               </tbody>
             </table>
-          </div>
-        </div>
-
-        {/* Bottom Block: Official Signatures Block (Anchored at page bottom) */}
-        <div className="pt-6 print:pt-4 border-t-2 border-[#CBD5E1] mt-4 print:mt-auto">
-          <div className="grid grid-cols-2 gap-8 text-xs print:text-[11px] text-center">
-            <div className="space-y-6 print:space-y-4">
-              <div className="h-8 print:h-7 border-b border-dashed border-[#94A3B8] flex items-end justify-center pb-1">
-                <span className="font-serif italic text-[#475569] print:text-xs">{currentUser.name}</span>
-              </div>
-              <div>
-                <span className="font-bold text-[#0F172A] block">Signature of Officer</span>
-                <span className="text-[10px] print:text-[10px] text-[#64748B]">Employee ID: {currentUser.employeeId}</span>
-              </div>
-            </div>
-
-            <div className="space-y-6 print:space-y-4">
-              <div className="h-8 print:h-7 border-b border-dashed border-[#94A3B8] flex items-end justify-center pb-1">
-                <span className="font-serif italic text-[#1E293B] print:text-xs">Dr. B. K. Mohapatra</span>
-              </div>
-              <div>
-                <span className="font-bold text-[#0F172A] block">Competency Assessment Authority</span>
-                <span className="text-[10px] print:text-[10px] text-[#64748B]">VidyaDhara Learning &amp; Assessment Platform</span>
-              </div>
-            </div>
           </div>
         </div>
       </div>

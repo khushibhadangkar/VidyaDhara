@@ -4516,6 +4516,46 @@
         "verified_at": "2026-09-11T19:18:14.545378+00:00"
       },
       "recorded_at": "2026-09-11T19:18:14.545379+00:00"
+    },
+    {
+      "id": "ev-8f1fb3aaea",
+      "user_id": "user-001",
+      "competency_id": "comp-computing",
+      "sub_skill_id": "ss-010",
+      "source": "iGOT Karmayogi Verification Assessment",
+      "action": "Passed Verified Competency Mastery Assessment with score 92%",
+      "result_score": 92.0,
+      "session_id": "sess-60d2c28b",
+      "course_id": "course-2",
+      "metadata": {
+        "verification_hash": "VD-KMY-2026-0842-62A0342A",
+        "accreditation": "MoSPI · NSSTA · Mission Karmayogi Bharat",
+        "score_before": 41,
+        "score_after": 92,
+        "gain": 51,
+        "verified_at": "2026-09-11T19:42:59.975764+00:00"
+      },
+      "recorded_at": "2026-09-11T19:42:59.975767+00:00"
+    },
+    {
+      "id": "ev-9fc5669269",
+      "user_id": "user-001",
+      "competency_id": "comp-methods",
+      "sub_skill_id": "ss-002",
+      "source": "iGOT Karmayogi Verification Assessment",
+      "action": "Passed Verified Competency Mastery Assessment with score 92%",
+      "result_score": 92.0,
+      "session_id": "sess-90cc09b5",
+      "course_id": "course-1",
+      "metadata": {
+        "verification_hash": "VD-KMY-2026-0842-62A0342A",
+        "accreditation": "MoSPI · NSSTA · Mission Karmayogi Bharat",
+        "score_before": 72,
+        "score_after": 90,
+        "gain": 18,
+        "verified_at": "2026-09-11T19:42:59.975777+00:00"
+      },
+      "recorded_at": "2026-09-11T19:42:59.975779+00:00"
     }
   ]
 }

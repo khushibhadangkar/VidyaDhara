@@ -87,19 +87,8 @@ export default function AssessmentResultsView({
   const isPassed = result.score >= 70;
 
   return (
-    <div className="p-8 space-y-8 max-w-6xl mx-auto animate-in fade-in duration-300 relative">
-      {/* Official Government Print Header (Shown only when printing) */}
-      <div className="hidden print:block mb-6 pb-4 border-b-2 border-[#1A2233] text-center space-y-1">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#264092]">
-          Government of India · Ministry of Statistics and Programme Implementation (MoSPI)
-        </p>
-        <h1 className="text-lg font-bold font-editorial text-black">
-          Official Skill Test Record &amp; Summary
-        </h1>
-        <p className="text-[10px] text-stone-600">
-          Mission Karmayogi ID: KY-2024-8841 · Cadre: Subordinate Statistical Service (SSS) · Issued: <span suppressHydrationWarning>{new Date().toLocaleDateString('en-IN')}</span>
-        </p>
-      </div>
+    <div className="p-8 space-y-8 max-w-6xl mx-auto animate-in fade-in duration-300 relative print:p-0 print:m-0 print:max-w-none print:space-y-6">
+
 
       {/* Toast Feedback Notification */}
       {activeNotification && (
@@ -154,7 +143,7 @@ export default function AssessmentResultsView({
       {/* Main Overall Score & Evaluation Banner */}
       <div 
         id="tour-score-card"
-        className="bg-white rounded-3xl border border-[#E6DFD3] p-7 shadow-editorial relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6"
+        className="bg-white rounded-3xl border border-[#E6DFD3] p-7 shadow-editorial relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 print:break-inside-avoid print:p-6"
       >
         <div className="space-y-3 text-center md:text-left">
           <div className="flex items-center gap-2 justify-center md:justify-start">
@@ -206,7 +195,7 @@ export default function AssessmentResultsView({
         const violations = result.proctoringViolations || [];
 
         return (
-          <div className={`rounded-3xl border p-6 space-y-4 shadow-editorial transition-all ${
+          <div className={`rounded-3xl border p-6 space-y-4 shadow-editorial transition-all print:break-inside-avoid print:p-6 ${
             status === 'Clean'
               ? 'bg-[#EBF7ED]/30 border-[#138808]/30'
               : status === 'Audited'
@@ -342,7 +331,7 @@ export default function AssessmentResultsView({
         };
 
         return (
-          <div className="bg-white rounded-3xl border border-[#E6DFD3] p-6 sm:p-7 shadow-editorial space-y-5">
+          <div className="bg-white rounded-3xl border border-[#E6DFD3] p-6 sm:p-7 shadow-editorial space-y-5 print:break-inside-avoid print:p-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F1F5F9] pb-4">
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#264092] to-[#1A2F6E] text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -509,7 +498,7 @@ export default function AssessmentResultsView({
       })()}
 
       {/* Sub-Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-[#E6DFD3]">
+      <div className="flex items-center gap-2 border-b border-[#E6DFD3] no-print">
         <button
           onClick={() => setActiveTab('gap-analysis')}
           className={`pb-3 px-5 text-xs sm:text-sm font-semibold border-b-2 transition-all flex items-center gap-2 ${
@@ -536,7 +525,7 @@ export default function AssessmentResultsView({
 
       {/* AI Learning Loop Actions */}
       {(onGeneratePractice || onLaunchMission) && (
-        <div className="flex flex-wrap items-center gap-3 p-4 bg-[#EEF2FB] rounded-2xl border border-[#264092]/20">
+        <div className="flex flex-wrap items-center gap-3 p-4 bg-[#EEF2FB] rounded-2xl border border-[#264092]/20 no-print">
           {aiConfidence != null && (
             <span className="text-[10px] font-semibold text-[#264092]">
               AI confidence: {(aiConfidence * 100).toFixed(0)}%
@@ -582,7 +571,7 @@ export default function AssessmentResultsView({
       {activeTab === 'gap-analysis' && (
         <div className="space-y-8 animate-in fade-in duration-200">
           {/* SECTION 1: Before → Training → After Competency Improvement Workflow */}
-          <div className="bg-white rounded-3xl border border-[#E6DFD3] p-7 shadow-editorial space-y-5">
+          <div className="bg-white rounded-3xl border border-[#E6DFD3] p-7 shadow-editorial space-y-5 print:break-inside-avoid print:p-6">
             <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-4">
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
@@ -650,7 +639,7 @@ export default function AssessmentResultsView({
           </div>
 
           {/* SECTION 2: Topic-Wise Scores vs Target Levels */}
-          <div className="space-y-4">
+          <div className="space-y-4 print:break-inside-avoid">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-editorial font-bold text-[#111827]">
                 Topic-Wise Scores &amp; Target Benchmarks
@@ -700,7 +689,7 @@ export default function AssessmentResultsView({
           </div>
 
           {/* SECTION 3: Strengths & Mastered Skills */}
-          <div className="space-y-4">
+          <div className="space-y-4 print:break-inside-avoid">
             <div className="flex items-center gap-2">
               <Award className="w-4 h-4 text-[#138808]" />
               <h3 className="text-base font-editorial font-bold text-[#111827]">
@@ -759,7 +748,7 @@ export default function AssessmentResultsView({
                 return (
                   <div
                     key={gap.id}
-                    className="bg-white rounded-3xl border border-[#E6DFD3] p-6 shadow-editorial space-y-5 hover:border-[#264092]/30 transition-all"
+                    className="bg-white rounded-3xl border border-[#E6DFD3] p-6 shadow-editorial space-y-5 hover:border-[#264092]/30 transition-all print:break-inside-avoid print:p-6"
                   >
                     {/* Gap Header: Name, Current vs Target Level */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F1F5F9] pb-4">
@@ -939,7 +928,7 @@ export default function AssessmentResultsView({
             return (
               <div
                 key={q.id || idx}
-                className={`bg-white rounded-2xl border p-6 shadow-xs space-y-4 transition-all ${
+                className={`bg-white rounded-2xl border p-6 shadow-xs space-y-4 transition-all print:break-inside-avoid print:p-6 ${
                   isCorrect ? 'border-[#138808]/40 bg-white' : 'border-[#DC2626]/30 bg-[#FFF5F5]/30'
                 }`}
               >

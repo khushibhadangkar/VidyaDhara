@@ -225,10 +225,6 @@ html[data-contrast="high"] [role="button"] {
 
   html,
   body {
-    height: 100% !important;
-    min-height: 100% !important;
-    max-height: 100% !important;
-    overflow: hidden !important;
     margin: 0 !important;
     padding: 0 !important;
     background-color: #FFFFFF !important;
@@ -240,6 +236,7 @@ html[data-contrast="high"] [role="button"] {
   aside,
   header,
   footer,
+  nav,
   .no-print,
   button,
   [role="button"],
@@ -252,7 +249,6 @@ html[data-contrast="high"] [role="button"] {
     margin: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
-    height: 100% !important;
   }
 
   .print-only {
@@ -260,11 +256,6 @@ html[data-contrast="high"] [role="button"] {
   }
 
   .single-page-doc {
-    height: 270mm !important;
-    max-height: 270mm !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     page-break-after: avoid !important;
