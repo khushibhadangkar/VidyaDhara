@@ -15,10 +15,25 @@ const V1 = `${BASE_URL}/api/v1`;
 // ---------------------------------------------------------------------------
 // Generic fetch helper
 // ---------------------------------------------------------------------------
+import { supabase } from "./supabase";
+
 async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  
+  if (supabase) {
+    try {
+      const { data } = await supabase.auth.getSession();
+      if (data?.session) {
+        headers["Authorization"] = `Bearer ${data.session.access_token}`;
+      }
+    } catch (e) {
+      console.error("Error fetching Supabase session for API request", e);
+    }
+  }
+
   const res = await fetch(`${V1}${path}`, {
-    headers: { "Content-Type": "application/json" },
     ...options,
+    headers: { ...headers, ...(options?.headers || {}) },
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({ detail: res.statusText }));

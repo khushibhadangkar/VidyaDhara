@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { supabase } from '../lib/supabase';
 
 export interface User {
   id: string;
@@ -20,7 +21,7 @@ export interface User {
 
 interface UserContextType {
   activeUser: User | null;
-  setActiveUser: (user: User | null) => void;
+  setActiveUser: (user: User | null) => Promise<void>;
   isLoading: boolean;
 }
 
@@ -31,23 +32,52 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const storedUser = localStorage.getItem('vidyadhara_active_user');
-    if (storedUser) {
-      try {
-        setActiveUserState(JSON.parse(storedUser));
-      } catch (e) {
-        console.error('Failed to parse stored user', e);
+    const init = async () => {
+      const storedUser = localStorage.getItem('vidyadhara_active_user');
+      if (storedUser) {
+        try {
+          const userObj = JSON.parse(storedUser);
+          setActiveUserState(userObj);
+          
+          // Re-establish Supabase session if needed
+          if (supabase) {
+            const { data } = await supabase.auth.getSession();
+            if (!data.session) {
+              await supabase.auth.signInWithPassword({
+                email: userObj.email,
+                password: 'Password123!',
+              });
+            }
+          }
+        } catch (e) {
+          console.error('Failed to parse stored user or login', e);
+        }
       }
-    }
-    setIsLoading(false);
+      setIsLoading(false);
+    };
+    init();
   }, []);
 
-  const setActiveUser = (user: User | null) => {
+  const setActiveUser = async (user: User | null) => {
     setActiveUserState(user);
     if (user) {
       localStorage.setItem('vidyadhara_active_user', JSON.stringify(user));
+      // Demo auto-login to Supabase to fetch the JWT
+      if (supabase) {
+        try {
+          await supabase.auth.signInWithPassword({
+            email: user.email,
+            password: 'Password123!',
+          });
+        } catch (e) {
+          console.error('Supabase login failed during demo user switch', e);
+        }
+      }
     } else {
       localStorage.removeItem('vidyadhara_active_user');
+      if (supabase) {
+        await supabase.auth.signOut();
+      }
     }
   };
 

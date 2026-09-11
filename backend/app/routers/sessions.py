@@ -25,6 +25,18 @@ from pydantic import BaseModel
 from app.services import ai_client
 from app.services.ai_client import safe_question as _safe_question_shared
 from app.repositories.json_store import find_by_id, get_collection
+from app.auth import get_current_user
+from fastapi import Depends
+import os
+
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+if SUPABASE_URL:
+    try:
+        from app.repositories.supabase_store import supabase
+    except ImportError:
+        supabase = None
+else:
+    supabase = None
 
 router = APIRouter(prefix="/assessment-sessions", tags=["Assessment Sessions"])
 
@@ -250,12 +262,18 @@ def _get_session_or_404(session_id: str) -> dict:
 # Routes
 # ---------------------------------------------------------------------------
 
-@router.post("")
-def start_session(body: StartSessionRequest):
+@router.post("", response_model=dict)
+def start_session(
+    body: StartSessionRequest,
+    current_user: dict = Depends(get_current_user)
+):
     """
     Start a new assessment session.
-    Returns session_id and questions (correct answers stripped).
     """
+    user_id = current_user["id"]
+    assessment_id = body.assessment_id
+
+    # 1. generate/fetch questions & verify assessment
     if body.generation_id:
         try:
             cached = ai_client.consume_generation(body.generation_id)
@@ -263,62 +281,68 @@ def start_session(body: StartSessionRequest):
             if exc.status_code == 404:
                 raise HTTPException(404, f"Generation '{body.generation_id}' not found or expired")
             raise
-        raw_questions = cached["questions"]
+        questions = cached["questions"]
         if not body.course_id:
             body.course_id = cached.get("course_id")
-        assessment = find_by_id("assessments", "id", body.assessment_id)
-        assessment_title = f"AI Assessment — {body.course_id or body.assessment_id}"
+        assessment = find_by_id("assessments", "id", assessment_id)
         if not assessment:
             assessment = {
-                "id": body.assessment_id,
-                "title": assessment_title,
+                "id": assessment_id,
+                "title": f"AI Assessment — {body.course_id or assessment_id}",
                 "passing_score": 65,
-                "duration_minutes": max(10, len(raw_questions) * 3),
+                "duration_minutes": max(10, len(questions) * 3),
             }
-    elif body.custom_questions:
-        raw_questions = body.custom_questions
-        assessment = find_by_id("assessments", "id", body.assessment_id)
-        assessment_title = f"AI Assessment — {body.course_id or body.assessment_id}"
-        if not assessment:
-            assessment = {
-                "id": body.assessment_id,
-                "title": assessment_title,
-                "passing_score": 65,
-                "duration_minutes": max(10, len(raw_questions) * 3),
-            }
+    elif body.source == "ai-generated" or body.source == "practice":
+        raise HTTPException(400, "Missing generation_id for AI session")
     else:
-        raw_questions = _load_questions_for_assessment(body.assessment_id)
-        assessment = find_by_id("assessments", "id", body.assessment_id)
-        assessment_title = assessment.get("title") if assessment else body.assessment_id
+        assessment = find_by_id("assessments", "id", assessment_id)
+        if not assessment:
+            raise HTTPException(404, f"Assessment '{assessment_id}' not found")
+        questions = _load_questions_for_assessment(assessment_id)
 
-    session_id = str(uuid.uuid4())
+    if not questions:
+        raise HTTPException(400, "No questions found for this assessment")
+
+    session_id = f"sess-{uuid.uuid4()}"
+
     session = {
-        "session_id": session_id,
-        "user_id": body.user_id,
-        "assessment_id": body.assessment_id,
-        "assessment_title": assessment.get("title") if assessment else assessment_title,
+        "id": session_id,
+        "user_id": user_id,
+        "assessment_id": assessment_id,
+        "assessment_title": assessment["title"],
         "course_id": body.course_id,
         "source": body.source,
-        "status": "active",
+        "status": "in_progress",
         "started_at": datetime.now(timezone.utc).isoformat(),
-        "submitted_at": None,
+        "completed_at": None,
         "answers": {},
-        "result": None,
-        # Full questions with correct answers — NEVER sent to frontend
-        "_questions_with_answers": raw_questions,
+        "score": None,
+        "passed": None,
+        "_questions_with_answers": questions,  # server only
     }
+
     _sessions[session_id] = session
+
+    if supabase:
+        try:
+            supabase.table("sessions").insert({
+                "id": session_id,
+                "user_id": user_id,
+                "assessment_id": assessment_id,
+                "course_id": body.course_id,
+                "source": body.source,
+                "status": "in_progress",
+                "started_at": session["started_at"],
+                "answers": {}
+            }).execute()
+        except Exception as e:
+            print(f"Supabase insert failed: {e}")
 
     return {
         "session_id": session_id,
-        "assessment_id": body.assessment_id,
-        "assessment_title": assessment.get("title"),
-        "total_questions": len(raw_questions),
-        "duration_minutes": assessment.get("duration_minutes"),
-        "passing_score": assessment.get("passing_score"),
-        "started_at": session["started_at"],
-        # Safe questions without correct answers
-        "questions": [_safe_question(q) for q in raw_questions],
+        "assessment_id": assessment_id,
+        "title": assessment["title"],
+        "questions": [_safe_question(q) for q in questions],
     }
 
 
@@ -389,23 +413,59 @@ def submit_answer(session_id: str, body: AnswerRequest):
     }
 
 
-@router.post("/{session_id}/submit")
-def submit_session(session_id: str, body: SubmitRequest):
-    """
-    Final submission.  Accepts all answers, calculates full result.
-    Body answers override any per-question answers already recorded.
-    """
-    session = _get_session_or_404(session_id)
-    if session["status"] == "submitted":
-        # Idempotent: return cached result
-        return session["result"]
+@router.post("/{session_id}/submit", response_model=dict)
+def submit_session(
+    session_id: str,
+    req: SubmitRequest,
+    current_user: dict = Depends(get_current_user)
+):
+    """Submit the entire assessment and generate results."""
+    session = _sessions.get(session_id)
+    if not session:
+        raise HTTPException(404, "Session not found")
+        
+    if session["user_id"] != current_user["id"]:
+        raise HTTPException(403, "Not authorized to submit this session")
 
-    # Merge bulk answers (frontend sends all at once on submit)
-    session["answers"].update(body.answers)
-    session["status"] = "submitted"
-    session["submitted_at"] = datetime.now(timezone.utc).isoformat()
+    if session["status"] == "completed":
+        raise HTTPException(400, "Session already completed")
 
+    # Save answers
+    session["answers"] = req.answers
+    session["status"] = "completed"
+    session["completed_at"] = datetime.now(timezone.utc).isoformat()
+
+    # Evaluate (Phase 1: logic inside _evaluate)
     result = _evaluate(session)
+    session["score"] = result["score"]
+    session["passed"] = result["passed"]
+    
+    if supabase:
+        try:
+            supabase.table("sessions").update({
+                "status": "completed",
+                "completed_at": session["completed_at"],
+                "answers": req.answers,
+                "score": result["score"],
+                "passed": result["passed"]
+            }).eq("id", session_id).execute()
+            
+            supabase.table("assessment_results").insert({
+                "id": result["id"],
+                "user_id": current_user["id"],
+                "assessment_id": session["assessment_id"],
+                "session_id": session_id,
+                "score": result["score"],
+                "passed": result["passed"],
+                "timestamp": result["timestamp"],
+                "mistake_dna": result.get("mistake_dna", []),
+                "competency_gaps": result.get("competency_gaps", []),
+                "recommended_courses": result.get("recommended_courses", []),
+                "recommended_practice_missions": result.get("recommended_practice_missions", [])
+            }).execute()
+        except Exception as e:
+            print(f"Supabase update failed: {e}")
+
     result["session_id"] = session_id
     result["assessment_id"] = session["assessment_id"]
     result["user_id"] = session["user_id"]
@@ -413,7 +473,7 @@ def submit_session(session_id: str, body: SubmitRequest):
     asmt = find_by_id("assessments", "id", session["assessment_id"])
     result["title"] = (asmt or {}).get("title", session.get("assessment_title", "Assessment"))
     result["started_at"] = session["started_at"]
-    result["submitted_at"] = session["submitted_at"]
+    result["submitted_at"] = session["completed_at"]
 
     session["result"] = result
 
