@@ -581,7 +581,7 @@ export function useAssessmentPlayer() {
         },
         linkedIgotCourseId: 'course-1',
         linkedIgotCourseTitle: 'Sampling Techniques for Official Statistics',
-        linkedIgotCourseUrl: 'https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics',
+        linkedIgotCourseUrl: 'https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview',
       });
     });
 
@@ -679,8 +679,8 @@ export function useAssessmentPlayer() {
         .filter((d) => d.gapSeverity !== 'None')
         .map((d) => `${d.skillName}: ${d.diagnosisSummary}`),
       recommendedCourses: [
-        { id: 'course-1', title: 'Sampling Techniques for Official Statistics', duration: '2.5 hrs', provider: 'iGOT Karmayogi', igotCourseUrl: 'https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics' },
-        { id: 'course-3', title: 'Data Quality Frameworks in NSS', duration: '2 hrs', provider: 'iGOT Karmayogi', igotCourseUrl: 'https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Quality%20Frameworks' },
+        { id: 'course-1', title: 'Sampling Techniques for Official Statistics', duration: '2.5 hrs', provider: 'iGOT Karmayogi', igotCourseUrl: 'https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview' },
+        { id: 'course-3', title: 'Data Quality Frameworks in NSS', duration: '2 hrs', provider: 'iGOT Karmayogi', igotCourseUrl: 'https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview' },
       ],
       proctoringViolations,
       proctoringStatus,

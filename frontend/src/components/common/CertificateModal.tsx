@@ -13,6 +13,8 @@ interface CertificateModalProps {
   score?: number;
   date?: string;
   verificationHash?: string;
+  officerName?: string;
+  officerTitle?: string;
 }
 
 export default function CertificateModal({
@@ -21,9 +23,13 @@ export default function CertificateModal({
   title = 'National Statistical Skill Certification',
   score = 81,
   date = 'March 2025',
-  verificationHash = '0x8f9b...4e21a'
+  verificationHash = '0x8f9b...4e21a',
+  officerName,
+  officerTitle,
 }: CertificateModalProps) {
   const { t } = useLanguage();
+  const displayName = officerName || MOCK_OFFICER.name;
+  const displayTitle = officerTitle || `${MOCK_OFFICER.title} · ${MOCK_OFFICER.division}`;
 
   if (!isOpen) return null;
 
@@ -76,10 +82,10 @@ export default function CertificateModal({
             This certifies that officer
           </p>
           <h3 className="text-xl sm:text-2xl font-bold font-editorial text-[#264092]">
-            {MOCK_OFFICER.name}
+            {displayName}
           </h3>
           <p className="text-xs text-[#475569]">
-            {MOCK_OFFICER.title} · {MOCK_OFFICER.division}
+            {displayTitle}
           </p>
           <div className="pt-2 max-w-lg mx-auto">
             <p className="text-xs text-[#1A2233] font-medium leading-relaxed bg-white p-3 rounded-xl border border-[#E6DFD3]">

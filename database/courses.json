@@ -1,6 +1,6 @@
 {
   "_metadata": {
-    "note": "Course catalog for VidyaDhara (MoSPI competency platform). Two populations: (1) illustrative MoSPI-domain courses — ids 'course-*' and 'course-ext-*', created for prototype/demo only; (2) official iGOT Karmayogi courses — ids starting 'do_', verified from the Course Recommendation List for NLW 2024 PDF. Never fabricate DO IDs, provider names, or official_urls.",
+    "note": "Course catalog for VidyaDhara (MoSPI competency platform). Two populations: (1) illustrative MoSPI-domain courses \u2014 ids 'course-*' and 'course-ext-*', created for prototype/demo only; (2) official iGOT Karmayogi courses \u2014 ids starting 'do_', verified from the Course Recommendation List for NLW 2024 PDF. Never fabricate DO IDs, provider names, or official_urls.",
     "igot_verified_source": "Course Recommendation List for NLW 2024 (iGOT Karmayogi Saptah PDF)",
     "igot_verified_count": 66,
     "illustrative_count": 30,
@@ -8,11 +8,11 @@
     "deduplication_key": "igot_course_id (DO ID)",
     "last_updated": "2026-09-10",
     "data_quality_notes": [
-      "POSH DURATION FLAG: 'Prevention of Sexual Harassment of Women at Workplace' (do_113569878939262976132) — source PDF shows a duration discrepancy across pages. This file records 1 hr 51 min (111 min) from source_page 3. Verify against the live iGOT portal before user-facing display.",
-      "OCR CORRUPTED TITLES (5 courses): do_11408322599676313613, do_1141135682793963521355, do_1138121407692881921275, do_1138919130348912641239, do_1140809370562805761646 — Hindi titles contain corrupted byte sequences from PDF extraction. Strings preserved as-is. Verify via iGOT portal before display.",
-      "OCR PARTIAL CORRUPTION (2 courses): do_1138120582228295681213 ('Gender Sensitization - 1'), do_113855798330294272152 ('Gender Sensitization - 2') — em-dash may be mis-encoded. Verify against iGOT portal.",
+      "POSH DURATION FLAG: 'Prevention of Sexual Harassment of Women at Workplace' (do_113569878939262976132) \u2014 source PDF shows a duration discrepancy across pages. This file records 1 hr 51 min (111 min) from source_page 3. Verify against the live iGOT portal before user-facing display.",
+      "OCR CORRUPTED TITLES (5 courses): do_11408322599676313613, do_1141135682793963521355, do_1138121407692881921275, do_1138919130348912641239, do_1140809370562805761646 \u2014 Hindi titles contain corrupted byte sequences from PDF extraction. Strings preserved as-is. Verify via iGOT portal before display.",
+      "OCR PARTIAL CORRUPTION (2 courses): do_1138120582228295681213 ('Gender Sensitization - 1'), do_113855798330294272152 ('Gender Sensitization - 2') \u2014 em-dash may be mis-encoded. Verify against iGOT portal.",
       "NULL FIELDS: All 66 iGOT-verified courses intentionally have null description, summary, rating, karma_points, image_url, enrolled_count, learning_outcomes, accreditation, and mapped_competency_level. Populate via iGOT API or manual review.",
-      "COMPETENCY MAPPINGS: Where present on iGOT-verified entries, these are VidyaDhara inferences from title/provider only — NOT official iGOT competency tags. The 'vidyadhara_competency_note' field on each entry makes this explicit.",
+      "COMPETENCY MAPPINGS: Where present on iGOT-verified entries, these are VidyaDhara inferences from title/provider only \u2014 NOT official iGOT competency tags. The 'vidyadhara_competency_note' field on each entry makes this explicit.",
       "EXTERNAL COURSES: 4 Coursera external illustrative courses (course-ext-*) retained. Additional external courses to be added separately after verification."
     ]
   },
@@ -25,7 +25,7 @@
       "summary": "Master unequal probability sampling, stratification schemes, and multistage clustering used in national sample surveys.",
       "provider": "iGOT Karmayogi",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview",
       "language": [
         "en"
       ],
@@ -48,10 +48,10 @@
       "category": "Survey Design & Sampling",
       "karma_points": 75,
       "rating": 4.9,
-      "image_url": "/assets/course_sampling.png",
+      "image_url": "/assets/igot/data_storytelling.jpg",
       "enrolled_count": "1,420 officers",
       "enrolled_count_numeric": 1420,
-      "accreditation": "MoSPI Â· NSSTA",
+      "accreditation": "MoSPI \u00c2\u00b7 NSSTA",
       "mapped_competency_level": "FRAC Level 3",
       "tags": [
         "sampling",
@@ -63,7 +63,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-01-01T00:00:00Z"
+      "created_at": "2024-01-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview"
     },
     {
       "id": "course-2",
@@ -73,7 +74,7 @@
       "summary": "Create high-impact statistical figures, choropleth maps, and policy graphics using Matplotlib, Seaborn, and Plotly.",
       "provider": "iGOT Karmayogi",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114085865386598400145/overview",
       "language": [
         "en",
         "hi"
@@ -98,10 +99,10 @@
       "category": "Python & Computing",
       "karma_points": 100,
       "rating": 4.8,
-      "image_url": "/assets/course_python.png",
+      "image_url": "/assets/igot/chatgpt_and_generative_ai_tools_for_gove.jpg",
       "enrolled_count": "2,180 officers",
       "enrolled_count_numeric": 2180,
-      "accreditation": "DoPT Â· Mission Karmayogi",
+      "accreditation": "DoPT \u00c2\u00b7 Mission Karmayogi",
       "mapped_competency_level": "FRAC Level 2",
       "tags": [
         "python",
@@ -113,7 +114,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-01-01T00:00:00Z"
+      "created_at": "2024-01-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114085865386598400145/overview"
     },
     {
       "id": "course-3",
@@ -123,7 +125,7 @@
       "summary": "Operationalize the UN National Quality Assurance Framework (UN-NQAF) across field enumeration and computerized editing.",
       "provider": "iGOT Karmayogi",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview",
       "language": [
         "en",
         "hi"
@@ -147,10 +149,10 @@
       "category": "Data Quality & Governance",
       "karma_points": 60,
       "rating": 4.9,
-      "image_url": "/assets/course_quality.png",
+      "image_url": "/assets/igot/responsible_data_management.jpg",
       "enrolled_count": "980 officers",
       "enrolled_count_numeric": 980,
-      "accreditation": "UN-NQAF Â· MoSPI",
+      "accreditation": "UN-NQAF \u00c2\u00b7 MoSPI",
       "mapped_competency_level": "FRAC Level 3",
       "tags": [
         "data quality",
@@ -161,7 +163,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-01-01T00:00:00Z"
+      "created_at": "2024-01-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview"
     },
     {
       "id": "course-4",
@@ -171,7 +174,7 @@
       "summary": "Deep dive into India's National Indicator Framework (NIF) for tracking 300+ Sustainable Development Goal indicators.",
       "provider": "iGOT Karmayogi",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141534070151987201679/overview",
       "language": [
         "en",
         "hi",
@@ -196,10 +199,10 @@
       "category": "Official Statistics & Macro Indicators",
       "karma_points": 80,
       "rating": 4.7,
-      "image_url": "/assets/course_sdg.png",
+      "image_url": "/assets/igot/viksit_bharat.png",
       "enrolled_count": "1,750 officers",
       "enrolled_count_numeric": 1750,
-      "accreditation": "NITI Aayog Â· MoSPI",
+      "accreditation": "NITI Aayog \u00c2\u00b7 MoSPI",
       "mapped_competency_level": "FRAC Level 4",
       "tags": [
         "SDG",
@@ -210,7 +213,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-01-01T00:00:00Z"
+      "created_at": "2024-01-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141534070151987201679/overview"
     },
     {
       "id": "course-5",
@@ -220,7 +224,7 @@
       "summary": "Technical instructions on implementing double deflation for manufacturing and service sectors under SNA 2008.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1134354826750771201203/overview",
       "language": [
         "en"
       ],
@@ -243,10 +247,10 @@
       "category": "Macroeconomic Statistics",
       "karma_points": 120,
       "rating": 4.9,
-      "image_url": "/assets/course_sampling.png",
+      "image_url": "/assets/igot/public_policy_and_the_vuca_world.png",
       "enrolled_count": "840 officers",
       "enrolled_count_numeric": 840,
-      "accreditation": "MoSPI Â· NAS Division",
+      "accreditation": "MoSPI \u00c2\u00b7 NAS Division",
       "mapped_competency_level": "FRAC Level 4",
       "tags": [
         "GVA",
@@ -257,7 +261,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-03-01T00:00:00Z"
+      "created_at": "2024-03-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1134354826750771201203/overview"
     },
     {
       "id": "course-6",
@@ -267,7 +272,7 @@
       "summary": "Practical field training for delineating census enumeration blocks using satellite imagery and handheld GPS devices.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140684959683543041264/overview",
       "language": [
         "en",
         "hi"
@@ -291,10 +296,10 @@
       "category": "Survey Design & Sampling",
       "karma_points": 90,
       "rating": 4.8,
-      "image_url": "/assets/course_python.png",
+      "image_url": "/assets/igot/utility_of_national_geoscience_data_repo.jpg",
       "enrolled_count": "1,290 officers",
       "enrolled_count_numeric": 1290,
-      "accreditation": "MoSPI Â· FOD",
+      "accreditation": "MoSPI \u00c2\u00b7 FOD",
       "mapped_competency_level": "FRAC Level 3",
       "tags": [
         "QGIS",
@@ -305,7 +310,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-03-01T00:00:00Z"
+      "created_at": "2024-03-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140684959683543041264/overview"
     },
     {
       "id": "course-7",
@@ -315,7 +321,7 @@
       "summary": "In-depth module on parsing NSS fixed-width microdata files, applying multipliers, and computing survey-weighted estimates.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11390113879938662411/overview",
       "language": [
         "en"
       ],
@@ -337,10 +343,10 @@
       "category": "Python & Computing",
       "karma_points": 110,
       "rating": 4.8,
-      "image_url": "/assets/course_python.png",
+      "image_url": "/assets/igot/finance_for_non_finance_professionals_fn.png",
       "enrolled_count": "1,100 officers",
       "enrolled_count_numeric": 1100,
-      "accreditation": "MoSPI Â· Digital Automation Cell",
+      "accreditation": "MoSPI \u00c2\u00b7 Digital Automation Cell",
       "mapped_competency_level": "FRAC Level 3",
       "tags": [
         "pandas",
@@ -352,7 +358,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-04-01T00:00:00Z"
+      "created_at": "2024-04-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11390113879938662411/overview"
     },
     {
       "id": "course-8",
@@ -362,7 +369,7 @@
       "summary": "End-to-end CPI workflow from price collection and elementary aggregation to national dissemination.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview",
       "language": [
         "en",
         "hi"
@@ -384,10 +391,10 @@
       "category": "Official Statistics & Macro Indicators",
       "karma_points": 85,
       "rating": 4.7,
-      "image_url": "/assets/course_quality.png",
+      "image_url": "/assets/igot/digital_personal_data_protection_act_202.jpg",
       "enrolled_count": "920 officers",
       "enrolled_count_numeric": 920,
-      "accreditation": "MoSPI Â· Price Statistics Division",
+      "accreditation": "MoSPI \u00c2\u00b7 Price Statistics Division",
       "mapped_competency_level": "FRAC Level 3",
       "tags": [
         "CPI",
@@ -399,7 +406,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-04-01T00:00:00Z"
+      "created_at": "2024-04-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview"
     },
     {
       "id": "course-9",
@@ -409,7 +417,7 @@
       "summary": "Design and implement CAPI questionnaires with skip logic, range checks, and automated validation rules.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138416474369310721120/overview",
       "language": [
         "en",
         "hi",
@@ -434,10 +442,10 @@
       "category": "Field Operations",
       "karma_points": 80,
       "rating": 4.6,
-      "image_url": "/assets/course_sampling.png",
+      "image_url": "/assets/igot/structuring_problems.png",
       "enrolled_count": "1,480 officers",
       "enrolled_count_numeric": 1480,
-      "accreditation": "MoSPI Â· FOD",
+      "accreditation": "MoSPI \u00c2\u00b7 FOD",
       "mapped_competency_level": "FRAC Level 2",
       "tags": [
         "CAPI",
@@ -448,7 +456,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-05-01T00:00:00Z"
+      "created_at": "2024-05-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138416474369310721120/overview"
     },
     {
       "id": "course-10",
@@ -458,7 +467,7 @@
       "summary": "Comprehensive overview of NAS methodology including GVA estimation, Supply-Use Tables, and base year revision.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114141193899892736139/overview",
       "language": [
         "en"
       ],
@@ -481,10 +490,10 @@
       "category": "Macroeconomic Statistics",
       "karma_points": 130,
       "rating": 4.9,
-      "image_url": "/assets/course_sdg.png",
+      "image_url": "/assets/igot/structured_approach_to_problem_solving.jpg",
       "enrolled_count": "640 officers",
       "enrolled_count_numeric": 640,
-      "accreditation": "MoSPI Â· NAS Division",
+      "accreditation": "MoSPI \u00c2\u00b7 NAS Division",
       "mapped_competency_level": "FRAC Level 5",
       "tags": [
         "NAS",
@@ -495,7 +504,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-05-01T00:00:00Z"
+      "created_at": "2024-05-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114141193899892736139/overview"
     },
     {
       "id": "course-11",
@@ -505,7 +515,7 @@
       "summary": "Statistical disclosure limitation, cell suppression, and microdata anonymization protocols.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138317860123607041131/overview",
       "language": [
         "en"
       ],
@@ -527,10 +537,10 @@
       "category": "Data Quality & Governance",
       "karma_points": 70,
       "rating": 4.7,
-      "image_url": "/assets/course_quality.png",
+      "image_url": "/assets/igot/fundamentals_of_program_and_project_mana.jpg",
       "enrolled_count": "760 officers",
       "enrolled_count_numeric": 760,
-      "accreditation": "MoSPI Â· NSC",
+      "accreditation": "MoSPI \u00c2\u00b7 NSC",
       "mapped_competency_level": "FRAC Level 3",
       "tags": [
         "statistical confidentiality",
@@ -541,7 +551,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-06-01T00:00:00Z"
+      "created_at": "2024-06-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138317860123607041131/overview"
     },
     {
       "id": "course-12",
@@ -551,7 +562,7 @@
       "summary": "Seasonal decomposition, X-13ARIMA-SEATS, and time series methods for official economic statistics.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113814138061455360187/overview",
       "language": [
         "en"
       ],
@@ -574,10 +585,10 @@
       "category": "Analytical Rigour",
       "karma_points": 110,
       "rating": 4.8,
-      "image_url": "/assets/course_sdg.png",
+      "image_url": "/assets/igot/cyber_security_basics.png",
       "enrolled_count": "520 officers",
       "enrolled_count_numeric": 520,
-      "accreditation": "MoSPI Â· Economic Division",
+      "accreditation": "MoSPI \u00c2\u00b7 Economic Division",
       "mapped_competency_level": "FRAC Level 4",
       "tags": [
         "time series",
@@ -588,7 +599,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-06-01T00:00:00Z"
+      "created_at": "2024-06-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113814138061455360187/overview"
     },
     {
       "id": "course-13",
@@ -598,7 +610,7 @@
       "summary": "Fay-Herriot and empirical Bayes models for district-level small area estimation in official statistics.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114085334432260096152/overview",
       "language": [
         "en"
       ],
@@ -621,10 +633,10 @@
       "category": "Core Methodology",
       "karma_points": 115,
       "rating": 4.9,
-      "image_url": "/assets/course_sampling.png",
+      "image_url": "/assets/igot/gen_ai_for_everyone.png",
       "enrolled_count": "380 officers",
       "enrolled_count_numeric": 380,
-      "accreditation": "NSC Â· MoSPI",
+      "accreditation": "NSC \u00c2\u00b7 MoSPI",
       "mapped_competency_level": "FRAC Level 4",
       "tags": [
         "small area estimation",
@@ -635,7 +647,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-07-01T00:00:00Z"
+      "created_at": "2024-07-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114085334432260096152/overview"
     },
     {
       "id": "course-14",
@@ -645,7 +658,7 @@
       "summary": "Poverty line methodology, Gini coefficient computation, and social indicator analysis from HCES/NSS data.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114094544732119040129/overview",
       "language": [
         "en",
         "hi"
@@ -667,10 +680,10 @@
       "category": "Analytical Rigour",
       "karma_points": 90,
       "rating": 4.7,
-      "image_url": "/assets/course_sdg.png",
+      "image_url": "/assets/igot/responsible_ai_in_the_generative_ai_era.jpg",
       "enrolled_count": "870 officers",
       "enrolled_count_numeric": 870,
-      "accreditation": "MoSPI Â· NITI Aayog",
+      "accreditation": "MoSPI \u00c2\u00b7 NITI Aayog",
       "mapped_competency_level": "FRAC Level 3",
       "tags": [
         "poverty",
@@ -682,7 +695,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-07-01T00:00:00Z"
+      "created_at": "2024-07-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114094544732119040129/overview"
     },
     {
       "id": "course-15",
@@ -692,7 +706,7 @@
       "summary": "R programming for official statistics: tidyverse, survey package, and ggplot2.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11397616050638848015/overview",
       "language": [
         "en"
       ],
@@ -715,10 +729,10 @@
       "category": "Digital Transformation",
       "karma_points": 95,
       "rating": 4.6,
-      "image_url": "/assets/course_python.png",
+      "image_url": "/assets/igot/navigating_climate_challenges_a_guide_fo.png",
       "enrolled_count": "640 officers",
       "enrolled_count_numeric": 640,
-      "accreditation": "MoSPI Â· Digital Cell",
+      "accreditation": "MoSPI \u00c2\u00b7 Digital Cell",
       "mapped_competency_level": "FRAC Level 2",
       "tags": [
         "R programming",
@@ -729,7 +743,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-08-01T00:00:00Z"
+      "created_at": "2024-08-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11397616050638848015/overview"
     },
     {
       "id": "course-16",
@@ -739,7 +754,7 @@
       "summary": "IIP compilation workflow: weighting, use-based classification, item substitution, and seasonal adjustment.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1139301654992896001153/overview",
       "language": [
         "en"
       ],
@@ -760,10 +775,10 @@
       "category": "Economic Statistics",
       "karma_points": 95,
       "rating": 4.7,
-      "image_url": "/assets/course_quality.png",
+      "image_url": "/assets/igot/public_policy_writing.png",
       "enrolled_count": "490 officers",
       "enrolled_count_numeric": 490,
-      "accreditation": "MoSPI Â· CSO",
+      "accreditation": "MoSPI \u00c2\u00b7 CSO",
       "mapped_competency_level": "FRAC Level 4",
       "tags": [
         "IIP",
@@ -774,7 +789,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-08-01T00:00:00Z"
+      "created_at": "2024-08-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1139301654992896001153/overview"
     },
     {
       "id": "course-17",
@@ -784,7 +800,7 @@
       "summary": "GIS-based district mapping, spatial statistics, and geospatial demographic analysis.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview",
       "language": [
         "en"
       ],
@@ -810,7 +826,7 @@
       "image_url": "/assets/course_sampling.png",
       "enrolled_count": "560 officers",
       "enrolled_count_numeric": 560,
-      "accreditation": "MoSPI Â· Cartographic Division",
+      "accreditation": "MoSPI \u00c2\u00b7 Cartographic Division",
       "mapped_competency_level": "FRAC Level 3",
       "tags": [
         "GIS",
@@ -821,7 +837,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-09-01T00:00:00Z"
+      "created_at": "2024-09-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview"
     },
     {
       "id": "course-18",
@@ -831,7 +848,7 @@
       "summary": "India's statistical governance structure and international frameworks for official statistics.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview",
       "language": [
         "en",
         "hi",
@@ -859,7 +876,7 @@
       "image_url": "/assets/course_sdg.png",
       "enrolled_count": "2,400 officers",
       "enrolled_count_numeric": 2400,
-      "accreditation": "MoSPI Â· NSC",
+      "accreditation": "MoSPI \u00c2\u00b7 NSC",
       "mapped_competency_level": "FRAC Level 1",
       "tags": [
         "official statistics",
@@ -870,7 +887,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-01-01T00:00:00Z"
+      "created_at": "2024-01-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview"
     },
     {
       "id": "course-19",
@@ -880,7 +898,7 @@
       "summary": "Cabinet-grade statistical infographic design using MoSPI and GoI visual communication guidelines.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview",
       "language": [
         "en",
         "hi"
@@ -906,7 +924,7 @@
       "image_url": "/assets/course_python.png",
       "enrolled_count": "1,100 officers",
       "enrolled_count_numeric": 1100,
-      "accreditation": "MoSPI Â· Press Information Bureau",
+      "accreditation": "MoSPI \u00c2\u00b7 Press Information Bureau",
       "mapped_competency_level": "FRAC Level 3",
       "tags": [
         "infographic",
@@ -917,7 +935,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-09-01T00:00:00Z"
+      "created_at": "2024-09-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview"
     },
     {
       "id": "course-20",
@@ -927,7 +946,7 @@
       "summary": "PLFS survey design, multiplier computation, and employment-unemployment estimation methodology.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview",
       "language": [
         "en"
       ],
@@ -953,7 +972,7 @@
       "image_url": "/assets/course_sampling.png",
       "enrolled_count": "1,320 officers",
       "enrolled_count_numeric": 1320,
-      "accreditation": "MoSPI Â· NSSO",
+      "accreditation": "MoSPI \u00c2\u00b7 NSSO",
       "mapped_competency_level": "FRAC Level 3",
       "tags": [
         "PLFS",
@@ -965,7 +984,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-10-01T00:00:00Z"
+      "created_at": "2024-10-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview"
     },
     {
       "id": "course-21",
@@ -975,7 +995,7 @@
       "summary": "Database design and SQL querying strategies for managing large survey microdata in PostgreSQL/SQLite.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview",
       "language": [
         "en"
       ],
@@ -999,7 +1019,7 @@
       "image_url": "/assets/course_python.png",
       "enrolled_count": "480 officers",
       "enrolled_count_numeric": 480,
-      "accreditation": "MoSPI Â· Digital Cell",
+      "accreditation": "MoSPI \u00c2\u00b7 Digital Cell",
       "mapped_competency_level": "FRAC Level 3",
       "tags": [
         "SQL",
@@ -1010,7 +1030,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-10-01T00:00:00Z"
+      "created_at": "2024-10-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview"
     },
     {
       "id": "course-22",
@@ -1020,7 +1041,7 @@
       "summary": "Factor analysis, cluster analysis, and multivariate methods for household survey data.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview",
       "language": [
         "en"
       ],
@@ -1045,7 +1066,7 @@
       "image_url": "/assets/course_sdg.png",
       "enrolled_count": "340 officers",
       "enrolled_count_numeric": 340,
-      "accreditation": "MoSPI Â· NSSO",
+      "accreditation": "MoSPI \u00c2\u00b7 NSSO",
       "mapped_competency_level": "FRAC Level 4",
       "tags": [
         "multivariate",
@@ -1056,7 +1077,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-11-01T00:00:00Z"
+      "created_at": "2024-11-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview"
     },
     {
       "id": "course-23",
@@ -1066,7 +1088,7 @@
       "summary": "ASI survey design, factory enumeration, and GVA computation for formal manufacturing sector.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview",
       "language": [
         "en"
       ],
@@ -1092,7 +1114,7 @@
       "image_url": "/assets/course_sampling.png",
       "enrolled_count": "560 officers",
       "enrolled_count_numeric": 560,
-      "accreditation": "MoSPI Â· Industry Statistics Division",
+      "accreditation": "MoSPI \u00c2\u00b7 Industry Statistics Division",
       "mapped_competency_level": "FRAC Level 3",
       "tags": [
         "ASI",
@@ -1103,7 +1125,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-11-01T00:00:00Z"
+      "created_at": "2024-11-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview"
     },
     {
       "id": "course-24",
@@ -1113,7 +1136,7 @@
       "summary": "Rotating panel survey design, attrition management, and longitudinal estimation methodology.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview",
       "language": [
         "en"
       ],
@@ -1139,7 +1162,7 @@
       "image_url": "/assets/course_sampling.png",
       "enrolled_count": "280 officers",
       "enrolled_count_numeric": 280,
-      "accreditation": "MoSPI Â· NSSO",
+      "accreditation": "MoSPI \u00c2\u00b7 NSSO",
       "mapped_competency_level": "FRAC Level 4",
       "tags": [
         "rotational panel",
@@ -1150,7 +1173,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-12-01T00:00:00Z"
+      "created_at": "2024-12-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview"
     },
     {
       "id": "course-25",
@@ -1160,7 +1184,7 @@
       "summary": "WPI and PPI methodology, weighting diagram, and basket composition for production-side price indices.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview",
       "language": [
         "en"
       ],
@@ -1184,7 +1208,7 @@
       "image_url": "/assets/course_quality.png",
       "enrolled_count": "410 officers",
       "enrolled_count_numeric": 410,
-      "accreditation": "MoSPI Â· DPIIT",
+      "accreditation": "MoSPI \u00c2\u00b7 DPIIT",
       "mapped_competency_level": "FRAC Level 3",
       "tags": [
         "WPI",
@@ -1195,7 +1219,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2024-12-01T00:00:00Z"
+      "created_at": "2024-12-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview"
     },
     {
       "id": "course-26",
@@ -1205,7 +1230,7 @@
       "summary": "National data governance policy, NDSAP, and PDPB 2023 for statistical agencies.",
       "provider": "iGOT",
       "source": "igot_karmayogi",
-      "official_url": "https://igotkarmayogi.gov.in",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview",
       "language": [
         "en",
         "hi"
@@ -1230,7 +1255,7 @@
       "image_url": "/assets/course_quality.png",
       "enrolled_count": "1,620 officers",
       "enrolled_count_numeric": 1620,
-      "accreditation": "MoSPI Â· MeitY",
+      "accreditation": "MoSPI \u00c2\u00b7 MeitY",
       "mapped_competency_level": "FRAC Level 2",
       "tags": [
         "data governance",
@@ -1241,7 +1266,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": "2025-01-01T00:00:00Z"
+      "created_at": "2025-01-01T00:00:00Z",
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview"
     },
     {
       "id": "course-ext-001",
@@ -1278,7 +1304,7 @@
       "image_url": "/assets/course_python.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
-      "accreditation": "University of Michigan Â· Coursera",
+      "accreditation": "University of Michigan \u00c2\u00b7 Coursera",
       "mapped_competency_level": "FRAC Level 2-3",
       "tags": [
         "python",
@@ -1326,7 +1352,7 @@
       "image_url": "/assets/course_python.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
-      "accreditation": "Google Â· Coursera",
+      "accreditation": "Google \u00c2\u00b7 Coursera",
       "mapped_competency_level": "FRAC Level 1-2",
       "tags": [
         "data analytics",
@@ -1374,7 +1400,7 @@
       "image_url": "/assets/course_python.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
-      "accreditation": "University of Michigan Â· Coursera",
+      "accreditation": "University of Michigan \u00c2\u00b7 Coursera",
       "mapped_competency_level": "FRAC Level 3",
       "tags": [
         "machine learning",
@@ -1421,7 +1447,7 @@
       "image_url": "/assets/course_python.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
-      "accreditation": "UC Davis Â· Coursera",
+      "accreditation": "UC Davis \u00c2\u00b7 Coursera",
       "mapped_competency_level": "FRAC Level 2",
       "tags": [
         "Tableau",
@@ -1445,7 +1471,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1134354826750771201203",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1134354826750771201203/overview",
       "language": [],
       "duration": "2 hr 7 min",
       "duration_minutes": 127,
@@ -1456,7 +1482,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/public_policy_and_the_vuca_world.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1464,7 +1490,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1134354826750771201203/overview"
     },
     {
       "id": "do_11401522104510054415",
@@ -1477,7 +1504,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview",
       "language": [],
       "duration": "1 hr 12 mins",
       "duration_minutes": 72,
@@ -1488,7 +1515,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/digital_personal_data_protection_act_202.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1496,7 +1523,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview"
     },
     {
       "id": "do_1139301654992896001153",
@@ -1509,7 +1537,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1139301654992896001153",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1139301654992896001153/overview",
       "language": [],
       "duration": "2 hr 45 mins",
       "duration_minutes": 165,
@@ -1520,7 +1548,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/public_policy_writing.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1528,7 +1556,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1139301654992896001153/overview"
     },
     {
       "id": "do_114085334432260096152",
@@ -1541,7 +1570,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114085334432260096152",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114085334432260096152/overview",
       "language": [],
       "duration": "2 hrs 49 mins",
       "duration_minutes": 169,
@@ -1552,7 +1581,7 @@
       "category": "Digital Transformation",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/gen_ai_for_everyone.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1564,7 +1593,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114085334432260096152/overview"
     },
     {
       "id": "do_1141311869341614081189",
@@ -1577,7 +1607,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview",
       "language": [],
       "duration": "2 hrs 49 mins",
       "duration_minutes": 169,
@@ -1591,7 +1621,7 @@
       "category": "Dissemination",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/data_storytelling.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1602,7 +1632,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview"
     },
     {
       "id": "do_1136258909109616641481",
@@ -1615,7 +1646,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1136258909109616641481",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1136258909109616641481/overview",
       "language": [],
       "duration": "2 hr 20 mins",
       "duration_minutes": 140,
@@ -1626,7 +1657,7 @@
       "category": "Digital Transformation",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/introduction_to_emerging_technologies.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1637,7 +1668,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1136258909109616641481/overview"
     },
     {
       "id": "do_11390113879938662411",
@@ -1650,7 +1682,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11390113879938662411",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11390113879938662411/overview",
       "language": [],
       "duration": "55 mins",
       "duration_minutes": 55,
@@ -1661,7 +1693,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/finance_for_non_finance_professionals_fn.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1669,7 +1701,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11390113879938662411/overview"
     },
     {
       "id": "do_113952832553205760115",
@@ -1682,7 +1715,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113952832553205760115",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113952832553205760115/overview",
       "language": [],
       "duration": "1 hr 50 mins",
       "duration_minutes": 110,
@@ -1693,7 +1726,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/public_private_partnership.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1701,7 +1734,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113952832553205760115/overview"
     },
     {
       "id": "do_1141065817229475841277",
@@ -1714,7 +1748,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141065817229475841277",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141065817229475841277/overview",
       "language": [],
       "duration": "1 hr 20 mins",
       "duration_minutes": 80,
@@ -1725,7 +1759,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/jan_bhagidari_program_english.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1733,7 +1767,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141065817229475841277/overview"
     },
     {
       "id": "do_1141297935500820481111",
@@ -1746,7 +1781,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141297935500820481111",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141297935500820481111/overview",
       "language": [],
       "duration": "1 hr 20 mins",
       "duration_minutes": 80,
@@ -1757,7 +1792,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/jan_bhagidari_program_hindi.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1765,7 +1800,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141297935500820481111/overview"
     },
     {
       "id": "do_114085865386598400145",
@@ -1778,7 +1814,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114085865386598400145",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114085865386598400145/overview",
       "language": [],
       "duration": "1 hr",
       "duration_minutes": 60,
@@ -1789,7 +1825,7 @@
       "category": "Digital Transformation",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/chatgpt_and_generative_ai_tools_for_gove.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1801,7 +1837,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114085865386598400145/overview"
     },
     {
       "id": "do_1140307107923312641183",
@@ -1814,7 +1851,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140307107923312641183",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140307107923312641183/overview",
       "language": [],
       "duration": "1 hr 25 mins",
       "duration_minutes": 85,
@@ -1825,7 +1862,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/delegation_of_power_in_day_to_day_admini.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1833,7 +1870,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140307107923312641183/overview"
     },
     {
       "id": "do_1141637027431383041450",
@@ -1846,7 +1884,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141637027431383041450",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141637027431383041450/overview",
       "language": [],
       "duration": "1 hr",
       "duration_minutes": 60,
@@ -1857,7 +1895,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/mission_karmayogi.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1865,7 +1903,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141637027431383041450/overview"
     },
     {
       "id": "do_1141534070151987201679",
@@ -1878,7 +1917,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141534070151987201679",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141534070151987201679/overview",
       "language": [],
       "duration": "1 hr",
       "duration_minutes": 60,
@@ -1889,7 +1928,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/viksit_bharat.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1897,7 +1936,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141534070151987201679/overview"
     },
     {
       "id": "do_11391672014338457611",
@@ -1910,7 +1950,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11391672014338457611",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11391672014338457611/overview",
       "language": [],
       "duration": "2 hr 56 min",
       "duration_minutes": 176,
@@ -1921,7 +1961,7 @@
       "category": "Digital Transformation",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/cyber_security.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1929,7 +1969,8 @@
       "tags": "cyber security",
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11391672014338457611/overview"
     },
     {
       "id": "do_113858103759618048193",
@@ -1942,7 +1983,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113858103759618048193",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113858103759618048193/overview",
       "language": [],
       "duration": "1 hr 55 min",
       "duration_minutes": 115,
@@ -1953,7 +1994,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/design_thinking.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1961,7 +2002,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113858103759618048193/overview"
     },
     {
       "id": "do_1138317860123607041131",
@@ -1974,7 +2016,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138317860123607041131",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138317860123607041131/overview",
       "language": [],
       "duration": "9 hr 5 min",
       "duration_minutes": 545,
@@ -1985,7 +2027,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/fundamentals_of_program_and_project_mana.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -1993,7 +2035,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138317860123607041131/overview"
     },
     {
       "id": "do_113960769474232320131",
@@ -2006,7 +2049,7 @@
       "source_page": 2,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113960769474232320131",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113960769474232320131/overview",
       "language": [],
       "duration": "2 hr 15 min",
       "duration_minutes": 135,
@@ -2017,7 +2060,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/leading_the_karmayogi_way.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2025,7 +2068,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113960769474232320131/overview"
     },
     {
       "id": "do_1138416487704576001135",
@@ -2038,7 +2082,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138416487704576001135",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138416487704576001135/overview",
       "language": [],
       "duration": "5 hrs 14 mins",
       "duration_minutes": 314,
@@ -2049,7 +2093,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/speaking_effectively.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2057,7 +2101,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138416487704576001135/overview"
     },
     {
       "id": "do_1138416474369310721120",
@@ -2070,7 +2115,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138416474369310721120",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138416474369310721120/overview",
       "language": [],
       "duration": "2 hrs 37 mins",
       "duration_minutes": 157,
@@ -2081,7 +2126,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/structuring_problems.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2089,7 +2134,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138416474369310721120/overview"
     },
     {
       "id": "do_113952147264946176170",
@@ -2102,7 +2148,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113952147264946176170",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113952147264946176170/overview",
       "language": [],
       "duration": "1 hr 55 mins",
       "duration_minutes": 115,
@@ -2113,7 +2159,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/purpose_driven_leadership.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2121,7 +2167,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113952147264946176170/overview"
     },
     {
       "id": "do_1141142234379386881387",
@@ -2134,7 +2181,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141142234379386881387",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141142234379386881387/overview",
       "language": [],
       "duration": "2 hrs 18 mins",
       "duration_minutes": 138,
@@ -2145,7 +2192,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/human_decision_making_and_its_biases.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2153,7 +2200,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141142234379386881387/overview"
     },
     {
       "id": "do_114141193899892736139",
@@ -2166,7 +2214,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114141193899892736139",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114141193899892736139/overview",
       "language": [],
       "duration": "3 hrs 8 mins",
       "duration_minutes": 188,
@@ -2177,7 +2225,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/structured_approach_to_problem_solving.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2185,7 +2233,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114141193899892736139/overview"
     },
     {
       "id": "do_113827634862047232152",
@@ -2198,7 +2247,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113827634862047232152",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113827634862047232152/overview",
       "language": [],
       "duration": "1 hr 25 mins",
       "duration_minutes": 85,
@@ -2209,7 +2258,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/team_building.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2217,7 +2266,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113827634862047232152/overview"
     },
     {
       "id": "do_1141092102809026561317",
@@ -2230,7 +2280,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141092102809026561317",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141092102809026561317/overview",
       "language": [],
       "duration": "2 hr 6 mins",
       "duration_minutes": 126,
@@ -2241,7 +2291,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/effective_techniques_to_manage_stress.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2249,7 +2299,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141092102809026561317/overview"
     },
     {
       "id": "do_113950139420188672133",
@@ -2262,7 +2313,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113950139420188672133",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113950139420188672133/overview",
       "language": [],
       "duration": "1 hr 51 mins",
       "duration_minutes": 111,
@@ -2273,7 +2324,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/critical_thinking.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2281,7 +2332,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113950139420188672133/overview"
     },
     {
       "id": "do_1140094766861025281328",
@@ -2294,7 +2346,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140094766861025281328",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140094766861025281328/overview",
       "language": [],
       "duration": "1 hr 2 mins",
       "duration_minutes": 62,
@@ -2305,7 +2357,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/workplace_wellbeing.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2313,7 +2365,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140094766861025281328/overview"
     },
     {
       "id": "do_113955620332421120130",
@@ -2326,7 +2379,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113955620332421120130",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113955620332421120130/overview",
       "language": [],
       "duration": "1 hr 40 mins",
       "duration_minutes": 100,
@@ -2337,7 +2390,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/managing_and_leading_teams.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2345,7 +2398,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113955620332421120130/overview"
     },
     {
       "id": "do_113945207591919616158",
@@ -2358,7 +2412,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113945207591919616158",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113945207591919616158/overview",
       "language": [],
       "duration": "3 hr 45 mins",
       "duration_minutes": 225,
@@ -2369,7 +2423,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/negotiation.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2377,7 +2431,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113945207591919616158/overview"
     },
     {
       "id": "do_1140556081785077761139",
@@ -2390,7 +2445,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140556081785077761139",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140556081785077761139/overview",
       "language": [],
       "duration": "49 mins",
       "duration_minutes": 49,
@@ -2401,7 +2456,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/meditation_principles_and_practices.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2409,7 +2464,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140556081785077761139/overview"
     },
     {
       "id": "do_11384383331773644811",
@@ -2422,7 +2478,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11384383331773644811",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11384383331773644811/overview",
       "language": [],
       "duration": "1 hr 35 min",
       "duration_minutes": 95,
@@ -2433,7 +2489,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/communication_for_citizen_centricity.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2441,7 +2497,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11384383331773644811/overview"
     },
     {
       "id": "do_1141342887585955841186",
@@ -2454,7 +2511,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141342887585955841186",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141342887585955841186/overview",
       "language": [],
       "duration": "1 hr 31 mins",
       "duration_minutes": 91,
@@ -2465,7 +2522,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/overview_of_gender_sensitization.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2473,7 +2530,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141342887585955841186/overview"
     },
     {
       "id": "do_113569878939262976132",
@@ -2486,7 +2544,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113569878939262976132",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113569878939262976132/overview",
       "language": [],
       "duration": "1 hr 51 min",
       "duration_minutes": 111,
@@ -2497,7 +2555,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/mission_karmayogi.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2507,13 +2565,14 @@
       "is_free": true,
       "created_at": null,
       "review_flags": [
-        "DURATION_DISCREPANCY: 'Prevention of Sexual Harassment of Women at Workplace' appears on at least two pages of the source PDF. Duration recorded here is '1 hr 51 min' (111 min) from source_page 3. If another page shows a different value, do NOT silently resolve — verify against the live iGOT portal at official_url."
-      ]
+        "DURATION_DISCREPANCY: 'Prevention of Sexual Harassment of Women at Workplace' appears on at least two pages of the source PDF. Duration recorded here is '1 hr 51 min' (111 min) from source_page 3. If another page shows a different value, do NOT silently resolve \u2014 verify against the live iGOT portal at official_url."
+      ],
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113569878939262976132/overview"
     },
     {
       "id": "do_1138120582228295681213",
       "igot_course_id": "do_1138120582228295681213",
-      "title": "Gender Sensitization – 1",
+      "title": "Gender Sensitization \u2013 1",
       "description": null,
       "summary": null,
       "provider": "ISTM",
@@ -2521,7 +2580,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138120582228295681213",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138120582228295681213/overview",
       "language": [],
       "duration": "1 hr 15 min",
       "duration_minutes": 75,
@@ -2532,7 +2591,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/gender_sensitization_1.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2540,12 +2599,13 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138120582228295681213/overview"
     },
     {
       "id": "do_113855798330294272152",
       "igot_course_id": "do_113855798330294272152",
-      "title": "Gender Sensitization – 2",
+      "title": "Gender Sensitization \u2013 2",
       "description": null,
       "summary": null,
       "provider": "ISTM",
@@ -2553,7 +2613,7 @@
       "source_page": 3,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113855798330294272152",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113855798330294272152/overview",
       "language": [],
       "duration": "50 min",
       "duration_minutes": 50,
@@ -2564,7 +2624,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/gender_sensitization_2.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2572,7 +2632,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113855798330294272152/overview"
     },
     {
       "id": "do_1136287503458631681689",
@@ -2585,7 +2646,7 @@
       "source_page": 4,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1136287503458631681689",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1136287503458631681689/overview",
       "language": [],
       "duration": "5 hr 10 mins",
       "duration_minutes": 310,
@@ -2596,7 +2657,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/mission_karmayogi.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2604,7 +2665,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1136287503458631681689/overview"
     },
     {
       "id": "do_1140994741049999361127",
@@ -2617,7 +2679,7 @@
       "source_page": 5,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview",
       "language": [],
       "duration": "1 hr 58 mins",
       "duration_minutes": 118,
@@ -2628,7 +2690,7 @@
       "category": "Data Quality & Governance",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/responsible_data_management.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2639,7 +2701,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview"
     },
     {
       "id": "do_1135948071783301121144",
@@ -2652,7 +2715,7 @@
       "source_page": 5,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1135948071783301121144",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1135948071783301121144/overview",
       "language": [],
       "duration": "2 hr 6 mins",
       "duration_minutes": 126,
@@ -2663,7 +2726,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/mission_karmayogi.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2671,7 +2734,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1135948071783301121144/overview"
     },
     {
       "id": "do_1134122937914327041177",
@@ -2684,7 +2748,7 @@
       "source_page": 5,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1134122937914327041177",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1134122937914327041177/overview",
       "language": [],
       "duration": "1 hr 54 mins",
       "duration_minutes": 114,
@@ -2695,7 +2759,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/stress_management.jpeg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2703,7 +2767,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1134122937914327041177/overview"
     },
     {
       "id": "do_1141085925442682881296",
@@ -2716,7 +2781,7 @@
       "source_page": 5,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141085925442682881296",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141085925442682881296/overview",
       "language": [],
       "duration": "1 hr 10 mins",
       "duration_minutes": 70,
@@ -2727,7 +2792,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/basics_of_communication.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2735,7 +2800,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141085925442682881296/overview"
     },
     {
       "id": "do_1138114099132825601208",
@@ -2748,7 +2814,7 @@
       "source_page": 5,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138114099132825601208",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138114099132825601208/overview",
       "language": [],
       "duration": "36 mins",
       "duration_minutes": 36,
@@ -2759,7 +2825,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/yoga_pranayama.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2767,7 +2833,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138114099132825601208/overview"
     },
     {
       "id": "do_113828944907091968176",
@@ -2780,7 +2847,7 @@
       "source_page": 5,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113828944907091968176",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113828944907091968176/overview",
       "language": [],
       "duration": "2 hr 6 min",
       "duration_minutes": 126,
@@ -2791,7 +2858,7 @@
       "category": "Digital Transformation",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/digital_literacy.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2799,7 +2866,8 @@
       "tags": "digital literacy",
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113828944907091968176/overview"
     },
     {
       "id": "do_113814138061455360187",
@@ -2812,7 +2880,7 @@
       "source_page": 7,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113814138061455360187",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113814138061455360187/overview",
       "language": [],
       "duration": "2 hr 22 min",
       "duration_minutes": 142,
@@ -2823,7 +2891,7 @@
       "category": "Digital Transformation",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/cyber_security_basics.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2831,7 +2899,8 @@
       "tags": "cyber security",
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113814138061455360187/overview"
     },
     {
       "id": "do_1141533540853432321675",
@@ -2844,7 +2913,7 @@
       "source_page": 7,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141533540853432321675",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141533540853432321675/overview",
       "language": [],
       "duration": "20 min",
       "duration_minutes": 20,
@@ -2855,7 +2924,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/training_module_on_swachata_hi_seva.jpeg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2863,20 +2932,21 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141533540853432321675/overview"
     },
     {
       "id": "do_11408322599676313613",
       "igot_course_id": "do_11408322599676313613",
-      "title": "नींद की प्रक्रिया, नींद की कमी और योग की भूमिका (Sleep Process & Role of Yoga)",
-      "description": "स्वस्थ जीवन शैली हेतु नींद का वैज्ञानिक महत्व, अनिद्रा के दुष्प्रभाव एवं योग द्वारा मानसिक शांति। (Scientific importance of sleep for healthy lifestyle and role of yoga in stress management).",
-      "summary": "नींद की प्रक्रिया और योग की भूमिका (Sleep Process and Role of Yoga)",
+      "title": "\u0928\u0940\u0902\u0926 \u0915\u0940 \u092a\u094d\u0930\u0915\u094d\u0930\u093f\u092f\u093e, \u0928\u0940\u0902\u0926 \u0915\u0940 \u0915\u092e\u0940 \u0914\u0930 \u092f\u094b\u0917 \u0915\u0940 \u092d\u0942\u092e\u093f\u0915\u093e (Sleep Process & Role of Yoga)",
+      "description": "\u0938\u094d\u0935\u0938\u094d\u0925 \u091c\u0940\u0935\u0928 \u0936\u0948\u0932\u0940 \u0939\u0947\u0924\u0941 \u0928\u0940\u0902\u0926 \u0915\u093e \u0935\u0948\u091c\u094d\u091e\u093e\u0928\u093f\u0915 \u092e\u0939\u0924\u094d\u0935, \u0905\u0928\u093f\u0926\u094d\u0930\u093e \u0915\u0947 \u0926\u0941\u0937\u094d\u092a\u094d\u0930\u092d\u093e\u0935 \u090f\u0935\u0902 \u092f\u094b\u0917 \u0926\u094d\u0935\u093e\u0930\u093e \u092e\u093e\u0928\u0938\u093f\u0915 \u0936\u093e\u0902\u0924\u093f\u0964 (Scientific importance of sleep for healthy lifestyle and role of yoga in stress management).",
+      "summary": "\u0928\u0940\u0902\u0926 \u0915\u0940 \u092a\u094d\u0930\u0915\u094d\u0930\u093f\u092f\u093e \u0914\u0930 \u092f\u094b\u0917 \u0915\u0940 \u092d\u0942\u092e\u093f\u0915\u093e (Sleep Process and Role of Yoga)",
       "provider": "Sashastra Seema Bal (SSB)",
       "source": "Course Recommendation List for NLW 2024",
       "source_page": 8,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11408322599676313613",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11408322599676313613/overview",
       "language": [],
       "duration": "58 min",
       "duration_minutes": 58,
@@ -2887,7 +2957,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2895,20 +2965,21 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11408322599676313613/overview"
     },
     {
       "id": "do_1141135682793963521355",
       "igot_course_id": "do_1141135682793963521355",
-      "title": "स्वस्थ जीवन कैसे जिएं (How to Live a Healthy Life)",
-      "description": "सशस्त्र सीमा बल कार्मिकों एवं अधिकारियों के लिए शारीरिक स्वास्थ्य, संतुलित पोषण एवं समग्र कल्याण के नियम। (Guidelines on physical fitness, balanced nutrition, and holistic wellbeing for officers).",
-      "summary": "स्वस्थ जीवन कैसे जिएं (How to Live a Healthy Life)",
+      "title": "\u0938\u094d\u0935\u0938\u094d\u0925 \u091c\u0940\u0935\u0928 \u0915\u0948\u0938\u0947 \u091c\u093f\u090f\u0902 (How to Live a Healthy Life)",
+      "description": "\u0938\u0936\u0938\u094d\u0924\u094d\u0930 \u0938\u0940\u092e\u093e \u092c\u0932 \u0915\u093e\u0930\u094d\u092e\u093f\u0915\u094b\u0902 \u090f\u0935\u0902 \u0905\u0927\u093f\u0915\u093e\u0930\u093f\u092f\u094b\u0902 \u0915\u0947 \u0932\u093f\u090f \u0936\u093e\u0930\u0940\u0930\u093f\u0915 \u0938\u094d\u0935\u093e\u0938\u094d\u0925\u094d\u092f, \u0938\u0902\u0924\u0941\u0932\u093f\u0924 \u092a\u094b\u0937\u0923 \u090f\u0935\u0902 \u0938\u092e\u0917\u094d\u0930 \u0915\u0932\u094d\u092f\u093e\u0923 \u0915\u0947 \u0928\u093f\u092f\u092e\u0964 (Guidelines on physical fitness, balanced nutrition, and holistic wellbeing for officers).",
+      "summary": "\u0938\u094d\u0935\u0938\u094d\u0925 \u091c\u0940\u0935\u0928 \u0915\u0948\u0938\u0947 \u091c\u093f\u090f\u0902 (How to Live a Healthy Life)",
       "provider": "Sashastra Seema Bal (SSB)",
       "source": "Course Recommendation List for NLW 2024",
       "source_page": 8,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141135682793963521355",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141135682793963521355/overview",
       "language": [],
       "duration": "1 hr 18 min",
       "duration_minutes": 78,
@@ -2919,7 +2990,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2927,20 +2998,21 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141135682793963521355/overview"
     },
     {
       "id": "do_1138121407692881921275",
       "igot_course_id": "do_1138121407692881921275",
-      "title": "सामान्य योग अभ्यासक्रम (Common Yoga Protocol - CYP)",
-      "description": "मोरारजी देसाई राष्ट्रीय योग संस्थान द्वारा तैयार किया गया दैनिक योग, प्राणायाम एवं ध्यान का आधिकारिक अभ्यासक्रम। (Official daily yoga, pranayama, and meditation protocol designed by MDNIY).",
-      "summary": "सामान्य योग अभ्यासक्रम (Common Yoga Protocol - CYP)",
+      "title": "\u0938\u093e\u092e\u093e\u0928\u094d\u092f \u092f\u094b\u0917 \u0905\u092d\u094d\u092f\u093e\u0938\u0915\u094d\u0930\u092e (Common Yoga Protocol - CYP)",
+      "description": "\u092e\u094b\u0930\u093e\u0930\u091c\u0940 \u0926\u0947\u0938\u093e\u0908 \u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f \u092f\u094b\u0917 \u0938\u0902\u0938\u094d\u0925\u093e\u0928 \u0926\u094d\u0935\u093e\u0930\u093e \u0924\u0948\u092f\u093e\u0930 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u0926\u0948\u0928\u093f\u0915 \u092f\u094b\u0917, \u092a\u094d\u0930\u093e\u0923\u093e\u092f\u093e\u092e \u090f\u0935\u0902 \u0927\u094d\u092f\u093e\u0928 \u0915\u093e \u0906\u0927\u093f\u0915\u093e\u0930\u093f\u0915 \u0905\u092d\u094d\u092f\u093e\u0938\u0915\u094d\u0930\u092e\u0964 (Official daily yoga, pranayama, and meditation protocol designed by MDNIY).",
+      "summary": "\u0938\u093e\u092e\u093e\u0928\u094d\u092f \u092f\u094b\u0917 \u0905\u092d\u094d\u092f\u093e\u0938\u0915\u094d\u0930\u092e (Common Yoga Protocol - CYP)",
       "provider": "Morarji Desai National Institute of Yoga (MDNIY)",
       "source": "Course Recommendation List for NLW 2024",
       "source_page": 8,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138121407692881921275",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138121407692881921275/overview",
       "language": [],
       "duration": "54 min",
       "duration_minutes": 54,
@@ -2951,7 +3023,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2959,7 +3031,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138121407692881921275/overview"
     },
     {
       "id": "do_1140511555534356481355",
@@ -2972,7 +3045,7 @@
       "source_page": 8,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140511555534356481355",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140511555534356481355/overview",
       "language": [],
       "duration": "45 min",
       "duration_minutes": 45,
@@ -2983,7 +3056,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/mess_etiquettes_and_table_manners.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -2991,7 +3064,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140511555534356481355/overview"
     },
     {
       "id": "do_113563590509379584190",
@@ -3004,7 +3078,7 @@
       "source_page": 8,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113563590509379584190",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113563590509379584190/overview",
       "language": [],
       "duration": "45 min",
       "duration_minutes": 45,
@@ -3015,7 +3089,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/leave_rules_hindi.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3023,20 +3097,21 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_113563590509379584190/overview"
     },
     {
       "id": "do_1138919130348912641239",
       "igot_course_id": "do_1138919130348912641239",
-      "title": "आरक्षण नीति - सेवाओं में आरक्षण (Reservation Policy in Government Services)",
-      "description": "केंद्रीय सिविल सेवाओं में आरक्षण नियमों, रोस्टर रजिस्टर एवं दिशानिर्देशों का व्यापक प्रशिक्षण। (Comprehensive training on reservation guidelines, roster registers, and rules in central government services by ISTM).",
-      "summary": "आरक्षण नीति - सेवाओं में आरक्षण (Reservation Policy in Government Services)",
+      "title": "\u0906\u0930\u0915\u094d\u0937\u0923 \u0928\u0940\u0924\u093f - \u0938\u0947\u0935\u093e\u0913\u0902 \u092e\u0947\u0902 \u0906\u0930\u0915\u094d\u0937\u0923 (Reservation Policy in Government Services)",
+      "description": "\u0915\u0947\u0902\u0926\u094d\u0930\u0940\u092f \u0938\u093f\u0935\u093f\u0932 \u0938\u0947\u0935\u093e\u0913\u0902 \u092e\u0947\u0902 \u0906\u0930\u0915\u094d\u0937\u0923 \u0928\u093f\u092f\u092e\u094b\u0902, \u0930\u094b\u0938\u094d\u091f\u0930 \u0930\u091c\u093f\u0938\u094d\u091f\u0930 \u090f\u0935\u0902 \u0926\u093f\u0936\u093e\u0928\u093f\u0930\u094d\u0926\u0947\u0936\u094b\u0902 \u0915\u093e \u0935\u094d\u092f\u093e\u092a\u0915 \u092a\u094d\u0930\u0936\u093f\u0915\u094d\u0937\u0923\u0964 (Comprehensive training on reservation guidelines, roster registers, and rules in central government services by ISTM).",
+      "summary": "\u0906\u0930\u0915\u094d\u0937\u0923 \u0928\u0940\u0924\u093f - \u0938\u0947\u0935\u093e\u0913\u0902 \u092e\u0947\u0902 \u0906\u0930\u0915\u094d\u0937\u0923 (Reservation Policy in Government Services)",
       "provider": "Institute of Secretariat Training and Management",
       "source": "Course Recommendation List for NLW 2024",
       "source_page": 8,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138919130348912641239",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138919130348912641239/overview",
       "language": [],
       "duration": "2 hr 55 min",
       "duration_minutes": 175,
@@ -3047,7 +3122,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3055,7 +3130,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138919130348912641239/overview"
     },
     {
       "id": "do_1138977972773601281437",
@@ -3068,7 +3144,7 @@
       "source_page": 8,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138977972773601281437",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138977972773601281437/overview",
       "language": [],
       "duration": "3 hr 40 min",
       "duration_minutes": 220,
@@ -3079,7 +3155,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/multi_tasking_karmayogi_prarambh.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3087,7 +3163,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138977972773601281437/overview"
     },
     {
       "id": "do_1138961441599242241313",
@@ -3100,7 +3177,7 @@
       "source_page": 8,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138961441599242241313",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138961441599242241313/overview",
       "language": [],
       "duration": "36 min 41 sec",
       "duration_minutes": 36,
@@ -3111,7 +3188,7 @@
       "category": "Digital Transformation",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/basic_computer_course_for_new_entrants.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3122,7 +3199,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138961441599242241313/overview"
     },
     {
       "id": "do_1140987239246069761105",
@@ -3135,7 +3213,7 @@
       "source_page": 9,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140987239246069761105",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140987239246069761105/overview",
       "language": [],
       "duration": "2 hr 17 mins",
       "duration_minutes": 137,
@@ -3146,7 +3224,7 @@
       "category": "Digital Transformation",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/fundamentals_of_computer_systems_and_int.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3158,7 +3236,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140987239246069761105/overview"
     },
     {
       "id": "do_1141135055139635201377",
@@ -3171,7 +3250,7 @@
       "source_page": 9,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141135055139635201377",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141135055139635201377/overview",
       "language": [],
       "duration": "2 hr 17 mins",
       "duration_minutes": 137,
@@ -3182,7 +3261,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/office_procedure_updated.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3190,7 +3269,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141135055139635201377/overview"
     },
     {
       "id": "do_1141382644236533761278",
@@ -3203,7 +3283,7 @@
       "source_page": 9,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141382644236533761278",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141382644236533761278/overview",
       "language": [],
       "duration": "1 hr 30 mins",
       "duration_minutes": 90,
@@ -3214,7 +3294,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/mission_karmayogi_guidelines.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3222,20 +3302,21 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141382644236533761278/overview"
     },
     {
       "id": "do_1140809370562805761646",
       "igot_course_id": "do_1140809370562805761646",
-      "title": "कंप्यूटर से संबंधित स्वास्थ्य समस्याएं (Computer-Related Health Issues)",
-      "description": "कंप्यूटर के निरंतर उपयोग से होने वाली शारीरिक एवं मानसिक स्वास्थ्य समस्याओं की रोकथाम एवं सावधानियाँ। (Prevention and precautions for ergonomic and physical health issues related to computer usage).",
-      "summary": "कंप्यूटर से संबंधित स्वास्थ्य समस्याएं एवं सावधानियां (Computer-Related Health Issues and Prevention)",
+      "title": "\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930 \u0938\u0947 \u0938\u0902\u092c\u0902\u0927\u093f\u0924 \u0938\u094d\u0935\u093e\u0938\u094d\u0925\u094d\u092f \u0938\u092e\u0938\u094d\u092f\u093e\u090f\u0902 (Computer-Related Health Issues)",
+      "description": "\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930 \u0915\u0947 \u0928\u093f\u0930\u0902\u0924\u0930 \u0909\u092a\u092f\u094b\u0917 \u0938\u0947 \u0939\u094b\u0928\u0947 \u0935\u093e\u0932\u0940 \u0936\u093e\u0930\u0940\u0930\u093f\u0915 \u090f\u0935\u0902 \u092e\u093e\u0928\u0938\u093f\u0915 \u0938\u094d\u0935\u093e\u0938\u094d\u0925\u094d\u092f \u0938\u092e\u0938\u094d\u092f\u093e\u0913\u0902 \u0915\u0940 \u0930\u094b\u0915\u0925\u093e\u092e \u090f\u0935\u0902 \u0938\u093e\u0935\u0927\u093e\u0928\u093f\u092f\u093e\u0901\u0964 (Prevention and precautions for ergonomic and physical health issues related to computer usage).",
+      "summary": "\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930 \u0938\u0947 \u0938\u0902\u092c\u0902\u0927\u093f\u0924 \u0938\u094d\u0935\u093e\u0938\u094d\u0925\u094d\u092f \u0938\u092e\u0938\u094d\u092f\u093e\u090f\u0902 \u090f\u0935\u0902 \u0938\u093e\u0935\u0927\u093e\u0928\u093f\u092f\u093e\u0902 (Computer-Related Health Issues and Prevention)",
       "provider": "Sashastra Seema Bal (SSB)",
       "source": "Course Recommendation List for NLW 2024",
       "source_page": 9,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140809370562805761646",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140809370562805761646/overview",
       "language": [],
       "duration": "1 hr 35 mins",
       "duration_minutes": 95,
@@ -3246,7 +3327,7 @@
       "category": "Digital Transformation",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3258,7 +3339,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140809370562805761646/overview"
     },
     {
       "id": "do_11371798254448640012",
@@ -3271,7 +3353,7 @@
       "source_page": 11,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11371798254448640012",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11371798254448640012/overview",
       "language": [],
       "duration": "4 hr",
       "duration_minutes": 240,
@@ -3282,7 +3364,7 @@
       "category": "Dissemination",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/an_introduction_to_science_communication.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3293,7 +3375,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11371798254448640012/overview"
     },
     {
       "id": "do_1141107922784911361319",
@@ -3306,7 +3389,7 @@
       "source_page": 11,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141107922784911361319",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141107922784911361319/overview",
       "language": [],
       "duration": "2 hr 20 min",
       "duration_minutes": 140,
@@ -3317,7 +3400,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/science_diplomacy.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3325,7 +3408,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141107922784911361319/overview"
     },
     {
       "id": "do_114094544732119040129",
@@ -3338,7 +3422,7 @@
       "source_page": 11,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114094544732119040129",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114094544732119040129/overview",
       "language": [],
       "duration": "1 hr 14 min",
       "duration_minutes": 74,
@@ -3349,7 +3433,7 @@
       "category": "Digital Transformation",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/responsible_ai_in_the_generative_ai_era.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3360,7 +3444,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114094544732119040129/overview"
     },
     {
       "id": "do_11364312626271846411410",
@@ -3373,7 +3458,7 @@
       "source_page": 11,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11364312626271846411410",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11364312626271846411410/overview",
       "language": [],
       "duration": "2 hr 20 min",
       "duration_minutes": 140,
@@ -3384,7 +3469,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/mission_karmayogi.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3392,7 +3477,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11364312626271846411410/overview"
     },
     {
       "id": "do_1140684959683543041264",
@@ -3405,7 +3491,7 @@
       "source_page": 11,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140684959683543041264",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140684959683543041264/overview",
       "language": [],
       "duration": "1 hr 29 min",
       "duration_minutes": 89,
@@ -3416,7 +3502,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/utility_of_national_geoscience_data_repo.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3424,7 +3510,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140684959683543041264/overview"
     },
     {
       "id": "do_11397616050638848015",
@@ -3437,7 +3524,7 @@
       "source_page": 11,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11397616050638848015",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11397616050638848015/overview",
       "language": [],
       "duration": "1 hr 34 min",
       "duration_minutes": 94,
@@ -3448,7 +3535,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/navigating_climate_challenges_a_guide_fo.png",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3456,7 +3543,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11397616050638848015/overview"
     },
     {
       "id": "do_1140811592095825921665",
@@ -3469,7 +3557,7 @@
       "source_page": 11,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140811592095825921665",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140811592095825921665/overview",
       "language": [],
       "duration": "1 hr 22 min",
       "duration_minutes": 82,
@@ -3480,7 +3568,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/remote_sensing_techniques_in_mineral_exp.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3488,7 +3576,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140811592095825921665/overview"
     },
     {
       "id": "do_11390571206983680011",
@@ -3501,7 +3590,7 @@
       "source_page": 11,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11390571206983680011",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11390571206983680011/overview",
       "language": [],
       "duration": "1 hr 58 min",
       "duration_minutes": 118,
@@ -3512,7 +3601,7 @@
       "category": "Dissemination",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/proficiency_in_technical_and_scientific_.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3523,7 +3612,8 @@
       ],
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_11390571206983680011/overview"
     },
     {
       "id": "do_114083432425570304115",
@@ -3536,7 +3626,7 @@
       "source_page": 12,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114083432425570304115",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114083432425570304115/overview",
       "language": [],
       "duration": "1 hr 23 min",
       "duration_minutes": 83,
@@ -3547,7 +3637,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/gravity_and_magnetic_data_interpretation.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3555,7 +3645,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114083432425570304115/overview"
     },
     {
       "id": "do_1140802630098206721492",
@@ -3568,7 +3659,7 @@
       "source_page": 12,
       "source_verified": true,
       "vidyadhara_competency_note": "Competency mappings below (if any) are VidyaDhara inferences based on course title/provider only. They are NOT official iGOT competency tags.",
-      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140802630098206721492",
+      "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140802630098206721492/overview",
       "language": [],
       "duration": "2 hr 13 min",
       "duration_minutes": 133,
@@ -3579,7 +3670,7 @@
       "category": "Governance & Standards",
       "karma_points": null,
       "rating": null,
-      "image_url": null,
+      "image_url": "/assets/igot/introduction_to_grants_management_for_re.jpg",
       "enrolled_count": null,
       "enrolled_count_numeric": null,
       "accreditation": null,
@@ -3587,7 +3678,8 @@
       "tags": {},
       "is_bookmarked": false,
       "is_free": true,
-      "created_at": null
+      "created_at": null,
+      "igot_course_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140802630098206721492/overview"
     }
   ]
 }

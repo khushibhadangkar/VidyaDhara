@@ -52,7 +52,7 @@ export default function TeachMeWhyModal({
           memoryTip: "Remember: 'Wide & Shallow beats Narrow & Deep' in clustered multi-stage sampling.",
           igotCourseId: "course-1",
           igotCourseTitle: "Sampling Techniques for Official Statistics (Module 2: Kish Cluster Allocation)",
-          igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics",
+          igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview",
         };
       case 2:
         return {
@@ -62,7 +62,7 @@ export default function TeachMeWhyModal({
           memoryTip: "MoSPI CPI Golden Rule: Never carry forward prices past 1 month; use adjacent item relatives.",
           igotCourseId: "course-4",
           igotCourseTitle: "Official Statistics & CPI Price Relatives Compilation",
-          igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=SDG%20Indicators%20and%20Monitoring",
+          igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141534070151987201679/overview",
         };
       case 3:
         return {
@@ -72,7 +72,7 @@ export default function TeachMeWhyModal({
           memoryTip: "Rule of 3: If n < 3, suppress or combine cells.",
           igotCourseId: "course-3",
           igotCourseTitle: "Data Quality & UN-NQAF Frameworks in NSS",
-          igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Quality%20Frameworks",
+          igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview",
         };
       case 4:
         return {
@@ -82,7 +82,7 @@ export default function TeachMeWhyModal({
           memoryTip: "DEFF = Variance Ratio. DEFT = Root of DEFF.",
           igotCourseId: "course-1",
           igotCourseTitle: "Variance Estimation & Jackknife Techniques",
-          igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics",
+          igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview",
         };
       default:
         return {
@@ -92,7 +92,7 @@ export default function TeachMeWhyModal({
           memoryTip: "Borrow statistical strength from administrative registries when sample size is small.",
           igotCourseId: "course-1",
           igotCourseTitle: "Small Area Estimation (SAE) for District Indicators",
-          igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics",
+          igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview",
         };
     }
   };

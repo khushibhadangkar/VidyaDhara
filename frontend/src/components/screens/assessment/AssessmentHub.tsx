@@ -21,11 +21,14 @@ import {
   BrainCircuit,
   BarChart3,
   Target,
-  SlidersHorizontal,
   Zap,
   Check,
-  ExternalLink
+  ExternalLink,
+  Users,
+  Printer,
+  FileText
 } from 'lucide-react';
+import { CADRE_TEST_USERS } from '@/data/cadreTestResults';
 import { 
   AssessmentItem, 
   AssessmentHistoryRecord,
@@ -107,6 +110,10 @@ export default function AssessmentHub({
   const [trainingFilter, setTrainingFilter] = useState<'all' | 'igot' | 'tpac'>('all');
   const [appliedCohorts, setAppliedCohorts] = useState<Record<string, boolean>>({});
   const [activeNotification, setActiveNotification] = useState<string | null>(null);
+  const [selectedUserForResults, setSelectedUserForResults] = useState<string>('user-001');
+
+  const currentUserResults =
+    CADRE_TEST_USERS.find((u) => u.id === selectedUserForResults) || CADRE_TEST_USERS[0];
 
   const showFeedback = (msg: string) => {
     setActiveNotification(msg);
@@ -353,76 +360,177 @@ export default function AssessmentHub({
       {/* ========================================================================= */}
       {activeTab === 'my-results' && (
         <div className="space-y-6 animate-in fade-in duration-200">
+          {/* 5-Officer Switcher Bar */}
+          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-4 shadow-editorial space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span className="text-xs font-bold text-[#1A2233] flex items-center gap-2">
+                <Users className="w-4 h-4 text-[#264092]" />
+                <span>Select Officer for Verified Assessment Results:</span>
+              </span>
+              <span className="text-[11px] text-[#64748B]">
+                5 Diverse Civil Servant Profiles (SSS &amp; ISS)
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              {CADRE_TEST_USERS.map((u) => {
+                const isSelected = u.id === selectedUserForResults;
+
+                return (
+                  <button
+                    key={u.id}
+                    type="button"
+                    onClick={() => setSelectedUserForResults(u.id)}
+                    className={`p-2.5 rounded-xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-1 ${
+                      isSelected
+                        ? 'bg-[#EEF2FB] border-[#264092] ring-2 ring-[#264092]/20 shadow-xs'
+                        : 'bg-[#FAF8F5] border-[#E6DFD3] hover:border-[#264092]/40 hover:bg-white'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-white text-[#264092] border border-[#264092]/20">
+                        {u.cadreShort}
+                      </span>
+                      <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                        +{u.improvementDelta}%
+                      </span>
+                    </div>
+                    <div className={`text-xs font-bold truncate ${isSelected ? 'text-[#264092]' : 'text-[#1A2233]'}`}>
+                      {u.name}
+                    </div>
+                    <div className="text-[9px] text-[#64748B] truncate">{u.title}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Streamlined Overall Score & Progression Banner */}
           <div id="tour-score-card" data-tour="score-card" className="bg-white rounded-2xl border border-[#E6DFD3] p-5 sm:p-6 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
             <div className="md:col-span-8 space-y-2">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#264092] bg-[#EEF2FB] px-2.5 py-0.5 rounded-md">
-                  Assessment Summary
+                  {currentUserResults.cadre} · Batch {currentUserResults.batch}
                 </span>
-                <span className="text-xs text-[#64748B]">Top 18% nationally</span>
+                <span className="text-xs text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  +{currentUserResults.improvementDelta}% Score Surge
+                </span>
+                <span className="text-xs text-[#64748B]">ID: {currentUserResults.employeeId}</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-editorial font-bold text-[#111827]">
-                Your Results &amp; Skill Gaps
+                {currentUserResults.name} — Test Results &amp; Cadre Mastery
               </h2>
               <p className="text-xs text-[#64748B] leading-relaxed">
-                Performance across 6 skill areas.
+                {currentUserResults.title} · {currentUserResults.division} · {currentUserResults.station}
               </p>
             </div>
 
             <div className="md:col-span-4 flex items-center justify-around sm:justify-end gap-5 bg-[#FAF8F5] p-4 rounded-xl border border-[#E6DFD3]">
               <div className="text-center sm:text-right">
-                <span className="text-3xl sm:text-4xl font-editorial font-bold text-[#264092]">78%</span>
-                <span className="text-[11px] text-[#64748B] block font-medium">Overall Score</span>
+                <span className="text-3xl sm:text-4xl font-editorial font-bold text-emerald-700">
+                  {currentUserResults.newScore}%
+                </span>
+                <span className="text-[11px] text-[#64748B] block font-medium">Verified Score</span>
               </div>
               <div className="h-10 w-px bg-[#E6DFD3]" />
               <div className="text-center sm:text-left">
                 <span className="text-xs font-bold text-[#138808] bg-[#EBF7ED] px-2 py-0.5 rounded block">
-                  Level 3
+                  {currentUserResults.newFracLevel.split(' ')[0]} {currentUserResults.newFracLevel.split(' ')[1]}
                 </span>
-                <span className="text-[11px] text-[#64748B] block font-medium mt-0.5">Practitioner</span>
+                <span className="text-[11px] text-[#64748B] block font-medium mt-0.5">
+                  {currentUserResults.cadreShort} Cadre Met
+                </span>
               </div>
             </div>
           </div>
 
           {/* Competency Growth Timeline Card */}
           <div id="tour-progress-timeline" data-tour="progress-timeline" className="bg-white rounded-2xl border border-[#E6DFD3] p-5 sm:p-6 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#F1F5F9] pb-3 gap-3">
               <div className="flex items-center gap-2">
                 <TrendingUp className="w-4 h-4 text-[#F37023]" />
                 <h3 className="text-sm sm:text-base font-editorial font-bold text-[#111827]">
-                  Your Growth Timeline
+                  Before &amp; After Competency Growth Trajectory
                 </h3>
               </div>
 
-              <button
-                onClick={onStartReassessment}
-                className="px-3.5 py-1.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs flex items-center gap-1.5 transition-colors"
-              >
-                <RotateCcw className="w-3.5 h-3.5 text-[#FFA730]" />
-                <span>Reassess Now</span>
-              </button>
+              <div className="flex items-center gap-2">
+                {onViewEvidence && (
+                  <button
+                    onClick={onViewEvidence}
+                    className="px-3.5 py-1.5 rounded-xl bg-[#EEF2FB] hover:bg-[#E2EAF8] text-[#264092] text-xs font-semibold shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-[#264092]/20"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>Open Printable Dossier</span>
+                  </button>
+                )}
+
+                <button
+                  onClick={onStartReassessment}
+                  className="px-3.5 py-1.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5 text-[#FFA730]" />
+                  <span>Reassess Now</span>
+                </button>
+              </div>
             </div>
 
             {/* Clean 3-Stage Stepper */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3] text-center space-y-1">
-                <span className="text-[10px] uppercase font-bold text-[#64748B]">1. Baseline</span>
-                <p className="text-2xl font-editorial font-bold text-[#64748B]">48%</p>
-                <p className="text-[11px] text-[#64748B]">Initial Diagnostic</p>
+                <span className="text-[10px] uppercase font-bold text-[#64748B]">1. Previous Baseline</span>
+                <p className="text-2xl font-editorial font-bold text-[#64748B]">{currentUserResults.previousScore}%</p>
+                <p className="text-[11px] text-[#64748B]">{currentUserResults.previousDate}</p>
+                <p className="text-[10px] text-red-600 font-medium">Initial Diagnostic</p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#FFF4EC] border border-[#F37023]/25 text-center space-y-1">
-                <span className="text-[10px] uppercase font-bold text-[#F37023]">2. Training Completed</span>
-                <p className="text-sm font-bold text-[#111827] pt-1">3 Modules</p>
-                <p className="text-[11px] text-[#64748B]">iGOT &amp; TPAC Workshop</p>
-              </div>
+              <a
+                href={currentUserResults.courseCompleted.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3.5 rounded-xl bg-[#FFF4EC] border border-[#F37023]/25 hover:border-[#F37023] hover:shadow-xs text-center space-y-1 block group transition-all"
+                title={`Open "${currentUserResults.courseCompleted.title}" on official iGOT Karmayogi portal`}
+              >
+                <div className="flex items-center justify-center gap-1">
+                  <span className="text-[10px] uppercase font-bold text-[#F37023]">2. iGOT Course Completed</span>
+                  <ExternalLink className="w-2.5 h-2.5 text-[#F37023] opacity-70 group-hover:opacity-100" />
+                </div>
+                <p className="text-xs font-bold text-[#111827] group-hover:text-[#F37023] pt-1 line-clamp-1 transition-colors">{currentUserResults.courseCompleted.title}</p>
+                <p className="text-[11px] font-mono text-[#64748B]">{currentUserResults.courseCompleted.courseId} ({currentUserResults.courseCompleted.durationHours} hrs)</p>
+                <p className="text-[10px] text-emerald-700 font-bold">+{currentUserResults.courseCompleted.karmaPoints} Karma Points · Open on iGOT ↗</p>
+              </a>
 
               <div className="p-3.5 rounded-xl bg-[#EBF7ED] border border-[#138808]/25 text-center space-y-1">
-                <span className="text-[10px] uppercase font-bold text-[#138808]">3. Current Evaluation</span>
-                <p className="text-2xl font-editorial font-bold text-[#138808]">81%</p>
-                <p className="text-[11px] text-[#138808] font-semibold">+33% Score Growth</p>
+                <span className="text-[10px] uppercase font-bold text-[#138808]">3. Verified Final Score</span>
+                <p className="text-2xl font-editorial font-bold text-[#138808]">{currentUserResults.newScore}%</p>
+                <p className="text-[11px] text-[#138808] font-semibold">+{currentUserResults.improvementDelta}% Score Elevation</p>
+                <p className="text-[10px] text-emerald-700 font-bold">Cadre Mastery Met ✓</p>
               </div>
+            </div>
+
+            {/* Cadre Statutory Determination Pill */}
+            <div className="bg-[#FAF8F5] border border-[#E6DFD3] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#264092] block">
+                  Cadre Mastery Determination ({currentUserResults.cadreShort} Cadre)
+                </span>
+                <span className="font-bold text-[#1A2233]">
+                  {currentUserResults.masteryClassification}
+                </span>
+                <span className="text-[#64748B] block mt-0.5">
+                  {currentUserResults.cadreComplianceStatus} · {currentUserResults.promotionEligibilityStatus}
+                </span>
+              </div>
+
+              {onViewEvidence && (
+                <button
+                  onClick={onViewEvidence}
+                  className="text-xs font-semibold text-[#264092] hover:underline flex items-center gap-1 shrink-0 cursor-pointer"
+                >
+                  <span>View Full Printable Dossier</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
           </div>
 

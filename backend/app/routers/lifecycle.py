@@ -525,7 +525,7 @@ def map_igot_courses(body: CourseMappingRequest):
                 "karma_points": 90,
                 "level": "Intermediate",
                 "mapped_competency_level": "FRAC Level 3",
-                "official_url": "https://igotkarmayogi.gov.in",
+                "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_114085865386598400145/overview",
                 "match_reason": "Directly resolves the 25%+ gap in fixed-width NSS parsing and vectorized CAPI data cleaning.",
                 "learning_outcomes": [
                     "Vectorized data cleaning with Pandas boolean masks",
@@ -546,7 +546,7 @@ def map_igot_courses(body: CourseMappingRequest):
                 "karma_points": 75,
                 "level": "Intermediate",
                 "mapped_competency_level": "FRAC Level 3",
-                "official_url": "https://igotkarmayogi.gov.in",
+                "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview",
                 "match_reason": "Addresses variance estimation gaps, DEFF/DEFT formulas, and FSU allocation.",
                 "learning_outcomes": [
                     "Probability Proportional to Size (PPS) multi-stage sampling",
@@ -567,7 +567,7 @@ def map_igot_courses(body: CourseMappingRequest):
                 "karma_points": 60,
                 "level": "Intermediate",
                 "mapped_competency_level": "FRAC Level 3",
-                "official_url": "https://igotkarmayogi.gov.in",
+                "official_url": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview",
                 "match_reason": "Bridges knowledge deficit in non-sampling errors and secondary confidentiality suppression.",
                 "learning_outcomes": [
                     "UN-NQAF quality checklist application",
@@ -601,7 +601,7 @@ def map_igot_courses(body: CourseMappingRequest):
                 "karma_points": c.get("karma_points", 50),
                 "level": c.get("level", "Intermediate"),
                 "mapped_competency_level": c.get("mapped_competency_level", "FRAC Level 3"),
-                "official_url": c.get("official_url", "https://igotkarmayogi.gov.in"),
+                "official_url": c.get("official_url", "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview"),
                 "match_reason": "Cadre-recommended supplementary module for continuous professional growth.",
                 "learning_outcomes": c.get("learning_outcomes", ["Official Statistics proficiency"]),
                 "enrolled": False,

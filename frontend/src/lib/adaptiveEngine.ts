@@ -156,7 +156,7 @@ export class AdaptiveAssessmentEngine {
         },
         linkedIgotCourseId: 'course-1',
         linkedIgotCourseTitle: 'Sampling Techniques for Official Statistics',
-        linkedIgotCourseUrl: 'https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics',
+        linkedIgotCourseUrl: 'https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview',
       });
     });
 

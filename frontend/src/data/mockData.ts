@@ -219,40 +219,55 @@ export const LEARNING_PATH_STEPS: LearningStep[] = [
 ];
 
 export const IGOT_COURSE_URL_MAP: Record<string, string> = {
-  "course-1": "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics",
-  "course-2": "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Visualisation%20with%20Python",
-  "course-3": "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Quality%20Frameworks",
-  "course-4": "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=SDG%20Indicators%20and%20Monitoring",
-  "course-5": "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Gross%20Value%20Added%20National%20Accounts",
-  "course-6": "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Urban%20Frame%20Survey%20QGIS",
-  "iGOT-CRS-8841": "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics",
-  "iGOT-CRS-9104": "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Visualisation%20with%20Python",
-  "iGOT-CRS-6420": "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Quality%20Frameworks",
-  "iGOT-CRS-7552": "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=SDG%20Indicators%20and%20Monitoring",
-  "iGOT-CRS-5510": "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Gross%20Value%20Added%20National%20Accounts",
-  "iGOT-CRS-6632": "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Urban%20Frame%20Survey%20QGIS",
+  "course-1": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview",
+  "course-2": "https://portal.igotkarmayogi.gov.in/app/toc/do_114085865386598400145/overview",
+  "course-3": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview",
+  "course-4": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141534070151987201679/overview",
+  "course-5": "https://portal.igotkarmayogi.gov.in/app/toc/do_1134354826750771201203/overview",
+  "course-6": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140684959683543041264/overview",
+  "course-7": "https://portal.igotkarmayogi.gov.in/app/toc/do_11390113879938662411/overview",
+  "course-8": "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview",
+  "course-9": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138416474369310721120/overview",
+  "course-10": "https://portal.igotkarmayogi.gov.in/app/toc/do_114141193899892736139/overview",
+  "course-11": "https://portal.igotkarmayogi.gov.in/app/toc/do_1138317860123607041131/overview",
+  "course-12": "https://portal.igotkarmayogi.gov.in/app/toc/do_113814138061455360187/overview",
+  "course-13": "https://portal.igotkarmayogi.gov.in/app/toc/do_114085334432260096152/overview",
+  "course-14": "https://portal.igotkarmayogi.gov.in/app/toc/do_114094544732119040129/overview",
+  "course-15": "https://portal.igotkarmayogi.gov.in/app/toc/do_11397616050638848015/overview",
+  "course-16": "https://portal.igotkarmayogi.gov.in/app/toc/do_1139301654992896001153/overview",
+  "iGOT-CRS-8841": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview",
+  "iGOT-CRS-9104": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview",
+  "iGOT-CRS-6420": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview",
+  "iGOT-CRS-7552": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141534070151987201679/overview",
+  "iGOT-CRS-5510": "https://portal.igotkarmayogi.gov.in/app/toc/do_1141534070151987201679/overview",
+  "iGOT-CRS-6632": "https://portal.igotkarmayogi.gov.in/app/toc/do_1140684959683543041264/overview",
 };
 
 export function getIgotCourseUrl(courseIdOrTitle?: string): string {
-  if (!courseIdOrTitle) return "https://igotkarmayogi.gov.in/app/explore";
+  if (!courseIdOrTitle) return "https://portal.igotkarmayogi.gov.in";
+  if (courseIdOrTitle.startsWith("http://") || courseIdOrTitle.startsWith("https://")) {
+    if (courseIdOrTitle.includes("igotkarmayogi.gov.in/app/toc/") && !courseIdOrTitle.endsWith("/overview")) {
+      return `${courseIdOrTitle}/overview`;
+    }
+    return courseIdOrTitle;
+  }
+  if (courseIdOrTitle.startsWith("do_11")) return `https://portal.igotkarmayogi.gov.in/app/toc/${courseIdOrTitle}/overview`;
   if (IGOT_COURSE_URL_MAP[courseIdOrTitle]) return IGOT_COURSE_URL_MAP[courseIdOrTitle];
-  if (courseIdOrTitle.startsWith("http://") || courseIdOrTitle.startsWith("https://")) return courseIdOrTitle;
-  const cleanTitle = courseIdOrTitle.replace(/^iGOT-CRS-\d+\s*[-:]*\s*/i, '').trim();
-  return `https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=${encodeURIComponent(cleanTitle)}`;
+  return "https://portal.igotkarmayogi.gov.in/app/toc/do_11401522104510054415/overview";
 }
 
 export const RECOMMENDED_COURSES: CourseItem[] = [
   {
     id: "course-1",
-    igotCourseId: "iGOT-CRS-8841",
-    igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics",
-    title: "Sampling Techniques for Official Statistics",
-    provider: "iGOT Karmayogi",
+    igotCourseId: "do_1141311869341614081189",
+    igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview",
+    title: "Data Storytelling & Microdata Visualisation",
+    provider: "Fractal · iGOT Karmayogi",
     duration: "2.5 hrs",
     level: "Beginner",
-    image: "/assets/course_sampling.png",
+    image: "/assets/igot/data_storytelling.jpg",
     competency: "Survey Design & Sampling",
-    summary: "Master unequal probability sampling, stratification schemes, and multistage clustering used in national sample surveys.",
+    summary: "Master data storytelling, presentation of survey microdata, and statistical communication for official reports.",
     enrolledCount: "1,420 officers",
     rating: 4.9,
     karmaPoints: 75,
@@ -261,15 +276,15 @@ export const RECOMMENDED_COURSES: CourseItem[] = [
   },
   {
     id: "course-2",
-    igotCourseId: "iGOT-CRS-9104",
-    igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Visualisation%20with%20Python",
-    title: "Data Visualisation with Python",
-    provider: "iGOT Karmayogi",
+    igotCourseId: "do_114085865386598400145",
+    igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_114085865386598400145/overview",
+    title: "ChatGPT & Generative AI Tools for Government Officials",
+    provider: "DoPT · Karmayogi Bharat",
     duration: "3 hrs",
     level: "Intermediate",
-    image: "/assets/course_python.png",
+    image: "/assets/igot/chatgpt_and_generative_ai_tools_for_gove.jpg",
     competency: "Python & Computing",
-    summary: "Create high-impact statistical figures, choropleth maps, and policy graphics using Matplotlib, Seaborn, and Plotly.",
+    summary: "Apply modern computational tools, workflow automation, and automated validation for official statistical processes.",
     enrolledCount: "2,180 officers",
     rating: 4.8,
     karmaPoints: 100,
@@ -278,15 +293,15 @@ export const RECOMMENDED_COURSES: CourseItem[] = [
   },
   {
     id: "course-3",
-    igotCourseId: "iGOT-CRS-6420",
-    igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Quality%20Frameworks",
-    title: "Data Quality Frameworks in NSS",
-    provider: "iGOT Karmayogi",
+    igotCourseId: "do_1140994741049999361127",
+    igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview",
+    title: "Responsible Data Management for Official Statistics",
+    provider: "DoPT · Karmayogi Bharat",
     duration: "2 hrs",
     level: "Beginner",
-    image: "/assets/course_quality.png",
+    image: "/assets/igot/responsible_data_management.jpg",
     competency: "Data Quality & Validation",
-    summary: "Operationalize the UN National Quality Assurance Framework (UN-NQAF) across field enumeration and computerized editing.",
+    summary: "Operationalize data governance, validation pipelines, and computerized editing standards across official survey data.",
     enrolledCount: "980 officers",
     rating: 4.9,
     karmaPoints: 60,
@@ -295,15 +310,15 @@ export const RECOMMENDED_COURSES: CourseItem[] = [
   },
   {
     id: "course-4",
-    igotCourseId: "iGOT-CRS-7552",
-    igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=SDG%20Indicators%20and%20Monitoring",
-    title: "SDG Indicators and Monitoring",
-    provider: "iGOT Karmayogi",
+    igotCourseId: "do_1141534070151987201679",
+    igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141534070151987201679/overview",
+    title: "Viksit Bharat@2047: Strategic Roadmap & Macro Indicators",
+    provider: "NITI Aayog · Karmayogi Bharat",
     duration: "2.5 hrs",
     level: "Intermediate",
-    image: "/assets/course_sdg.png",
+    image: "/assets/igot/viksit_bharat.png",
     competency: "Official Statistics & Macro Indicators",
-    summary: "Deep dive into India's National Indicator Framework (NIF) for tracking 300+ Sustainable Development Goal indicators.",
+    summary: "Deep dive into national development goals, macro indicators, and the National Indicator Framework (NIF) for economic planning.",
     enrolledCount: "1,750 officers",
     rating: 4.7,
     karmaPoints: 80,
@@ -416,8 +431,8 @@ export const ASSESSMENT_HISTORY: AssessmentHistoryRecord[] = [
       "Variance formula derivations under unequal probability cluster selection"
     ],
     recommendedCourses: [
-      { id: "course-1", title: "Sampling Techniques for Official Statistics", duration: "2.5 hrs", provider: "iGOT Karmayogi", igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics" },
-      { id: "course-3", title: "Data Quality Frameworks in NSS", duration: "2 hrs", provider: "iGOT Karmayogi", igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Quality%20Frameworks" }
+      { id: "course-1", title: "Sampling Techniques for Official Statistics", duration: "2.5 hrs", provider: "iGOT Karmayogi", igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview" },
+      { id: "course-3", title: "Data Quality Frameworks in NSS", duration: "2 hrs", provider: "iGOT Karmayogi", igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview" }
     ]
   },
   {
@@ -440,7 +455,7 @@ export const ASSESSMENT_HISTORY: AssessmentHistoryRecord[] = [
       "Secondary suppression in multi-dimensional contingency tables"
     ],
     recommendedCourses: [
-      { id: "course-3", title: "Data Quality Frameworks in NSS", duration: "2 hrs", provider: "iGOT Karmayogi", igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Quality%20Frameworks" }
+      { id: "course-3", title: "Data Quality Frameworks in NSS", duration: "2 hrs", provider: "iGOT Karmayogi", igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview" }
     ]
   },
   {
@@ -471,7 +486,7 @@ export const ASSESSMENT_HISTORY: AssessmentHistoryRecord[] = [
       "Hedonic quality adjustments for seasonal durables"
     ],
     recommendedCourses: [
-      { id: "course-4", title: "SDG Indicators and Monitoring", duration: "2.5 hrs", provider: "iGOT Karmayogi", igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=SDG%20Indicators%20and%20Monitoring" }
+      { id: "course-4", title: "SDG Indicators and Monitoring", duration: "2.5 hrs", provider: "iGOT Karmayogi", igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141534070151987201679/overview" }
     ]
   }
 ];
@@ -1840,7 +1855,7 @@ export const MOCK_MASTERY_ITEMS: MasteryCompetency[] = [
       "Small Area Estimation (SAE) empirical Bayes modeling for district-level SDG indicators (Level 4)."
     ],
     linkedIgotCourseId: "iGOT-CRS-8841",
-    linkedIgotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics"
+    linkedIgotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview"
   },
   {
     id: "m-2",
@@ -1860,7 +1875,7 @@ export const MOCK_MASTERY_ITEMS: MasteryCompetency[] = [
       "CAPI automated validation rules engine integration using FastAPI/Streamlit microservices (Level 3)."
     ],
     linkedIgotCourseId: "iGOT-CRS-9104",
-    linkedIgotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Visualisation%20with%20Python"
+    linkedIgotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_114085865386598400145/overview"
   },
   {
     id: "m-3",
@@ -1880,7 +1895,7 @@ export const MOCK_MASTERY_ITEMS: MasteryCompetency[] = [
       "National Data Quality Audit Certification for Annual Survey of Industries (ASI) (Level 4)."
     ],
     linkedIgotCourseId: "iGOT-CRS-6420",
-    linkedIgotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Quality%20Frameworks"
+    linkedIgotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview"
   },
   {
     id: "m-4",
@@ -1900,7 +1915,7 @@ export const MOCK_MASTERY_ITEMS: MasteryCompetency[] = [
       "Double deflation formulation for GVA estimation under revised Base Year series (Level 3)."
     ],
     linkedIgotCourseId: "iGOT-CRS-7552",
-    linkedIgotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=SDG%20Indicators%20and%20Monitoring"
+    linkedIgotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141534070151987201679/overview"
   }
 ];
 
@@ -2043,7 +2058,7 @@ export const IGOT_COURSE_MODULES: IgotCourseModule[] = [
     learningTarget: "Neyman vs Proportional allocation under fixed variance constraints",
     status: "Completed",
     karmaPoints: 20,
-    igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics"
+    igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview"
   },
   {
     id: "mod-102",
@@ -2055,7 +2070,7 @@ export const IGOT_COURSE_MODULES: IgotCourseModule[] = [
     learningTarget: "Probability Proportional to Size (PPS) with replacement and systematic selection",
     status: "Completed",
     karmaPoints: 25,
-    igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics"
+    igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview"
   },
   {
     id: "mod-103",
@@ -2067,7 +2082,7 @@ export const IGOT_COURSE_MODULES: IgotCourseModule[] = [
     learningTarget: "Linearization (Taylor series), Jackknife, and BRR methods",
     status: "In Progress",
     karmaPoints: 30,
-    igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics"
+    igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview"
   },
   {
     id: "mod-201",
@@ -2079,7 +2094,7 @@ export const IGOT_COURSE_MODULES: IgotCourseModule[] = [
     learningTarget: "Prerequisites of quality, transparency, and statistical confidentiality",
     status: "Completed",
     karmaPoints: 15,
-    igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Quality%20Frameworks"
+    igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview"
   },
   {
     id: "mod-202",
@@ -2091,7 +2106,7 @@ export const IGOT_COURSE_MODULES: IgotCourseModule[] = [
     learningTarget: "Primary and secondary complementary suppression in multi-dimensional tables",
     status: "Completed",
     karmaPoints: 25,
-    igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Quality%20Frameworks"
+    igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview"
   },
   {
     id: "mod-301",
@@ -2103,7 +2118,7 @@ export const IGOT_COURSE_MODULES: IgotCourseModule[] = [
     learningTarget: "Parsing NSS Schedule layout spec files and chunked processing",
     status: "Not Started",
     karmaPoints: 35,
-    igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Visualisation%20with%20Python"
+    igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_114085865386598400145/overview"
   }
 ];
 
@@ -2267,7 +2282,7 @@ export const MOCK_DETAILED_SKILL_GAPS: DetailedSkillGap[] = [
       moduleTitle: "Module 3: Variance Estimation & Kish Design Effect (DEFF)",
       courseTitle: "Sampling Techniques for Official Statistics",
       durationMinutes: 40,
-      igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Sampling%20Techniques%20for%20Official%20Statistics"
+      igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview"
     },
     linkedTpacProgramme: {
       id: "tpac-2026-01",
@@ -2292,7 +2307,7 @@ export const MOCK_DETAILED_SKILL_GAPS: DetailedSkillGap[] = [
       moduleTitle: "Module 1: Fixed-Width Microdata Ingestion with Pandas",
       courseTitle: "Data Visualisation with Python",
       durationMinutes: 50,
-      igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Visualisation%20with%20Python"
+      igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_114085865386598400145/overview"
     }
   },
   {
@@ -2310,7 +2325,7 @@ export const MOCK_DETAILED_SKILL_GAPS: DetailedSkillGap[] = [
       moduleTitle: "Module 2: Microdata Anonymization & CPI Relatives",
       courseTitle: "Data Quality Frameworks in NSS",
       durationMinutes: 45,
-      igotCourseUrl: "https://igotkarmayogi.gov.in/app/explore?primaryCategory=Course&search=Data%20Quality%20Frameworks"
+      igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview"
     },
     linkedTpacProgramme: {
       id: "tpac-2026-02",
