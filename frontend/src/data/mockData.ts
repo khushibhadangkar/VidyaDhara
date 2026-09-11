@@ -816,7 +816,7 @@ print(f"DEFF = {res['DEFF']}, Variance Increase: +{res['variance_increase_pct']}
       2: "Option C Error: DEFF = 1.0 occurs only when cluster variance equals simple random sample variance (i.e. rho = 0).",
       3: "Option D Error: DEFF measures sampling variance inflation due to sample design clustering, not non-sampling errors."
     },
-    scaffoldingHint: "DEFF = 0.045 / 0.025 = 1.80. Because DEFF > 1, clustering increases variance.",
+    scaffoldingHint: "Recall the Kish Design Effect ratio: DEFF = Var(Complex) / Var(SRS). Compare the complex sample variance to the simple random sampling variance to see if clustering inflates or deflates variance.",
     prerequisiteConcept: "Kish Design Effect: DEFF = Var(complex) / Var(SRS)",
     diagnosedWeaknessNote: "Struggling with numeric calculation of DEFF and variance inflation."
   },
@@ -839,7 +839,7 @@ print(f"DEFF = {res['DEFF']}, Variance Increase: +{res['variance_increase_pct']}
     officialCitation: "MoSPI NSS Technical Report on Cluster Size Optimization & Kish DEFF Optimization.",
     pedagogicalRationale: "Solving 1 + (b - 1)(0.08) <= 1.40 yields (b - 1) <= 5.0, meaning b <= 6 households per FSU. To maintain total n = 1200, number of FSUs = 1200 / 6 = 200.",
     competencyImpact: "+8.4% in Survey Sample Optimization",
-    scaffoldingHint: "Set 1 + (b - 1)(0.08) <= 1.40 -> (b - 1) <= 0.40 / 0.08 = 5 -> b <= 6.",
+    scaffoldingHint: "Apply Kish's cluster formula: DEFF = 1 + (b - 1)rho. Express the cluster size (b) in terms of target DEFF and intra-class correlation.",
     prerequisiteConcept: "Kish Formula: DEFF = 1 + (b - 1)rho",
     diagnosedWeaknessNote: "Mastered DEFF ratios; advancing to optimal survey cost-variance optimization."
   },

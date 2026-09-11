@@ -257,7 +257,7 @@ export const SERVER_QUESTION_BANK: AssessmentQuestion[] = [
     officialCitation: "MoSPI NSS Sampling Handbook Section 5: Complex Variance & Kish Design Effects.",
     pedagogicalRationale: "DEFF is the ratio of complex design variance to SRS variance (0.045 / 0.025 = 1.80). A DEFF > 1 shows that clustering has increased the variance by 80%.",
     competencyImpact: "+5.2% in Design Effects",
-    scaffoldingHint: "DEFF = 0.045 / 0.025 = 1.80. Because DEFF > 1, clustering increases variance.",
+    scaffoldingHint: "Recall the Kish Design Effect ratio: DEFF = Var(Complex) / Var(SRS). Compare the complex sample variance to the simple random sampling variance to see if clustering inflates or deflates variance.",
     prerequisiteConcept: "Kish Design Effect: DEFF = Var(complex) / Var(SRS)",
     diagnosedWeaknessNote: "Struggling with numeric calculation of DEFF and variance inflation."
   },
@@ -280,7 +280,7 @@ export const SERVER_QUESTION_BANK: AssessmentQuestion[] = [
     officialCitation: "MoSPI NSS Technical Report on Cluster Size Optimization & Kish DEFF Optimization.",
     pedagogicalRationale: "Solving 1 + (b - 1)(0.08) <= 1.40 yields (b - 1) <= 5.0, meaning b <= 6 households per FSU. To maintain total n = 1200, number of FSUs = 1200 / 6 = 200.",
     competencyImpact: "+8.4% in Survey Sample Optimization",
-    scaffoldingHint: "Set 1 + (b - 1)(0.08) <= 1.40 -> (b - 1) <= 0.40 / 0.08 = 5 -> b <= 6.",
+    scaffoldingHint: "Apply Kish's cluster formula: DEFF = 1 + (b - 1)rho. Express the cluster size (b) in terms of target DEFF and intra-class correlation.",
     prerequisiteConcept: "Kish Formula: DEFF = 1 + (b - 1)rho",
     diagnosedWeaknessNote: "Mastered DEFF ratios; advancing to optimal survey cost-variance optimization."
   },

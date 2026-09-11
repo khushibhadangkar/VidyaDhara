@@ -15,8 +15,6 @@ export async function POST(request: NextRequest) {
       domain: question.domain,
       skill: question.skill,
       difficulty: question.difficulty,
-      correctIndex: question.correctIndex,
-      correctOptionText: question.options[question.correctIndex],
       officialCitation: question.officialCitation,
       pedagogicalRationale: question.pedagogicalRationale,
       scaffoldingHint: question.scaffoldingHint,
@@ -24,17 +22,15 @@ export async function POST(request: NextRequest) {
       stepByStepDerivation: [
         `1. Identify Underlying Parameter: Evaluate ${question.skill} requirements under official MoSPI guidelines.`,
         `2. Apply Governing Formula / Axiom: ${question.officialCitation}`,
-        `3. Evaluate Options: Option ${String.fromCharCode(65 + question.correctIndex)} accurately reflects ${question.pedagogicalRationale?.slice(0, 80)}...`,
-        `4. Conclusion: Verified alignment with Mission Karmayogi statistical standards.`
+        `3. Evaluate Problem Constraints: Test the parameters against mathematical definitions and governing axioms.`,
+        `4. Conclusion: Identify the option that satisfies all mathematical and procedural rules.`
       ],
       commonMisconceptions: [
         'Confusing simple random sampling variance with multi-stage cluster variance inflated by intra-class correlation.',
         'Assuming carry-forward imputation is permissible during high-volatility inflation cycles.',
         'Overlooking secondary suppression requirements when protecting cell counts below threshold n < 3.'
       ],
-      recommendedAction: isCorrect
-        ? 'Proceed to Level 3 advanced multi-stage applications.'
-        : 'Review foundational concepts on iGOT Karmayogi before retaking.',
+      recommendedAction: 'Review the theoretical derivation and apply the formula to choose the matching option.',
     };
 
     return NextResponse.json(responseData);
