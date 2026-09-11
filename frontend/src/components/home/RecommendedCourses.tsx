@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Clock, BarChart, Bookmark, ArrowRight, ExternalLink } from 'lucide-react';
 import { RECOMMENDED_COURSES, CourseItem, getIgotCourseUrl } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
+import { useIgot } from '@/context/IgotContext';
 
 interface RecommendedCoursesProps {
   onViewAll: () => void;
@@ -13,6 +14,7 @@ interface RecommendedCoursesProps {
 
 export default function RecommendedCourses({ onViewAll, onSelectCourse }: RecommendedCoursesProps) {
   const { t } = useLanguage();
+  const { courses } = useIgot();
   const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(new Set());
 
   const toggleBookmark = (e: React.MouseEvent, id: string) => {
@@ -27,6 +29,24 @@ export default function RecommendedCourses({ onViewAll, onSelectCourse }: Recomm
       return next;
     });
   };
+
+  const displayCourses: CourseItem[] = courses && courses.length > 0 
+    ? courses.slice(0, 4).map(c => ({
+        id: c.identifier,
+        title: c.name,
+        description: c.description || 'Recommended Course',
+        summary: c.description || 'Recommended Course',
+        provider: "iGOT Karmayogi",
+        duration: "2h 30m", // Mock duration as it's not provided
+        level: "Intermediate",
+        image: c.appIcon || "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=400&h=250",
+        competency: "General",
+        enrolledCount: "1,000+ officers",
+        rating: 4.8,
+        igotCourseId: c.identifier,
+        igotCourseUrl: getIgotCourseUrl(c.identifier)
+      }))
+    : RECOMMENDED_COURSES;
 
   return (
     <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-editorial hover:shadow-editorial-hover transition-all duration-300">
@@ -51,7 +71,7 @@ export default function RecommendedCourses({ onViewAll, onSelectCourse }: Recomm
 
       {/* Grid of 4 Course Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        {RECOMMENDED_COURSES.map((course) => {
+        {displayCourses.map((course) => {
           const isSaved = bookmarkedIds.has(course.id);
           const igotUrl = course.igotCourseUrl || getIgotCourseUrl(course.id || course.title);
 

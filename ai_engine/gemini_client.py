@@ -23,8 +23,10 @@ except ImportError:
 
 try:
     from ai_engine.config import DEFAULT_CONFIG, AIConfig
+    from ai_engine.pii_sanitizer import sanitize_and_verify_prompt, BLOCKED_PII_RESPONSE
 except ImportError:
     from config import DEFAULT_CONFIG, AIConfig
+    from pii_sanitizer import sanitize_and_verify_prompt, BLOCKED_PII_RESPONSE
 
 logger = logging.getLogger(__name__)
 
@@ -238,6 +240,10 @@ def generate(
 
     Returns (response_text, model_used).
     """
+    sanitized_prompt = sanitize_and_verify_prompt(prompt)
+    if sanitized_prompt == BLOCKED_PII_RESPONSE:
+        raise GeminiResponseError("Prompt blocked due to PII violation.")
+        
     api_key = get_gemini_api_key(config)
     if not api_key:
         raise GeminiUnavailableError(
@@ -250,14 +256,18 @@ def generate(
     clean_system = system or ""
     if "/no_think" in clean_system:
         clean_system = clean_system.replace("/no_think", "").strip()
+        
+    sanitized_system = sanitize_and_verify_prompt(clean_system)
+    if sanitized_system == BLOCKED_PII_RESPONSE:
+        raise GeminiResponseError("System prompt blocked due to PII violation.")
 
     # Try official SDK first
     try:
         text = _call_gemini_sdk(
-            prompt,
+            sanitized_prompt,
             model=chosen_model,
             api_key=api_key,
-            system=clean_system or None,
+            system=sanitized_system or None,
             temperature=temperature,
             num_predict=num_predict,
         )

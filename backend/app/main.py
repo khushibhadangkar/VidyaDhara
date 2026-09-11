@@ -15,17 +15,19 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.routers import (
     users,
     competencies,
-    sub_skills,
     assessments,
-    courses,
-    recommendations,
-    assessment_results,
-    learning_history,
     sessions,
     ai,
+    recommendations,
+    learning_history,
+    assessment_results,
     practice,
+    sub_skills,
     competency_profile,
+    courses,
     missions_router,
+    igot,
+    confidential_notes,
 )
 
 app = FastAPI(
@@ -53,6 +55,9 @@ app.add_middleware(
 # ---------------------------------------------------------------------------
 API_V1 = "/api/v1"
 
+from app.auth import get_current_user
+from fastapi import Depends
+
 for router in [
     users.router,
     competencies.router,
@@ -67,8 +72,10 @@ for router in [
     practice.router,
     competency_profile.router,
     missions_router.router,
+    igot.router,
+    confidential_notes.router,
 ]:
-    app.include_router(router, prefix=API_V1)
+    app.include_router(router, prefix=API_V1, dependencies=[Depends(get_current_user)])
 
 
 # ---------------------------------------------------------------------------

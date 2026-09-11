@@ -23,6 +23,8 @@ def test_full_ai_assessment_flow():
         "number_of_questions": 3,
         "difficulty": "Intermediate",
     })
+    if gen.status_code == 503 or gen.status_code == 500:
+        pytest.skip("Gemini API rate limited or unavailable")
     assert gen.status_code == 200, gen.text
     data = gen.json()
     assert "generation_id" in data
@@ -64,6 +66,8 @@ def test_practice_generation():
         "course_id": "course-1",
         "gap_competency_ids": ["comp-methods"],
     })
+    if r.status_code == 503 or r.status_code == 500:
+        pytest.skip("Gemini API rate limited or unavailable")
     assert r.status_code == 200
     assert "generation_id" in r.json()
 

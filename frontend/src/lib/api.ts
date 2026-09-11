@@ -7,6 +7,8 @@
  * Backend base URL is set via NEXT_PUBLIC_API_URL env var (defaults to localhost:8000).
  */
 
+import { supabase } from './supabase';
+
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:8000";
 
@@ -16,9 +18,21 @@ const V1 = `${BASE_URL}/api/v1`;
 // Generic fetch helper
 // ---------------------------------------------------------------------------
 async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+
+  if (supabase) {
+    const { data } = await supabase.auth.getSession();
+    if (data?.session?.access_token) {
+      headers["Authorization"] = `Bearer ${data.session.access_token}`;
+    }
+  }
+
   const res = await fetch(`${V1}${path}`, {
-    headers: { "Content-Type": "application/json" },
     ...options,
+    headers: {
+      ...headers,
+      ...(options?.headers || {}),
+    },
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({ detail: res.statusText }));
@@ -313,13 +327,21 @@ export function generateAiQuestions(params: {
     formData.append("language", params.language || "English");
     if (params.competency_id) formData.append("competency", params.competency_id);
 
-    return fetch(`${V1}/ai/parse-and-generate`, {
-      method: "POST",
-      body: formData,
-    }).then((res) => {
-      if (!res.ok) throw new Error(`API error ${res.status}`);
-      return res.json() as Promise<GenerateQuestionsResponse>;
-    });
+    // Get Auth token if available
+    return supabase?.auth.getSession().then(({ data }) => {
+      const headers: Record<string, string> = {};
+      if (data?.session?.access_token) {
+        headers["Authorization"] = `Bearer ${data.session.access_token}`;
+      }
+      return fetch(`${V1}/ai/parse-and-generate`, {
+        method: "POST",
+        body: formData,
+        headers,
+      }).then((res) => {
+        if (!res.ok) throw new Error(`API error ${res.status}`);
+        return res.json() as Promise<GenerateQuestionsResponse>;
+      });
+    }) || Promise.reject(new Error("Supabase client not initialized"));
   }
 
   return apiFetch<GenerateQuestionsResponse>("/ai/generate-questions", {

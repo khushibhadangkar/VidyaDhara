@@ -19,9 +19,10 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
 
+from app.auth import get_current_user
 from app.services import ai_client
 from app.services.ai_client import safe_question as _safe_question_shared
 from app.repositories.json_store import find_by_id, get_collection
@@ -239,10 +240,12 @@ def _evaluate(session: dict) -> dict:
 
 
 
-def _get_session_or_404(session_id: str) -> dict:
+def _get_session_or_404(session_id: str, current_user: dict) -> dict:
     session = _sessions.get(session_id)
     if not session:
         raise HTTPException(404, f"Session '{session_id}' not found")
+    if session.get("user_id") != current_user["id"]:
+        raise HTTPException(403, "Access denied: session does not belong to current user")
     return session
 
 
@@ -251,7 +254,7 @@ def _get_session_or_404(session_id: str) -> dict:
 # ---------------------------------------------------------------------------
 
 @router.post("")
-def start_session(body: StartSessionRequest):
+def start_session(body: StartSessionRequest, current_user: dict = Depends(get_current_user)):
     """
     Start a new assessment session.
     Returns session_id and questions (correct answers stripped).
@@ -292,6 +295,8 @@ def start_session(body: StartSessionRequest):
         assessment_title = assessment.get("title") if assessment else body.assessment_id
 
     session_id = str(uuid.uuid4())
+    # Override client-provided user_id with authoritative JWT identity
+    body.user_id = current_user["id"]
     session = {
         "session_id": session_id,
         "user_id": body.user_id,
@@ -323,9 +328,9 @@ def start_session(body: StartSessionRequest):
 
 
 @router.get("/{session_id}")
-def get_session(session_id: str):
+def get_session(session_id: str, current_user: dict = Depends(get_current_user)):
     """Return current session state (progress, answers given so far)."""
-    session = _get_session_or_404(session_id)
+    session = _get_session_or_404(session_id, current_user)
     total = len(session["_questions_with_answers"])
     answered = len(session["answers"])
     return {
@@ -343,13 +348,13 @@ def get_session(session_id: str):
 
 
 @router.post("/{session_id}/answer")
-def submit_answer(session_id: str, body: AnswerRequest):
+def submit_answer(session_id: str, body: AnswerRequest, current_user: dict = Depends(get_current_user)):
     """
     Record a single answer and return live feedback:
     correct/incorrect, running score, progress.
     Does NOT reveal the correct option index.
     """
-    session = _get_session_or_404(session_id)
+    session = _get_session_or_404(session_id, current_user)
     if session["status"] == "submitted":
         raise HTTPException(400, "Session already submitted")
 
@@ -390,12 +395,12 @@ def submit_answer(session_id: str, body: AnswerRequest):
 
 
 @router.post("/{session_id}/submit")
-def submit_session(session_id: str, body: SubmitRequest):
+def submit_session(session_id: str, body: SubmitRequest, current_user: dict = Depends(get_current_user)):
     """
     Final submission.  Accepts all answers, calculates full result.
     Body answers override any per-question answers already recorded.
     """
-    session = _get_session_or_404(session_id)
+    session = _get_session_or_404(session_id, current_user)
     if session["status"] == "submitted":
         # Idempotent: return cached result
         return session["result"]
@@ -441,9 +446,9 @@ def submit_session(session_id: str, body: SubmitRequest):
 
 
 @router.get("/{session_id}/result")
-def get_result(session_id: str):
+def get_result(session_id: str, current_user: dict = Depends(get_current_user)):
     """Re-fetch a completed result (e.g. after page reload)."""
-    session = _get_session_or_404(session_id)
+    session = _get_session_or_404(session_id, current_user)
     if session["status"] != "submitted" or not session["result"]:
         raise HTTPException(400, "Session not yet submitted")
     return session["result"]

@@ -8,6 +8,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import CertificateModal from '@/components/common/CertificateModal';
 import EvidenceMasteryTab from './evidence/EvidenceMasteryTab';
 import EvidenceVaultTab from './evidence/EvidenceVaultTab';
+import ConfidentialNotes from '../security/ConfidentialNotes';
 
 interface EvidenceScreenProps {
   onBack: () => void;
@@ -17,7 +18,7 @@ interface EvidenceScreenProps {
 
 export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessment }: EvidenceScreenProps) {
   const { t } = useLanguage();
-  const [activeTab, setActiveTab] = useState<'mastery' | 'evidence'>('mastery');
+  const [activeTab, setActiveTab] = useState<'mastery' | 'evidence' | 'notes'>('mastery');
   const [showCertificateModal, setShowCertificateModal] = useState(false);
   const [selectedCert, setSelectedCert] = useState<ProctoredAssessmentEvidence | null>(null);
 
@@ -131,18 +132,34 @@ export default function EvidenceScreen({ onBack, onExploreCourse, onStartAssessm
         >
           Certificates & Evidence
         </button>
+        <button
+          onClick={() => setActiveTab('notes')}
+          className={`px-5 py-3 text-xs font-bold transition-all border-b-2 ${
+            activeTab === 'notes'
+              ? 'border-[#264092] text-[#264092]'
+              : 'border-transparent text-[#64748B] hover:text-[#1A2233]'
+          }`}
+        >
+          Private Notes
+        </button>
       </div>
 
       {/* Tab Contents */}
-      {activeTab === 'mastery' ? (
+      {activeTab === 'mastery' && (
         <EvidenceMasteryTab
           onExploreCourse={onExploreCourse}
           onStartAssessment={onStartAssessment}
         />
-      ) : (
+      )}
+      {activeTab === 'evidence' && (
         <EvidenceVaultTab
           onOpenCertificate={handleOpenCert}
         />
+      )}
+      {activeTab === 'notes' && (
+        <div className="pt-2">
+          <ConfidentialNotes />
+        </div>
       )}
 
       {/* Reusable Certificate Modal */}

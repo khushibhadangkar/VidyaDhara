@@ -17,10 +17,10 @@ import {
   CheckCircle2,
   Sparkles
 } from 'lucide-react';
-import { fetchCourses } from '@/lib/api';
 import { CourseItem } from '@/types/learning';
 import { MOCK_OFFICER, RECOMMENDED_COURSES, getIgotCourseUrl } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
+import { useIgot } from '@/context/IgotContext';
 
 interface IGotResourcesScreenProps {
   onBack: () => void;
@@ -38,9 +38,8 @@ export default function IGotResourcesScreen({
   onEnrollCourse
 }: IGotResourcesScreenProps) {
   const { t } = useLanguage();
+  const { courses: igotCourses, igotProfile, isLoading, error } = useIgot();
   const [courses, setCourses] = useState<CourseItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -58,58 +57,35 @@ export default function IGotResourcesScreen({
     'Macro Indicators'
   ];
 
-  const loadCourses = async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const data = await fetchCourses();
-      if (Array.isArray(data) && data.length > 0) {
-        const mappedCourses: CourseItem[] = data.map((raw: any) => {
-          const title = String(raw.title || raw.name || 'Untitled Course');
-          const desc = raw.description || raw.summary || (raw.provider ? `Official course provided by ${raw.provider}.` : 'Official training course aligned with competency framework.');
-          const duration = String(raw.duration || 'Self-paced');
-          const provider = String(raw.provider || 'iGOT Karmayogi');
-          const level = (raw.level as any) || 'Intermediate';
-          const image = raw.image_url || raw.image || '';
-          const competency = raw.category || (Array.isArray(raw.competencies) ? raw.competencies[0] : '') || 'General';
-          const courseId = String(raw.id || '');
-          const igotUrl = raw.igotCourseUrl || raw.igot_course_url || getIgotCourseUrl(courseId || title);
-
-          return {
-            id: courseId,
-            title,
-            description: desc,
-            summary: desc,
-            duration,
-            provider,
-            level,
-            image,
-            competency,
-            enrolledCount: raw.enrolled_count || '1,000+ officers',
-            rating: typeof raw.rating === 'number' ? raw.rating : 4.8,
-            igotCourseId: raw.igot_course_id || raw.igotCourseId,
-            igotCourseUrl: igotUrl,
-            karmaPoints: raw.karma_points || raw.karmaPoints,
-            accreditation: raw.accreditation,
-            mappedCompetencyLevel: raw.mapped_competency_level || raw.mappedCompetencyLevel,
-          };
-        });
-        setCourses(mappedCourses);
-      } else {
-        // Fallback to rich mock courses with iGOT URLs
-        setCourses(RECOMMENDED_COURSES);
-      }
-    } catch (err: any) {
-      console.warn('Backend courses API unavailable, using verified courses:', err);
-      setCourses(RECOMMENDED_COURSES);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   useEffect(() => {
-    loadCourses();
-  }, []);
+    if (igotCourses && igotCourses.length > 0) {
+      const mappedCourses: CourseItem[] = igotCourses.map((c: any) => {
+        const courseId = String(c.identifier || '');
+        const title = String(c.name || 'Untitled Course');
+        const desc = c.description || 'Official training course aligned with competency framework.';
+        const igotUrl = c.appIcon || getIgotCourseUrl(courseId || title);
+
+        return {
+          id: courseId,
+          title,
+          description: desc,
+          summary: desc,
+          duration: "2h 30m", // Mock duration
+          provider: "iGOT Karmayogi",
+          level: 'Intermediate',
+          image: c.appIcon || "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=400&h=250",
+          competency: 'General',
+          enrolledCount: '1,000+ officers',
+          rating: 4.8,
+          igotCourseId: courseId,
+          igotCourseUrl: getIgotCourseUrl(courseId)
+        };
+      });
+      setCourses(mappedCourses);
+    } else {
+      setCourses(RECOMMENDED_COURSES);
+    }
+  }, [igotCourses]);
 
   // Enrolled courses list
   const enrolledList = useMemo(() => {
@@ -393,7 +369,7 @@ export default function IGotResourcesScreen({
           <h3 className="text-base font-bold text-[#111827]">Failed to load courses</h3>
           <p className="text-xs text-[#64748B]">{error}</p>
           <button
-            onClick={loadCourses}
+            onClick={() => window.location.reload()}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#264092] text-white text-xs font-semibold hover:bg-[#1E3375] transition-colors shadow-xs"
           >
             <RefreshCw className="w-3.5 h-3.5" />

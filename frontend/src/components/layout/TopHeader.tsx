@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Search, Globe, Bell, ChevronDown, CheckCircle2, FileText, AlertCircle, Award, Compass, Loader2 } from 'lucide-react';
 import { MOCK_OFFICER } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
+import { useIgot } from '@/context/IgotContext';
 import { Language } from '@/data/translations';
 
 interface TopHeaderProps {
@@ -15,6 +16,7 @@ interface TopHeaderProps {
 
 export default function TopHeader({ onOpenAssistant, onOpenDemoTour }: TopHeaderProps) {
   const { language, setLanguage, t, supportedLanguages, isLoading } = useLanguage();
+  const { igotProfile } = useIgot();
   const [searchQuery, setSearchQuery] = useState('');
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
@@ -224,17 +226,17 @@ export default function TopHeader({ onOpenAssistant, onOpenDemoTour }: TopHeader
             <div className="relative w-8 h-8 rounded-full overflow-hidden border border-white/80">
               <Image
                 src={MOCK_OFFICER.avatarUrl}
-                alt={MOCK_OFFICER.name}
+                alt={igotProfile?.firstName || MOCK_OFFICER.name}
                 fill
                 className="object-cover"
               />
             </div>
             <div className="text-left hidden sm:block">
               <div className="text-xs font-semibold text-[#1A2233] leading-tight">
-                {MOCK_OFFICER.name}
+                {igotProfile ? `${igotProfile.firstName} ${igotProfile.lastName}` : MOCK_OFFICER.name}
               </div>
               <div className="text-[10px] text-[#64748B] leading-tight">
-                {MOCK_OFFICER.title}
+                {igotProfile?.profileDetails?.employmentDetails?.designation || MOCK_OFFICER.title}
               </div>
             </div>
             <ChevronDown className="w-3.5 h-3.5 text-[#64748B]" />
@@ -247,31 +249,31 @@ export default function TopHeader({ onOpenAssistant, onOpenDemoTour }: TopHeader
                 <div className="relative w-10 h-10 rounded-full overflow-hidden">
                   <Image
                     src={MOCK_OFFICER.avatarUrl}
-                    alt={MOCK_OFFICER.name}
+                    alt={igotProfile?.firstName || MOCK_OFFICER.name}
                     fill
                     className="object-cover"
                   />
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-[#1A2233] font-editorial">
-                    {MOCK_OFFICER.name}
+                    {igotProfile ? `${igotProfile.firstName} ${igotProfile.lastName}` : MOCK_OFFICER.name}
                   </h4>
-                  <p className="text-xs text-[#264092] font-semibold">{MOCK_OFFICER.title}</p>
-                  <p className="text-[10px] text-[#64748B]">{MOCK_OFFICER.cadre} · Batch {MOCK_OFFICER.batch}</p>
+                  <p className="text-xs text-[#264092] font-semibold">{igotProfile?.profileDetails?.employmentDetails?.designation || MOCK_OFFICER.title}</p>
+                  <p className="text-[10px] text-[#64748B]">{igotProfile?.profileDetails?.employmentDetails?.cadre || MOCK_OFFICER.cadre}</p>
                 </div>
               </div>
 
               <div className="mt-3 space-y-1.5 text-xs text-[#475569]">
                 <div className="flex justify-between py-1 border-b border-stone-100">
-                  <span className="text-[#64748B]">Division</span>
+                  <span className="text-[#64748B]">Department</span>
                   <span className="font-medium text-[#1A2233] text-right truncate max-w-[150px]">
-                    NSSO (FOD)
+                    {igotProfile?.profileDetails?.employmentDetails?.departmentName || "NSSO (FOD)"}
                   </span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-stone-100">
                   <span className="text-[#64748B]">Karmayogi ID</span>
                   <span className="font-mono text-[11px] text-[#F37023] font-bold">
-                    {MOCK_OFFICER.karmayogiId}
+                    {igotProfile?.id || MOCK_OFFICER.karmayogiId}
                   </span>
                 </div>
                 <div className="flex justify-between py-1">

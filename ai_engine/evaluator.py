@@ -7,10 +7,11 @@ from typing import Any
 try:
     from ai_engine.agents.evaluator_agent import EvaluatorAgent
     from ai_engine.gemini_client import OllamaResponseError, OllamaUnavailableError
+    from ai_engine.pii_sanitizer import sanitize_and_verify_prompt, BLOCKED_PII_RESPONSE
 except ImportError:
     from agents.evaluator_agent import EvaluatorAgent
     from gemini_client import OllamaResponseError, OllamaUnavailableError
-
+    from pii_sanitizer import sanitize_and_verify_prompt, BLOCKED_PII_RESPONSE
 
 def evaluate_answer(
     *,
@@ -20,7 +21,21 @@ def evaluate_answer(
     question_prompt: str = "",
 ) -> dict[str, Any]:
     """Score learner response against weighted rubric categories using EvaluatorAgent."""
-    if not learner_answer.strip():
+    
+    sanitized_answer = sanitize_and_verify_prompt(learner_answer)
+    if sanitized_answer == BLOCKED_PII_RESPONSE:
+        return {
+            "scores": {k: 0.0 for k in rubric},
+            "overall_score": 0.0,
+            "feedback": "Your response contains prohibited Personally Identifiable Information (PII) and cannot be evaluated.",
+            "strengths": [],
+            "weaknesses": ["PII Violation"],
+            "confidence": 1.0,
+            "needs_review": True,
+            "model_used": "none",
+        }
+    
+    if not sanitized_answer.strip():
         return {
             "scores": {k: 0.0 for k in rubric},
             "overall_score": 0.0,
@@ -37,7 +52,7 @@ def evaluate_answer(
     agent = EvaluatorAgent()
     agent_input = {
         "rubric": rubric,
-        "learner_answer": learner_answer,
+        "learner_answer": sanitized_answer,
         "reference_context": reference_context,
         "question_prompt": question_prompt,
     }
