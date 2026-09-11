@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { Clock, BarChart, Bookmark, ArrowRight, ExternalLink } from 'lucide-react';
-import { RECOMMENDED_COURSES, CourseItem, getIgotCourseUrl } from '@/data/mockData';
+import { RECOMMENDED_COURSES, CourseItem, getIgotCourseUrl, OFFICIAL_IGOT_AUTH_URL } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface RecommendedCoursesProps {
@@ -53,7 +53,7 @@ export default function RecommendedCourses({ onViewAll, onSelectCourse }: Recomm
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {RECOMMENDED_COURSES.map((course) => {
           const isSaved = bookmarkedIds.has(course.id);
-          const igotUrl = course.igotCourseUrl || getIgotCourseUrl(course.id || course.title);
+          const igotUrl = OFFICIAL_IGOT_AUTH_URL;
 
           return (
             <div

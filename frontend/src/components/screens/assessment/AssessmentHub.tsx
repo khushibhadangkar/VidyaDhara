@@ -42,6 +42,7 @@ import {
   RECOMMENDED_COURSES,
   NSSTA_TPAC_PROGRAMMES,
   getIgotCourseUrl,
+  OFFICIAL_IGOT_AUTH_URL,
   IGOT_COURSE_MODULES,
   BEFORE_AFTER_PROGRESS_DATA,
   COMPETENCY_AXES,
@@ -122,6 +123,7 @@ export default function AssessmentHub({
   };
 
   const handleStartModule = (moduleTitle: string, courseId?: string) => {
+    window.open(OFFICIAL_IGOT_AUTH_URL, '_blank', 'noopener,noreferrer');
     showFeedback(`Launching "${moduleTitle}" via iGOT Karmayogi...`);
     if (onExploreCourses) {
       setTimeout(() => onExploreCourses(courseId), 800);
@@ -436,7 +438,7 @@ export default function AssessmentHub({
               </div>
 
               <a
-                href={currentUserResults.courseCompleted.url}
+                href={OFFICIAL_IGOT_AUTH_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3.5 rounded-xl bg-[#FFF4EC] border border-[#F37023]/25 hover:border-[#F37023] hover:shadow-xs text-center space-y-1 block group transition-all"
@@ -672,19 +674,18 @@ export default function AssessmentHub({
                       <span className="text-[#64748B] font-medium">{course.provider}</span>
                       <div className="flex items-center gap-1.5">
                         <a
-                          href={course.igotCourseUrl || getIgotCourseUrl(course.id || course.title)}
+                          href={OFFICIAL_IGOT_AUTH_URL}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="px-2.5 py-1.5 rounded-xl bg-[#FFF4EC] hover:bg-[#FFE8D6] text-[#F37023] border border-[#F37023]/30 font-semibold flex items-center gap-1 transition-colors shadow-xs"
                           title="Open directly on official iGOT portal"
                         >
-                          <span>Open</span>
+                          <span>Open on iGOT</span>
                           <ExternalLink className="w-3 h-3" />
                         </a>
                         <button
                           onClick={() => {
-                            const url = course.igotCourseUrl || getIgotCourseUrl(course.id || course.title);
-                            window.open(url, '_blank', 'noopener,noreferrer');
+                            window.open(OFFICIAL_IGOT_AUTH_URL, '_blank', 'noopener,noreferrer');
                             showFeedback(`Enrolled in "${course.title}". Opening on iGOT Karmayogi...`);
                           }}
                           className="px-3 py-1.5 rounded-xl bg-[#264092] hover:bg-[#1A2F6E] text-white text-xs font-semibold transition-colors"

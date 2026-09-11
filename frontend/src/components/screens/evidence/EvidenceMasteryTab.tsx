@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Award, ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
-import { MasteryCompetency, MOCK_MASTERY_ITEMS, getIgotCourseUrl } from '@/data/mockData';
+import { MasteryCompetency, MOCK_MASTERY_ITEMS, getIgotCourseUrl, OFFICIAL_IGOT_AUTH_URL } from '@/data/mockData';
 import Badge from '@/components/common/Badge';
 
 interface EvidenceMasteryTabProps {
@@ -26,7 +26,7 @@ export default function EvidenceMasteryTab({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {MOCK_MASTERY_ITEMS.map((item) => {
           const isMastered = item.status === 'Mastered';
-          const courseUrl = item.linkedIgotCourseUrl || getIgotCourseUrl(item.linkedIgotCourseId || item.name);
+          const courseUrl = OFFICIAL_IGOT_AUTH_URL;
 
           return (
             <div
@@ -64,7 +64,7 @@ export default function EvidenceMasteryTab({
                     rel="noopener noreferrer"
                     className="font-semibold text-[#264092] hover:text-[#F37023] flex items-center gap-1 transition-colors px-2 py-1 rounded-lg hover:bg-[#EEF2FB]"
                   >
-                    <span>Open iGOT Course</span>
+                    <span>Open on iGOT</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}

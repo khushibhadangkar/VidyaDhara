@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { fetchCourses } from '@/lib/api';
 import { CourseItem } from '@/types/learning';
-import { MOCK_OFFICER, RECOMMENDED_COURSES, getIgotCourseUrl } from '@/data/mockData';
+import { MOCK_OFFICER, RECOMMENDED_COURSES, getIgotCourseUrl, OFFICIAL_IGOT_AUTH_URL } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface IGotResourcesScreenProps {
@@ -74,7 +74,7 @@ export default function IGotResourcesScreen({
           const image = raw.image_url || raw.image || '';
           const competency = raw.category || (Array.isArray(raw.competencies) ? raw.competencies[0] : '') || 'General';
           const courseId = String(raw.id || '');
-          const igotUrl = raw.official_url || raw.officialUrl || raw.igotCourseUrl || raw.igot_course_url || getIgotCourseUrl(courseId || title);
+          const igotUrl = OFFICIAL_IGOT_AUTH_URL;
 
           return {
             id: courseId,
@@ -229,7 +229,7 @@ export default function IGotResourcesScreen({
           </p>
         </div>
         <a
-          href="https://igotkarmayogi.gov.in/app/explore"
+          href={OFFICIAL_IGOT_AUTH_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-xs font-bold text-[#264092] hover:text-[#1A2F6E] bg-white px-3.5 py-1.5 rounded-xl border border-[#264092]/25 shadow-2xs transition-colors"
@@ -270,7 +270,7 @@ export default function IGotResourcesScreen({
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {enrolledList.map((course) => {
-              const directIgotUrl = course.igotCourseUrl || getIgotCourseUrl(course.id || course.title);
+              const directIgotUrl = OFFICIAL_IGOT_AUTH_URL;
               return (
                 <div
                   key={`enrolled-${course.id}`}
@@ -429,7 +429,7 @@ export default function IGotResourcesScreen({
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {paginatedCourses.map((course) => {
-              const igotUrl = course.igotCourseUrl || getIgotCourseUrl(course.id || course.title);
+              const igotUrl = OFFICIAL_IGOT_AUTH_URL;
               const isEnrolled = enrolledCourseIds.includes(course.id);
 
               return (

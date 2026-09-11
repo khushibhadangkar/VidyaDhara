@@ -34,7 +34,7 @@ import IgotPortalMock from '@/components/igot-mock/IgotPortalMock';
 import IntegrationTransition from '@/components/igot-mock/IntegrationTransition';
 import IgotIntegrationModal from '@/components/igot-mock/IgotIntegrationModal';
 
-import { CourseItem, RECOMMENDED_COURSES, getIgotCourseUrl } from '@/data/mockData';
+import { CourseItem, RECOMMENDED_COURSES, getIgotCourseUrl, OFFICIAL_IGOT_AUTH_URL } from '@/data/mockData';
 import { X, Clock, BarChart, CheckCircle2, ExternalLink, GraduationCap, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 
@@ -427,7 +427,7 @@ export default function VidyaDharaApp() {
                   <button
                     onClick={() => {
                       const courseTitle = selectedCourseModal.title;
-                      const igotUrl = selectedCourseModal.igotCourseUrl || getIgotCourseUrl(selectedCourseModal.id || selectedCourseModal.title);
+                      const igotUrl = OFFICIAL_IGOT_AUTH_URL;
                       window.open(igotUrl, '_blank', 'noopener,noreferrer');
                       setSelectedCourseModal(null);
                       showGlobalToast(`Opened "${courseTitle}" on official iGOT Karmayogi portal!`);
@@ -435,7 +435,7 @@ export default function VidyaDharaApp() {
                     className="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#FFF4EC] hover:bg-[#FFE8D6] text-[#F37023] border border-[#F37023]/30 text-xs font-semibold shadow-2xs flex items-center justify-center gap-1.5 transition-all"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Open iGOT</span>
+                    <span>Open on iGOT</span>
                   </button>
 
                   {/* Enroll Button */}

@@ -581,7 +581,7 @@ export function useAssessmentPlayer() {
         },
         linkedIgotCourseId: 'course-1',
         linkedIgotCourseTitle: 'Sampling Techniques for Official Statistics',
-        linkedIgotCourseUrl: 'https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview',
+        linkedIgotCourseUrl: 'https://portal.igotkarmayogi.gov.in/auth/realms/sunbird/protocol/openid-connect/auth?client_id=portal&state=a559b57f-c90a-48db-85f4-a3813e6762c3&redirect_uri=https%3A%2F%2Fportal.igotkarmayogi.gov.in%2Fprotected%2Fv8%2Fresource%2F%3Fredirect_uri%3D%252Fapp%252Ftoc%252Fdo_1140684959683543041264%26auth_callback%3D1&scope=openid&response_type=code',
       });
     });
 
@@ -679,8 +679,8 @@ export function useAssessmentPlayer() {
         .filter((d) => d.gapSeverity !== 'None')
         .map((d) => `${d.skillName}: ${d.diagnosisSummary}`),
       recommendedCourses: [
-        { id: 'course-1', title: 'Sampling Techniques for Official Statistics', duration: '2.5 hrs', provider: 'iGOT Karmayogi', igotCourseUrl: 'https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview' },
-        { id: 'course-3', title: 'Data Quality Frameworks in NSS', duration: '2 hrs', provider: 'iGOT Karmayogi', igotCourseUrl: 'https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview' },
+        { id: 'course-1', title: 'Sampling Techniques for Official Statistics', duration: '2.5 hrs', provider: 'iGOT Karmayogi', igotCourseUrl: 'https://portal.igotkarmayogi.gov.in/auth/realms/sunbird/protocol/openid-connect/auth?client_id=portal&state=a559b57f-c90a-48db-85f4-a3813e6762c3&redirect_uri=https%3A%2F%2Fportal.igotkarmayogi.gov.in%2Fprotected%2Fv8%2Fresource%2F%3Fredirect_uri%3D%252Fapp%252Ftoc%252Fdo_1140684959683543041264%26auth_callback%3D1&scope=openid&response_type=code' },
+        { id: 'course-3', title: 'Data Quality Frameworks in NSS', duration: '2 hrs', provider: 'iGOT Karmayogi', igotCourseUrl: 'https://portal.igotkarmayogi.gov.in/auth/realms/sunbird/protocol/openid-connect/auth?client_id=portal&state=a559b57f-c90a-48db-85f4-a3813e6762c3&redirect_uri=https%3A%2F%2Fportal.igotkarmayogi.gov.in%2Fprotected%2Fv8%2Fresource%2F%3Fredirect_uri%3D%252Fapp%252Ftoc%252Fdo_1140684959683543041264%26auth_callback%3D1&scope=openid&response_type=code' },
       ],
       proctoringViolations,
       proctoringStatus,

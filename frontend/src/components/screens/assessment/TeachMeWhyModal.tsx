@@ -49,7 +49,7 @@ export default function TeachMeWhyModal({
           analyticalClue: "Consider whether interviewing more households within the same cluster provides new independent information when ρ > 0.",
           igotCourseId: "course-1",
           igotCourseTitle: "Sampling Techniques for Official Statistics (Module 2: Kish Cluster Allocation)",
-          igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview",
+          igotCourseUrl: "https://portal.igotkarmayogi.gov.in/auth/realms/sunbird/protocol/openid-connect/auth?client_id=portal&state=a559b57f-c90a-48db-85f4-a3813e6762c3&redirect_uri=https%3A%2F%2Fportal.igotkarmayogi.gov.in%2Fprotected%2Fv8%2Fresource%2F%3Fredirect_uri%3D%252Fapp%252Ftoc%252Fdo_1140684959683543041264%26auth_callback%3D1&scope=openid&response_type=code",
         };
       case 2:
         return {
@@ -60,7 +60,7 @@ export default function TeachMeWhyModal({
           analyticalClue: "Think about how price movements of related items in the same market sub-group reflect current economic conditions.",
           igotCourseId: "course-4",
           igotCourseTitle: "Official Statistics & CPI Price Relatives Compilation",
-          igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141534070151987201679/overview",
+          igotCourseUrl: "https://portal.igotkarmayogi.gov.in/auth/realms/sunbird/protocol/openid-connect/auth?client_id=portal&state=a559b57f-c90a-48db-85f4-a3813e6762c3&redirect_uri=https%3A%2F%2Fportal.igotkarmayogi.gov.in%2Fprotected%2Fv8%2Fresource%2F%3Fredirect_uri%3D%252Fapp%252Ftoc%252Fdo_1140684959683543041264%26auth_callback%3D1&scope=openid&response_type=code",
         };
       case 3:
         return {
@@ -71,7 +71,7 @@ export default function TeachMeWhyModal({
           analyticalClue: "Evaluate how marginal row and column totals could allow someone to solve for a single private enterprise algebraically.",
           igotCourseId: "course-3",
           igotCourseTitle: "Data Quality & UN-NQAF Frameworks in NSS",
-          igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1140994741049999361127/overview",
+          igotCourseUrl: "https://portal.igotkarmayogi.gov.in/auth/realms/sunbird/protocol/openid-connect/auth?client_id=portal&state=a559b57f-c90a-48db-85f4-a3813e6762c3&redirect_uri=https%3A%2F%2Fportal.igotkarmayogi.gov.in%2Fprotected%2Fv8%2Fresource%2F%3Fredirect_uri%3D%252Fapp%252Ftoc%252Fdo_1140684959683543041264%26auth_callback%3D1&scope=openid&response_type=code",
         };
       case 4:
         return {
@@ -82,7 +82,7 @@ export default function TeachMeWhyModal({
           analyticalClue: "Compare the complex design variance in the numerator with the simple random sampling variance in the denominator.",
           igotCourseId: "course-1",
           igotCourseTitle: "Variance Estimation & Jackknife Techniques",
-          igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview",
+          igotCourseUrl: "https://portal.igotkarmayogi.gov.in/auth/realms/sunbird/protocol/openid-connect/auth?client_id=portal&state=a559b57f-c90a-48db-85f4-a3813e6762c3&redirect_uri=https%3A%2F%2Fportal.igotkarmayogi.gov.in%2Fprotected%2Fv8%2Fresource%2F%3Fredirect_uri%3D%252Fapp%252Ftoc%252Fdo_1140684959683543041264%26auth_callback%3D1&scope=openid&response_type=code",
         };
       default:
         return {
@@ -93,7 +93,7 @@ export default function TeachMeWhyModal({
           analyticalClue: "Assess how auxiliary information can stabilize high-variance direct estimates.",
           igotCourseId: "course-1",
           igotCourseTitle: "Small Area Estimation (SAE) for District Indicators",
-          igotCourseUrl: "https://portal.igotkarmayogi.gov.in/app/toc/do_1141311869341614081189/overview",
+          igotCourseUrl: "https://portal.igotkarmayogi.gov.in/auth/realms/sunbird/protocol/openid-connect/auth?client_id=portal&state=a559b57f-c90a-48db-85f4-a3813e6762c3&redirect_uri=https%3A%2F%2Fportal.igotkarmayogi.gov.in%2Fprotected%2Fv8%2Fresource%2F%3Fredirect_uri%3D%252Fapp%252Ftoc%252Fdo_1140684959683543041264%26auth_callback%3D1&scope=openid&response_type=code",
         };
     }
   };
@@ -244,7 +244,7 @@ export default function TeachMeWhyModal({
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               onClick={() => {
-                const targetUrl = richData.igotCourseUrl || getIgotCourseUrl(richData.igotCourseId || richData.igotCourseTitle);
+                const targetUrl = "https://portal.igotkarmayogi.gov.in/auth/realms/sunbird/protocol/openid-connect/auth?client_id=portal&state=a559b57f-c90a-48db-85f4-a3813e6762c3&redirect_uri=https%3A%2F%2Fportal.igotkarmayogi.gov.in%2Fprotected%2Fv8%2Fresource%2F%3Fredirect_uri%3D%252Fapp%252Ftoc%252Fdo_1140684959683543041264%26auth_callback%3D1&scope=openid&response_type=code";
                 window.open(targetUrl, '_blank', 'noopener,noreferrer');
                 if (onOpenCourse) {
                   onOpenCourse(richData.igotCourseId);

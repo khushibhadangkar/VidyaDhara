@@ -184,7 +184,7 @@ export default function GovFooter() {
               </li>
               <li>
                 <a
-                  href="https://igotkarmayogi.gov.in"
+                  href="https://portal.igotkarmayogi.gov.in/auth/realms/sunbird/protocol/openid-connect/auth?client_id=portal&state=a559b57f-c90a-48db-85f4-a3813e6762c3&redirect_uri=https%3A%2F%2Fportal.igotkarmayogi.gov.in%2Fprotected%2Fv8%2Fresource%2F%3Fredirect_uri%3D%252Fapp%252Ftoc%252Fdo_1140684959683543041264%26auth_callback%3D1&scope=openid&response_type=code"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white flex items-center gap-1.5 transition-colors"

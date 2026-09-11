@@ -33,7 +33,8 @@ import {
   COMPETENCY_AXES, 
   MOCK_MASTERY_ITEMS, 
   MOCK_DETAILED_SKILL_GAPS,
-  getIgotCourseUrl
+  getIgotCourseUrl,
+  OFFICIAL_IGOT_AUTH_URL
 } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
 import Badge from '@/components/common/Badge';
@@ -859,7 +860,7 @@ export default function AssessmentResultsView({
                             <button
                               onClick={() => {
                                 const moduleTitle = gap.linkedIgotModule?.moduleTitle || 'iGOT Module';
-                                const courseUrl = gap.linkedIgotModule?.igotCourseUrl || getIgotCourseUrl(gap.linkedIgotModule?.courseId || gap.linkedIgotModule?.courseTitle);
+                                const courseUrl = OFFICIAL_IGOT_AUTH_URL;
                                 window.open(courseUrl, '_blank', 'noopener,noreferrer');
                                 showFeedback(`Opening "${moduleTitle}" on iGOT Karmayogi...`);
                               }}

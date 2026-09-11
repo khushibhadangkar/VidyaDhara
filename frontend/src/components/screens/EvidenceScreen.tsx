@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { ArrowLeft, Printer, CheckCircle2, User, ExternalLink } from 'lucide-react';
 import { CADRE_TEST_USERS, CadreUserTestResult } from '@/data/cadreTestResults';
+import { OFFICIAL_IGOT_AUTH_URL } from '@/data/mockData';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface EvidenceScreenProps {
@@ -184,7 +185,7 @@ export default function EvidenceScreen({ onBack }: EvidenceScreenProps) {
                       2. Recommended iGOT Course
                     </span>
                     <a
-                      href={currentUser.courseCompleted.url}
+                      href={OFFICIAL_IGOT_AUTH_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[9px] print:text-[8px] font-semibold uppercase tracking-wider text-[#264092] hover:text-[#1A2F6E] bg-[#EEF2FB] hover:bg-[#E0E8F9] px-1.5 py-0.5 rounded border border-[#264092]/20 inline-flex items-center gap-1 transition-colors"
@@ -196,7 +197,7 @@ export default function EvidenceScreen({ onBack }: EvidenceScreenProps) {
                   </div>
 
                   <a
-                    href={currentUser.courseCompleted.url}
+                    href={OFFICIAL_IGOT_AUTH_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block group/course"
@@ -232,7 +233,7 @@ export default function EvidenceScreen({ onBack }: EvidenceScreenProps) {
                     Completed on {currentUser.courseCompleted.completionDate}
                   </p>
                   <a
-                    href={currentUser.courseCompleted.url}
+                    href={OFFICIAL_IGOT_AUTH_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[9.5px] font-bold text-[#F37023] hover:underline inline-flex items-center gap-0.5 no-print"

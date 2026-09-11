@@ -23,6 +23,7 @@ import {
   Copy
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { OFFICIAL_IGOT_AUTH_URL } from '@/data/mockData';
 
 export type LifecycleStep = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
@@ -479,7 +480,15 @@ export default function CompetencyLifecycleScreen({
                   <span className="text-emerald-700 font-bold flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Enrolled in iGOT
                   </span>
-                  <span className="font-semibold text-[#264092]">iGOT Portal Deep Link ↗</span>
+                  <a
+                    href={OFFICIAL_IGOT_AUTH_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#264092] hover:text-[#F37023] flex items-center gap-1 transition-colors"
+                  >
+                    <span>Open on iGOT</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
                 </div>
               </div>
 
@@ -502,7 +511,15 @@ export default function CompetencyLifecycleScreen({
                 </div>
                 <div className="pt-3 border-t border-[#F1F5F9] flex justify-between items-center text-xs">
                   <span className="text-[#64748B]">Available for Enrollment</span>
-                  <span className="font-semibold text-[#264092]">iGOT Portal Deep Link ↗</span>
+                  <a
+                    href={OFFICIAL_IGOT_AUTH_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#264092] hover:text-[#F37023] flex items-center gap-1 transition-colors"
+                  >
+                    <span>Open on iGOT</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
                 </div>
               </div>
             </div>
